@@ -221,12 +221,12 @@ canvas#cv{animation:fadein 2.4s both}
 .pfc i:first-child{margin-left:0}
 .toast{transition:.5s}
 body.s-neu::before{content:"";position:fixed;left:0;right:0;bottom:0;height:72dvh;z-index:1;pointer-events:none;backdrop-filter:brightness(.72) blur(2px);-webkit-backdrop-filter:brightness(.72) blur(2px);background:linear-gradient(transparent,rgba(0,0,0,.2));-webkit-mask-image:linear-gradient(transparent,#000 36%);mask-image:linear-gradient(transparent,#000 36%)}
-.sl2{position:relative;height:46px;margin:9px 0;border-radius:23px;overflow:hidden;border:1px solid var(--line);background:rgba(255,255,255,.16)}
+.sl2{position:relative;height:62px;margin:5px 0;border-radius:31px;overflow:hidden;border:1px solid var(--line);background:rgba(255,255,255,.16)}
 .sl2 input[type=range]{position:absolute;left:0;top:0;width:100%;height:100%;margin:0;border-radius:0;-webkit-appearance:none;appearance:none;background:linear-gradient(to right,rgba(255,255,255,.34) var(--v,0%),transparent var(--v,0%));touch-action:pan-y}
-.sl2 input[type=range]::-webkit-slider-runnable-track{height:46px;background:none;border:0}
-.sl2 input[type=range]::-moz-range-track{height:46px;background:none}
-.sl2 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:5px;height:46px;margin-top:0;border-radius:3px;background:#fff;box-shadow:0 0 12px rgba(255,255,255,.6)}
-.sl2 input[type=range]::-moz-range-thumb{width:5px;height:46px;border:0;border-radius:3px;background:#fff}
+.sl2 input[type=range]::-webkit-slider-runnable-track{height:62px;background:none;border:0}
+.sl2 input[type=range]::-moz-range-track{height:62px;background:none}
+.sl2 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:62px;margin-top:0;border-radius:8px;background:#fff;box-shadow:0 0 12px rgba(255,255,255,.6)}
+.sl2 input[type=range]::-moz-range-thumb{width:16px;height:62px;border:0;border-radius:8px;background:#fff}
 .sl2 span{position:absolute;left:20px;top:0;bottom:0;display:flex;align-items:center;pointer-events:none}
 .sl2 output{position:absolute;right:20px;top:0;bottom:0;display:flex;align-items:center;pointer-events:none;font-variant-numeric:tabular-nums}
 .sl2.grad input[type=range]{background:linear-gradient(to right,#000,#fff)}
@@ -707,7 +707,7 @@ body.s-neu::before{content:"";position:fixed;left:0;right:0;bottom:0;height:72dv
     'float beatEnv(){',
     '  if(uPulse<0.05) return 0.0;',
     '  float p=fract(uTime*uPulse);',
-    '  return exp(-p*8.0)+0.6*smoothstep(0.1,0.2,p)*exp(-(p-0.15)*9.0);',
+    '  float a=smoothstep(0.0,0.14,p)*exp(-p*3.8); float b2=smoothstep(0.2,0.36,p)*exp(-(p-0.2)*4.5)*0.55; return a+b2;',
     '}',
     'vec3 mWarp(vec3 rd,float t,float sd){',
     '  float amp=uWarp*0.4;',
@@ -729,7 +729,7 @@ body.s-neu::before{content:"";position:fixed;left:0;right:0;bottom:0;height:72dv
     '  return vec4(acc/max(ws,1e-4),ws);',
     '}',
     'vec3 meshCol(vec3 rd0,float t,float sd){',
-    '  float so=clamp(uSoft/1.5,0.0,1.0); float env=beatEnv(); float sg=mix(0.012,0.30,pow(so,1.4))*(1.0+0.45*env); float pw=mix(4.0,1.2,so);',
+    '  float so=clamp(uSoft/1.5,0.0,1.0); float env=beatEnv(); float sg=mix(0.006,0.55,pow(so,1.3))*(1.0+0.14*env); float pw=mix(5.0,1.0,so);',
     '  float ct=clamp(uContrast/3.5,0.0,1.0);',
     '  float ten=clamp(uDepth,0.0,1.0);',
     '  vec3 dark=uPal[0]; float dl=9.0; vec3 light=uPal[0]; float ll=-1.0;',
@@ -756,7 +756,7 @@ body.s-neu::before{content:"";position:fixed;left:0;right:0;bottom:0;height:72dv
     '  col*=mix(1.0,lit,pow(ten,0.8));',
     '  col+=mix(light,vec3(1.0),0.5)*spec*(0.25+0.6*uBloom)*pres;',
     '  col+=base*rim*0.25*(0.5+ten);',
-    '  vec3 wp=rd*(1.7+uRelief*1.5)+vec3(sd*0.7,t*0.12,t*0.2);',
+    '  vec3 wp=rd*(1.7+uRelief*1.5+(1.0-so)*4.0)+vec3(sd*0.7,t*0.12,t*0.2);',
     '  float wsh=fbm3(wp,0.55); float wsh2=fbm3(wp*2.3+vec3(4.0),0.5);',
     '  float pig=smoothstep(0.25,0.75,wsh*0.75+wsh2*0.25);',
     '  col*=mix(1.0,0.05+1.4*pig,ten);',
@@ -764,9 +764,11 @@ body.s-neu::before{content:"";position:fixed;left:0;right:0;bottom:0;height:72dv
     '  col=pow(max(col,vec3(0.0)),vec3(1.0+ct*0.7))*(1.0+ct*0.7);',
     '  vec3 hc=normalize(vec3(sin(t*0.13+sd)*0.9,0.25+0.5*sin(t*0.1),-0.8+0.4*cos(t*0.12)));',
     '  float hd=1.0-dot(rd,hc);',
-    '  col+=mix(light,vec3(1.0),0.35)*uBloom*(1.6*exp(-hd/0.004)+1.0*exp(-hd/0.03)+0.5*exp(-hd/0.3))*(1.0+0.8*env);',
-    '  col*=mix(0.5,1.25,clamp(uBloom/1.7,0.0,1.0))*(1.0+0.5*env);',
-    '  col+=mix(light,vec3(1.0),0.5)*env*0.12*step(0.05,uPulse);',
+    '  col+=mix(light,vec3(1.0),0.35)*uBloom*(1.6*exp(-hd/0.004)+1.0*exp(-hd/0.03)+0.5*exp(-hd/0.3))*(1.0+0.3*env);',
+    '  float bl=clamp(uBloom/1.5,0.0,1.0); col*=mix(0.35,1.2,bl)*(1.0+0.1*env);',
+    '  float lf=fbm3(rd*2.2+vec3(sd*0.3,t*0.15,t*0.1),0.5)*4.0; float ln=pow(1.0-abs(sin(lf*3.14159)),7.0);',
+    '  col+=vec3(1.0)*ln*bl*0.7+light*pow(1.0-abs(sin(lf*3.14159)),2.0)*bl*0.18;',
+    '  col+=mix(light,vec3(1.0),0.5)*env*0.025*step(0.05,uPulse);',
     '  return col;',
     '}',
     'void main(){',
@@ -1074,7 +1076,7 @@ function lookOf(it, floor){
   var ct = 0.02+0.98*(it.lines==null?0.4:it.lines), rg = 0.45;
   return SE.cloneLook({ palette:e.palette, weights:e.weights, lineColor:grayHex(tone),
     soft:it.soft*1.5, speed:0.02+Math.pow(it.speed,1.5)*18, warp:0.05+it.warp*3.6, detail:0.4+it.warp*0.7, scale:0.7+it.soft*0.5,
-    lines:0, lineW:0.3, lineSoft:0.3, lineGlow:0, mesh:1, pulse:(it.pulse||0)/60, bloom:empty?0:it.bloom*1.7, sat:1.15+it.bloom*0.3,
+    lines:0, lineW:0.3, lineSoft:0.3, lineGlow:0, mesh:1, pulse:(it.pulse||0)/60, bloom:empty?0:it.bloom*1.5, sat:1.15+it.bloom*0.3,
     contrast:0.3+ct*2.6, depth:Math.min(1,(it.lines||0)*1.05), relief:0.1+rg*0.9, rings:0, floor:floor?0.7:0, fog:floor?0.35:0, fogTone:0.5, orb:0, orbGlow:0, seed:0 });
 }
 
@@ -1223,7 +1225,7 @@ $('hbPad').addEventListener('pointerdown',function(ev){
   p.classList.remove('beat'); p.classList.remove('tap'); void p.offsetWidth; p.classList.add('tap');
   if(hbT.length>=3){
     var g=(hbT[hbT.length-1]-hbT[0])/(hbT.length-1); var bpm=Math.max(40,Math.min(200,60000/g));
-    d.pulse=bpm; pushLook(0.15); setTimeout(hbShow,350);
+    d.pulse=bpm; pushLook(0.15); tdo('beat'); setTimeout(hbShow,350);
   } else { $('hbN').textContent='…'; }
 });
 $('hbOff').addEventListener('click',function(){ d.pulse=0; hbT=[]; pushLook(0.3); hbShow(); });
@@ -1514,6 +1516,7 @@ var TOUR = [
   {p:'Tippe auf Neu, um eine Emotion anzulegen.',t:'#btnNew',need:'new',before:function(){ if(calA.sel>keyOf(new Date())) calA.sel=keyOf(new Date()); show('archiv'); }},
   {p:'Tippe auf Farbe, um eine hinzuzufügen.',t:'#addCol',need:'color',before:toWiz(2)},
   {p:'Wähle im Farbfeld einen Ton, um die Farbe festzulegen.',t:'#cp',need:'pick',manual:true,before:toWiz(2)},
+  {p:'Tippe im Takt auf den Kreis, um deinen Herzschlag zu zeigen.',t:'#hbPad',need:'beat',manual:true,before:toWiz(3)},
   {p:'Schiebe einen Regler, um das Gefühl zu formen.',t:'#sl .sl2',need:'slider',manual:true,before:toWiz(4)},
   {p:'Tippe unten auf Feed oder Profil, um zu wechseln.',t:'.tabbar .tb',need:'tabs',before:function(){ cpClose(); d=newDraft(); fillForm(); show('archiv'); }}
 ];
