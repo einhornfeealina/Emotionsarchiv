@@ -691,16 +691,15 @@ body.s-neu::before{content:"";position:fixed;left:0;right:0;bottom:0;height:72dv
     '  }',
     '  return vec4(col,vv);',
     '}',
-    'vec3 meshCol(vec3 rd,float t,float sd){',
-    '  float amp=uWarp*0.15;',
-    '  vec3 np=rd*1.6+vec3(sd,0.0,t*0.35); rd=normalize(rd+amp*1.6*(vec3(n3(np),n3(np+vec3(7.1,3.3,1.9)),n3(np+vec3(2.7,8.4,5.5)))-0.5));',
-    '  float so=clamp(uSoft/1.5,0.0,1.0); float sg=mix(0.05,0.09,so); float pw=mix(3.0,1.35,so);',
-    '  float ct=clamp(uContrast/3.5,0.0,1.0);',
-    '  float sharp=1.0;',
-    '  vec3 acc=vec3(0.0); float ws=0.0; vec3 dark=uPal[0]; float dl=9.0; vec3 light=uPal[0]; float ll=-1.0;',
+    'vec3 mWarp(vec3 rd,float t,float sd){',
+    '  float amp=uWarp*0.22;',
+    '  vec3 np=rd*1.6+vec3(sd,0.0,t*0.35);',
+    '  return normalize(rd+amp*1.6*(vec3(n3(np),n3(np+vec3(7.1,3.3,1.9)),n3(np+vec3(2.7,8.4,5.5)))-0.5));',
+    '}',
+    'vec4 meshF(vec3 rd,float t,float sd,float sg,float pw){',
+    '  vec3 acc=vec3(0.0); float ws=0.0;',
     '  for(int i=0;i<6;i++){',
-    '    vec3 c=uPal[i]; float lm=dot(c,vec3(0.299,0.587,0.114));',
-    '    if(lm<dl){dl=lm;dark=c;} if(lm>ll){ll=lm;light=c;}',
+    '    vec3 c=uPal[i];',
     '    for(int j=0;j<2;j++){',
     '      float fi=float(i*2+j)*1.0+sd;',
     '      vec3 b=normalize(vec3(0.95*sin(fi*2.399+t*(0.11+0.013*float(i))),0.7*sin(fi*1.713+t*0.09+1.0),-1.0+0.25*cos(fi*2.399-t*(0.10+0.011*float(j)))));',
@@ -709,24 +708,45 @@ body.s-neu::before{content:"";position:fixed;left:0;right:0;bottom:0;height:72dv
     '      acc+=c*w; ws+=w;',
     '    }',
     '  }',
-    '  vec3 base=acc/max(ws,1e-4);',
+    '  return vec4(acc/max(ws,1e-4),ws);',
+    '}',
+    'vec3 meshCol(vec3 rd0,float t,float sd){',
+    '  float so=clamp(uSoft/1.5,0.0,1.0); float sg=mix(0.04,0.10,so); float pw=mix(3.2,1.3,so);',
+    '  float ct=clamp(uContrast/3.5,0.0,1.0);',
+    '  float ten=clamp(uDepth,0.0,1.0);',
+    '  vec3 dark=uPal[0]; float dl=9.0; vec3 light=uPal[0]; float ll=-1.0;',
+    '  for(int i=0;i<6;i++){ vec3 c=uPal[i]; float lm=dot(c,vec3(0.299,0.587,0.114)); if(lm<dl){dl=lm;dark=c;} if(lm>ll){ll=lm;light=c;} }',
+    '  vec3 rd=mWarp(rd0,t,sd);',
+    '  vec4 f0=meshF(rd,t,sd,sg,pw);',
+    '  vec3 ex=normalize(cross(rd0,vec3(0.0,1.0,0.0))); vec3 ey=cross(ex,rd0);',
+    '  float eps=0.02;',
+    '  float h0=log(f0.w+0.04);',
+    '  float hx=log(meshF(mWarp(normalize(rd0+ex*eps),t,sd),t,sd,sg,pw).w+0.04);',
+    '  float hy=log(meshF(mWarp(normalize(rd0+ey*eps),t,sd),t,sd,sg,pw).w+0.04);',
+    '  float K=0.35+0.9*ten;',
+    '  vec3 n=normalize(vec3(-(hx-h0)*K,-(hy-h0)*K,0.35));',
+    '  vec3 Lt=normalize(vec3(-0.5,0.65,0.7));',
+    '  float diff=clamp(dot(n,Lt),0.0,1.0);',
+    '  float spec=pow(clamp(dot(n,normalize(Lt+vec3(0.0,0.0,1.0))),0.0,1.0),28.0);',
+    '  float rim=pow(1.0-clamp(n.z,0.0,1.0),2.0);',
+    '  vec3 base=f0.rgb; float ws=f0.w;',
     '  float pres=1.0-exp(-ws*2.4);',
     '  vec3 voidC=mix(dark,light,0.25)*(0.35+0.4*(1.0-ct));',
     '  vec3 col=mix(voidC,base,pow(pres,0.5+ct*0.9));',
-    '  float ten=clamp(uDepth,0.0,1.0);',
+    '  float lit=0.42+0.9*diff;',
+    '  col*=mix(1.0,lit,0.6+0.4*ten);',
+    '  col+=mix(light,vec3(1.0),0.5)*spec*(0.25+0.6*uBloom)*pres;',
+    '  col+=base*rim*0.25*(0.5+ten);',
     '  vec3 wp=rd*(1.7+uRelief*1.5)+vec3(sd*0.7,t*0.12,t*0.2);',
     '  float wsh=fbm3(wp,0.55); float wsh2=fbm3(wp*2.3+vec3(4.0),0.5);',
     '  float pig=smoothstep(0.25,0.75,wsh*0.75+wsh2*0.25);',
-    '  col*=mix(1.0,0.08+1.3*pig,ten);',
-    '  col=mix(col,col*col*1.6,ten*0.25*smoothstep(0.55,0.8,wsh2));',
-    '  col=pow(max(col,vec3(0.0)),vec3(1.0+ct*0.45))*(1.0+ct*0.5);',
+    '  col*=mix(1.0,0.05+1.4*pig,ten);',
+    '  col=mix(col,col*col*1.6,ten*0.3*smoothstep(0.55,0.8,wsh2));',
+    '  col=pow(max(col,vec3(0.0)),vec3(1.0+ct*0.7))*(1.0+ct*0.7);',
     '  vec3 hc=normalize(vec3(sin(t*0.13+sd)*0.9,0.25+0.5*sin(t*0.1),-0.8+0.4*cos(t*0.12)));',
     '  float hd=1.0-dot(rd,hc);',
-    '  col+=mix(light,vec3(1.0),0.35)*uBloom*(1.1*exp(-hd/0.004)+0.7*exp(-hd/0.03)+0.18*exp(-hd/0.25));',
-    '  col*=1.0-uBloom*0.12;',
-    '  float lm2=dot(col,vec3(0.299,0.587,0.114));',
-    '  float rb=pow(1.0-abs(sin(lm2*9.0+t*0.15)),3.0);',
-    '  col=mix(col,col*0.5+light*0.28,rb*0.0);',
+    '  col+=mix(light,vec3(1.0),0.35)*uBloom*(1.6*exp(-hd/0.004)+1.0*exp(-hd/0.03)+0.28*exp(-hd/0.25));',
+    '  col*=1.0-uBloom*0.18;',
     '  return col;',
     '}',
     'void main(){',
@@ -1030,11 +1050,11 @@ function lookOf(it, floor){
   var empty = !it.colors || it.colors.length<1;
   var e = expand(empty ? [{hex:'#17171b',w:1},{hex:'#2a2a31',w:1}] : it.colors);
   var tone = it.lineTone==null ? 1 : it.lineTone;
-  var ct = 0.1+0.8*(it.lines==null?0.4:it.lines), rg = 0.45;
+  var ct = 0.02+0.98*(it.lines==null?0.4:it.lines), rg = 0.45;
   return SE.cloneLook({ palette:e.palette, weights:e.weights, lineColor:grayHex(tone),
-    soft:it.soft*1.5, speed:0.03+Math.pow(it.speed,1.25)*10, warp:0.15+it.warp*2.7, detail:0.4+it.warp*0.7, scale:0.7+it.soft*0.5,
-    lines:0, lineW:0.3, lineSoft:0.3, lineGlow:0, mesh:1, bloom:empty?0:it.bloom*0.95, sat:1.15+it.bloom*0.3,
-    contrast:0.3+ct*2.6, depth:Math.min(1,0.15+(it.lines||0)*0.9), relief:0.1+rg*0.9, rings:0, floor:floor?0.7:0, fog:floor?0.35:0, fogTone:0.5, orb:0, orbGlow:0, seed:0 });
+    soft:it.soft*1.5, speed:0.02+Math.pow(it.speed,1.5)*18, warp:0.05+it.warp*3.6, detail:0.4+it.warp*0.7, scale:0.7+it.soft*0.5,
+    lines:0, lineW:0.3, lineSoft:0.3, lineGlow:0, mesh:1, bloom:empty?0:it.bloom*1.7, sat:1.15+it.bloom*0.3,
+    contrast:0.3+ct*2.6, depth:Math.min(1,(it.lines||0)*1.05), relief:0.1+rg*0.9, rings:0, floor:floor?0.7:0, fog:floor?0.35:0, fogTone:0.5, orb:0, orbGlow:0, seed:0 });
 }
 
 var cv = $('cv');
@@ -1221,7 +1241,7 @@ swipe($('sheet'),function(){ if(wz<NSTEP && !$('bNext').disabled) wiz(wz+1,1); }
 
 var SCREENS=['ob','neu','archiv','feed','profil','view'];
 function show(s){
-  screen=s; if(tourOn && (s==='feed'||s==='profil')) tdo('tabs');
+  screen=s; if(s==='archiv' && !tourOn && !db.profile.intro && profileDone() && !show._t){ show._t=setTimeout(function(){ show._t=0; if(!tourOn && !db.profile.intro) { try{ tourOpen(); }catch(e){} } },700); } if(tourOn && (s==='feed'||s==='profil')) tdo('tabs');
   SCREENS.forEach(function(n){ $('scr-'+n).classList.toggle('on', n===s); });
   document.querySelectorAll('.tabbar button').forEach(function(b){ b.classList.toggle('on', b.dataset.s===(s==='view'?'archiv':s)); });
   if (s==='view') cv.style.height='100dvh'; else { cv.style.height=''; engine.uniforms.uNoFloor.value=1; }
