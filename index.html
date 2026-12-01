@@ -27,8 +27,8 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 h1{font-size:var(--t-title);font-weight:500;letter-spacing:0;margin:0}
 canvas#cv{position:fixed;left:0;top:0;width:100%;height:100dvh;display:block;touch-action:none;z-index:0}
 body.full canvas#cv{height:100dvh;z-index:3}
-body.s-feed canvas#cv,body.s-profil canvas#cv{filter:brightness(.66) saturate(1.1)}
-body.s-archiv canvas#cv{filter:brightness(.74) saturate(1.15)}
+body.s-feed canvas#cv,body.s-profil canvas#cv,body.s-archiv canvas#cv{filter:brightness(1.05) saturate(1.3);-webkit-mask-image:linear-gradient(to bottom,transparent 45%,rgba(0,0,0,.5) 75%,#000 100%);mask-image:linear-gradient(to bottom,transparent 45%,rgba(0,0,0,.5) 75%,#000 100%)}
+
 body.full canvas#cv{visibility:visible}
 .scr{position:fixed;inset:0;z-index:2;display:none;flex-direction:column;pointer-events:none}
 .scr.on{display:flex}
@@ -1263,7 +1263,7 @@ function updNext(){
   b.disabled = !ok;
 }
 function wiz(n,dir){
-  wz=n;
+  wz=n; if(n===2 && dir>0) tdo('next');
   document.querySelectorAll('.wz').forEach(function(e){ var on=+e.dataset.w===n; e.classList.remove('gL','gR'); e.classList.toggle('on', on); if(on&&dir){ void e.offsetWidth; e.classList.add(dir>0?'gR':'gL'); } });
   document.querySelectorAll('#wdots i').forEach(function(e,i){ e.classList.toggle('on', i===n-1); });
   $('bBack').innerHTML = svg(n===1?IC.close:IC.left);
@@ -1510,10 +1510,11 @@ document.addEventListener('keydown',function(e){
 $('oNext').addEventListener('click',obNext);
 swipe($('scr-ob'),function(){ obNext(); },function(){ if(op>0) obGo(op-1,-1); });
 
-function toWiz(n){ return function(){ if(screen!=='neu'){ startNew(keyOf(new Date())); } if(wz!==n) wiz(n); }; }
+function toWiz(n){ return function(){ if(screen!=='neu'){ startNew(keyOf(new Date())); } if(wz!==n) wiz(n, n>wz?1:-1); }; }
 var TOUR = [
   {p:'Tippe einen Tag an, um ihn auszuwählen.',t:'#calArc',need:'day',before:function(){ cpClose(); d=newDraft(); fillForm(); show('archiv'); }},
   {p:'Tippe auf Neu, um eine Emotion anzulegen.',t:'#btnNew',need:'new',before:function(){ if(calA.sel>keyOf(new Date())) calA.sel=keyOf(new Date()); show('archiv'); }},
+  {p:'Hier stellst du die Uhrzeit ein. Tippe auf den Pfeil, um weiterzugehen.',t:'#bNext',need:'next',before:toWiz(1)},
   {p:'Tippe auf Farbe, um eine hinzuzufügen.',t:'#addCol',need:'color',before:toWiz(2)},
   {p:'Wähle im Farbfeld einen Ton, um die Farbe festzulegen.',t:'#cp',need:'pick',manual:true,before:toWiz(2)},
   {p:'Tippe im Takt auf den Kreis, um deinen Herzschlag zu zeigen.',t:'#hbPad',need:'beat',manual:true,before:toWiz(3)},
@@ -1523,7 +1524,7 @@ var TOUR = [
 var ti=0, advT=null;
 function tourCheck(){
   var s=TOUR[ti]; if(!s.need) return; var done=!!tflags[s.need];
-  if(s.manual){ $('tNext').disabled=!done; if(done && !advT){ advT=setTimeout(function(){ advT=null; if(tourOn && TOUR[ti]===s) tourShow(ti+1); },900); } }
+  if(s.manual){ $('tNext').disabled=!done; if(done && !advT){ advT=setTimeout(function(){ advT=null; if(tourOn && TOUR[ti]===s) tourShow(ti+1); },1300); } }
   else if(done && !advT){ advT=setTimeout(function(){ advT=null; if(tourOn && TOUR[ti]===s) if(ti>=TOUR.length-1){ tourClose(); toast('Viel Spaß!'); } else tourShow(ti+1); },450); }
 }
 function holeFor(el){
