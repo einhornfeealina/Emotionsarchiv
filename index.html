@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Emotionen – Index</title>
+<!-- Automatisch erzeugt (GitHub_Upload) – nicht von Hand bearbeiten -->
+<script>
+const NEU={"schluessel": "Schluessel/schluessel.html", "uebersicht": "Uebersicht/uebersicht.html", "profil": "Profil/profil.html", "emotion-darstellung": "Darstellung_Regler/emotion-darstellung.html", "theme": "Theme/theme.css"};
+(function(){const q=new URLSearchParams(location.search),z=q.get('zu');if(z&&NEU[z]){q.delete('zu');const r=q.toString();location.replace(NEU[z]+(r?'?'+r:''))}})();
+try{const m=localStorage.getItem('modus');if(m==='dark'||m==='light')document.documentElement.dataset.theme=m}catch(e){}
+</script>
+<link rel="stylesheet" href="Theme/theme.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fw-text) var(--fs-m)/var(--lh-text) var(--font);letter-spacing:var(--tr-text);-webkit-font-smoothing:antialiased}
+main{max-width:640px;margin:0 auto;padding:calc(var(--s8) + env(safe-area-inset-top)) var(--margin) var(--s8)}
+h1{margin:0 0 var(--s8) -.04em;font-size:min(var(--fs-xl),15vw);font-weight:var(--fw-display);letter-spacing:var(--tr-display);line-height:var(--lh-display)}
+.go{display:flex;align-items:center;height:56px;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);padding:0 var(--s6);font-size:var(--fs-ui);font-weight:var(--fw-display);text-decoration:none;margin-bottom:var(--s8)}
+.go::after{content:"";flex:none;width:28px;height:20px;margin-left:auto;background:currentColor;-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat}
+ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+li a{display:grid;grid-template-columns:1fr auto;column-gap:var(--s4);padding:var(--s4) 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+li b{font-weight:var(--fw-display);font-size:var(--fs-ui)}
+li span{grid-column:1;font-size:var(--fs-s);color:var(--ink-soft)}
+li i{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;font-size:var(--fs-s);color:var(--ink-soft)}
+</style>
+</head>
+<body>
+<main>
+<h1>Emotionen</h1>
+<a class="go" href="Schluessel/schluessel.html">App öffnen</a>
+<ul>
+<li><a href="Schluessel/schluessel.html"><b>App</b><span>Emotion formen und archivieren, Schlüssel</span><i>V15</i></a></li>
+<li><a href="Uebersicht/uebersicht.html"><b>Übersicht</b><span>noch leer, Weg ins Profil</span><i>V4</i></a></li>
+<li><a href="Profil/profil.html"><b>Profil</b><span>Schlüsselbund, Blätter neu formen</span><i>V12</i></a></li>
+<li><a href="Darstellung_Regler/emotion-darstellung.html"><b>Darstellung</b><span>Labor für Regler und Look</span><i>V24</i></a></li>
+<li><a href="Theme/theme.css"><b>Theme</b><span>alle Gestaltungswerte</span><i>V12</i></a></li>
+</ul>
+</main>
+</body>
+</html>

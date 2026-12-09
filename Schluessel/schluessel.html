@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Emotion formen</title>
+<!-- Schlüssel V1: aufgebaut auf Darstellung_Regler/emotion-darstellung_V20 (Farbfeld durchgehend) -->
+<!-- Alle Gestaltungswerte kommen aus der Theme-Datei (CI später dort einsetzen) -->
+<link rel="stylesheet" href="../Theme/theme.css">
+<style>
+/* LOOK (V7): Schweizer Typografie – eine Familie (Inter Tight), wenige Größen mit starkem Kontrast,
+   linksbündig, alle Abstände im 4-px-Raster (theme_V5), keine Versalien, keine Anleitungssätze.
+   Bühne ohne Rahmen: die Emotion blendet vor dem Bildrand weich aus. Hell + Dunkel. */
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fw-text) var(--fs-m)/var(--lh-text) var(--font);letter-spacing:var(--tr-text);font-variant-numeric:tabular-nums;overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;transition:background .3s,color .3s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button{font:inherit;color:inherit;letter-spacing:inherit}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.app{display:flex;flex-direction:column;height:100vh;height:100svh;max-width:1400px;margin:0 auto;padding:env(safe-area-inset-top) var(--margin) 0}
+/* Bühne randlos über die volle Breite */
+.stage{position:relative;flex:1 1 auto;min-height:30svh;margin:0 calc(-1 * var(--margin))}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* V9: Kopfzeile über der Bühne – Emotion und Schalter liegen nicht mehr übereinander */
+.head{flex:none;display:flex;align-items:center;gap:var(--s3);height:56px}
+.nm{font-size:var(--fs-s);color:var(--ink-soft)}
+.mode{margin-left:auto;display:flex;padding:3px;border:var(--stroke) solid var(--ink);border-radius:var(--r-pill)}
+.mode button{height:26px;padding:0 var(--s3);border:0;border-radius:var(--r-pill);background:transparent;font-size:var(--fs-s);cursor:pointer;transition:background .2s,color .2s}
+.mode button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+
+.panel{flex:none;display:grid;gap:var(--s6);padding:var(--s4) 0 calc(var(--s5) + env(safe-area-inset-bottom))}
+/* V9: Pillen groß (48 px, 17 px), mit einer geraden Linie in gleicher Strichstärke verbunden; seitlich wischbar */
+/* V11: vier Pillen in einer Reihe, alle sichtbar, füllen die Breite (Referenz NFTYPE: große, dünn umrandete Pillen,
+   gewählte gefüllt). Gerade Verbindungslinie in derselben Strichstärke. */
+.nav{position:relative}
+.tabs{position:relative;display:flex;gap:var(--s2)}
+.tabs::before{content:"";position:absolute;left:var(--s6);right:var(--s6);top:50%;height:var(--stroke);margin-top:calc(var(--stroke) / -2);background:var(--ink)}
+.tab{position:relative;flex:1 1 auto;height:var(--pill);padding:0 var(--s3);border:var(--stroke) solid var(--ink);border-radius:var(--r-pill);background:var(--bg);color:var(--ink);font-size:var(--fs-pill);font-weight:var(--fw-display);cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.tab:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* Abschnittstitel: sehr groß, optisch bündig mit der Kante */
+.tp{height:200px;overscroll-behavior:contain}
+
+/* Halbkreis-Regler – startet unberührt */
+.dial{display:grid;place-items:center;height:100%;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
+.dial svg{width:100%;max-width:340px;height:auto;max-height:100%;overflow:visible}
+.dial:focus-visible{outline:none}.dial:focus-visible .kn{stroke:var(--ink);stroke-width:6;stroke-opacity:.25}
+.dial .tk{stroke:var(--track);stroke-width:1.5;stroke-linecap:round}
+.dial .tk.on{stroke:var(--track-on)}
+.dial .nd{stroke:var(--track-on);stroke-width:1.5;stroke-linecap:round}
+.dial .kn{fill:var(--knob)}
+.dial .km{fill:var(--knob-mark)}
+.dial .hd{font-family:var(--font);font-size:var(--fs-s);fill:var(--ink-soft)}
+.dial .off{display:none}
+
+/* Form: Feld mit Punktraster (waagerecht rund–spitz, senkrecht geschlossen–verästelt) */
+.pad{position:relative;height:100%;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none;border-radius:var(--r-s);
+ background-image:radial-gradient(circle,var(--dot) 1.2px,transparent 1.7px);background-size:16px 16px;background-position:6px 6px}
+.pad:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.pad .cx{position:absolute;top:0;bottom:0;width:1px;background:var(--ink)}
+.pad .cy{position:absolute;left:0;right:0;height:1px;background:var(--ink)}
+.pad .pdk{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:var(--knob);box-shadow:0 0 0 6px var(--bg)}
+.pad .pdk::after{content:"";position:absolute;inset:10px;border-radius:50%;background:var(--knob-mark)}
+.pad .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:var(--fs-s);color:var(--ink-soft);pointer-events:none}
+.pad.off .cx,.pad.off .cy,.pad.off .pdk{display:none}
+.pad:not(.off) .ph{display:none}
+
+/* Farbe: Streifen – Breite = Anteil, links = innen, rechts = außen */
+.bandw{display:grid;height:100%}
+.band{display:flex;gap:var(--s2);min-height:0}
+.strip{position:relative;flex:1;display:flex}
+.seg{position:relative;flex:0 0 auto;height:100%;border:0;padding:0;background:var(--c);cursor:grab;touch-action:none;container-type:inline-size;transition:flex-basis .3s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.seg:first-of-type{border-radius:var(--r-s) 0 0 var(--r-s)}
+.seg:last-of-type{border-radius:0 var(--r-s) var(--r-s) 0}
+.seg:only-of-type{border-radius:var(--r-s)}
+.seg span{position:absolute;left:var(--s2);bottom:var(--s2);font-size:var(--fs-s);line-height:1}
+@container (max-width:30px){.seg span{display:none}}
+.seg.lift{z-index:3;transition:none;cursor:grabbing;border-radius:var(--r-s);box-shadow:0 10px 30px rgba(0,0,0,.22)}
+.seg:focus-visible{outline:2px solid var(--ink);outline-offset:3px;z-index:2}
+.gr{position:absolute;top:0;bottom:0;width:32px;margin-left:-16px;z-index:2;touch-action:none;cursor:ew-resize;display:grid;place-items:center}
+.gr::before{content:"";width:3px;height:36%;border-radius:2px;background:var(--bg);box-shadow:0 0 0 1px rgba(127,127,127,.25)}
+.gr:focus-visible{outline:none}.gr:focus-visible::before{height:60%}
+.add{flex:none;width:56px;border-radius:var(--r-s);border:var(--stroke) solid var(--ink);background:transparent;font-size:28px;font-weight:var(--fw-text);line-height:1;cursor:pointer}
+.band.none .strip{display:none}
+.band.none .add{flex:1;font-size:var(--fs-xl)}/* V20: durchgehend statt gestrichelt */
+/* Farbwahl: nur das Feld, Kreuz und Häkchen in den Ecken */
+.pk{position:relative;height:100%}
+.fld{position:absolute;inset:0;border-radius:var(--r-s);overflow:hidden;touch-action:none;cursor:crosshair}
+.fld canvas{position:absolute;inset:0;width:100%;height:100%}
+.knob{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.5);pointer-events:none}
+.ic{position:absolute;z-index:2;width:var(--tap);height:var(--tap);border-radius:50%;border:0;padding:0;background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:opacity .2s,transform .15s}
+.ic:active{transform:scale(.92)}
+.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ic.x{top:var(--s2);left:var(--s2)}
+.ic.ok{top:var(--s2);right:var(--s2);background:var(--ink);color:var(--bg)}
+.ic.ok:disabled{opacity:.3;cursor:default}
+.ic.rm{bottom:var(--s2);left:var(--s2)}
+
+/* Puls */
+.puls{display:flex;align-items:center;gap:var(--s6);height:100%}
+.beat{flex:none;width:132px;height:132px;border-radius:50%;border:var(--stroke) solid var(--ink);background:transparent;font-size:var(--fs-s);cursor:pointer;transition:transform .08s,background .08s,color .08s}
+.beat:active{transform:scale(.94);background:var(--ink);color:var(--bg)}
+.bpm{display:grid;gap:var(--s2)}
+.bpm b{font-size:var(--fs-xl);font-weight:var(--fw-display);letter-spacing:var(--tr-display);line-height:var(--lh-display)}
+.bpm span,.bpm small{font-size:var(--fs-s);color:var(--ink-soft)}
+
+/* Wischen zum Archivieren */
+.slide{position:relative;height:56px;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);display:flex;align-items:center;padding:0 var(--s6) 0 72px;user-select:none;-webkit-user-select:none;transition:opacity .2s}
+.slide:has(#sv:disabled){opacity:.2}
+.slbl{flex:1;font-size:var(--fs-ui);font-weight:var(--fw-display);pointer-events:none}
+.slide::after{content:"→";font-size:var(--fs-m);pointer-events:none}
+.sk{position:absolute;left:4px;top:4px;width:48px;height:48px;border-radius:50%;border:0;background:var(--bg);cursor:grab;touch-action:none;display:grid;place-items:center;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.sk::before{content:"";width:18px;height:18px;border-radius:50%;border:var(--stroke) solid var(--ink);box-sizing:border-box}
+.sk::after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.sk.drag{transition:none;cursor:grabbing}
+.sk:disabled{cursor:default}
+.sk:focus-visible{outline:2px solid var(--bg);outline-offset:3px}
+@keyframes nudge{30%{transform:translateX(22px)}60%{transform:translateX(0)}80%{transform:translateX(8px)}}
+.sk.nudge{animation:nudge .6s}
+
+/* Dialoge – deckend, typografisch */
+.big{height:52px;border-radius:var(--r-pill);border:0;background:var(--accent);color:var(--accent-ink);font-size:var(--fs-m);cursor:pointer;padding:0 var(--s5)}
+.big:disabled{opacity:.25;cursor:default}
+.big.ghost{background:transparent;color:var(--ink);border:var(--stroke) solid var(--ink)}
+.ov{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:var(--margin);background:var(--overlay)}
+.card{width:100%;max-width:400px;display:grid;gap:var(--s6)}
+.card h2{margin:0 0 0 -.03em;font-size:var(--fs-l);font-weight:var(--fw-display);letter-spacing:var(--tr-l);line-height:1.05}
+.card p{margin:0;font-size:var(--fs-m);color:var(--ink-soft)}
+.card input[type=text]{width:100%;height:56px;border-radius:0;border:0;border-bottom:var(--stroke) solid var(--ink);background:transparent;color:var(--ink);font:var(--fw-text) var(--fs-l) var(--font);letter-spacing:var(--tr-l);padding:0}
+.card input[type=text]:focus-visible{outline:none;border-bottom-width:2px}
+.row{display:flex;gap:var(--s2)}.row>*{flex:1}
+
+@media(min-width:768px){
+ .app{display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto 1fr;column-gap:var(--s8);padding:var(--s4) var(--s8) var(--s6);height:100vh}
+ .head{grid-column:1/-1}
+ .stage{min-height:0;margin:0}
+ .panel{align-content:start;padding:var(--s8) 0 0;overflow-y:auto}
+ .tp{height:340px}
+}
+
+/* ---------- Schlüssel (V1) ---------- */
+/* Kopfzeile: Blütenrad-Knopf links; im Schlüssel-Modus steht die gesuchte Emotion groß in der Kopfzeile */
+.ringb{flex:none;width:var(--tap);height:var(--tap);margin-left:calc(var(--s3) * -1);border:0;padding:0;background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.ringb svg{width:24px;height:24px}
+.ringb:focus-visible{outline:2px solid var(--ink);outline-offset:-4px;border-radius:50%}
+.nm.key{font-size:var(--fs-l);font-weight:var(--fw-display);letter-spacing:var(--tr-l);line-height:1;color:var(--ink)}
+.lbl{display:block;font-size:var(--fs-s);color:var(--ink-soft);margin-bottom:var(--s2)}
+.card h2.xl{font-size:var(--fs-xl);line-height:var(--lh-display);letter-spacing:var(--tr-display);margin-left:-.04em}
+/* V4: Blütenrad wie die Pillen – durchgehende Kontur in Strichstärke, Name im Blatt; gefüllt = geformter Schlüssel */
+.wheel{width:100%;max-width:900px;justify-self:center;overflow:visible}
+.wheel .bl path{stroke:var(--ink);stroke-width:var(--stroke);pointer-events:visible}/* V7: ganzes Blatt antippbar, auch ungefüllt */
+.wheel .bl text{font-family:var(--font);font-size:var(--fs-l);font-weight:var(--fw-display);letter-spacing:var(--tr-l);pointer-events:none}
+.wheel .lbw{pointer-events:none}
+.wheel .bl[role=button]{cursor:pointer;outline:none}
+.wheel .bl[role=button]:focus-visible path{stroke-width:3}
+.wheel .neu{animation:auf 1s cubic-bezier(.2,.8,.2,1)}
+@keyframes auf{from{opacity:0}}
+
+/* V17: Bewegung als stehende Welle – Linie in Strichstärke, unberührt gerade.
+   Nach oben ziehen = höher und dichter (bis Zickzack). Die Linie selbst bewegt sich nie von allein. */
+.wave{height:100%;touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none}
+.wave svg{display:block;width:100%;height:100%;overflow:visible}
+.wave .ln{fill:none;stroke:var(--ink);stroke-width:var(--stroke);stroke-linejoin:round;stroke-linecap:round}
+.wave .kn{fill:var(--knob)}
+.wave .km{fill:var(--knob-mark)}
+.wave .hd{font-family:var(--font);font-size:var(--fs-s);fill:var(--ink-soft)}
+.wave .off{display:none}
+.wave:focus-visible{outline:none}.wave:focus-visible .kn{stroke:var(--ink);stroke-width:6;stroke-opacity:.25}
+
+/* V18: Hinweis – nach 5 s ohne Berührung zeigt ein Fingerpunkt einmal kurz die Geste des unberührten Reglers */
+.tp{position:relative}
+.hint{position:absolute;left:0;top:0;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--ink);opacity:0;pointer-events:none;z-index:5}
+/* V5: Schlüssel-Ansicht im selben Aufbau wie die Regler-Ansicht – Kopfzeile, Rad auf der Bühne (wo sonst die Emotion
+   steht), darunter Pillen-Zeile, Feld (hier: Text), Leiste unten. Gleiche Pille, gleiche Leiste, gleiche Maße. */
+.scr{position:fixed;inset:0;z-index:20;background:var(--bg)}
+.kst{display:grid;place-items:center;padding:var(--s2) var(--s2)}
+/* V13/V10: Rad passt sich immer ganz in den freien Raum ein (nie abgeschnitten, nie über dem Satz); Abstand zum Satz */
+.kst{margin-bottom:var(--s6)}
+.kst .wheel{position:absolute;top:var(--s4);left:var(--s2);width:calc(100% - 2 * var(--s2));height:calc(100% - var(--s4));max-width:none}
+@media(min-width:768px){.kst{margin-bottom:0;grid-row:1/-1;grid-column:1}.head{grid-row:1;position:relative;z-index:2;pointer-events:none}.panel{grid-row:2;grid-column:2}.head>*{pointer-events:auto}.kst .wheel{left:0;width:100%;top:var(--s2);height:calc(100% - var(--s2))}}/* V15/V12: Blüte nutzt auch die Höhe neben dem Kreuz */
+.kact{display:flex;gap:var(--s2);min-height:var(--pill)}
+.pl{height:var(--pill);padding:0 var(--s5);border:var(--stroke) solid var(--ink);border-radius:var(--r-pill);background:transparent;color:var(--ink);font-size:var(--fs-pill);font-weight:var(--fw-display);cursor:pointer}
+.pl:active{background:var(--ink);color:var(--bg)}
+.ktx{margin:0;height:200px;font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:1.12}
+.bar{display:flex;align-items:center;width:100%;height:56px;border:0;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);padding:0 var(--s6);font-size:var(--fs-ui);font-weight:var(--fw-display);text-align:left;cursor:pointer}
+.bar::after{content:"→";margin-left:auto;font-size:var(--fs-m)}
+.bar.weg{visibility:hidden}
+.wheel .bl{transition:opacity .25s}
+.wheel .bl.dim{opacity:.22}
+
+/* V12: einheitliche Linien – alle Konturen und Striche = --stroke, auch in skalierten Zeichnungen (Rad, Regler, Icons) */
+.ringb svg path,.ic svg path,.wheel .bl path,.dial .tk,.dial .nd{stroke-width:var(--stroke);vector-effect:non-scaling-stroke}
+.bar::after,.go::after,.slide::after{content:"";flex:none;width:28px;height:20px;background:currentColor;-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat;font-size:0}
+
+/* Hover (theme_V10): Bedienelemente treten leicht hervor – nur mit Maus/Trackpad, nicht auf dem Handy */
+@media (hover:hover){
+ .tab,.pl,.pill,.ringb,.mode button,.ic,.big{transition:transform var(--hover-dur) ease-out,background .2s,color .2s,opacity .2s}
+ .tab:hover,.pl:hover,.pill:hover,.ringb:hover,.mode button:hover,.ic:hover,.big:not(:disabled):hover{transform:scale(var(--hover-scale))}
+ /* V11: große Felder (Farbfeld, Plus-Feld, Leisten) hovern nicht – nur ihr Griff: Schiebeknopf, Pfeil, Trenngriff */
+ .bar::after,.go::after{display:inline-block;transition:transform var(--hover-dur) ease-out}
+ .bar:hover::after,.go:hover::after{transform:translateX(var(--hover-push))}
+ .sk{transition:transform .35s cubic-bezier(.2,.8,.2,1),scale var(--hover-dur) ease-out}
+ .sk:not(:disabled):hover{scale:var(--hover-scale-handle)}
+ .gr::before{transition:height var(--hover-dur) ease-out,width var(--hover-dur) ease-out}
+ .gr:hover::before{height:52%;width:4px}
+ /* V12: Plus-Feld – die Kontur bleibt stehen, nur das Plus darin wächst */
+ .add{transition:font-size var(--hover-dur) ease-out}
+ .add:hover{font-size:calc(28px * var(--hover-knob))}
+ .band.none .add:hover{font-size:calc(var(--fs-xl) * var(--hover-knob))}
+ .dial .kn,.dial .km,.wave .kn,.wave .km{transform-box:fill-box;transform-origin:center;transition:transform var(--hover-dur) ease-out}
+ .dial:hover .kn,.dial:hover .km,.wave:hover .kn,.wave:hover .km{transform:scale(var(--hover-knob))}
+ .pad .pdk{transition:transform var(--hover-dur) ease-out}
+ .pad:hover .pdk{transform:scale(var(--hover-knob))}
+ .wheel .bl[role=button]{transform-box:fill-box;transform-origin:center;transition:transform var(--hover-dur) ease-out,opacity .25s}
+ .wheel .bl[role=button]:hover{transform:scale(var(--hover-scale))}
+}
+</style>
+</head>
+<body>
+<main class="app">
+ <h1 class="vh">Emotion formen</h1>
+ <header class="head"><a class="ringb" id="toOv" href="../index.html?zu=uebersicht" aria-label="Zur Übersicht"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a><span class="nm" id="nmShow"></span>
+  <div class="mode" role="group" aria-label="Darstellung"><button data-m="light" aria-pressed="true">Hell</button><button data-m="dark" aria-pressed="false">Dunkel</button></div></header>
+ <div class="stage" id="stage">
+  <canvas id="cv" aria-label="Live-Darstellung der Emotion"></canvas>
+ </div>
+
+ <section class="panel">
+  <div class="nav">
+   <nav class="tabs" role="tablist" id="tabs">
+    <button class="tab" role="tab" data-t="farbe" aria-selected="true">Farbe</button>
+    <button class="tab" role="tab" data-t="form" aria-selected="false">Form</button>
+    <button class="tab" role="tab" data-t="kontur" aria-selected="false">Kontur</button>
+    <button class="tab" role="tab" data-t="bew" aria-selected="false">Bewegung</button>
+   </nav>
+  </div>
+
+  <div class="tp" data-p="farbe" role="tabpanel">
+   <div class="bandw" id="bandw">
+    <div class="band" id="band"><div class="strip" id="strip"></div><button class="add" id="addl" aria-label="Farbe hinzufügen">+</button></div>
+   </div>
+   <div class="pk" id="pk" hidden>
+    <div class="fld" id="fld"><canvas id="fcv"></canvas><span class="knob" id="knob" hidden></span></div>
+    <button class="ic x" id="pno" aria-label="Verwerfen"><svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+    <button class="ic ok" id="pok" aria-label="Übernehmen" disabled><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+    <button class="ic rm" id="prm" aria-label="Farbe entfernen" hidden><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
+   </div>
+  </div>
+  <div class="tp" data-p="form" role="tabpanel" hidden></div>
+  <div class="tp" data-p="kontur" role="tabpanel" hidden></div>
+  <div class="tp" data-p="bew" role="tabpanel" hidden></div>
+
+  <div class="slide"><span class="slbl">Archivieren</span><button class="sk" id="sv" aria-label="Emotion archivieren (Eingabetaste)" disabled></button></div>
+ </section>
+</main>
+
+<div class="ov" id="ovName" hidden>
+ <form class="card" id="fName">
+  <h2 id="nTitle">Wie heißt diese Emotion?</h2>
+  <input type="text" id="nIn" maxlength="80" autocomplete="off" aria-label="Name der Emotion">
+  <div class="row"><button type="button" class="big ghost" id="nBack">Zurück</button><button class="big" id="nOk" disabled>Weiter</button></div>
+ </form>
+</div>
+<div class="ov" id="ovDone" hidden>
+ <div class="card">
+  <h2>Gespeichert</h2>
+  <p id="dTxt"></p>
+  <div class="row"><button class="big ghost" id="dExp">Daten exportieren</button><button class="big" id="dNew">Neue Emotion</button></div>
+ </div>
+</div>
+
+<!-- V5: Schlüssel-Ansicht (Angebot und nach dem Formen) im Aufbau der Regler-Ansicht -->
+<div class="scr" id="scr" hidden>
+ <div class="app">
+  <header class="head"><a class="ringb" id="scrX" href="../index.html?zu=uebersicht" aria-label="Zur Übersicht"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></header>
+  <div class="stage kst"><svg class="wheel" id="wheel" viewBox="-310 -277 620 554" role="img" aria-label="Schlüsselbund"></svg></div>
+  <section class="panel">
+   <div class="kact"><button class="pl" id="kLater" hidden>Später</button></div>
+   <p class="ktx" id="kTx"></p>
+   <button class="bar" id="kGo"></button>
+  </section>
+ </div>
+</div>
+
+<script>
+{
+/* V2: Regler haben nur eine Überschrift, starten alle in der Mitte. Licht ist fest (0,75). */
+const SL=[{k:'form',n:'Form'},{k:'kontur',n:'Kontur'},{k:'bew',n:'Bewegung'}];
+const START=.5,LICHT=.75,VERSION='schluessel_V15';
+const S={};SL.forEach(s=>S[s.k]=START);S.ver=START;/* V7: Verästelung (senkrechte Achse im Formfeld) */
+let cols=[],wts=[],sel=-1;
+let seed=[Math.random(),Math.random(),Math.random(),Math.random()];
+const QS=new URLSearchParams(location.search);
+/* ---------- Schlüssel (V1) ----------
+   Sechs Grundemotionen nach Ekman. Pro Person zufällige, feste Reihenfolge. Nach jedem Archivieren wird höchstens
+   ein fälliger Schlüssel angeboten → die ersten sechs verteilen sich über die ersten sechs Archive.
+   Fällig = noch nie geformt oder der letzte Schlüssel ist mindestens 28 Tage alt (Wiederholung etwa alle 4 Wochen).
+   Einmal verschieben ist erlaubt; das wird mitgeschrieben. */
+const EMO=[{k:'freude',n:'Freude'},{k:'trauer',n:'Trauer'},{k:'wut',n:'Wut'},{k:'angst',n:'Angst'},{k:'ekel',n:'Ekel'},{k:'ueberraschung',n:'Überraschung'}];
+const EN=Object.fromEntries(EMO.map(e=>[e.k,e.n])),ZYKLUS_TAGE=28;
+const KEY=EN[QS.get('schluessel')]?QS.get('schluessel'):null;
+/* V4: Anlass – vom System angeboten oder freiwillig im Profil angetippt (freiwillig setzt die 28 Tage ebenfalls neu) */
+const ANLASS=QS.get('anlass')==='freiwillig'?'freiwillig':'angeboten',PROFIL='../index.html?zu=profil';
+const lj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const sj=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+function plan(){let p=lj('schluessel_plan',null);
+ if(!p||!Array.isArray(p.reihenfolge)||p.reihenfolge.length!==EMO.length){const a=EMO.map(e=>e.k);
+  for(let i=a.length-1;i>0;i--){const r=new Uint32Array(1);crypto.getRandomValues(r);const j=r[0]%(i+1);[a[i],a[j]]=[a[j],a[i]]}
+  p={reihenfolge:a,erstellt:new Date().toISOString(),verschoben:{},ereignisse:[]};sj('schluessel_plan',p)}
+ p.verschoben=p.verschoben||{};p.ereignisse=p.ereignisse||[];return p}
+function planLog(typ,emotion,nach){const p=plan();p.ereignisse.push({typ,emotion,zeit:new Date().toISOString(),nach:nach||null});sj('schluessel_plan',p)}
+const keys=()=>lj('schluessel',[]);
+function letzter(k){return keys().filter(r=>r.emotion===k).sort((a,b)=>a.gespeichert<b.gespeichert?1:-1)[0]}
+function faellig(){const n=Date.now();return plan().reihenfolge.find(k=>{const l=letzter(k);return !l||n-Date.parse(l.gespeichert)>=ZYKLUS_TAGE*864e5})||null}
+
+/* Leuchten: 'neu' = Fehler behoben (Standard), 'alt' = Aussehen wie V1–V3 (nur zum Vergleichen) */
+const LEUCHTEN=QS.get('leuchten')==='alt'?'alt':'neu';
+/* Feste Beispiele, nur für Vergleichsseiten (?demo=1|2|3) */
+const DEMO={'1':{f:['#ff3b30','#ff9500','#ffd60a'],w:[50,30,20],s:{form:.2,kontur:.3,bew:.35}},
+ '2':{f:['#0a84ff','#5e5ce6','#64d2ff'],w:[40,35,25],s:{form:.45,kontur:.85,bew:.2}},
+ '3':{f:['#ff2d55','#af52de','#30d158'],w:[45,35,20],s:{form:.85,kontur:.7,bew:.75}}}[QS.get('demo')];
+if(DEMO){cols=DEMO.f.slice();wts=DEMO.w.slice();Object.assign(S,DEMO.s);S.ver=0;seed=[.31,.62,.17,.83]}
+/* V6: Blatt bearbeiten – im Profil angetippt und schon geformt → mit dem bisherigen Schlüssel beginnen (Farben, Anteile, Regler, Bild) */
+const VORHER=KEY&&ANLASS==='freiwillig'?letzter(KEY)||null:null;
+if(VORHER){const z=VORHER.endzustand;cols=z.farben.slice();wts=z.anteile.slice();S.form=z.regler.form;S.ver=z.regler.verzweigung;S.kontur=z.regler.kontur;S.bew=z.regler.bewegung;if(Array.isArray(VORHER.seed))seed=VORHER.seed.slice()}
+
+/* ---------- Mitschreiben (Entstehungsweg) ---------- */
+const VARIANTE=new URLSearchParams(location.search).get('variante')==='vorher'?'vorher':'nachher';
+const T0=performance.now(),BEGONNEN=new Date().toISOString(),LOG=[],lastLog={},pend={};
+const rnd=x=>Math.round(x*1000)/1000;
+const PASSIV=new Set(['hinweis','ansicht','modus','name','benennen_abgebrochen','speichern_gedrueckt','farbwahl_abgebrochen','schluesselbund']);let ANY=false,ON=0;
+const rec_=(typ,d)=>(PASSIV.has(typ)||(ANY=true),LOG.push(Object.assign({t:Math.round(performance.now()-T0),typ},d||{})));
+/* Wartende (gedrosselte) Einträge zuerst schreiben, damit Reihenfolge und Werte stimmen */
+function flush(){for(const k in pend){const p=pend[k];delete pend[k];clearTimeout(p.id);lastLog[k]=performance.now();rec_(p.typ,p.d)}}
+function push(typ,d){flush();rec_(typ,d)}
+/* höchstens ca. 10 Einträge pro Sekunde je Regler; der letzte Wert geht nie verloren */
+function logT(key,typ,dfn){const n=performance.now(),last=lastLog[key]||-1e9;
+ if(pend[key]){clearTimeout(pend[key].id);delete pend[key]}
+ if(n-last>=100){lastLog[key]=n;push(typ,dfn())}
+ else{const d=dfn();pend[key]={typ,d,id:setTimeout(()=>{if(pend[key]){delete pend[key];lastLog[key]=performance.now();rec_(typ,d)}},100-(n-last))}}}
+function zustand(){const w=weights();return{
+ farben:cols.slice(),anteile:w.map(rnd),
+ regler:{form:rnd(S.form),verzweigung:rnd(S.ver),kontur:rnd(S.kontur),bewegung:rnd(S.bew)},
+ beruehrt:{form:BER.form,verzweigung:BER.ver,kontur:BER.kontur,bewegung:BER.bew},
+ licht:LICHT,herzschlag:{bpm,quelle:'platzhalter'}}}
+
+/* ---------- Drehregler (Halbkreis), ein großes Element pro Ansicht ---------- */
+/* V5: Regler starten unberührt (kein Zeiger, kein Startwert sichtbar). Der erste Tipp setzt den Wert direkt dort,
+   wo man tippt – so gibt es keinen Ausgangswert, der die Person lenkt. */
+const _vb=VORHER&&VORHER.endzustand.beruehrt||{};
+const BER={form:!!(DEMO||_vb.form),ver:!!(DEMO||_vb.verzweigung),kontur:!!(DEMO||_vb.kontur),bew:!!(DEMO||_vb.bewegung)};
+function makeDial(s){
+ const host=document.querySelector(`.tp[data-p="${s.k}"]`),N=41,cx=150,cy=150,R=128;
+ let tk='';for(let i=0;i<N;i++){const a=Math.PI*(1-i/(N-1)),r1=R-(i%10===0?18:10);
+  tk+=`<line class="tk" x1="${(cx+Math.cos(a)*r1).toFixed(1)}" y1="${(cy-Math.sin(a)*r1).toFixed(1)}" x2="${(cx+Math.cos(a)*R).toFixed(1)}" y2="${(cy-Math.sin(a)*R).toFixed(1)}"/>`}
+ host.innerHTML=`<div class="dial" tabindex="0" role="slider" aria-label="${s.n}" aria-valuemin="0" aria-valuemax="100"><svg viewBox="0 0 300 166">${tk}<line class="nd" x1="${cx}" y1="${cy}"/><circle class="kn" r="13"/><circle class="km" r="3.5"/><text class="hd" x="150" y="146" text-anchor="middle"></text></svg></div>`;
+ const d=host.firstChild,svg=d.querySelector('svg'),nd=svg.querySelector('.nd'),kn=svg.querySelector('.kn'),km=svg.querySelector('.km'),hd=svg.querySelector('.hd'),ticks=[...svg.querySelectorAll('.tk')];
+ function draw(){const on=BER[s.k];[nd,kn,km].forEach(e=>e.classList.toggle('off',!on));hd.classList.toggle('off',on);
+  if(!on){ticks.forEach(t=>t.classList.remove('on'));d.removeAttribute('aria-valuenow');d.setAttribute('aria-valuetext','nicht eingestellt');return}
+  d.removeAttribute('aria-valuetext');const v=S[s.k],a=Math.PI*(1-v),x=cx+Math.cos(a)*(R-32),y=cy-Math.sin(a)*(R-32);
+  nd.setAttribute('x2',x);nd.setAttribute('y2',y);kn.setAttribute('cx',x);kn.setAttribute('cy',y);km.setAttribute('cx',x);km.setAttribute('cy',y);
+  ticks.forEach((t,i)=>t.classList.toggle('on',i/(N-1)<=v+1e-6));d.setAttribute('aria-valuenow',Math.round(v*100))}
+ function set(v){S[s.k]=Math.max(0,Math.min(1,v));BER[s.k]=true;draw();logT('r-'+s.k,'regler',()=>({regler:s.k==='bew'?'bewegung':s.k,wert:rnd(S[s.k])}))}
+ function fromEv(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());
+  let a=Math.atan2(cy-q.y,q.x-cx);if(a<-Math.PI/2)a=Math.PI;else if(a<0)a=0;return 1-a/Math.PI}
+ d.addEventListener('pointerdown',e=>{try{d.setPointerCapture(e.pointerId)}catch(_){}set(fromEv(e))});
+ d.addEventListener('pointermove',e=>{if(d.hasPointerCapture(e.pointerId))set(fromEv(e))});
+ d.addEventListener('keydown',e=>{const st={ArrowRight:.02,ArrowUp:.02,ArrowLeft:-.02,ArrowDown:-.02}[e.key];if(st!=null){e.preventDefault();set(S[s.k]+st)}});
+ draw()}
+/* ---------- V7: Form als Feld ----------
+   waagerecht = rund ↔ spitz (wie bisher, Kiki/Bouba), senkrecht = geschlossen ↔ verästelt (neu: Tusche, Nervenbahnen).
+   Startet unberührt; der erste Tipp setzt beide Werte dort, wo man tippt. */
+function makePad(){
+ const host=document.querySelector('.tp[data-p="form"]');
+ host.innerHTML='<div class="pad off" tabindex="0" role="group" aria-label="Form"><span class="cx"></span><span class="cy"></span><span class="pdk"></span><span class="ph"></span></div>';
+ const d=host.firstChild,cx=d.querySelector('.cx'),cy=d.querySelector('.cy'),k=d.querySelector('.pdk'),I=14;
+ const pos=v=>`calc(${I}px + ${v.toFixed(4)} * (100% - ${2*I}px))`;
+ function draw(){const on=BER.form||BER.ver;d.classList.toggle('off',!on);
+  d.setAttribute('aria-valuetext',on?`rund–spitz ${Math.round(S.form*100)}, geschlossen–verästelt ${Math.round(S.ver*100)}`:'nicht eingestellt');
+  if(!on)return;cx.style.left=k.style.left=pos(S.form);cy.style.top=k.style.top=pos(1-S.ver)}
+ function set(x,y){S.form=Math.max(0,Math.min(1,x));S.ver=Math.max(0,Math.min(1,y));BER.form=BER.ver=true;draw();
+  logT('r-form','regler',()=>({regler:'form',wert:rnd(S.form)}));logT('r-ver','regler',()=>({regler:'verzweigung',wert:rnd(S.ver)}))}
+ function fromEv(e){const r=d.getBoundingClientRect();set((e.clientX-r.left-I)/(r.width-2*I),1-(e.clientY-r.top-I)/(r.height-2*I))}
+ d.addEventListener('pointerdown',e=>{try{d.setPointerCapture(e.pointerId)}catch(_){}fromEv(e)});
+ d.addEventListener('pointermove',e=>{if(d.hasPointerCapture&&d.hasPointerCapture(e.pointerId))fromEv(e)});
+ d.addEventListener('keydown',e=>{const st={ArrowRight:[.02,0],ArrowLeft:[-.02,0],ArrowUp:[0,.02],ArrowDown:[0,-.02]}[e.key];if(st){e.preventDefault();set(S.form+st[0],S.ver+st[1])}});
+ draw()}
+/* ---------- V17: Bewegung als stehende Welle ----------
+   Senkrecht ziehen setzt den Wert (oben = aufgewühlt). Höhe und Dichte der Welle zeigen ihn an; Form wechselt
+   von weicher Welle zu Zickzack. Der Knopf sitzt auf dem mittleren Wellenberg. Startet unberührt (gerade Linie). */
+function makeWave(){
+ const host=document.querySelector('.tp[data-p="bew"]');
+ host.innerHTML='<div class="wave" tabindex="0" role="slider" aria-label="Bewegung" aria-valuemin="0" aria-valuemax="100"><svg><path class="ln"/><circle class="kn" r="13"/><circle class="km" r="3.5"/><text class="hd" text-anchor="middle"></text></svg></div>';
+ const d=host.firstChild,svg=d.querySelector('svg'),ln=svg.querySelector('.ln'),kn=svg.querySelector('.kn'),km=svg.querySelector('.km'),hd=svg.querySelector('.hd'),PAD=16;
+ function draw(){const r=d.getBoundingClientRect(),W=r.width,H=r.height;if(!W||!H)return;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const on=BER.bew,v=on?S.bew:0,mid=H/2,A=v*(H/2-PAD),f=1+v*9,m=Math.max(0,Math.min(1,(v-.3)/.7)),mm=m*m*(3-2*m);
+  let dd='';const N=Math.max(120,Math.round(W));
+  for(let i=0;i<=N;i++){const x=i/N*W,ph=f*(x-W/2)/W,c=Math.cos(2*Math.PI*ph),t=1-4*Math.abs(ph-Math.round(ph));
+   dd+=(i?'L':'M')+x.toFixed(1)+' '+(mid-A*(c*(1-mm)+t*mm)).toFixed(1)}
+  ln.setAttribute('d',dd);[kn,km].forEach(e=>{e.classList.toggle('off',!on);e.setAttribute('cx',W/2);e.setAttribute('cy',mid-A)});
+  hd.classList.toggle('off',on);hd.setAttribute('x',W/2);hd.setAttribute('y',mid+32);
+  if(on){d.setAttribute('aria-valuenow',Math.round(S.bew*100));d.removeAttribute('aria-valuetext')}else{d.removeAttribute('aria-valuenow');d.setAttribute('aria-valuetext','nicht eingestellt')}}
+ function set(v){S.bew=Math.max(0,Math.min(1,v));BER.bew=true;draw();logT('r-bew','regler',()=>({regler:'bewegung',wert:rnd(S.bew)}))}
+ /* Wert = Höhe des Fingers über der Mittellinie: Mitte = ruhig (0), oberer Rand = aufgewühlt (1) */
+ function wert(e){const r=d.getBoundingClientRect(),mid=r.top+r.height/2;return (mid-e.clientY)/(r.height/2-PAD)}
+ d.addEventListener('pointerdown',e=>{try{d.setPointerCapture(e.pointerId)}catch(_){}set(wert(e))});
+ d.addEventListener('pointermove',e=>{if(d.hasPointerCapture&&d.hasPointerCapture(e.pointerId))set(wert(e))});
+ d.addEventListener('keydown',e=>{const st={ArrowRight:.02,ArrowUp:.02,ArrowLeft:-.02,ArrowDown:-.02}[e.key];if(st!=null){e.preventDefault();set(S.bew+st)}});
+ new ResizeObserver(draw).observe(d);draw()}
+makeDial(SL.find(s=>s.k==='kontur'));makeWave();makePad();
+/* ---------- Pillen-Leiste: frei zwischen den Ansichten wechseln (wird mitgeschrieben) ---------- */
+/* Angepasster Einstieg: ab 3 archivierten Emotionen öffnet die Ansicht, mit der die Person meistens anfängt */
+const _ad=(()=>{try{const a=JSON.parse(localStorage.getItem('emotionen')||'[]');if(a.length<3)return null;const c={};
+ a.forEach(r=>{const e=(r.verlauf||[]).find(e=>/^farbe_(waehlen|hinzugefuegt)$|^regler$|^herzschlag$/.test(e.typ));if(!e)return;
+  const k=e.typ==='regler'?(e.regler==='bewegung'?'bew':e.regler==='verzweigung'?'form':e.regler):e.typ==='herzschlag'?'puls':'farbe';c[k]=(c[k]||0)+1});
+ let best=null,n=0;for(const k of ['farbe','form','kontur','bew'])if((c[k]||0)>n){best=k;n=c[k]}return best}catch(e){return null}})();
+const START_ANSICHT=_ad||'farbe',START_ANGEPASST=!!_ad;let TAB=START_ANSICHT;const tabs=[...document.querySelectorAll('.tab')];
+const SECN={farbe:'Farbe',form:'Form',kontur:'Kontur',bew:'Bewegung',puls:'Puls'};
+function setSec(t){}/* V8: kein Titel mehr – die Pille zeigt den Bereich */
+function showTab(t){const was=TAB;TAB=t;setSec(t);tabs.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===t)));
+ document.querySelectorAll('.tp').forEach(p=>p.hidden=p.dataset.p!==t);push('ansicht',{ansicht:t==='bew'?'bewegung':t});
+ if(t==='farbe'&&!pk.hidden)requestAnimationFrame(()=>{drawFld();setKnob()})}
+tabs.forEach(b=>b.addEventListener('click',()=>{if(b.dataset.t!==TAB)showTab(b.dataset.t)}));
+tabs.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===START_ANSICHT)));
+document.querySelectorAll('.tp').forEach(p=>p.hidden=p.dataset.p!==START_ANSICHT);setSec(START_ANSICHT);
+
+const weights=()=>{const t=wts.reduce((a,b)=>a+b,0)||1;return wts.map(x=>x/t)};
+/* ---------- V7: Farbstreifen ----------
+   Breite = Anteil, links = innen (Kern), rechts = außen – wie in der Darstellung.
+   Grenze ziehen = Anteil · Farbe seitlich ziehen = Reihenfolge · Farbe nach oben wischen = entfernen · antippen = ändern */
+const strip=document.getElementById('strip'),band=document.getElementById('band'),bandw=document.getElementById('bandw');
+const rgbH=hx=>[1,3,5].map(i=>parseInt(hx.substr(i,2),16)/255);
+const MINW=.04;
+function drawCols(){
+ const w=weights();let acc=0;
+ strip.innerHTML=cols.map((c,i)=>{const l=rgbH(c),L=.2126*l[0]+.7152*l[1]+.0722*l[2],pc=Math.round(w[i]*100);
+  return `<button class="seg" data-s="${i}" style="--c:${c};flex-basis:${(w[i]*100).toFixed(3)}%;color:${L>.5?'#0b0b0c':'#f3f3ef'}" aria-label="Farbe ${i+1} von ${cols.length}, ${pc} Prozent"><span>${pc}</span></button>`}).join('')+
+  w.slice(0,-1).map((v,i)=>{acc+=v;return `<span class="gr" data-h="${i}" role="slider" tabindex="0" aria-label="Grenze zwischen Farbe ${i+1} und ${i+2}" aria-valuenow="${Math.round(acc*100)}" style="left:${(acc*100).toFixed(3)}%"></span>`}).join('');
+ band.classList.toggle('none',!cols.length);
+ document.getElementById('addl').hidden=cols.length>=6;
+ document.getElementById('sv').disabled=!cols.length||!!pm;
+}
+function norm(){const t=wts.reduce((a,b)=>a+b,0);wts=wts.map(x=>t>0?x/t*100:100/wts.length)}
+function removeCol(i,art){push('farbe_entfernt',{nr:i,farbe:cols[i],art});cols.splice(i,1);wts.splice(i,1);norm()}
+function setPair(i,a){const w=weights(),pair=w[i]+w[i+1];a=Math.max(MINW,Math.min(pair-MINW,a));wts=w.map(v=>v*100);wts[i]=a*100;wts[i+1]=(pair-a)*100;
+ logT('anteil','anteil',()=>({nr:i,anteile:weights().map(rnd)}))}
+function swapCols(a,b){[cols[a],cols[b]]=[cols[b],cols[a]];[wts[a],wts[b]]=[wts[b],wts[a]];push('reihenfolge',{von:a,nach:b,farben:cols.slice()})}
+let drag=null;
+strip.addEventListener('pointerdown',e=>{if(pm||drag)return;
+ const h=e.target.closest('.gr'),s=e.target.closest('.seg'),r=strip.getBoundingClientRect();
+ if(h)drag={k:'h',i:+h.dataset.h,r};
+ else if(s)drag={k:'s',i:+s.dataset.s,x0:e.clientX,y0:e.clientY,el:s,mode:null};
+ else return;
+ drag.id=e.pointerId;try{strip.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+strip.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;
+ if(drag.k==='h'){const w=weights(),left=w.slice(0,drag.i).reduce((a,b)=>a+b,0);setPair(drag.i,(e.clientX-drag.r.left)/drag.r.width-left);drawCols();return}
+ const dx=e.clientX-drag.x0,dy=e.clientY-drag.y0;
+ if(!drag.mode){if(Math.hypot(dx,dy)<8)return;drag.mode=(dy<0&&Math.abs(dy)>Math.abs(dx))?'rm':'mv';drag.el.classList.add('lift')}
+ if(drag.mode==='rm'){const k=Math.min(1,-Math.min(0,dy)/70);drag.el.style.transform=`translateY(${Math.min(0,dy)}px) scale(${1-k*.08})`;drag.el.style.opacity=1-k*.75;return}
+ drag.el.style.transform=`translateX(${dx}px)`;
+ const segs=[...strip.querySelectorAll('.seg')],me=drag.el.getBoundingClientRect(),c=me.left+me.width/2,j=drag.i;let to=-1;
+ if(j>0){const p=segs[j-1].getBoundingClientRect();if(c<p.left+p.width/2)to=j-1}
+ if(to<0&&j<cols.length-1){const n=segs[j+1].getBoundingClientRect();if(c>n.left+n.width/2)to=j+1}
+ if(to>=0){const vis=me.left;swapCols(j,to);drawCols();const el=strip.querySelector(`.seg[data-s="${to}"]`),nat=el.getBoundingClientRect().left,ndx=vis-nat;
+  drag.x0=e.clientX-ndx;drag.i=to;drag.el=el;el.classList.add('lift');el.style.transform=`translateX(${ndx}px)`}});
+function endDrag(e,cancel){if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;
+ if(d.k==='s'){
+  if(!d.mode&&!cancel){sel=d.i;openPk('edit');return}
+  if(d.mode==='rm'&&!cancel&&e.clientY-d.y0<-60){d.el.style.opacity=0;setTimeout(()=>{removeCol(d.i,'wischen');drawCols()},120);return}}
+ drawCols()}
+strip.addEventListener('pointerup',e=>endDrag(e,false));strip.addEventListener('pointercancel',e=>endDrag(e,true));
+/* Tastatur: Grenze mit Pfeilen, Farbe mit Pfeilen verschieben, Eingabe = ändern, Entf = entfernen */
+strip.addEventListener('keydown',e=>{const h=e.target.closest('.gr'),s=e.target.closest('.seg');
+ if(h&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();const i=+h.dataset.h;setPair(i,weights()[i]+(e.key==='ArrowRight'?.02:-.02));drawCols();strip.querySelector(`.gr[data-h="${i}"]`).focus();return}
+ if(!s)return;const i=+s.dataset.s;
+ if(e.key==='Enter'||e.key===' '){e.preventDefault();sel=i;openPk('edit')}
+ else if((e.key==='ArrowLeft'&&i>0)||(e.key==='ArrowRight'&&i<cols.length-1)){e.preventDefault();const j=i+(e.key==='ArrowLeft'?-1:1);swapCols(i,j);drawCols();strip.querySelector(`.seg[data-s="${j}"]`).focus()}
+ else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();removeCol(i,'taste');drawCols()}});
+
+/* Farbfeld: Farbton waagerecht, hell–dunkel senkrecht. Sättigung im ersten Schritt fest (100 %). */
+const pk=document.getElementById('pk'),fld=document.getElementById('fld'),fcv=document.getElementById('fcv'),knob=document.getElementById('knob'),pok=document.getElementById('pok'),prm=document.getElementById('prm');
+let pm=null,pi=-1,pold=null,ph=0,pl=.5;const SAT=1;
+function drawFld(){const r=fld.getBoundingClientRect(),W=fcv.width=Math.max(2,Math.round(r.width)),H=fcv.height=Math.max(2,Math.round(r.height)),x=fcv.getContext('2d');
+ const g=x.createLinearGradient(0,0,W,0);for(let i=0;i<=12;i++)g.addColorStop(i/12,`hsl(${i*30},100%,50%)`);x.fillStyle=g;x.fillRect(0,0,W,H);
+ const v=x.createLinearGradient(0,0,0,H);v.addColorStop(0,'rgba(255,255,255,.92)');v.addColorStop(.5,'rgba(255,255,255,0)');v.addColorStop(.5,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.92)');x.fillStyle=v;x.fillRect(0,0,W,H)}
+const curC=()=>hsl(ph,SAT,pl);
+function setKnob(){knob.hidden=pi<0;knob.style.left=(ph/360*100)+'%';knob.style.top=((1-(pl-.04)/.92)*100)+'%';knob.style.background=pi>=0?cols[pi]:'transparent'}
+let openPk=function(mode){pm=mode;pk.hidden=false;bandw.hidden=true;
+ if(mode==='edit'){pi=sel;pold=cols[sel];const [h,,l]=hexHsl(pold);ph=h;pl=Math.min(.96,Math.max(.04,l));pok.disabled=false;prm.hidden=false}
+ else{pi=-1;pold=null;pok.disabled=true;prm.hidden=true}
+ requestAnimationFrame(()=>{drawFld();setKnob()})};
+function closePk(){pk.hidden=true;bandw.hidden=false;pm=null;pi=-1;sel=-1;drawCols()}
+function pick(e){const r=fld.getBoundingClientRect();ph=Math.max(0,Math.min(359.9,(e.clientX-r.left)/r.width*360));
+ pl=Math.max(.04,Math.min(.96,.04+.92*(1-(e.clientY-r.top)/r.height)));
+ if(pi<0){cols.push(curC());wts.push(0);pi=cols.length-1;setPair2(pi);pok.disabled=false}else cols[pi]=curC();
+ setKnob();logT('pick','farbe_waehlen',()=>({nr:pi,farbe:cols[pi]}))}
+/* neue Farbe bekommt einen gleichen Anteil, die anderen schrumpfen anteilig */
+function setPair2(i){const n=wts.length,v=100/n,rest=wts.reduce((a,b,j)=>j===i?a:a+b,0);wts=wts.map((x,j)=>j===i?v:(rest>0?x/rest*(100-v):(100-v)/(n-1)))}
+fld.addEventListener('pointerdown',e=>{try{fld.setPointerCapture(e.pointerId)}catch(_){}pick(e)});
+fld.addEventListener('pointermove',e=>{if(fld.hasPointerCapture&&fld.hasPointerCapture(e.pointerId))pick(e)});
+pok.addEventListener('click',()=>{if(pi>=0)push(pm==='add'?'farbe_hinzugefuegt':'farbe_geaendert',{nr:pi,farbe:cols[pi],anteile:weights().map(rnd)});closePk()});
+document.getElementById('pno').addEventListener('click',()=>{push('farbwahl_abgebrochen',{modus:pm==='add'?'neu':'aendern'});
+ if(pm==='add'&&pi>=0){cols.splice(pi,1);wts.splice(pi,1);norm()}else if(pm==='edit'&&pi>=0)cols[pi]=pold;closePk()});
+prm.addEventListener('click',()=>{if(pm==='edit'&&pi>=0){cols[pi]=pold;removeCol(pi,'knopf')}closePk()});
+document.getElementById('addl').addEventListener('click',()=>{if(cols.length<6&&!pm){sel=-1;openPk('add')}});
+function hexHsl(hx){const [r,g,b]=[1,3,5].map(i=>parseInt(hx.substr(i,2),16)/255),mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let h=0,s2=0;
+ if(mx!==mn){const d=mx-mn;s2=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?((g-b)/d+(g<b?6:0)):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}return [h,s2,l]}
+function hsl(h,s,l){const f=n=>{const k=(n+h/30)%12,a=s*Math.min(l,1-l);return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,'0')};return '#'+f(0)+f(8)+f(4)}
+drawCols();
+
+/* ---------- WebGL ---------- */
+const cv=document.getElementById('cv');
+const gl=cv.getContext('webgl',{antialias:false});/* V14: Standard (vormultipliert) – wird von allen Browsern gleich auf die Seite gelegt */
+const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+const FS=`precision highp float;
+uniform vec2 uR;uniform float uT,uF,uK,uB,uL;uniform vec4 uSd;uniform vec3 uAvg;uniform float uBr,uHb,uMode;uniform vec3 uC[6];uniform float uS[6];uniform int uN;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*ns(p);p=p*2.03+17.;a*=.5;}return s;}
+float h3(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
+float n3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),
+            mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+1.),f.x),f.y),f.z);}
+float fbm3(vec3 p){float a=.5,s=0.;for(int i=0;i<3;i++){s+=a*n3(p);p=p*2.02+vec3(17.,9.,5.);a*=.5;}return s/.875;}
+mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
+uniform float uTm,uFl,uOn,uV;uniform vec3 uBg;uniform float uLt;uniform vec2 uJ;float tm(){return uTm;}
+float blobF(vec2 q,float t){float r=length(q),a=atan(q.y,q.x);
+ return .34+.075*sin(3.*a+uSd.x*6.28+t*.9)+.05*sin(5.*a-uSd.y*6.28-t*1.3)+.03*sin(8.*a+t*2.)-r;}
+float bandF(vec2 q,float t){vec2 b=rot(uSd.x*1.6-.8)*q;
+ float x0=.18*sin(b.y*3.4+uSd.y*6.28+t*.9)+.06*sin(b.y*7.+t*1.7);
+ float tp=1.-smoothstep(.05,.8,abs(b.y));
+ return min((.12+.045*sin(b.y*5.+t))*tp+.012-abs(b.x-x0),.7-abs(b.y));}
+float butterF(vec2 q,float t){vec2 m=vec2(abs(q.x),q.y);float r=length(m),a=atan(m.y,m.x);
+ float fl=.06*sin(t*2.2);
+ float rw=mix(.42,.06,uK);
+ float up=.46*exp(-pow((a-.55-fl)/(.42+.12*(1.-uK)),2.));
+ float lo=.30*exp(-pow((a+.75+fl)/(.34+.1*(1.-uK)),2.));
+ float ray=.55*exp(-pow((abs(a)-1.5708)/(rw*.35+.02),2.))*(a>0.?1.:.75);
+ return .07+max(up,max(lo,ray))-r;}
+float sparkF(vec2 q,float t){float r=length(q),a=atan(q.y,q.x);
+ float ex=mix(4.,140.,uK*uK);
+ float m=pow(abs(cos(2.*a)),ex)*(.72+.28*abs(sin(a)));
+ float d=pow(abs(cos(2.*a+.785)),ex*1.4)*.55;
+ float f=pow(abs(cos(6.*a+uSd.z*3.)),ex*2.)*(.3+.25*sin(a*5.+uSd.y*6.28+t*1.5));
+ float tw=.92+.08*sin(t*3.+a*4.);
+ return .035+.82*max(m,max(d,f))*tw-r;}
+/* V8: Verästelung wächst aus dem Rand der jeweiligen Form heraus – gerade, strahlenförmig, nach außen immer feiner.
+   Sie folgt damit der Form (rund/spitz) und der Kontur (weich = breite, verwischte Ausläufer; klar = feine Linien).
+   Winkelrauschen liegt auf einem Kreis, damit es keine Naht gibt. */
+float rdg(float x){return 1.-abs(2.*x-1.);}
+float tendr(vec2 q,float o,float v){
+ float a=atan(q.y,q.x);vec2 cs=vec2(cos(a),sin(a));float t=tm()*.12;
+/* V11: rund/spitz prägt auch die Verästelung – rund: wenige, weiche Hauptäste; spitz: viele feine Strahlen.
+   Kürzer als in V8, damit die Grundform auch oben im Feld sichtbar bleibt. */
+ float sp=uF;
+ float w=mix(.78,.965,uK)+.015*sp;
+ float l1=smoothstep(w,1.,rdg(ns(cs*mix(2.,3.6,sp)+uSd.xy*9.+t)));
+ float l2=smoothstep(w+.008,1.,rdg(ns(cs*mix(4.,7.,sp)+uSd.zw*9.-t)))*smoothstep(.01,.09,o)*mix(.25,1.,sp);
+ float l3=smoothstep(w+.016,1.,rdg(ns(cs*13.+uSd.yx*9.+t*.7)))*smoothstep(.06,.18,o)*sp;
+ float arm=max(l1,max(l2*.82,l3*.62));
+ return arm*(.02+.17*v)-o;}
+float field(vec2 q){
+ float t=tm();float f=uF*4.;
+ float A,B,k;
+ if(f<1.){A=.38-length(q);B=blobF(q,t);k=f;}
+ else if(f<2.){A=blobF(q,t);B=bandF(q,t);k=f-1.;}
+ else if(f<3.){A=bandF(q,t);B=butterF(q,t);k=f-2.;}
+ else{A=butterF(q,t);B=sparkF(q,t);k=f-3.;}
+ float base=mix(A,B,smoothstep(0.,1.,k));
+ float v=clamp((uV-.3)/.7,0.,1.);/* unteres Drittel: geschlossen wie bisher */
+ if(v<.002)return base;
+ return max(base,tendr(q,max(0.,-base),v));/* Form bleibt ganz erhalten, Äste kommen dazu */
+}
+vec3 pal(float x,float bw){vec3 c=uC[0];
+ for(int i=1;i<6;i++){if(i<uN)c=mix(c,uC[i],smoothstep(uS[i]-bw,uS[i]+bw,x));}
+ return c;
+}
+void main(){
+ vec2 p=(gl_FragCoord.xy-.5*uR)/min(uR.x,uR.y)*1.8;
+ /* V7: kein sichtbarer Rahmen – die Emotion blendet vor dem Bildrand weich aus */
+ vec2 gc=gl_FragCoord.xy;float em=smoothstep(0.,.2,min(min(gc.x,uR.x-gc.x),min(gc.y,uR.y-gc.y))/min(uR.x,uR.y));
+ float t=tm();
+ /* Die Form bewegt sich selbst: sie wandert, dreht sich leicht und verformt sich aus sich heraus.
+    Das Rauschen hängt an der Form (Objektraum) und entwickelt sich in der Zeit, statt durchs Bild zu ziehen. */
+ vec2 wan=vec2(sin(t*.23+uSd.x*6.),cos(t*.19+uSd.y*6.))*(.02+.07*uB);
+ vec2 o=rot(.35*sin(t*.17+uSd.z*6.)*(.3+uB))*(p+uJ-wan);
+ float rr=length(o)+1e-4;vec2 nr=o/rr,tg=vec2(-nr.y,nr.x);
+ float amp=.03+.85*pow(uB,1.5);
+ float a1=fbm3(vec3(o*1.5+uSd.xy*9.,t*.32))-.5;
+ float a2=fbm3(vec3(o*1.5+uSd.zw*9.+5.,t*.32+3.))-.5;
+ vec2 q=o+(nr*a1*1.2+tg*a2*.8)*amp;
+ float c1=fbm3(vec3(q*3.+uSd.xy*4.,t*.5+7.))-.5;
+ float c2=fbm3(vec3(q*3.+uSd.zw*4.+2.,t*.5+11.))-.5;
+ vec2 off=vec2(c1,c2)*(.03+.38*uB*uB*uB)*mix(.4,1.,uK);
+ q+=off;
+ float sw=uB*(1.2+1.2*uB)*sin(t*.3+uSd.x*6.)*exp(-length(q)*2.4);
+ q=rot(sw)*q;
+ /* Wut: unregelmäßige Zacken, die aus der Form herausschießen */
+ vec2 qn=normalize(q+1e-4);
+ float rn=fbm3(vec3(qn*2.6+uSd.xy*3.,t*.9));
+ float ridge=pow(1.-abs(2.*rn-1.),5.);
+ q-=qn*ridge*.22*uB*uB*uB*smoothstep(.05,.3,length(q));
+ float breath=uBr;
+ q*=1.-(.06+.03*uB)*breath-.014*uHb;
+ float uX=smoothstep(.72,1.,uK);float e=mix(.42,.035,uK);
+ float fd=field(q)+(fbm(q*22.+tm()*.2)-.5)*.022*uK;
+ float d=smoothstep(-e,e*.6,fd);
+ vec2 dir=vec2(cos(uSd.x*6.28),sin(uSd.x*6.28));
+ float depth=1.-clamp(fd/.32,0.,1.);
+ float ph=mix(depth,.5+dot(q,dir)*1.1,.45)+(fbm3(vec3(q*2.2+uSd.zw*7.,t*.22))-.5)*(.5+1.1*uB);
+ float phc=clamp(ph,0.,1.);
+ if(uMode>.5){gl_FragColor=vec4(phc,d,0.,1.);return;}
+ vec3 col=pal(phc,mix(.3,.025,uK));vec3 gcol=pal(phc,.3);
+ /* Füllung: nur Palettenfarben. Kontur wirkt NUR hier (Kante, Kontrast, Fugen) */
+ vec3 fc=col;
+ float flu=max(fc.r,max(fc.g,fc.b))+1e-4;float flc=mix(flu,flu*flu*(3.-2.*flu),.6);fc*=flc/flu;
+ vec3 c=fc*smoothstep(0.,.7,d);
+ float hl=pow(max(0.,1.-length(q-vec2(-.13,.15))/.34),2.)*smoothstep(0.,.12,fd);
+ c+=fc*hl*uK*.3;
+ float kr=smoothstep(e*.8,0.,abs(fd))*uK*uK;
+ c+=fc*kr*.35;
+ float fug=0.;for(int i=1;i<6;i++){if(i<uN)fug=max(fug,smoothstep(.02,0.,abs(phc-uS[i])));}
+ c*=1.-fug*uK*uK*uK*.18;
+ /* Licht: unabhängig von der Kontur, gemessen ab dem sichtbaren Rand */
+ /* Leuchten von innen: zur Mitte hin heller und leicht aufgehellt, zum Rand hin satter und dunkler */
+ float inn=smoothstep(-.05,.4,fd);
+ c*=mix(.8,1.,inn);
+ c*=(1.+inn*inn*uL*(.45+.25*uHb))*mix(1.,uFl,.6);
+ float ev=e*.55;
+ float fdS=field(q-off*1.2);
+ float ou=max(-fdS-ev*.4,0.);
+ float cov=1.-smoothstep(-ev-.02,-ev+.04,fdS);
+ float pu=uHb*uL;
+ float bl=exp(-ou*mix(9.,7.5,pu)-ou*ou*10.)*(1.-d);/* V12: klingt gleichmäßig bis null aus, kein Plateau */
+ c+=gcol*bl*(.75+.35*pu)*uFl;/* V8: Puls weniger hell */
+ float far=smoothstep(.0,.12,ou);
+ float g=exp(-ou*mix(7.,6.,pu)-ou*ou*12.);
+ c+=vec3(1.,.97,.93)*g*far*(.32+.5*uL+.15*pu)*(1.-d)*uFl;
+ /* Prisma-Saum, ebenfalls unabhängig von der Kontur */
+ float k1=.06;
+ float dr=smoothstep(-.03,.02,field((q-off)*(1.-k1))+ev);
+ float dy=smoothstep(-.03,.02,field((q-off)*(1.-k1*.5))+ev);
+ float d0=smoothstep(-.03,.02,fdS+ev);
+ c+=vec3(max(dr-dy,0.),max(dy-d0,0.)*.9,max(dy-d0,0.)*.25)*cov*.9*uL;
+ /* Hintergrund mit leisem Schimmer */
+ float dm=d*em*uOn;c*=uOn*em;
+ vec3 bg=uBg+.03*(.5+.5*cos(6.2831*(p.y*.3+p.x*.18+uT*.012+vec3(0.,.33,.67))))*max(0.,1.-.7*length(p));
+
+ float m=max(c.r,max(c.g,c.b));c/=max(1.,1.+(m-1.)*.85);c=clamp(c,0.,1.);
+ gl_FragColor=vec4(c,dm);/* Deckkraft der Form – damit auch dunkle Farben auf hellem Grund sichtbar bleiben */
+}`;
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o}
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const al=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+const U={};['uR','uT','uF','uK','uB','uL','uSd','uC','uS','uN','uAvg','uBr','uHb','uMode','uTm','uFl','uJ','uOn','uBg','uLt','uV'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+const rgb=hx=>[1,3,5].map(i=>parseInt(hx.substr(i,2),16)/255);
+S.licht=.75;const cur={form:S.form,ver:S.ver,kontur:S.kontur,bew:S.bew,licht:S.licht};let sd=seed.slice();
+const BFS=`precision highp float;uniform sampler2D uTx,uBl;uniform vec2 uDir,uRes;uniform float uG,uT,uBA,uCl,uBM,uLt;uniform vec3 uBgC;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+void main(){vec2 uv=gl_FragCoord.xy/uRes;vec4 s=vec4(0.);float ws=0.;
+ for(int i=-6;i<=6;i++){float f=float(i);float w=exp(-f*f/18.);s+=texture2D(uTx,uv+uDir*f)*w;ws+=w;}
+ vec3 c=s.rgb/ws;float al=s.a/ws;
+ if(uG>.5){float l=dot(c,vec3(.2126,.7152,.0722))+1e-4;float k=clamp(l*smoothstep(0.,.12,l)*1.03,0.,1.);/* V12: weicher Fuß statt harter Schwelle */float l2=mix(k,k*k*(3.-2.*k),.75);c*=l2/l;
+ float l3=dot(c,vec3(.2126,.7152,.0722));c=clamp(mix(vec3(l3),c,1.18),0.,1.);
+ vec3 bb=texture2D(uBl,uv).rgb*uBM;
+ float la=dot(c,vec3(.2126,.7152,.0722))+1e-4,lb=dot(bb,vec3(.2126,.7152,.0722));
+ float cmx=max(c.r,max(c.g,c.b)),cmn=min(c.r,min(c.g,c.b));float mw=4.*la*(1.-la)*smoothstep(.2,.55,(cmx-cmn)/(cmx+1e-4));float ln=max(0.,la+clamp(la-lb,-.3,.3)*uCl*mw);c*=ln/la;float mx=max(c.r,max(c.g,c.b));c/=max(1.,mx);
+ vec3 bl=bb*uBA;c=1.-(1.-c)*(1.-bl);}
+ /* V5: auf hellem Grund wie Farbe auf Papier auflegen (dunkler Grund: unverändert) */
+ /* V8: in beiden Modi wie Farbe auf Papier auflegen – Grund exakt in Seitenfarbe, Körnung nur in der Emotion (kein sichtbarer Rahmen) */
+ if(uG>.5){float br=max(c.r,max(c.g,c.b));float a=max(smoothstep(0.,1.,clamp(al,0.,1.)),clamp(br*1.15,0.,1.));float oa=uLt>.5?a:clamp(br*1.05,0.,1.);c+=(h(gl_FragCoord.xy+fract(uT*7.)*91.)-.5)*.055*oa;
+ /* V12: dunkler Grund – Emotion aufhellend auflegen, damit es um die Form nie dunkler als die Seite wird; heller Grund – wie Farbe auf Papier */
+ /* V13: keinen Grund mehr malen – Fläche ist außerhalb der Emotion durchsichtig, der Grund ist die Seite selbst.
+    So kann keine Kante entstehen (Browser rechnen Farben von WebGL und Seite unterschiedlich um).
+    Hell: Deckkraft wie Farbe auf Papier. Dunkel: Deckkraft = Helligkeit, wirkt wie Licht auf dunklem Grund. */
+ /* V14: vormultipliert ausgeben (Farbe schon mit Deckkraft verrechnet) – V13 teilte durch die Deckkraft, was manche Browser als weiße Fläche zeigten */
+ gl_FragColor=vec4(clamp(c,0.,oa),oa);return;}gl_FragColor=vec4(c,al);}`;
+const bp=gl.createProgram();gl.attachShader(bp,sh(gl.VERTEX_SHADER,VS));gl.attachShader(bp,sh(gl.FRAGMENT_SHADER,BFS));gl.linkProgram(bp);
+const BU={};['uTx','uDir','uRes','uG','uT','uBl','uBA','uCl','uBM','uLt','uBgC'].forEach(n=>BU[n]=gl.getUniformLocation(bp,n));
+function mkT(){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+ [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(p=>gl.texParameteri(gl.TEXTURE_2D,p,gl.LINEAR));
+ [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(p=>gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE));
+ const f=gl.createFramebuffer();return {t,f}}
+const RT=[mkT(),mkT(),mkT()];
+function size(){const dpr=Math.min(devicePixelRatio||1,2);const r=cv.getBoundingClientRect();cv.width=Math.max(2,Math.round(r.width*dpr));cv.height=Math.max(2,Math.round(r.height*dpr));
+ RT.forEach(o=>{gl.bindTexture(gl.TEXTURE_2D,o.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,cv.width,cv.height,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,o.f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,o.t,0)});
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height)}
+function pass(src,dst,dx,dy,g,tt){gl.bindFramebuffer(gl.FRAMEBUFFER,dst?dst.f:null);gl.viewport(0,0,cv.width,cv.height);
+ gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,src.t);gl.uniform1i(BU.uTx,0);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,g>.5?RT[2].t:null);/* V4: Leuchttextur nur lesen, wenn nicht gerade hineingeschrieben wird */gl.uniform1i(BU.uBl,1);gl.uniform1f(BU.uBA,g>.5?.42:0.);gl.uniform1f(BU.uBM,BM);gl.uniform1f(BU.uLt,THEME.lt);gl.uniform3fv(BU.uBgC,THEME.bg);gl.uniform1f(BU.uCl,g>.5?(.6+1.3*Math.pow(Math.max(0,(cur.kontur-.7)/.3),2)):0.);gl.activeTexture(gl.TEXTURE0);
+ gl.uniform2f(BU.uDir,dx/cv.width,dy/cv.height);gl.uniform2f(BU.uRes,cv.width,cv.height);gl.uniform1f(BU.uG,g);gl.uniform1f(BU.uT,tt);gl.drawArrays(gl.TRIANGLES,0,3)}
+size();const ro=new ResizeObserver(size);ro.observe(cv);
+const t0=performance.now();
+const MS=64,fb=gl.createFramebuffer(),tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);
+gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,MS,MS,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);
+gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tx,0);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+const px=new Uint8Array(MS*MS*4);let stops=[0,.4,.7,.8,.9,.95],fc=0;window._st=()=>stops.slice();
+function measure(w){
+ gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,MS,MS);gl.uniform2f(U.uR,MS,MS);gl.uniform1f(U.uMode,1);
+ gl.drawArrays(gl.TRIANGLES,0,3);gl.readPixels(0,0,MS,MS,gl.RGBA,gl.UNSIGNED_BYTE,px);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);gl.uniform1f(U.uMode,0);
+ const h=new Float32Array(256);let tot=0;
+ for(let i=0;i<px.length;i+=4){const d=Math.min(1,px[i+1]/255/.75);const v=d*d*(3-2*d);h[px[i]]+=v;tot+=v}
+ if(tot<1e-3)return;
+ const tg=[];let a=0;for(let i=0;i<w.length;i++){tg.push(a);a+=w[i]}
+ let cum=0,j=1;const ns=[0];
+ for(let b=0;b<256&&j<w.length;b++){cum+=h[b]/tot;while(j<w.length&&cum>=tg[j]){ns.push((b+.5)/255);j++}}
+ while(ns.length<w.length)ns.push(1);
+ for(let i=0;i<w.length;i++)stops[i]=(fc<10?ns[i]:stops[i]+(ns[i]-stops[i])*.35);
+}
+let tph=0,spk=0,fls=1,jx=0,jy=0,bpm=72,taps=[];let bph=0,brph=0,lastT=0;
+/* V11: Puls ist kein Bereich mehr (später eigener Schritt davor bzw. automatisch gemessen) – fester Platzhalter 72 */
+const bt=document.getElementById('tap'),bv=document.getElementById('bpm');
+if(bt)bt.addEventListener('pointerdown',()=>{const n=performance.now();taps=taps.filter(x=>n-x<4000);taps.push(n);
+ if(taps.length>1){const iv=[];for(let i=1;i<taps.length;i++)iv.push(taps[i]-taps[i-1]);bpm=Math.round(Math.min(180,Math.max(40,60000/(iv.reduce((a,b)=>a+b)/iv.length))));bv.textContent=bpm;logT('bpm','herzschlag',()=>({bpm,quelle:'getippt'}))}});
+let BM=1;const sstep=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
+const tpF=document.querySelector('.tp[data-p="farbe"]');
+/* Werte aus der Theme-Datei für den Shader lesen */
+const THEME={bg:[.02,.02,.028],neutral:[.35,.35,.376],lt:0};
+function readTheme(){const cs=getComputedStyle(document.documentElement),hx=v=>{v=(v||'').trim();return /^#[0-9a-f]{6}$/i.test(v)?rgb(v):null};
+ THEME.bg=hx(cs.getPropertyValue('--shader-bg'))||THEME.bg;THEME.neutral=hx(cs.getPropertyValue('--form-neutral'))||THEME.neutral;
+ THEME.lt=(.2126*THEME.bg[0]+.7152*THEME.bg[1]+.0722*THEME.bg[2])>.5?1:0}
+readTheme();addEventListener('load',readTheme);
+/* Hell/Dunkel: folgt dem System, eigene Wahl wird gemerkt (nur auf diesem Gerät) */
+let MODUS='light',MODUS_Q='system';
+const sysM=()=>{try{return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){return 'light'}};
+function applyMode(m,log){MODUS_Q=m?'eigene_wahl':'system';if(m)document.documentElement.dataset.theme=m;else delete document.documentElement.dataset.theme;
+ MODUS=getComputedStyle(document.documentElement).colorScheme.includes('dark')?'dark':'light';
+ document.querySelectorAll('.mode button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===MODUS)));
+ readTheme();if(log)push('modus',{modus:MODUS,quelle:MODUS_Q})}
+let _m=null;try{_m=localStorage.getItem('modus')}catch(e){}
+applyMode(_m==='dark'||_m==='light'?_m:null,false);
+document.querySelectorAll('.mode button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.m===MODUS)return;
+ const m=b.dataset.m;/* V12: Wahl gleich Handy-Einstellung → wieder automatisch */
+ try{if(m===sysM())localStorage.removeItem('modus');else localStorage.setItem('modus',m)}catch(e){}applyMode(m===sysM()?null:m,true)}));
+/* V12: stellt das Handy um (z. B. automatisch abends), folgt die App wieder dem Handy */
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{try{localStorage.removeItem('modus')}catch(e){}applyMode(null,true)})}catch(e){}
+function frame(){
+ tpF.classList.toggle('editing',!pk.hidden);
+ for(const k in cur)cur[k]+=(S[k]-cur[k])*.12;
+ sd=sd.map((v,i)=>v+(seed[i]-v)*.05);
+ const n=cols.length,w=weights(),st=new Float32Array(6),cc=new Float32Array(18);
+ for(let i=0;i<n;i++)cc.set(rgb(cols[i]),i*3);
+ if(!n)cc.set(THEME.neutral,0);/* V4: ohne Farbe neutrale Form zeigen, damit man auch mit Form anfangen kann */
+ gl.uniform3fv(U.uBg,THEME.bg);gl.uniform1f(U.uLt,THEME.lt);
+ const nt=(performance.now()-t0)/1000,dt=Math.min(.1,nt-lastT);lastT=nt;
+ bph=(bph+dt*bpm/60)%1;brph=(brph+dt*bpm/60/4.5)%1;
+ const hb=.7*(Math.exp(-Math.pow((bph-.08)/.11,2))+.5*Math.exp(-Math.pow((bph-.32)/.13,2)));
+ gl.uniform1f(U.uHb,Math.min(1,hb));gl.uniform1f(U.uBr,Math.sin(brph*6.2832));
+ gl.uniform2f(U.uR,cv.width,cv.height);gl.uniform1f(U.uT,(performance.now()-t0)/1000);const an=Math.pow(cur.bew,2.2);
+ if(Math.random()<dt*(.4+2.5*an)*an)spk=Math.max(spk,.6+Math.random()*2.4);spk*=Math.exp(-dt*3.5);
+ tph+=dt*(.1+3.8*Math.pow(cur.bew,1.4))*(1+spk*an*1.6);gl.uniform1f(U.uTm,tph);
+ const ft=1+an*((Math.random()-.5)*.5-(Math.random()<.04*an?.45:0))-spk*an*.15;fls+=(ft-fls)*.5;gl.uniform1f(U.uFl,fls);
+ const js=.012*an*(.25+spk);jx+=((Math.random()-.5)*js-jx)*.6;jy+=((Math.random()-.5)*js-jy)*.6;gl.uniform2f(U.uJ,jx,jy);
+ gl.uniform1f(U.uF,cur.form);gl.uniform1f(U.uV,cur.ver);gl.uniform1f(U.uK,cur.kontur);gl.uniform1f(U.uB,cur.bew);gl.uniform1f(U.uL,cur.licht);
+ gl.uniform4f(U.uSd,sd[0],sd[1],sd[2],sd[3]);gl.uniform3fv(U.uC,cc);gl.uniform1fv(U.uS,st);gl.uniform1i(U.uN,Math.max(1,n));ON+=((ANY||n>0?1:0)-ON)*.06;gl.uniform1f(U.uOn,ON);if(fc%4===0)measure(w);fc++;for(let i=0;i<n;i++)st[i]=stops[i];gl.uniform1fv(U.uS,st);gl.uniform2f(U.uR,cv.width,cv.height);const av=[0,0,0];for(let i=0;i<n;i++){const c=rgb(cols[i]);for(let j=0;j<3;j++)av[j]+=c[j]*w[i]}gl.uniform3fv(U.uAvg,av);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,RT[0].f);gl.viewport(0,0,cv.width,cv.height);gl.drawArrays(gl.TRIANGLES,0,3);
+ gl.useProgram(bp);
+ /* V5: Leuchten hängt an der Kontur – weich = volles Leuchten (neu), klar = wie bisher ohne Schleier (alt) */
+ BM=LEUCHTEN==='alt'?0:1-sstep(.6,.95,cur.kontur);
+ const R=Math.pow(1-cur.kontur,1.4)*.028*Math.min(cv.width,cv.height),sp=R/4.2,tt=nt;
+ const bs=.045*Math.min(cv.width,cv.height)/3;
+ if(LEUCHTEN==='neu'){pass(RT[0],RT[1],bs,0,0,tt);pass(RT[1],RT[2],0,bs,0,tt)}
+ if(sp>.3){pass(RT[0],RT[1],sp*1.3,0,0,tt);pass(RT[1],null,0,sp*1.3,1,tt)}
+ else pass(RT[0],null,0,0,1,tt);
+ gl.useProgram(pr);requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ---------- Name (Pflicht) und Speichern ---------- */
+const $=id=>document.getElementById(id);
+const ovN=$('ovName'),fN=$('fName'),nIn=$('nIn'),nOk=$('nOk'),nBack=$('nBack'),sv=$('sv'),nmShow=$('nmShow');
+let NAME='';const START_Z=zustand();
+nIn.addEventListener('input',()=>{nOk.disabled=!nIn.value.trim()});
+function askName(){ovN.hidden=false;nIn.value='';nOk.disabled=true;
+ if(VARIANTE==='vorher'){$('nTitle').textContent='Wie heißt die Emotion, die du formen möchtest?';nBack.hidden=true;nOk.textContent='Los geht’s'}
+ else{$('nTitle').textContent='Wie heißt diese Emotion?';nBack.hidden=false;nOk.textContent='Speichern'}
+ setTimeout(()=>nIn.focus(),50)}
+nBack.addEventListener('click',()=>{push('benennen_abgebrochen');ovN.hidden=true});
+fN.addEventListener('submit',e=>{e.preventDefault();const v=nIn.value.trim();if(!v)return;
+ NAME=v;push('name',{name:v});ovN.hidden=true;nmShow.textContent=v;
+ if(VARIANTE==='nachher')save()});
+sv.addEventListener('archivieren',()=>{if(!cols.length||pm)return;push('speichern_gedrueckt');
+ if(KEY){NAME=EN[KEY];saveKey();return}
+ if(VARIANTE==='nachher')askName();else save()});
+const _open=openPk;openPk=m=>{_open(m);sv.disabled=true};
+function uid(){try{return crypto.randomUUID()}catch(e){return Date.now().toString(36)+Math.random().toString(36).slice(2)}}
+function laden(){try{return JSON.parse(localStorage.getItem('emotionen')||'[]')}catch(e){return[]}}
+let LAST=null;
+function save(){
+ const now=performance.now();
+ const rec={id:uid(),version:VERSION,variante:{name_zeitpunkt:VARIANTE},name:NAME,
+  begonnen:BEGONNEN,gespeichert:new Date().toISOString(),dauer_ms:Math.round(now-T0),
+  seed,start_ansicht:START_ANSICHT,start_angepasst:START_ANGEPASST,darstellung:{leuchten:LEUCHTEN==='alt'?'alt':'nach_kontur',modus:MODUS,modus_quelle:MODUS_Q},startzustand:START_Z,endzustand:zustand(),verlauf:LOG.slice()};
+ LAST=rec;let ok=true;
+ try{const a=laden();a.push(rec);localStorage.setItem('emotionen',JSON.stringify(a))}catch(e){ok=false}
+ $('dTxt').textContent=`„${NAME}“ ist archiviert. ${LOG.length} Schritte im Entstehungsweg aufgezeichnet.`+(ok?'':' (Nur in diesem Fenster gespeichert – bitte exportieren.)');
+ const E=faellig();if(E){planLog('angeboten',E,rec.id);anbieten(E,rec.id)}else $('ovDone').hidden=false}
+/* Export: Emotionen, Schlüssel und Schlüssel-Plan zusammen */
+function exportieren(){const a=laden(),k=keys();if(LAST&&LAST.typ!=='schluessel'&&!a.some(r=>r.id===LAST.id))a.push(LAST);if(LAST&&LAST.typ==='schluessel'&&!k.some(r=>r.id===LAST.id))k.push(LAST);
+ const b=new Blob([JSON.stringify({emotionen:a,schluessel:k,schluessel_plan:lj('schluessel_plan',null)},null,2)],{type:'application/json'}),u=URL.createObjectURL(b),l=document.createElement('a');
+ l.href=u;l.download='emotionen-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+$('dExp').addEventListener('click',exportieren);
+$('dNew').addEventListener('click',()=>{location.href=location.pathname});
+/* ---------- Schlüssel anbieten, formen, Schlüsselbund ---------- */
+let OFFER=null;
+/* Satz zum Schlüssel – du-Form; der Ekel → ihm/ihn, sonst feminin */
+function satz(k){const n=EN[k],m=k==='ekel';return `Wie fühlt sich ${n} für dich an? Gib ${m?'ihm':'ihr'} Farbe, Form, Kontur und Bewegung – ganz so, wie du ${m?'ihn':'sie'} kennst.`}
+function zeige({sel=null,neu=null,text='',later=false,exp=false,go='',onGo=null}){drawWheel($('wheel'),neu,null,sel);$('kTx').textContent=text;
+ $('kLater').hidden=!later;$('kGo').textContent=go;$('kGo').onclick=onGo;$('scr').hidden=false}
+/* Angebot: Rad mit dem gesuchten Blatt hervorgehoben, darunter der Satz; „Später“ nur einmal */
+function anbieten(E,recId){OFFER=E;
+ zeige({sel:E,text:satz(E),later:!plan().verschoben[E],go:'Formen',onGo:()=>{planLog('angenommen',E,recId);location.href=location.pathname+'?schluessel='+E+'&nach='+encodeURIComponent(recId)}});
+ $('scrX').onclick=()=>planLog('angebot_verlassen',E,recId)}
+$('kLater').addEventListener('click',()=>{const p=plan();p.verschoben[OFFER]=new Date().toISOString();sj('schluessel_plan',p);planLog('verschoben',OFFER);
+ $('scr').hidden=true;$('ovDone').hidden=false});
+/* Blütenrad (V10): sechs Blätter, um 30° gedreht; Name entlang des Blatts, nie kopfüber.
+   Gefüllte Blätter: Farben des letzten Schlüssels innen → außen nach Anteil; Schrift schwarz oder weiß nach Helligkeit.
+   Blatt lang, innen spitz, außen rund. Schrift immer 30 px am Bildschirm (--fs-l).
+   Text wird nach seiner Tinte (tatsächlich sichtbare Buchstaben) mittig gesetzt – nicht nach der Schriftlinie –,
+   damit er in jedem Browser optisch in der Blattmitte sitzt. „Überraschung“ wird nur getrennt, wenn es nicht passt. */
+/* V11/V8: Blatt deutlich breiter (füllt den 60°-Ausschnitt fast ganz, rechnerisch geprüft) und lang – mehr Luft um den Namen.
+   Namen brechen nie um: passt der längste Name („Überraschung“) nicht in 30 px, wird die Schrift für alle Blätter gleich kleiner. */
+/* V12/V9: Blatt viel länger (300 statt 215) und im Verhältnis schlanker → Blüte statt Kleeblatt */
+const PETAL='M0,-4 C22,-50 64,-135 64,-206 C64,-262 38,-300 0,-300 C-38,-300 -64,-262 -64,-206 C-64,-135 -22,-50 0,-4Z';
+/* V15/V12: Zeichenfläche eng um die Blüte (vorher quadratisch mit leerem Rand oben/unten) → Blüte bei gleichem Platz größer, Form unverändert.
+   Name muss mit Luft passen (höchstens 62 % der Blattlänge); sonst – nur auf kleinen Bildschirmen – wird die Schrift kleiner, statt das Blatt zu füllen. */
+const VB=620,R_IN=44,R_OUT=288,R_MID=176,LUFT=300*.62,LUFT_KLEIN=300*.74;/* kleine Bildschirme (Rad < 500 px): etwas weniger Luft, damit die Schrift lesbar groß bleibt *//* Schriftbereich im Blatt; R_MID = Flächenschwerpunkt (berechnet) */
+function lum(hex){const n=parseInt(hex.slice(1),16),c=[n>>16&255,n>>8&255,n&255].map(v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+let _cv=null;
+function tinte(t,f){_cv=_cv||document.createElement('canvas').getContext('2d');const cs=getComputedStyle(document.documentElement);
+ _cv.font=`${(cs.getPropertyValue('--fw-display')||'500').trim()} ${f}px ${cs.getPropertyValue('--font')}`;try{_cv.letterSpacing=(parseFloat(cs.getPropertyValue('--tr-l'))||0)*f+'px'}catch(e){}
+ const m=_cv.measureText(t);return{l:m.actualBoundingBoxLeft,r:m.actualBoundingBoxRight,a:m.actualBoundingBoxAscent,d:m.actualBoundingBoxDescent,w:m.actualBoundingBoxLeft+m.actualBoundingBoxRight}}
+function layout(svg){const W=svg.getBoundingClientRect().width;if(!W)return;
+ const px=parseFloat(getComputedStyle(svg).getPropertyValue('--fs-l'))||30,f0=px*VB/W,lang=Math.max(...EMO.map(e=>tinte(e.n,f0).w)),f=Math.min(f0,f0*(W<500?LUFT_KLEIN:LUFT)/lang);
+ svg.querySelectorAll('.lbw').forEach(g=>{const k=g.dataset.k,a=+g.dataset.a,t=g.querySelector('text');
+  const lines=[EN[k]];
+  const M=lines.map(z=>tinte(z,f)),wmax=Math.max(...M.map(m=>m.w)),c=Math.min(Math.max(R_MID,R_IN+wmax/2),R_OUT-wmax/2),r=a*Math.PI/180,rot=a<180?a-90:a+90;
+  g.setAttribute('transform',`translate(${(Math.sin(r)*c).toFixed(2)} ${(-Math.cos(r)*c).toFixed(2)}) rotate(${rot})`);
+  t.style.fontSize=f.toFixed(2)+'px';
+  const A=lines.length>1?Math.max(...M.map(m=>m.a)):M[0].a,D=lines.length>1?Math.max(...M.map(m=>m.d)):M[0].d,lh=f*.98;
+  t.innerHTML=lines.map((z,j)=>{const m=M[j];return `<tspan x="${((m.l-m.r)/2).toFixed(2)}" y="${((A-D)/2+(j-(lines.length-1)/2)*lh).toFixed(2)}">${z}</tspan>`}).join('')})}
+function drawWheel(svg,neu,tap,sel){let df='',b='';
+ EMO.forEach((e,i)=>{const l=letzter(e.k),a=i*60+30;let fill='none',ink='var(--ink)';
+  if(l){const f=l.endzustand.farben,w=l.endzustand.anteile,sum=w.reduce((s,v)=>s+v,0)||1;let c=0,st='',L=0;
+   f.forEach((col,j)=>{const m=(c+w[j]/2)/sum;c+=w[j];L+=lum(col)*w[j]/sum;st+=`<stop offset="${(m*100).toFixed(1)}%" stop-color="${col}"/>`});
+   df+=`<linearGradient id="${svg.id}g${i}" x1="0" y1="1" x2="0" y2="0">${st}</linearGradient>`;fill=`url(#${svg.id}g${i})`;ink=L>.18?'#0b0b0c':'#ffffff'}
+  b+=`<g class="bl${e.k===neu?' neu':''}${sel&&e.k!==sel?' dim':''}" data-k="${e.k}"${tap?` role="button" tabindex="0" aria-label="${e.n}"`:''}><path d="${PETAL}" fill="${fill}" transform="rotate(${a})"/><g class="lbw" data-k="${e.k}" data-a="${a}"><text fill="${ink}"></text></g></g>`});
+ svg.innerHTML=`<defs>${df}</defs>${b}`;layout(svg);
+ if(!svg._ro){svg._ro=new ResizeObserver(()=>layout(svg));svg._ro.observe(svg);if(document.fonts)document.fonts.ready.then(()=>layout(svg))}
+ if(tap)svg.querySelectorAll('.bl').forEach(g=>{g.addEventListener('click',()=>tap(g.dataset.k));g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();tap(g.dataset.k)}})})}
+function ring(nach){const fw=ANLASS==='freiwillig';$('scrX').onclick=null;if(fw)$('scrX').href=PROFIL;
+ zeige({neu:nach,go:fw?'Profil':'Neue Emotion',onGo:()=>{location.href=fw?PROFIL:location.pathname}})}
+function saveKey(){const now=performance.now(),p=plan(),vs=p.verschoben[KEY]||null;
+ const rec={id:uid(),typ:'schluessel',version:VERSION,anlass:ANLASS,bearbeitet_von:VORHER?VORHER.id:null,emotion:KEY,emotion_name:EN[KEY],
+  reihenfolge:p.reihenfolge.slice(),platz_in_reihenfolge:p.reihenfolge.indexOf(KEY)+1,
+  verschoben:vs?{einmal:true,am:vs}:{einmal:false},ausgeloest_nach:QS.get('nach')||null,
+  begonnen:BEGONNEN,gespeichert:new Date().toISOString(),dauer_ms:Math.round(now-T0),
+  seed,start_ansicht:START_ANSICHT,start_angepasst:START_ANGEPASST,darstellung:{leuchten:LEUCHTEN==='alt'?'alt':'nach_kontur',modus:MODUS,modus_quelle:MODUS_Q},startzustand:START_Z,endzustand:zustand(),verlauf:LOG.slice()};
+ LAST=rec;const a=keys();a.push(rec);sj('schluessel',a);
+ const q=plan();delete q.verschoben[KEY];sj('schluessel_plan',q);planLog(ANLASS==='freiwillig'?'freiwillig_geformt':'geformt',KEY,rec.id);
+ ring(KEY)}
+if(KEY){nmShow.textContent=EN[KEY];nmShow.classList.add('key');document.title=EN[KEY];planLog(ANLASS==='freiwillig'?'freiwillig_begonnen':'begonnen',KEY,QS.get('nach'));
+ if(ANLASS==='freiwillig'){$('toOv').href=PROFIL;$('toOv').setAttribute('aria-label','Zum Profil')}}
+
+
+/* ---------- Wischen zum Archivieren (verhindert versehentliches Speichern, macht Spaß) ---------- */
+(function(){const k=sv,tr=k.parentElement;let x0=0,dx=0,max=0,drag=false;
+ const fire=()=>sv.dispatchEvent(new Event('archivieren'));
+ k.addEventListener('pointerdown',e=>{if(k.disabled)return;drag=true;x0=e.clientX;dx=0;max=tr.clientWidth-k.offsetWidth-8;k.classList.add('drag');try{k.setPointerCapture(e.pointerId)}catch(_){}});
+ k.addEventListener('pointermove',e=>{if(!drag)return;dx=Math.max(0,Math.min(max,e.clientX-x0));k.style.transform=`translateX(${dx}px)`});
+ const end=()=>{if(!drag)return;drag=false;k.classList.remove('drag');
+  if(dx>max*.8){k.style.transform=`translateX(${max}px)`;setTimeout(()=>{fire();k.style.transform=''},220)}
+  else{k.style.transform='';if(dx<6){k.classList.remove('nudge');void k.offsetWidth;k.classList.add('nudge')}}};
+ k.addEventListener('pointerup',end);k.addEventListener('pointercancel',end);
+ k.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!k.disabled)fire()}});
+})();
+/* ---------- V18: Hinweis-Animation ----------
+   Wird 5 s lang nichts berührt und ist der Regler der offenen Ansicht noch unberührt, zeigt ein halbtransparenter
+   Fingerpunkt einmal kurz die Geste: Farbe = Plus antippen, Form = übers Feld ziehen, Kontur = am Bogen entlang,
+   Bewegung = nach oben ziehen. Danach Pause (10 s), höchstens 3-mal je Ansicht. Jede Berührung bricht sofort ab.
+   Wird mitgeschrieben (passiv), weil es das Verhalten beeinflussen kann. Bei „weniger Bewegung“ im System: aus. */
+(function(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const IDLE=5000,PAUSE=10000,MAX=3,cnt={};let tmr=0,anim=null;
+ const ghost=document.createElement('span');ghost.className='hint';ghost.setAttribute('aria-hidden','true');
+ const untouched=t=>t==='farbe'?!cols.length:t==='form'?!(BER.form||BER.ver):t==='kontur'?!BER.kontur:t==='bew'?!BER.bew:false;
+ function pts(t,tp){const R=tp.getBoundingClientRect(),rel=(x,y)=>[x-R.left,y-R.top];
+  if(t==='farbe'){const b=$('addl').getBoundingClientRect(),p=rel(b.left+b.width/2,b.top+b.height/2);return{tap:true,p:[p]}}
+  if(t==='form'){const b=tp.querySelector('.pad').getBoundingClientRect();return{p:[rel(b.left+b.width*.3,b.top+b.height*.7),rel(b.left+b.width*.72,b.top+b.height*.28)]}}
+  if(t==='kontur'){const svg=tp.querySelector('svg'),m=svg.getScreenCTM(),o=[];
+   for(let i=0;i<=12;i++){const a=Math.PI*(1-(.2+.6*i/12)),q=svg.createSVGPoint();q.x=150+Math.cos(a)*96;q.y=150-Math.sin(a)*96;const c=q.matrixTransform(m);o.push(rel(c.x,c.y))}return{p:o}}
+  if(t==='bew'){const b=tp.querySelector('.wave').getBoundingClientRect(),x=b.left+b.width/2,m=b.top+b.height/2;return{p:[rel(x,m),rel(x,m-(b.height/2-16)*.75)]}}
+  return null}
+ const T=(p,s)=>`translate(${p[0]}px,${p[1]}px) scale(${s})`;
+ function play(){const t=TAB,tp=document.querySelector(`.tp[data-p="${t}"]`);
+  if(!tp||tp.hidden||!untouched(t)||(cnt[t]||0)>=MAX||!$('pk').hidden||document.querySelector('.ov:not([hidden]),.scr:not([hidden])'))return arm(PAUSE);
+  const g=pts(t,tp);if(!g)return arm(PAUSE);cnt[t]=(cnt[t]||0)+1;push('hinweis',{ansicht:t,nr:cnt[t]});tp.appendChild(ghost);
+  let kf;const p0=g.p[0];
+  if(g.tap)kf=[{transform:T(p0,1.4),opacity:0},{transform:T(p0,1),opacity:.25,offset:.2},{transform:T(p0,.75),opacity:.35,offset:.35},{transform:T(p0,1),opacity:.25,offset:.5},{transform:T(p0,.75),opacity:.35,offset:.65},{transform:T(p0,1.2),opacity:0,offset:1}];
+  else{const n=g.p.length,l=g.p[n-1];kf=[{transform:T(p0,1.3),opacity:0,offset:0},{transform:T(p0,1),opacity:.3,offset:.15}];
+   g.p.forEach((q,i)=>kf.push({transform:T(q,1),opacity:.3,offset:.2+.6*i/(n-1)}));kf.push({transform:T(l,1.3),opacity:0,offset:1})}
+  anim=ghost.animate(kf,{duration:1800,easing:'ease-in-out'});anim.onfinish=()=>{ghost.remove();anim=null;arm(PAUSE)}}
+ function arm(ms){clearTimeout(tmr);tmr=setTimeout(play,ms)}
+ const reset=()=>{if(anim){anim.cancel();ghost.remove();anim=null}arm(IDLE)};
+ ['pointerdown','keydown'].forEach(e=>document.addEventListener(e,reset,true));
+ arm(IDLE)})();
+window._emotion={zustand,LOG,VARIANTE,seed,plan,keys,faellig};
+if(VARIANTE==='vorher')askName();
+}
+</script>
+</body>
+</html>

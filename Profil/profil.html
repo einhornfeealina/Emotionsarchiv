@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Profil</title>
+<!-- Profil V12: Blüte größer (enge Zeichenfläche, volle Höhe), Name mit Luft. Profil V11: einheitliche Linien, gezeichneter Pfeil. Profil V10: Blüte passt sich ganz in den freien Raum ein, Abstand zum Satz. Profil V9: Blätter viel länger und schlanker (Blüte statt Kleeblatt). Profil V8: Blätter breiter, Namen nie getrennt (Schrift wird bei Bedarf kleiner). Profil V7: Blätter deutlich länger, außen rund; Text nach Tinte zentriert; Hover nur auf Griffe. Profil V6: Blätter länger (186), weiche Spitze statt abgeflacht, Text im Flächenschwerpunkt. Profil V5: Hover, neue Blattform (größer, weiche Spitze), Text in der Blattmitte. Profil V4: ganzes Blatt antippbar, runde Spitzen, Schrift 30 px. Profil V3: größere Blätter, gefülltes Blatt → „Bearbeiten“. Profil V2: gleicher Aufbau wie die Regler-Ansicht (Kopfzeile, Bühne, Pillen-Zeile, Feld, Leiste).
+     Blatt antippen → hervorgehoben, Satz erscheint im Feld, Leiste „Formen“. Kein großer Titel, kein Zusatzsatz.
+     Freiwilliges Formen setzt die 28 Tage für diese Emotion neu. Links über den Index → immer die aktuelle Version -->
+<link rel="stylesheet" href="../Theme/theme.css">
+<script>try{const m=localStorage.getItem('modus');if(m==='dark'||m==='light')document.documentElement.dataset.theme=m}catch(e){}</script>
+<style>
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fw-text) var(--fs-m)/var(--lh-text) var(--font);letter-spacing:var(--tr-text);overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* gleiche Maße wie die Regler-Ansicht */
+.app{display:flex;flex-direction:column;height:100vh;height:100svh;max-width:1400px;margin:0 auto;padding:env(safe-area-inset-top) var(--margin) 0}
+.head{flex:none;display:flex;align-items:center;gap:var(--s3);height:56px}
+.ringb{flex:none;width:var(--tap);height:var(--tap);margin-left:calc(var(--s3) * -1);display:grid;place-items:center;color:var(--ink)}
+.ringb svg{width:24px;height:24px}
+.stage{position:relative;flex:1 1 auto;min-height:30svh;margin:0 calc(-1 * var(--margin))}
+.panel{flex:none;display:grid;gap:var(--s6);padding:var(--s4) 0 calc(var(--s5) + env(safe-area-inset-bottom))}
+@media(min-width:768px){
+ .app{display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto 1fr;column-gap:var(--s8);padding:var(--s4) var(--s8) var(--s6);height:100vh}
+ .head{grid-column:1/-1}.stage{min-height:0;margin:0}.panel{align-content:start;padding:var(--s8) 0 0}
+}
+/* V4: Blütenrad wie die Pillen – durchgehende Kontur in Strichstärke, Name im Blatt; gefüllt = geformter Schlüssel */
+.wheel{width:100%;max-width:900px;justify-self:center;overflow:visible}
+.wheel .bl path{stroke:var(--ink);stroke-width:var(--stroke);pointer-events:visible}/* V7: ganzes Blatt antippbar, auch ungefüllt */
+.wheel .bl text{font-family:var(--font);font-size:var(--fs-l);font-weight:var(--fw-display);letter-spacing:var(--tr-l);pointer-events:none}
+.wheel .lbw{pointer-events:none}
+.wheel .bl[role=button]{cursor:pointer;outline:none}
+.wheel .bl[role=button]:focus-visible path{stroke-width:3}
+.wheel .neu{animation:auf 1s cubic-bezier(.2,.8,.2,1)}
+@keyframes auf{from{opacity:0}}
+/* V5: Schlüssel-Ansicht im selben Aufbau wie die Regler-Ansicht – Kopfzeile, Rad auf der Bühne (wo sonst die Emotion
+   steht), darunter Pillen-Zeile, Feld (hier: Text), Leiste unten. Gleiche Pille, gleiche Leiste, gleiche Maße. */
+.scr{position:fixed;inset:0;z-index:20;background:var(--bg)}
+.kst{display:grid;place-items:center;padding:var(--s2) var(--s2)}
+/* V13/V10: Rad passt sich immer ganz in den freien Raum ein (nie abgeschnitten, nie über dem Satz); Abstand zum Satz */
+.kst{margin-bottom:var(--s6)}
+.kst .wheel{position:absolute;top:var(--s4);left:var(--s2);width:calc(100% - 2 * var(--s2));height:calc(100% - var(--s4));max-width:none}
+@media(min-width:768px){.kst{margin-bottom:0;grid-row:1/-1;grid-column:1}.head{grid-row:1;position:relative;z-index:2;pointer-events:none}.panel{grid-row:2;grid-column:2}.head>*{pointer-events:auto}.kst .wheel{left:0;width:100%;top:var(--s2);height:calc(100% - var(--s2))}}/* V15/V12: Blüte nutzt auch die Höhe neben dem Kreuz */
+.kact{display:flex;gap:var(--s2);min-height:var(--pill)}
+.pl{height:var(--pill);padding:0 var(--s5);border:var(--stroke) solid var(--ink);border-radius:var(--r-pill);background:transparent;color:var(--ink);font-size:var(--fs-pill);font-weight:var(--fw-display);cursor:pointer}
+.pl:active{background:var(--ink);color:var(--bg)}
+.ktx{margin:0;height:200px;font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:1.12}
+.bar{display:flex;align-items:center;width:100%;height:56px;border:0;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);padding:0 var(--s6);font-size:var(--fs-ui);font-weight:var(--fw-display);text-align:left;cursor:pointer}
+.bar::after{content:"→";margin-left:auto;font-size:var(--fs-m)}
+.bar.weg{visibility:hidden}
+.wheel .bl{transition:opacity .25s}
+.wheel .bl.dim{opacity:.22}
+
+
+/* V12: einheitliche Linien – alle Konturen und Striche = --stroke, auch in skalierten Zeichnungen (Rad, Regler, Icons) */
+.ringb svg path,.ic svg path,.wheel .bl path,.dial .tk,.dial .nd{stroke-width:var(--stroke);vector-effect:non-scaling-stroke}
+.bar::after,.go::after,.slide::after{content:"";flex:none;width:28px;height:20px;background:currentColor;-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat;font-size:0}
+
+/* Hover (theme_V10): Bedienelemente treten leicht hervor – nur mit Maus/Trackpad, nicht auf dem Handy */
+@media (hover:hover){
+ .tab,.pl,.pill,.ringb,.mode button,.ic,.big{transition:transform var(--hover-dur) ease-out,background .2s,color .2s,opacity .2s}
+ .tab:hover,.pl:hover,.pill:hover,.ringb:hover,.mode button:hover,.ic:hover,.big:not(:disabled):hover{transform:scale(var(--hover-scale))}
+ /* V11: große Felder (Farbfeld, Plus-Feld, Leisten) hovern nicht – nur ihr Griff: Schiebeknopf, Pfeil, Trenngriff */
+ .bar::after,.go::after{display:inline-block;transition:transform var(--hover-dur) ease-out}
+ .bar:hover::after,.go:hover::after{transform:translateX(var(--hover-push))}
+ .sk{transition:transform .35s cubic-bezier(.2,.8,.2,1),scale var(--hover-dur) ease-out}
+ .sk:not(:disabled):hover{scale:var(--hover-scale-handle)}
+ .gr::before{transition:height var(--hover-dur) ease-out,width var(--hover-dur) ease-out}
+ .gr:hover::before{height:52%;width:4px}
+ .dial .kn,.dial .km,.wave .kn,.wave .km{transform-box:fill-box;transform-origin:center;transition:transform var(--hover-dur) ease-out}
+ .dial:hover .kn,.dial:hover .km,.wave:hover .kn,.wave:hover .km{transform:scale(var(--hover-knob))}
+ .pad .pdk{transition:transform var(--hover-dur) ease-out}
+ .pad:hover .pdk{transform:scale(var(--hover-knob))}
+ .wheel .bl[role=button]{transform-box:fill-box;transform-origin:center;transition:transform var(--hover-dur) ease-out,opacity .25s}
+ .wheel .bl[role=button]:hover{transform:scale(var(--hover-scale))}
+}
+</style>
+</head>
+<body>
+<main class="app">
+ <h1 class="vh">Profil</h1>
+ <header class="head"><a class="ringb" href="../index.html?zu=uebersicht" aria-label="Zur Übersicht"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></header>
+ <div class="stage kst" id="stage"><svg class="wheel" id="wheel" viewBox="-310 -277 620 554" role="group" aria-label="Schlüsselbund"></svg></div>
+ <section class="panel">
+  <div class="kact"></div>
+  <p class="ktx" id="kTx" aria-live="polite"></p>
+  <button class="bar weg" id="kGo" tabindex="-1">Formen</button>
+ </section>
+</main>
+<script>
+{
+const VERSION='profil_V12';
+const EMO=[{k:'freude',n:'Freude'},{k:'trauer',n:'Trauer'},{k:'wut',n:'Wut'},{k:'angst',n:'Angst'},{k:'ekel',n:'Ekel'},{k:'ueberraschung',n:'Überraschung'}];
+const EN=Object.fromEntries(EMO.map(e=>[e.k,e.n]));
+const $=id=>document.getElementById(id);
+const lj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const sj=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+/* gleiche Plan-Logik wie im Schlüssel (Reihenfolge wird beim ersten Mal zufällig festgelegt) */
+function plan(){let p=lj('schluessel_plan',null);
+ if(!p||!Array.isArray(p.reihenfolge)||p.reihenfolge.length!==EMO.length){const a=EMO.map(e=>e.k);
+  for(let i=a.length-1;i>0;i--){const r=new Uint32Array(1);crypto.getRandomValues(r);const j=r[0]%(i+1);[a[i],a[j]]=[a[j],a[i]]}
+  p={reihenfolge:a,erstellt:new Date().toISOString(),verschoben:{},ereignisse:[]};sj('schluessel_plan',p)}
+ p.verschoben=p.verschoben||{};p.ereignisse=p.ereignisse||[];return p}
+function planLog(typ,emotion){const p=plan();p.ereignisse.push({typ,emotion,zeit:new Date().toISOString(),nach:null,quelle:VERSION});sj('schluessel_plan',p)}
+const keys=()=>lj('schluessel',[]);
+function letzter(k){return keys().filter(r=>r.emotion===k).sort((a,b)=>a.gespeichert<b.gespeichert?1:-1)[0]}
+/* Blütenrad (V10): sechs Blätter, um 30° gedreht; Name entlang des Blatts, nie kopfüber.
+   Gefüllte Blätter: Farben des letzten Schlüssels innen → außen nach Anteil; Schrift schwarz oder weiß nach Helligkeit.
+   Blatt lang, innen spitz, außen rund. Schrift immer 30 px am Bildschirm (--fs-l).
+   Text wird nach seiner Tinte (tatsächlich sichtbare Buchstaben) mittig gesetzt – nicht nach der Schriftlinie –,
+   damit er in jedem Browser optisch in der Blattmitte sitzt. „Überraschung“ wird nur getrennt, wenn es nicht passt. */
+/* V11/V8: Blatt deutlich breiter (füllt den 60°-Ausschnitt fast ganz, rechnerisch geprüft) und lang – mehr Luft um den Namen.
+   Namen brechen nie um: passt der längste Name („Überraschung“) nicht in 30 px, wird die Schrift für alle Blätter gleich kleiner. */
+/* V12/V9: Blatt viel länger (300 statt 215) und im Verhältnis schlanker → Blüte statt Kleeblatt */
+const PETAL='M0,-4 C22,-50 64,-135 64,-206 C64,-262 38,-300 0,-300 C-38,-300 -64,-262 -64,-206 C-64,-135 -22,-50 0,-4Z';
+/* V15/V12: Zeichenfläche eng um die Blüte (vorher quadratisch mit leerem Rand oben/unten) → Blüte bei gleichem Platz größer, Form unverändert.
+   Name muss mit Luft passen (höchstens 62 % der Blattlänge); sonst – nur auf kleinen Bildschirmen – wird die Schrift kleiner, statt das Blatt zu füllen. */
+const VB=620,R_IN=44,R_OUT=288,R_MID=176,LUFT=300*.62,LUFT_KLEIN=300*.74;/* kleine Bildschirme (Rad < 500 px): etwas weniger Luft, damit die Schrift lesbar groß bleibt *//* Schriftbereich im Blatt; R_MID = Flächenschwerpunkt (berechnet) */
+function lum(hex){const n=parseInt(hex.slice(1),16),c=[n>>16&255,n>>8&255,n&255].map(v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+let _cv=null;
+function tinte(t,f){_cv=_cv||document.createElement('canvas').getContext('2d');const cs=getComputedStyle(document.documentElement);
+ _cv.font=`${(cs.getPropertyValue('--fw-display')||'500').trim()} ${f}px ${cs.getPropertyValue('--font')}`;try{_cv.letterSpacing=(parseFloat(cs.getPropertyValue('--tr-l'))||0)*f+'px'}catch(e){}
+ const m=_cv.measureText(t);return{l:m.actualBoundingBoxLeft,r:m.actualBoundingBoxRight,a:m.actualBoundingBoxAscent,d:m.actualBoundingBoxDescent,w:m.actualBoundingBoxLeft+m.actualBoundingBoxRight}}
+function layout(svg){const W=svg.getBoundingClientRect().width;if(!W)return;
+ const px=parseFloat(getComputedStyle(svg).getPropertyValue('--fs-l'))||30,f0=px*VB/W,lang=Math.max(...EMO.map(e=>tinte(e.n,f0).w)),f=Math.min(f0,f0*(W<500?LUFT_KLEIN:LUFT)/lang);
+ svg.querySelectorAll('.lbw').forEach(g=>{const k=g.dataset.k,a=+g.dataset.a,t=g.querySelector('text');
+  const lines=[EN[k]];
+  const M=lines.map(z=>tinte(z,f)),wmax=Math.max(...M.map(m=>m.w)),c=Math.min(Math.max(R_MID,R_IN+wmax/2),R_OUT-wmax/2),r=a*Math.PI/180,rot=a<180?a-90:a+90;
+  g.setAttribute('transform',`translate(${(Math.sin(r)*c).toFixed(2)} ${(-Math.cos(r)*c).toFixed(2)}) rotate(${rot})`);
+  t.style.fontSize=f.toFixed(2)+'px';
+  const A=lines.length>1?Math.max(...M.map(m=>m.a)):M[0].a,D=lines.length>1?Math.max(...M.map(m=>m.d)):M[0].d,lh=f*.98;
+  t.innerHTML=lines.map((z,j)=>{const m=M[j];return `<tspan x="${((m.l-m.r)/2).toFixed(2)}" y="${((A-D)/2+(j-(lines.length-1)/2)*lh).toFixed(2)}">${z}</tspan>`}).join('')})}
+function drawWheel(svg,neu,tap,sel){let df='',b='';
+ EMO.forEach((e,i)=>{const l=letzter(e.k),a=i*60+30;let fill='none',ink='var(--ink)';
+  if(l){const f=l.endzustand.farben,w=l.endzustand.anteile,sum=w.reduce((s,v)=>s+v,0)||1;let c=0,st='',L=0;
+   f.forEach((col,j)=>{const m=(c+w[j]/2)/sum;c+=w[j];L+=lum(col)*w[j]/sum;st+=`<stop offset="${(m*100).toFixed(1)}%" stop-color="${col}"/>`});
+   df+=`<linearGradient id="${svg.id}g${i}" x1="0" y1="1" x2="0" y2="0">${st}</linearGradient>`;fill=`url(#${svg.id}g${i})`;ink=L>.18?'#0b0b0c':'#ffffff'}
+  b+=`<g class="bl${e.k===neu?' neu':''}${sel&&e.k!==sel?' dim':''}" data-k="${e.k}"${tap?` role="button" tabindex="0" aria-label="${e.n}"`:''}><path d="${PETAL}" fill="${fill}" transform="rotate(${a})"/><g class="lbw" data-k="${e.k}" data-a="${a}"><text fill="${ink}"></text></g></g>`});
+ svg.innerHTML=`<defs>${df}</defs>${b}`;layout(svg);
+ if(!svg._ro){svg._ro=new ResizeObserver(()=>layout(svg));svg._ro.observe(svg);if(document.fonts)document.fonts.ready.then(()=>layout(svg))}
+ if(tap)svg.querySelectorAll('.bl').forEach(g=>{g.addEventListener('click',()=>tap(g.dataset.k));g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();tap(g.dataset.k)}})})}
+/* Satz zum Schlüssel – du-Form; der Ekel → ihm/ihn, sonst feminin */
+function satz(k){const n=EN[k],m=k==='ekel';return `Wie fühlt sich ${n} für dich an? Gib ${m?'ihm':'ihr'} Farbe, Form, Kontur und Bewegung – ganz so, wie du ${m?'ihn':'sie'} kennst.`}
+
+let SEL=null;
+function wahl(k){if(SEL&&SEL!==k)planLog('blatt_zurueck',SEL);
+ if(k===SEL||!k){if(SEL&&k===SEL)planLog('blatt_zurueck',SEL);SEL=null}else{SEL=k;planLog('blatt_geoeffnet',k)}
+ drawWheel($('wheel'),null,wahl,SEL);$('kTx').textContent=SEL?satz(SEL):'';
+ $('kGo').classList.toggle('weg',!SEL);$('kGo').textContent=SEL&&letzter(SEL)?'Bearbeiten':'Formen';/* V3: gefülltes Blatt = bearbeiten (startet mit dem bisherigen Schlüssel) */$('kGo').tabIndex=SEL?0:-1;
+ if(SEL){const g=$('wheel').querySelector(`.bl[data-k="${SEL}"]`);if(g)g.focus({preventScroll:true})}}
+/* Tippen neben das Rad hebt die Auswahl auf */
+$('stage').addEventListener('click',e=>{if(SEL&&!e.target.closest('.bl'))wahl(null)});
+$('kGo').addEventListener('click',()=>{if(SEL)location.href='../index.html?zu=schluessel&schluessel='+SEL+'&anlass=freiwillig'});
+drawWheel($('wheel'),null,wahl,null);
+}
+</script>
+</body>
+</html>

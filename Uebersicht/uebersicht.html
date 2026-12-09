@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Übersicht</title>
+<!-- Übersicht V4: einheitliche Linien, gezeichneter Pfeil. Übersicht V3: Hover nur auf Griffe. Übersicht V2: Hover. Übersicht V1: noch leer (Inhalt offen). Weg ins Profil und zurück zum Formen. Links laufen über den Index → immer die aktuelle Version -->
+<link rel="stylesheet" href="../Theme/theme.css">
+<script>try{const m=localStorage.getItem('modus');if(m==='dark'||m==='light')document.documentElement.dataset.theme=m}catch(e){}</script>
+<style>
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fw-text) var(--fs-m)/var(--lh-text) var(--font);letter-spacing:var(--tr-text);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+.app{display:flex;flex-direction:column;height:100vh;height:100svh;max-width:640px;margin:0 auto;padding:env(safe-area-inset-top) var(--margin) calc(var(--s5) + env(safe-area-inset-bottom))}
+.head{flex:none;display:flex;align-items:center;justify-content:flex-end;height:72px}
+/* Profil-Feld: Pille wie in der App */
+.pill{display:inline-flex;align-items:center;height:var(--pill);padding:0 var(--s5);border:var(--stroke) solid var(--ink);border-radius:var(--r-pill);font-size:var(--fs-pill);font-weight:var(--fw-display);color:var(--ink);text-decoration:none}
+.pill:active{background:var(--ink);color:var(--bg)}
+.inhalt{flex:1}
+.go{display:flex;align-items:center;height:56px;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);padding:0 var(--s6);font-size:var(--fs-ui);font-weight:var(--fw-display);text-decoration:none}
+.go::after{content:"→";margin-left:auto;font-size:var(--fs-m)}
+
+/* V12: einheitliche Linien – alle Konturen und Striche = --stroke, auch in skalierten Zeichnungen (Rad, Regler, Icons) */
+.ringb svg path,.ic svg path,.wheel .bl path,.dial .tk,.dial .nd{stroke-width:var(--stroke);vector-effect:non-scaling-stroke}
+.bar::after,.go::after,.slide::after{content:"";flex:none;width:28px;height:20px;background:currentColor;-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat;font-size:0}
+
+/* Hover (theme_V10): Bedienelemente treten leicht hervor – nur mit Maus/Trackpad, nicht auf dem Handy */
+@media (hover:hover){
+ .tab,.pl,.pill,.ringb,.mode button,.ic,.big{transition:transform var(--hover-dur) ease-out,background .2s,color .2s,opacity .2s}
+ .tab:hover,.pl:hover,.pill:hover,.ringb:hover,.mode button:hover,.ic:hover,.big:not(:disabled):hover{transform:scale(var(--hover-scale))}
+ /* V11: große Felder (Farbfeld, Plus-Feld, Leisten) hovern nicht – nur ihr Griff: Schiebeknopf, Pfeil, Trenngriff */
+ .bar::after,.go::after{display:inline-block;transition:transform var(--hover-dur) ease-out}
+ .bar:hover::after,.go:hover::after{transform:translateX(var(--hover-push))}
+ .sk{transition:transform .35s cubic-bezier(.2,.8,.2,1),scale var(--hover-dur) ease-out}
+ .sk:not(:disabled):hover{scale:var(--hover-scale-handle)}
+ .gr::before{transition:height var(--hover-dur) ease-out,width var(--hover-dur) ease-out}
+ .gr:hover::before{height:52%;width:4px}
+ .dial .kn,.dial .km,.wave .kn,.wave .km{transform-box:fill-box;transform-origin:center;transition:transform var(--hover-dur) ease-out}
+ .dial:hover .kn,.dial:hover .km,.wave:hover .kn,.wave:hover .km{transform:scale(var(--hover-knob))}
+ .pad .pdk{transition:transform var(--hover-dur) ease-out}
+ .pad:hover .pdk{transform:scale(var(--hover-knob))}
+ .wheel .bl[role=button]{transform-box:fill-box;transform-origin:center;transition:transform var(--hover-dur) ease-out,opacity .25s}
+ .wheel .bl[role=button]:hover{transform:scale(var(--hover-scale))}
+}
+</style>
+</head>
+<body>
+<main class="app">
+ <h1 class="vh" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Übersicht</h1>
+ <header class="head"><a class="pill" href="../index.html?zu=profil">Profil</a></header>
+ <section class="inhalt" aria-label="Übersicht"></section>
+ <a class="go" href="../index.html?zu=schluessel">Emotion formen</a>
+</main>
+</body>
+</html>
