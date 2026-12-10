@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Netzwerk</title>
+<!-- Netzwerk V24: Theme V30 (kein Grau, Kreise unten ab 430 px größer). -->
+<!-- Netzwerk V23: Theme V29 (Seitenwechsel ohne Aufblitzen, sanftes Überblenden). -->
+<!-- Netzwerk V22: Theme V28 (Archivieren-Leiste nie gestaucht). -->
+<!-- Netzwerk V21: Theme V27 (untere Zeile: größere Kreise, gleichmäßig verteilt). -->
+<!-- Netzwerk V20: Theme V26. -->
+<!-- Netzwerk V19: Theme V25: Archivieren-Leiste unten nur so breit wie nötig, Verbindungslinie füllt den Raum. -->
+<!-- Netzwerk V18: Theme V24: Text 17 px wie die Bedienschrift; Leisten wachsen beim Hover. -->
+<!-- Netzwerk V17: Theme V23: Leisten auch unter 370 px Breite mit 40/32 px Innenabstand; eigene Schmal-Regel (12 px, zentriert) entfernt. -->
+<!-- Netzwerk V16: Theme V22 (Wort 40 px, Pfeil 32 px vom Rand). -->
+<!-- Netzwerk V15: Theme V21 (Wort 36 px, Pfeil 28 px vom Rand). -->
+<!-- Netzwerk V14: Theme V20 (Wort und Pfeil in Leisten 32 px nach innen). -->
+<!-- Netzwerk V13: Theme V19 (Pfeil in der Archivieren-Leiste wieder mit voller Luft). -->
+<!-- Netzwerk V12: „tba“-Zeile entfernt. Theme V18 (Schrift kräftiger, Pfeil mit Luft). -->
+<!-- Netzwerk V11: Inhalt oben bündig (Titel immer an derselben Stelle wie der Kalendermonat, direkt unter der Kopfzeile) – das Auge springt nicht mehr zwischen oben und unten; unten bleibt nur die Zeile/Leiste am Daumen. -->
+<!-- Netzwerk V10: Theme V17: Namenspille zurückgenommen, aktiver Bereich wieder als gefülltes Icon. -->
+<!-- Netzwerk V9: Theme V16: Wort in Leisten ausgewogen; aktiver Bereich unten als Pille mit Namen (Orientierung). -->
+<!-- Netzwerk V8: Theme V15 (Leisten einheitlich). -->
+<!-- Netzwerk V7: Schrift nach den vier Rollen (Theme V14) – keine riesige fette Überschrift mehr; der Satz ist der Titel, gleich wie Startfrage und Kalendermonat. -->
+<!-- Netzwerk V6: Theme V13 (Schrift im Hellmodus kräftiger, passend zu den Konturen). -->
+<!-- Netzwerk V5: Gerüst V5 – unten bleibt nur Netzwerk (gefüllt) + Archivieren, zweiter Tipp schließt; kein Kreuz mehr.
+     Netzwerk V4: untere Zeile mit Icons (Netzwerk gefüllt) + Archivieren; Hell/Dunkel als Sonne/Mond.
+     Netzwerk V3: Gerüst wie die Archivieren-Ansicht (Kreuz, Hell/Dunkel, Pillenzeile mit Netzwerk gefüllt, Leiste „Emotion archivieren“); keine graue Schrift.
+     Netzwerk V2: unten dieselbe Leiste wie im Start (Netzwerk gefüllt); „Leute einladen“ (ausgegraut) steht im Inhalt.
+     Netzwerk V1: Platzhalter (tba). Hier sollen später Verbindungen zu anderen Menschen und deren Emotionen stehen.
+     Gerüst schon im Look der App: Kopfzeile, großer Titel, Leiste unten. Was noch nicht geht, ist ausgegraut = Kontur. -->
+<link rel="stylesheet" href="../Theme/theme.css">
+<script>try{const m=localStorage.getItem('modus');if(m==='dark'||m==='light')document.documentElement.dataset.theme=m}catch(e){}</script>
+<style>
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fw-text) var(--fs-m)/var(--lh-text) var(--font);letter-spacing:var(--tr-text);overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;letter-spacing:inherit}
+.app{display:flex;flex-direction:column;height:100vh;height:100svh;max-width:640px;margin:0 auto;padding:env(safe-area-inset-top) var(--margin) 0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.inhalt{flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:var(--s6);padding:var(--s2) 0 var(--s8)}
+.inhalt p{margin:0;font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l)}
+.inhalt small{font-size:var(--fs-m)}
+
+/* ---------- Gerüst V5 ----------
+   oben rechts Hell/Dunkel (Sonne/Mond) · unten EINE Zeile: Kalender · Netzwerk · Profil (runde Icons) und rechts „Archivieren“.
+   In einem Bereich bleibt nur dessen Icon stehen – gefüllt, an seinem Platz; die anderen verschwinden (Platz bleibt, nichts rutscht).
+   Nochmal darauf tippen schließt den Bereich (→ Start). Archivieren steht immer an derselben Stelle. */
+.head{flex:none;display:flex;align-items:center;gap:var(--s3);height:56px}
+.ringb{flex:none;width:var(--tap);height:var(--tap);margin-left:calc(var(--s3) * -1);border:0;padding:0;background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;border-radius:50%;text-decoration:none}
+.ringb svg{width:24px;height:24px}
+.ringb svg path{fill:none;stroke:currentColor;stroke-width:var(--stroke);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.ringb:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+.mode{margin-left:auto;display:flex;padding:3px;border:var(--stroke) solid var(--ink);border-radius:var(--r-pill)}
+.mode button{width:36px;height:28px;padding:0;border:0;border-radius:var(--r-pill);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
+.mode button svg{width:16px;height:16px}
+.mode button svg path{fill:none;stroke:currentColor;stroke-width:var(--stroke);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.mode button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.unten{flex:none;padding:var(--s4) 0 calc(var(--s5) + env(safe-area-inset-bottom));background:var(--bg)}
+.reihe{position:relative;display:flex;align-items:center;gap:var(--s2)}
+.reihe::before{content:"";position:absolute;left:var(--s6);right:var(--s6);top:50%;height:var(--stroke);margin-top:calc(var(--stroke) / -2);background:var(--ink)}
+.reihe.zu::before{left:calc(var(--s6) + var(--i,0) * (var(--pill) + var(--s2)))}/* Linie beginnt beim stehengebliebenen Icon */
+.rb{position:relative;flex:none;width:var(--pill);height:var(--pill);border-radius:50%;border:var(--stroke) solid var(--ink);background:var(--bg);color:var(--ink);display:grid;place-items:center;text-decoration:none}
+.rb.weg{visibility:hidden}
+.rb svg{width:22px;height:22px}
+.rb svg path{fill:none;stroke:currentColor;stroke-width:var(--stroke);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.rb[aria-current=page]{background:var(--ink);color:var(--bg)}
+.rb:active{background:var(--ink);color:var(--bg)}
+.rb:focus-visible,.bar:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.bar{position:relative;flex:1;display:flex;align-items:center;gap:var(--s2);height:56px;border:0;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);padding:0 var(--s4) 0 var(--s5);font:inherit;font-size:var(--fs-ui);font-weight:var(--fw-display);text-align:left;text-decoration:none;white-space:nowrap;cursor:pointer}
+.bar::after{content:"";flex:none;width:28px;height:20px;margin-left:auto;background:currentColor;-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat;font-size:0}
+.bar:disabled{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 var(--stroke) var(--ink);cursor:default}/* ausgegraut = Kontur */
+@media (hover:hover){
+ .rb:not(.weg),.ringb,.mode button{transition:transform var(--hover-dur) ease-out,background .2s,color .2s}
+ .rb:not(.weg):hover,.ringb:hover,.mode button:hover{transform:scale(var(--hover-scale))}
+ .bar::after{display:inline-block;transition:transform var(--hover-dur) ease-out}
+ .bar:not(:disabled):hover::after{transform:translateX(var(--hover-push))}
+}
+
+/* noch nicht verfügbar = ausgegraut = Kontur statt Fläche */
+.aus{display:flex;align-items:center;width:100%;height:56px;border:0;border-radius:var(--r-pill);background:transparent;color:var(--ink);box-shadow:inset 0 0 0 var(--stroke) var(--ink);padding:0 var(--s6);font-size:var(--fs-ui);font-weight:var(--fw-display);text-align:left;cursor:default}
+</style>
+</head>
+<body>
+<main class="app">
+ <header class="head"><div class="mode" role="group" aria-label="Darstellung"><button data-m="light" aria-pressed="true" aria-label="Hell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg></button><button data-m="dark" aria-pressed="false" aria-label="Dunkel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"/></svg></button></div></header>
+ <h1 class="vh">Netzwerk</h1>
+ <section class="inhalt">
+  <p>Bald siehst du hier, wie sich Emotionen bei den Menschen anfühlen, mit denen du verbunden bist.</p>
+  <button class="aus" disabled style="margin-top:auto">Leute einladen</button>
+ </section>
+ <div class="unten"><nav class="reihe zu" aria-label="Bereiche" style="--i:1"><span class="rb weg" aria-hidden="true"></span><a class="rb" href="../Start/start.html" aria-current="page" data-name="Netzwerk" aria-label="Netzwerk – antippen schließt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11.5a3.3 3.3 0 1 0 0-6.6 3.3 3.3 0 0 0 0 6.6zM2.8 20c.5-3.3 3-5.4 6.2-5.4s5.7 2.1 6.2 5.4M15.6 4.9a3.3 3.3 0 0 1 0 6.6M17.4 14.8c2.1.6 3.5 2.5 3.8 5.2"/></svg></a><span class="rb weg" aria-hidden="true"></span><a class="bar" id="arch" href="../Schluessel/schluessel.html">Archivieren</a></nav></div>
+</main>
+<script>
+/* Hell/Dunkel – gleiche Regel wie beim Archivieren: folgt dem Handy; eigene Wahl wird gemerkt; Wahl = Handy → wieder automatisch */
+(function(){const R=document.documentElement,sys=()=>{try{return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){return 'light'}};
+ const jetzt=()=>getComputedStyle(R).colorScheme.includes('dark')?'dark':'light';
+ const mark=()=>{const m=jetzt();document.querySelectorAll('.mode button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===m)))};
+ document.querySelectorAll('.mode button').forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.m;
+  try{if(m===sys()){localStorage.removeItem('modus');delete R.dataset.theme}else{localStorage.setItem('modus',m);R.dataset.theme=m}}catch(e){}mark();dispatchEvent(new Event('modus'))}));
+ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{try{localStorage.removeItem('modus')}catch(e){}delete R.dataset.theme;mark();dispatchEvent(new Event('modus'))})}catch(e){}
+ mark()})();
+</script>
+</body>
+</html>

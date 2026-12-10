@@ -94,7 +94,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .ic.x{top:var(--s2);left:var(--s2)}
 .ic.ok{top:var(--s2);right:var(--s2);background:var(--ink);color:var(--bg)}
-.ic.ok:disabled{opacity:.3;cursor:default}
+.ic.ok:disabled{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 var(--stroke) var(--ink);cursor:default}/* V16: ausgegraut = Kontur statt Fläche (wie Pillen) */
 .ic.rm{bottom:var(--s2);left:var(--s2)}
 
 /* Puls */
@@ -107,21 +107,21 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 
 /* Wischen zum Archivieren */
 .slide{position:relative;height:56px;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);display:flex;align-items:center;padding:0 var(--s6) 0 72px;user-select:none;-webkit-user-select:none;transition:opacity .2s}
-.slide:has(#sv:disabled){opacity:.2}
+.slide:has(#sv:disabled){background:transparent;color:var(--ink);box-shadow:inset 0 0 0 var(--stroke) var(--ink)}/* V16: ausgegraut = Kontur statt Fläche */
 .slbl{flex:1;font-size:var(--fs-ui);font-weight:var(--fw-display);pointer-events:none}
 .slide::after{content:"→";font-size:var(--fs-m);pointer-events:none}
 .sk{position:absolute;left:4px;top:4px;width:48px;height:48px;border-radius:50%;border:0;background:var(--bg);cursor:grab;touch-action:none;display:grid;place-items:center;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .sk::before{content:"";width:18px;height:18px;border-radius:50%;border:var(--stroke) solid var(--ink);box-sizing:border-box}
 .sk::after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:var(--ink)}
 .sk.drag{transition:none;cursor:grabbing}
-.sk:disabled{cursor:default}
+.sk:disabled{cursor:default;box-shadow:inset 0 0 0 var(--stroke) var(--ink)}
 .sk:focus-visible{outline:2px solid var(--bg);outline-offset:3px}
 @keyframes nudge{30%{transform:translateX(22px)}60%{transform:translateX(0)}80%{transform:translateX(8px)}}
 .sk.nudge{animation:nudge .6s}
 
 /* Dialoge – deckend, typografisch */
 .big{height:52px;border-radius:var(--r-pill);border:0;background:var(--accent);color:var(--accent-ink);font-size:var(--fs-m);cursor:pointer;padding:0 var(--s5)}
-.big:disabled{opacity:.25;cursor:default}
+.big:disabled{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 var(--stroke) var(--ink);cursor:default}/* V16: ausgegraut = Kontur */
 .big.ghost{background:transparent;color:var(--ink);border:var(--stroke) solid var(--ink)}
 .ov{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:var(--margin);background:var(--overlay)}
 .card{width:100%;max-width:400px;display:grid;gap:var(--s6)}
@@ -239,7 +239,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 {
 /* V2: Regler haben nur eine Überschrift, starten alle in der Mitte. Licht ist fest (0,75). */
 const SL=[{k:'form',n:'Form'},{k:'kontur',n:'Kontur'},{k:'bew',n:'Bewegung'}];
-const START=.5,LICHT=.75,VERSION='emotion-darstellung_V24';
+const START=.5,LICHT=.75,VERSION='emotion-darstellung_V25';
 const S={};SL.forEach(s=>S[s.k]=START);S.ver=START;/* V7: Verästelung (senkrechte Achse im Formfeld) */
 let cols=[],wts=[],sel=-1;
 let seed=[Math.random(),Math.random(),Math.random(),Math.random()];

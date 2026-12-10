@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kalender</title>
+<!-- Kalender V31: Tag antippen wählt ihn (Ring) und zeigt darunter seine Emotionen als Liste – runde Farbfläche (Look der Startform), Name, Uhrzeit. Eintrag antippen → groß. In der großen Ansicht bei mehreren Emotionen eines Tags Pfeile oben rechts (wie beim Monat) zum Blättern; Wischen geht weiter. -->
+<!-- Kalender V30: Fehler behoben – nach Schließen und erneutem Öffnen war die Emotion weg (die Zeichenfläche war nach dem Schließen verbraucht; jetzt bekommt jedes Öffnen eine frische). Wischen gilt auf der ganzen großen Ansicht. Tage im Look der Startform: flache Farbflächen, kurze weiche Nähte, Grenzen leicht organisch (ruhig, ohne Bewegung). -->
+<!-- Kalender V29: Raster wieder ruhige Farbflächen (keine bewegten Emotionen in den Tagen). Farben klar voneinander abgeteilt statt Verlauf, Anteile bleiben sichtbar. Groß ansehen (antippen) zeigt weiter die bewegte Emotion. -->
+<!-- Kalender V28: große Ansicht – Schließen-Kreuz oben links wie überall in der App (gleiche Kopfzeile und gleiches Kreuz wie beim Formen), Name und Zeit darunter. -->
+<!-- Kalender V27: die Emotionen bewegen sich direkt im Raster – jeder Tag mit Einträgen zeigt seine Emotion lebendig (Baustein Emotion_Bild V2, ein Zeichner für alle Tage; mehrere Einträge wechseln sich ab). Die Reihe unter dem Raster entfällt. Tag antippen → Emotion groß auf einfarbigem Grund; mehrere an dem Tag: waagerecht wischen (oder Pfeiltasten). -->
+<!-- Kalender V26: Einträge des Tags zeigen die Emotion bewegt (wie beim Formen, Baustein Emotion_Bild V1) statt Farbfeld + Liste: eine Reihe großer Bilder, Name und Uhrzeit darunter, waagerecht wischbar. Im Raster fließen die Farben der Tage langsam, je bewegter die Emotionen, desto schneller. Antippen → die Emotion groß auf einfarbigem Grund, Name und Zeit oben, Schließen oben rechts (auch Escape). -->
+<!-- Kalender V25: Theme V30 (kein Grau, Kreise unten ab 430 px größer). -->
+<!-- Kalender V24: Theme V29 (Seitenwechsel ohne Aufblitzen, sanftes Überblenden). -->
+<!-- Kalender V23: Theme V28 (Archivieren-Leiste nie gestaucht); unter 320 px schmalere Monatspfeile, damit der Titel frei steht. -->
+<!-- Kalender V22: Raster größer und etwas tiefer (Tage höher, mehr Zeilenabstand, Monat mit mehr Luft), Tageszahlen im kräftigeren Schnitt – passt zum Gewicht der anderen Seiten. Größe bleibt 17 px. -->
+<!-- Kalender V21: Theme V27 (untere Zeile: größere Kreise, gleichmäßig verteilt). -->
+<!-- Kalender V20: Titel bleibt bei jeder Breite 30 px; unter 340 px rücken die Monatspfeile enger zusammen, damit „Dezember 2026“ Platz hat. Theme V26. -->
+<!-- Kalender V19: Theme V25: Archivieren-Leiste unten nur so breit wie nötig, Verbindungslinie füllt den Raum. -->
+<!-- Kalender V18: Zahlen und Einträge jetzt 17 px wie Leisten und Nebenwege (Klein 13 px für Wochentage und Uhrzeit). Theme V24: Text 17 px wie die Bedienschrift; Leisten wachsen beim Hover. -->
+<!-- Kalender V17: Theme V23: Leisten auch unter 370 px Breite mit 40/32 px Innenabstand; eigene Schmal-Regel (12 px, zentriert) entfernt. -->
+<!-- Kalender V16: Theme V22 (Wort 40 px, Pfeil 32 px vom Rand). -->
+<!-- Kalender V15: Theme V21 (Wort 36 px, Pfeil 28 px vom Rand). -->
+<!-- Kalender V14: Monatstitel erbte als Knopf die Systemschrift (wirkte dünner) – jetzt font:inherit, gleich wie alle Titel. Theme V20 (Wort und Pfeil in Leisten 32 px nach innen). -->
+<!-- Kalender V13: Theme V19 (Pfeil in der Archivieren-Leiste wieder mit voller Luft). -->
+<!-- Kalender V12: Theme V18 (Schrift kräftiger, Pfeil mit Luft). -->
+<!-- Kalender V11: Theme V17: Namenspille zurückgenommen, aktiver Bereich wieder als gefülltes Icon. -->
+<!-- Kalender V10: Theme V16: Wort in Leisten ausgewogen; aktiver Bereich unten als Pille mit Namen (Orientierung). -->
+<!-- Kalender V9: Theme V15 (Leisten einheitlich). -->
+<!-- Kalender V8: Schrift nach den vier Rollen (Theme V14) – Monat = Titel wie die Startfrage; Name eines Eintrags als Text statt fett; Tage mit Einträgen nicht mehr fett (die Farbe zeigt es). -->
+<!-- Kalender V7: Theme V13 (Schrift im Hellmodus kräftiger, passend zu den Konturen). -->
+<!-- Kalender V6: wieder aufgeräumt wie V4 und oben bündig – Monat, darunter das Raster, darunter die Einträge des Tags.
+     Monat in der Schriftgröße, die in der App überall das Wichtige trägt (--fs-l: Schlüssel-Satz, Einwilligung, Einstellungen) statt Riesen-Überschrift oder Pille;
+     Pfeile als schlichte Zeichen rechts daneben (wie Kreuz/Zurück). Raster hat immer 6 Wochenzeilen → nichts springt, wenn ein Monat länger ist.
+     Kalender V5: Aufbau wie die Archivieren-Ansicht. Oben (Bühne) die Einträge des gewählten Tags – wie die Emotion auf der Bühne;
+     darunter die Pillenzeile ‹ Dezember 2026 › (wie Farbe·Form·Kontur·Bewegung, gleiche Größe statt Riesen-Überschrift);
+     darunter das Raster am Daumen (wie das Feld); unten die Zeile (Gerüst V5: nur Kalender bleibt, zweiter Tipp schließt).
+     Monat antippen → zurück zu heute. Wischen über das Raster wechselt den Monat.
+     Kalender V1–V4: Farbmosaik, Tagesliste, siehe Projektlog. -->
+<link rel="stylesheet" href="../Theme/theme.css">
+<script src="../Emotion_Bild/emotion_bild.js"></script>
+<script>try{const m=localStorage.getItem('modus');if(m==='dark'||m==='light')document.documentElement.dataset.theme=m}catch(e){}</script>
+<style>
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fw-text) var(--fs-m)/var(--lh-text) var(--font);letter-spacing:var(--tr-text);font-variant-numeric:tabular-nums;overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.app{display:flex;flex-direction:column;height:100vh;height:100svh;max-width:640px;margin:0 auto;padding:env(safe-area-inset-top) var(--margin) 0}
+
+/* ---------- Gerüst V5 ----------
+   oben rechts Hell/Dunkel (Sonne/Mond) · unten EINE Zeile: Kalender · Netzwerk · Profil (runde Icons) und rechts „Archivieren“.
+   In einem Bereich bleibt nur dessen Icon stehen – gefüllt, an seinem Platz; die anderen verschwinden (Platz bleibt, nichts rutscht).
+   Nochmal darauf tippen schließt den Bereich (→ Start). Archivieren steht immer an derselben Stelle. */
+.head{flex:none;display:flex;align-items:center;gap:var(--s3);height:56px}
+.ringb{flex:none;width:var(--tap);height:var(--tap);margin-left:calc(var(--s3) * -1);border:0;padding:0;background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;border-radius:50%;text-decoration:none}
+.ringb svg{width:24px;height:24px}
+.ringb svg path{fill:none;stroke:currentColor;stroke-width:var(--stroke);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.ringb:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+.mode{margin-left:auto;display:flex;padding:3px;border:var(--stroke) solid var(--ink);border-radius:var(--r-pill)}
+.mode button{width:36px;height:28px;padding:0;border:0;border-radius:var(--r-pill);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
+.mode button svg{width:16px;height:16px}
+.mode button svg path{fill:none;stroke:currentColor;stroke-width:var(--stroke);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.mode button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.unten{flex:none;padding:var(--s4) 0 calc(var(--s5) + env(safe-area-inset-bottom));background:var(--bg)}
+.reihe{position:relative;display:flex;align-items:center;gap:var(--s2)}
+.reihe::before{content:"";position:absolute;left:var(--s6);right:var(--s6);top:50%;height:var(--stroke);margin-top:calc(var(--stroke) / -2);background:var(--ink)}
+.reihe.zu::before{left:calc(var(--s6) + var(--i,0) * (var(--pill) + var(--s2)))}/* Linie beginnt beim stehengebliebenen Icon */
+.rb{position:relative;flex:none;width:var(--pill);height:var(--pill);border-radius:50%;border:var(--stroke) solid var(--ink);background:var(--bg);color:var(--ink);display:grid;place-items:center;text-decoration:none}
+.rb.weg{visibility:hidden}
+.rb svg{width:22px;height:22px}
+.rb svg path{fill:none;stroke:currentColor;stroke-width:var(--stroke);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.rb[aria-current=page]{background:var(--ink);color:var(--bg)}
+.rb:active{background:var(--ink);color:var(--bg)}
+.rb:focus-visible,.bar:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.bar{position:relative;flex:1;display:flex;align-items:center;gap:var(--s2);height:56px;border:0;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);padding:0 var(--s4) 0 var(--s5);font:inherit;font-size:var(--fs-ui);font-weight:var(--fw-display);text-align:left;text-decoration:none;white-space:nowrap;cursor:pointer}
+.bar::after{content:"";flex:none;width:28px;height:20px;margin-left:auto;background:currentColor;-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat;font-size:0}
+.bar:disabled{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 var(--stroke) var(--ink);cursor:default}/* ausgegraut = Kontur */
+@media (hover:hover){
+ .rb:not(.weg),.ringb,.mode button{transition:transform var(--hover-dur) ease-out,background .2s,color .2s}
+ .rb:not(.weg):hover,.ringb:hover,.mode button:hover{transform:scale(var(--hover-scale))}
+ .bar::after{display:inline-block;transition:transform var(--hover-dur) ease-out}
+ .bar:not(:disabled):hover::after{transform:translateX(var(--hover-push))}
+}
+
+/* Einträge des gewählten Tags unter dem Raster; scrollt bei vielen, Zeile unten bleibt stehen */
+/* ganz sehen: die Emotion allein auf einfarbigem Grund */
+.gross{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;padding:env(safe-area-inset-top) var(--margin) env(safe-area-inset-bottom);max-width:640px;margin:0 auto}
+.gross h2{margin-top:var(--s5)!important}
+.gross h2{flex:none;margin:0;font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l);overflow-wrap:anywhere}
+.gross .zeit{display:block;font-size:var(--fs-m);letter-spacing:var(--tr-text);line-height:var(--lh-text);margin-top:var(--s1)}
+.gross canvas{flex:1;min-height:0;width:100%;display:block;touch-action:pan-y}
+.gross .zahl{white-space:nowrap}
+.gross.an{animation:aufz .28s ease-out}@keyframes aufz{from{opacity:0}}
+/* Monat: gleiche Größe wie Schlüssel-Satz, Einwilligung und Einstellungen (--fs-l); Pfeile schlicht rechts */
+.mon{flex:none;display:flex;align-items:center;gap:var(--s1);margin:var(--s5) 0 var(--s5)}
+.mp{flex:1;margin:0 0 0 -.02em;padding:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l);text-align:left;cursor:pointer;white-space:nowrap}
+.mp:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.mon .ringb{margin:0}
+.mon .ringb:last-child{margin-right:calc(var(--s3) * -1)}
+@media (max-width:339px){.mon{gap:0}.mon .ringb+.ringb{margin-left:calc(var(--s3) * -1)}}
+@media (max-width:319px){.mon .ringb{width:32px}}/* sehr schmal: Monatspfeile schmaler, Titel bleibt 30 px */
+/* Raster am Daumen */
+.grid{flex:none;display:grid;grid-template-columns:repeat(7,1fr);gap:var(--s2) var(--s1);touch-action:pan-y}
+.wd{font-size:var(--fs-s);padding:0 0 var(--s2) var(--s2)}
+.d{position:relative;aspect-ratio:1/1.08;border:0;border-radius:var(--r-s);background:var(--f,transparent);color:var(--t,var(--ink));padding:var(--s1) 0 0 var(--s2);text-align:left;align-content:start;display:grid;font-size:var(--fs-m);font-weight:var(--fw-display);cursor:pointer}
+.d.leer{cursor:default}
+/* Tage mit Einträgen: die Emotion selbst, bewegt, hinter der Zahl */
+.d span{position:relative}
+/* Emotionen des gewählten Tags */
+.liste{flex:1;min-height:0;overflow-y:auto;padding:var(--s5) 0 var(--s4)}
+.liste ol{list-style:none;margin:0;padding:0;display:grid;gap:var(--s3)}
+.it button{display:grid;grid-template-columns:44px 1fr;column-gap:var(--s4);align-items:center;width:100%;padding:0;border:0;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.it .ball{width:44px;height:44px;border-radius:50%;background:var(--c);filter:url(#flaeche)}
+.it b{display:block;font-size:var(--fs-m);font-weight:var(--fw-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it small{display:block;font-size:var(--fs-s)}
+.it button:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:var(--r-s)}
+.gross .head .pf{margin-left:auto}.gross .head .pf+.ringb{margin-right:calc(var(--s3) * -1)}
+.d.voll{background:transparent}
+.d.voll::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--f);filter:url(#flaeche)}
+.d.voll:nth-child(3n)::before{filter:url(#flaeche2)}.d.voll:nth-child(3n+1)::before{filter:url(#flaeche3)}
+/* niedrige Bildschirme: Raster etwas flacher, damit mindestens ein Eintrag ganz sichtbar bleibt */
+@media (max-height:700px){.mon{margin:var(--s3) 0}.d{aspect-ratio:1/.9}.liste{padding-top:var(--s4)}}
+.d.heute::after{content:"";position:absolute;left:var(--s2);bottom:var(--s2);width:14px;height:var(--stroke);border-radius:var(--stroke);background:currentColor}
+.d[aria-pressed=true]{box-shadow:0 0 0 var(--stroke) var(--bg),0 0 0 calc(var(--stroke) * 2) var(--ink)}
+.d:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.d.aus{visibility:hidden}
+@media (hover:hover){
+ 
+ .d:not(.leer){transition:transform var(--hover-dur) ease-out}.d:not(.leer):hover{transform:scale(var(--hover-scale))}
+}
+</style>
+</head>
+<body>
+<main class="app">
+ <h1 class="vh">Kalender</h1>
+ <header class="head"><div class="mode" role="group" aria-label="Darstellung"><button data-m="light" aria-pressed="true" aria-label="Hell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg></button><button data-m="dark" aria-pressed="false" aria-label="Dunkel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"/></svg></button></div></header>
+ <div class="mon">
+  <button class="mp" id="mName" aria-label="Monat – antippen für heute"></button>
+  <button class="ringb" id="vor" aria-label="Vorheriger Monat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button>
+  <button class="ringb" id="nach" aria-label="Nächster Monat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
+ </div>
+ <div class="grid" id="grid" role="grid" aria-label="Monat"></div>
+<section class="liste" id="liste" aria-live="polite"></section>
+ <div class="unten"><nav class="reihe zu" aria-label="Bereiche" style="--i:0"><a class="rb" href="../Start/start.html" aria-current="page" data-name="Kalender" aria-label="Kalender – antippen schließt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5h13a2.5 2.5 0 0 1 2.5 2.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-11A2.5 2.5 0 0 1 5.5 5zM3 10h18M8 3v4M16 3v4"/></svg></a><span class="rb weg" aria-hidden="true"></span><span class="rb weg" aria-hidden="true"></span><a class="bar" id="arch" href="../Schluessel/schluessel.html">Archivieren</a></nav></div>
+</main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="flaeche" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="3" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/><feMerge result="m"><feMergeNode in="SourceGraphic"/><feMergeNode in="d"/></feMerge><feComposite in="m" in2="SourceAlpha" operator="in"/></filter><filter id="flaeche2" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="11" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/><feMerge result="m"><feMergeNode in="SourceGraphic"/><feMergeNode in="d"/></feMerge><feComposite in="m" in2="SourceAlpha" operator="in"/></filter><filter id="flaeche3" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="23" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/><feMerge result="m"><feMergeNode in="SourceGraphic"/><feMergeNode in="d"/></feMerge><feComposite in="m" in2="SourceAlpha" operator="in"/></filter></svg>
+<div class="gross" id="voll" role="dialog" aria-modal="true" aria-labelledby="vName" hidden><header class="head"><button class="ringb" id="vZu" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button><button class="ringb pf" id="vVor" aria-label="Vorherige Emotion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="ringb" id="vNach" aria-label="Nächste Emotion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button></header><h2 id="vName"></h2><canvas id="vCv" aria-label="Emotion"></canvas></div>
+<script>
+{
+const VERSION='kalender_V31';
+const $=id=>document.getElementById(id);
+const lj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tagKey=d=>{const x=new Date(d);return x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate()};
+
+/* alle Einträge: Emotionen und Schlüssel, nach lokalem Tag gruppiert */
+const ALLE=[...lj('emotionen',[]).map(r=>({r,key:false})),...lj('schluessel',[]).map(r=>({r,key:true}))]
+ .filter(x=>x.r&&x.r.gespeichert&&x.r.endzustand).sort((a,b)=>a.r.gespeichert<b.r.gespeichert?-1:1);
+const PRO_TAG={};ALLE.forEach(x=>(PRO_TAG[tagKey(x.r.gespeichert)]=PRO_TAG[tagKey(x.r.gespeichert)]||[]).push(x));
+
+function lum(hex){const n=parseInt(hex.slice(1),16),c=[n>>16&255,n>>8&255,n&255].map(v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+/* Farben + Anteile mehrerer Einträge → ein Verlauf; jeder Eintrag zählt gleich viel */
+function farbteile(xs){const out=[];xs.forEach(({r})=>{const f=r.endzustand.farben,w=r.endzustand.anteile,s=w.reduce((a,b)=>a+b,0)||1;f.forEach((c,i)=>out.push([c,w[i]/s/xs.length]))});return out}
+/* V30: flache Flächen mit kurzer weicher Naht (wie Startform); V29: Farben klar abgeteilt, gleiche Farben zusammengefasst, Reihenfolge nach Anteil */
+function verlauf(teile,winkel){if(!teile.length)return 'var(--form-neutral)';const m={};teile.forEach(([f,w])=>m[f]=(m[f]||0)+w);
+ const L=Object.entries(m).sort((a,b)=>b[1]-a[1]),s=L.reduce((a,x)=>a+x[1],0)||1;if(L.length===1)return L[0][0];let c=0;
+ return `linear-gradient(${winkel}deg,`+L.map(([f,w])=>{const a=c/s*100;c+=w;return f+' '+(a?a+3:0).toFixed(1)+'% '+(c/s*100-(c<s?3:0)).toFixed(1)+'%'}).join(',')+')'}
+const tinte=teile=>teile.reduce((s,[f,w])=>s+lum(f)*w,0)>.18?'#0b0b0c':'#ffffff';
+
+let J,M,SEL=null;const H=new Date();
+function zeigeMonat(){const erster=new Date(J,M,1),tage=new Date(J,M+1,0).getDate(),off=(erster.getDay()+6)%7;
+ $('mName').textContent=erster.toLocaleDateString('de-DE',{month:'long'})+' '+J;
+ let h=['Mo','Di','Mi','Do','Fr','Sa','So'].map(w=>`<div class="wd" aria-hidden="true">${w}</div>`).join('');
+ for(let i=0;i<off;i++)h+='<div class="d aus" aria-hidden="true"></div>';
+ for(let t=1;t<=tage;t++){const k=J+'-'+(M+1)+'-'+t,xs=PRO_TAG[k]||[],heute=k===tagKey(H);
+  const lab=new Date(J,M,t).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})+(xs.length?`, ${xs.length} archiviert`:'');
+  
+  h+=`<button class="d${xs.length?' voll':' leer'}${heute?' heute':''}" data-k="${k}" aria-label="${esc(lab)}" aria-pressed="${k===SEL}"${xs.length?` style="--f:${verlauf(farbteile(xs),160)};--t:${tinte(farbteile(xs))}"`:''}><span>${t}</span></button>`}
+ for(let i=off+tage;i<42;i++)h+='<div class="d aus" aria-hidden="true"></div>';/* V6: immer 6 Wochen → gleiche Höhe in jedem Monat */
+ $('grid').innerHTML=h;
+ $('grid').querySelectorAll('.d[data-k]').forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('leer'))return;waehle(b.dataset.k)}));
+ zeigeTag()}
+function waehle(k){SEL=k;$('grid').querySelectorAll('.d[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));zeigeTag()}
+function zeigeTag(){const L=$('liste'),xs=SEL?(PRO_TAG[SEL]||[]).slice().reverse():[];
+ L.innerHTML=xs.length?'<ol>'+xs.map(({r,key},i)=>`<li class="it"><button data-i="${i}"><span class="ball" style="--c:${verlauf(farbteile([{r}]),135)}"></span><span><b>${esc(titel(r,key))}</b><small>${esc((key?'Schlüssel · ':'')+meta(r))}</small></span></button></li>`).join('')+'</ol>':'';
+ L.querySelectorAll('.it button').forEach(b=>b.addEventListener('click',()=>oeffne(SEL,+b.dataset.i)))}
+/* Metazeile: Uhrzeit · Ort · Wetter */
+function meta(r){const z=new Date(r.gespeichert).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}),k=r.kontext||{},o=k.ort||{},w=k.wetter||{};
+ return [z,o.status==='ok'?o.name:null,w.status==='ok'?`${Math.round(w.temperatur)} °C${w.text?', '+w.text:''}`:null].filter(Boolean).join(' · ')}
+let RASTER=null;const titel=(r,key)=>key?r.emotion_name:(r.name||'ohne Namen');
+/* ganz sehen: ein Eintrag groß; mehrere am Tag → waagerecht wischen */
+let GROSS=null,TAG=null,NR=0;
+function oeffne(k,i){const xs=(PRO_TAG[k]||[]).slice().reverse();if(!xs.length)return;const V=$('voll'),neu=V.hidden;TAG=k;NR=(i+xs.length)%xs.length;const {r,key}=xs[NR];
+ $('vName').innerHTML=esc(titel(r,key))+`<span class="zeit">${esc((key?'Schlüssel · ':'')+new Date(r.gespeichert).toLocaleDateString('de-DE',{day:'numeric',month:'long'})+' · '+meta(r))}${xs.length>1?` · <span class="zahl">${NR+1} von ${xs.length}</span>`:''}</span>`;
+ $('vVor').hidden=$('vNach').hidden=xs.length<2;
+ if(neu){if(RASTER){RASTER.stop();RASTER=null}V.hidden=false;V.classList.remove('an');void V.offsetWidth;V.classList.add('an')}
+ if(GROSS)GROSS.stop();const alt=$('vCv'),cv=alt.cloneNode(false);alt.replaceWith(cv);if(window.EmotionBild)GROSS=EmotionBild(cv,r);if(neu)$('vZu').focus()}
+function schliesse(){const V=$('voll');if(V.hidden)return;V.hidden=true;if(GROSS){GROSS.stop();GROSS=null}
+ const k=TAG,i=NR;zeigeMonat();const n=$('liste').querySelector(`.it button[data-i="${i}"]`)||$('grid').querySelector(`.d[data-k="${k}"]`);if(n)n.focus()}
+$('vZu').addEventListener('click',schliesse);$('vVor').addEventListener('click',()=>oeffne(TAG,NR-1));$('vNach').addEventListener('click',()=>oeffne(TAG,NR+1));
+addEventListener('keydown',e=>{if($('voll').hidden)return;if(e.key==='Escape')schliesse();if(e.key==='ArrowRight')oeffne(TAG,NR+1);if(e.key==='ArrowLeft')oeffne(TAG,NR-1)});
+{let vx=null,vy=null;const c=$('voll');c.addEventListener('pointerdown',e=>{vx=e.clientX;vy=e.clientY});
+ c.addEventListener('pointerup',e=>{if(vx==null)return;const dx=e.clientX-vx,dy=e.clientY-vy;vx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)oeffne(TAG,NR+(dx<0?1:-1))})}
+addEventListener('pagehide',()=>{if(RASTER)RASTER.stop();if(GROSS)GROSS.stop()});
+function monat(dm){M+=dm;if(M<0){M=11;J--}if(M>11){M=0;J++}SEL=null;
+ const hk=tagKey(H);if(J===H.getFullYear()&&M===H.getMonth())SEL=hk;else{const ks=Object.keys(PRO_TAG).filter(k=>k.startsWith(J+'-'+(M+1)+'-'));if(ks.length)SEL=ks[ks.length-1]}
+ zeigeMonat()}
+$('vor').addEventListener('click',()=>monat(-1));$('nach').addEventListener('click',()=>monat(1));
+/* Monat antippen → zurück zu heute */
+$('mName').addEventListener('click',()=>{J=H.getFullYear();M=H.getMonth();monat(0)});
+/* Wischen über das Raster wechselt den Monat */
+let sx=null,sy=null;$('grid').addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
+$('grid').addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)monat(dx<0?1:-1)});
+J=H.getFullYear();M=H.getMonth();monat(0);
+}
+
+
+/* Hell/Dunkel – gleiche Regel wie beim Archivieren: folgt dem Handy; eigene Wahl wird gemerkt; Wahl = Handy → wieder automatisch */
+(function(){const R=document.documentElement,sys=()=>{try{return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){return 'light'}};
+ const jetzt=()=>getComputedStyle(R).colorScheme.includes('dark')?'dark':'light';
+ const mark=()=>{const m=jetzt();document.querySelectorAll('.mode button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===m)))};
+ document.querySelectorAll('.mode button').forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.m;
+  try{if(m===sys()){localStorage.removeItem('modus');delete R.dataset.theme}else{localStorage.setItem('modus',m);R.dataset.theme=m}}catch(e){}mark();dispatchEvent(new Event('modus'))}));
+ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{try{localStorage.removeItem('modus')}catch(e){}delete R.dataset.theme;mark();dispatchEvent(new Event('modus'))})}catch(e){}
+ mark()})();
+</script>
+</body>
+</html>

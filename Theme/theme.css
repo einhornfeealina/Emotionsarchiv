@@ -1,4 +1,50 @@
 /* ============================================================
+   THEME V30 – Kein Grau: alle abgeschwächten Töne (Text, Linien, Raster, Felder, leere Form) laufen auf Tinte bzw. Hintergrund. Kreise unten ab 430 px 56 px (so hoch wie die Leiste).
+   THEME V29 – Seitenwechsel fließend: Hintergrund sofort in Hell/Dunkel, sanftes Überblenden zwischen den Seiten; die untere Zeile bleibt dabei stehen.
+   THEME V28 – Archivieren-Leiste wird nie gestaucht (Wort und Pfeil haben immer Platz); bei sehr schmalen Bildschirmen werden die Kreise kleiner (bis 34 px).
+   THEME V27 – untere Zeile nutzt die Breite gleichmäßig: größere Kreise (52 px), Kreise und Archivieren-Leiste mit gleichen Abständen verteilt.
+   THEME V26 – Schriftgrößen bleiben bei jeder Breite gleich (der kleinere Titel unter 340 px aus V24 ist zurückgenommen).
+   THEME V25 – Untere Zeile: Die Archivieren-Leiste ist nur so breit wie Wort + Pfeil brauchen und steht rechts; der Raum
+   dazwischen gehört der Verbindungslinie. Icons ab 390 px wieder 8 px auseinander (darunter 4 px). Vorher füllte die
+   Leiste auf breiten Bildschirmen alles und die Icons standen gedrängt.
+   THEME V24 – Eine Textgröße: Text (--fs-m) 17 px wie die Bedienschrift (vorher 15) – Kalenderzahlen, Einträge, Nebenwege
+   und Leisten stehen damit in derselben Größe; Klein bleibt 13 px, Titel 30 px.
+   Hover auf allen Leisten gleich und sichtbar: die Leiste wächst leicht (1,04), der Pfeil rückt 4 px vor.
+   Unter 340 px: Seitenrand 16 px, Icons der unteren Zeile 40 px, damit Wort und Pfeil auch dort in die Leiste passen.
+   THEME V23 – Fehler behoben: Unter 370 px Breite (z. B. 360er-Android, schmales Fenster) fielen ALLE Leisten auf 12 px
+   Innenabstand zurück – Wort und Pfeil klebten am Rand, die Nebenwege standen auf anderen Kanten. Jetzt gelten 40/32 px
+   immer. Nur die kurze Archivieren-Leiste in der unteren Zeile wird unter 375 px etwas enger (28/24 px), unter 340 px
+   entfällt dort der Pfeil.
+   THEME V22 – Wort und Pfeil in den Leisten weiter nach innen: Wort 40 px vom linken Rand, Pfeilspitze 32 px vom rechten.
+   Damit „Archivieren“ in der kurzen Leiste Platz hat: Pfeil 20 px lang, Abstand der unteren Zeile 4 px.
+   THEME V21 – Leisten optisch ausgeglichen statt gleich: Wort 36 px vom linken Rand, Pfeilspitze 28 px vom rechten
+   (die Spitze ist leicht und wirkt weiter innen als sie ist). --bar-in-l / --bar-in-r sind auch die Kanten für Elemente darunter.
+   THEME V20 – Wort und Pfeil in den Leisten deutlich weiter nach innen: 32 px links und rechts (V16–19: 28 px = genau am
+   Rundungsmittelpunkt, wirkte zu weit außen). Variable --bar-in, damit Elemente darunter/daneben (z. B. „Mehr dazu“/„Ablehnen“)
+   auf dieselbe Kante gehen. Abstand in der unteren Zeile 6 px (statt 8), damit Wort + Pfeil in die kurze Leiste passen.
+   THEME V19 – Fehler aus V18 behoben: In der kurzen Leiste „Archivieren“ passten Wort + Abstand + Pfeil seit der kräftigeren
+   Schrift nicht mehr in den Innenraum (14 px zu viel) – der Pfeil wurde in den rechten Rand gedrückt (≈14 px statt 28 px vom Ende).
+   Jetzt: Icons der unteren Zeile 44 px (statt 48, weiterhin Mindest-Tippgröße), Pfeil 22 × 16 px → alles passt, der Pfeil endet
+   wie das Wort beginnt 28 px vom Rand; beim Hover rückt er nur 4 px vor.
+   THEME V18 – Schrift kräftiger (Vorbild: kompakte, fette Grotesk-Listen): hell 540/640, dunkel 480/580, auf gefüllten Flächen 580.
+   Schrift als variable Achse 400–700 geladen. Leisten: Pfeil hat rechts dieselbe Luft wie das Wort links (28 px),
+   beim Hover rückt er nur noch 6 px vor – er stößt nicht mehr an die Rundung.
+   THEME V17 – Namenspille aus V16 zurückgenommen (zwei gleich schwere schwarze Pillen nebeneinander – falsche Gewichtung).
+   Aktiver Bereich wieder als gefülltes Icon an seinem Platz. Leisten-Abstand aus V16 bleibt.
+   THEME V16 – (1) Wort in Leisten ausgewogen: Abstand links = halbe Leistenhöhe (28 px), das Wort beginnt dort, wo die Rundung endet.
+   (2) Orientierung: Der aktive Bereich steht unten als gefüllte Pille MIT Namen (Kalender, Netzwerk, Profil) an der Stelle der
+   ausgeblendeten Icons – man sieht immer, wo man ist; antippen schließt wie bisher.
+   THEME V15 – Leisten: Wort und Pfeil mit gleichem Abstand zum Rand (24 px, wie beim Archivieren), damit das Wort nicht in der Rundung klebt.
+   Helle Schrift auf gefüllter Fläche wirkt kräftiger (Überstrahlung) → dort 500 statt 570, auch im Hellmodus.
+   THEME V14 – nur noch VIER Schriftrollen in den App-Seiten (Start, Kalender, Profil, Netzwerk, Blätter):
+     Titel      --fs-l  · Grundschnitt  (je Bildschirm EIN Satz/Wort: Frage, Monat, Name, Hinweis)
+     Bedienung  --fs-ui · Auszeichnung  (Leisten, Pillen – nur was man tippt)
+     Text       --fs-m  · Grundschnitt
+     Klein      --fs-s  · Grundschnitt
+   Der kräftigere Schnitt (--fw-display) steht nur noch auf Bedienelementen. --lh-l für Titel.
+   THEME V13 – Schriftschnitt je Modus: Dunkle Schrift auf hellem Grund wirkt dünner als helle auf dunklem
+   (Überstrahlung) und war im Hellmodus zu fein neben den 2-px-Konturen. Hell daher 470/570, dunkel wie bisher 400/500.
+   Schrift als variable Achse 400–600 geladen.
    THEME V9 – wie V8, Pillenschrift 16 px, damit vier Pillen in eine Reihe passen.
    Vorher V8: Navigationswörter (34 px) und Linienmotiv der Felder (in V11 nicht mehr genutzt).
    Vorher V7: wie V6, dazu Bedienschrift 17 px (iOS-Standard für Bedienelemente)
@@ -8,9 +54,11 @@
    Keine Versalien-Auszeichnung, keine Mono-Schrift, kein Glas.
    Hell- und Dunkelmodus. CI später: nur diese Datei anpassen.
    ============================================================ */
-@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..700&display=swap");
 
 :root{
+  --bar-in-l: calc(var(--s8) + var(--s2));  /* V22: Wort 40 px vom Rand (V21: 36) */
+  --bar-in-r: var(--s8);                    /* V22: Pfeilspitze 32 px vom Rand (V21: 28) */
   color-scheme: light;
 
   /* Oberfläche – HELL */
@@ -37,10 +85,10 @@
 
   /* Schrift – eine Familie, zwei Schnitte */
   --font: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --fw-text: 400;
-  --fw-display: 500;
+  --fw-text: 540;     /* V18: kräftiger (V13: 470) */
+  --fw-display: 640;
   --fs-s: 13px;     /* Beschriftungen */
-  --fs-m: 15px;     /* Text */
+  --fs-m: 17px;     /* Text – V24: gleich der Bedienschrift (V23: 15) */
   --fs-pill: 16px;  /* Pillen: vier passen nebeneinander aufs Handy */
   --fs-ui: 17px;    /* Bedienelemente: Pillen, Archivieren */
   --fs-l: 30px;     /* Dialog-Überschriften */
@@ -49,6 +97,7 @@
   --fs-xl: 64px;    /* Abschnittstitel */
   --lh-text: 1.4;
   --lh-display: .9;
+  --lh-l: 1.12;       /* V14: Titel */
   --tr-display: 0em;    /* V6: vorher −45, Buchstaben stießen fast aneinander */
   --tr-l: .005em;
   --tr-text: .012em;    /* ca. +10–20 */
@@ -67,9 +116,11 @@
   --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 20'%3E%3Cpath d='M1 10h25M18 2l8 8-8 8' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); /* V12: Pfeil als Zeichnung (Strich 2 = --stroke), statt Schriftzeichen */
 
   /* V10/V11: Hover – nur was man anfasst, tritt hervor (Pillen, Knöpfe, Griffe). Große Felder und Leisten bleiben ruhig. */
+  --hover-scale-bar: 1.04;   /* V24: Leisten wachsen beim Hover */
   --hover-scale: 1.06;       /* Pillen, Knöpfe, Kreuz, Blätter */
   --hover-scale-handle: 1.1; /* V11: Schiebeknopf in der Archivieren-Leiste */
-  --hover-push: 10px;       /* V12: Pfeil in Leisten rückt beim Hover deutlich vor */
+  --hover-push: 4px;        /* V19: 4 px (V18: 6, V12: 10) – Pfeil bleibt beim Hover klar vor der Rundung */
+       /* V12: Pfeil in Leisten rückt beim Hover deutlich vor */
   --hover-knob: 1.25;        /* Griff der Regler */
   --hover-dur: .18s;
 
@@ -92,6 +143,7 @@
     --track: rgba(236,236,230,.2); --track-on: #ecece6; --knob: #ecece6; --knob-mark: #0b0b0c;
     --dot: rgba(236,236,230,.22); --rule: rgba(236,236,230,.34);
     --shader-bg: #0b0b0c; --form-neutral: #5c5c58;
+    --fw-text: 480; --fw-display: 580;
   }
 }
 :root[data-theme="dark"]{
@@ -102,4 +154,46 @@
   --track: rgba(236,236,230,.2); --track-on: #ecece6; --knob: #ecece6; --knob-mark: #0b0b0c;
   --dot: rgba(236,236,230,.22); --rule: rgba(236,236,230,.34);
   --shader-bg: #0b0b0c; --form-neutral: #5c5c58;
+  --fw-text: 480; --fw-display: 580;
 }
+
+/* V14: Schriftrollen als Klassen – gleiche Werte auf allen Seiten */
+.titel{margin:0;font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l)}
+.text{margin:0;font-size:var(--fs-m);font-weight:var(--fw-text)}
+.klein{margin:0;font-size:var(--fs-s);font-weight:var(--fw-text)}
+
+/* V15: Leisten einheitlich – gleicher Innenabstand links und rechts, gefüllte Flächen im Schnitt 500 */
+.app .bar,.in .bar{padding-left:var(--bar-in-l);padding-right:var(--bar-in-r)}/* V16: links = halbe Höhe */
+@media (max-width:374px){.app .reihe .bar{padding-left:calc(var(--s6) + var(--s1));padding-right:var(--s6)}}
+@media (max-width:339px){:root{--margin:16px}.app .reihe{--pill:42px}.app .reihe .bar{padding-left:var(--s5);padding-right:18px}}
+/* V24: Hover auf allen Leisten: Leiste wächst leicht, Pfeil rückt vor (Pfeil-Regel steht in den Seiten) */
+@media (hover:hover){.app .bar:not(:disabled),.in .bar:not(:disabled){transition:transform var(--hover-dur) ease-out}
+ .app .bar:not(:disabled):hover,.in .bar:not(:disabled):hover{transform:scale(var(--hover-scale-bar))}}
+.bar:not(:disabled),.tab[aria-pressed=true],.rb[aria-current=page],.mode button[aria-pressed=true]{font-weight:580}
+
+
+/* V19: Platz in der Leiste – kleinere Icons in der Zeile, schlankerer Pfeil */
+.reihe{--pill:52px}
+@media (min-width:430px){.reihe{--pill:56px}}
+@media (max-width:389px){.reihe{--pill:46px}}
+.app .reihe{gap:var(--s1);justify-content:space-between}
+.app .reihe .bar{flex:none;width:auto;margin-left:0;white-space:nowrap}
+.app .reihe .rb{flex:0 1 var(--pill);width:auto;height:auto;aspect-ratio:1;min-width:34px}
+.app .bar::after,.in .bar::after{width:20px;height:16px}
+
+/* V27: Seiten mit stehengebliebenem Icon (Kalender, Netzwerk, Profil …) – Kreise sitzen wie auf dem Start verteilt;
+   die Linie beginnt am sichtbaren Icon: links davon wird sie mit der Hintergrundfarbe abgedeckt. */
+.app .reihe.zu::before{left:var(--s6)}
+.app .reihe.zu .rb:not(.weg)::before{content:"";position:absolute;right:calc(100% + var(--stroke));top:50%;width:100vw;height:calc(var(--stroke) * 3);transform:translateY(-50%);background:var(--bg);pointer-events:none}
+
+/* V29: Seitenwechsel ohne Aufblitzen – sanft überblenden (Browser mit View Transitions), untere Zeile bleibt stehen */
+html{background:var(--bg)}
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.24s;animation-timing-function:ease-out}
+main.app>.unten{view-transition-name:unten}
+::view-transition-group(unten){animation-duration:.24s}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+/* V30: kein Grau in der App – abgeschwächte Töne laufen auf Tinte (Linien, Text, Raster) bzw. Hintergrund (Felder).
+   Höhere Gewichtung als die Hell/Dunkel-Blöcke, damit es in beiden Modi gilt. */
+html:root:root{--ink-soft:var(--ink);--line:var(--ink);--track:var(--ink);--dot:var(--ink);--rule:var(--ink);--glass:var(--bg);--form-neutral:var(--ink)}

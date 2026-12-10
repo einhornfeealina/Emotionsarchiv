@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Emotionen</title>
+<!-- Start V40: die kleinen Kreise (heute archiviert) unter der Frage entfallen – die Form zeigt das schon. -->
+<!-- Start V39 (nach Moodboard): Farbform aus Bausteinen statt Raster – wenige gerundete Rechtecke in deinen Farben, Fläche nach Anteil; wo sie sich berühren, verschmelzen sie und die Farben gehen weich ineinander über. Keine Kugeln mehr. Bausteine abnehmen und woanders ansetzen (in der Nähe eines anderen dockt er an, sonst bleibt er allein liegen); Schwung: fliegt, prallt am Rahmen ab; Nachbarn wackeln mit; Bausteine stauchen sich in der Bewegung; antippen: wabbelt; auf freier Fläche ziehen: ganze Form folgt zäh; doppelt tippen: baut sich wieder zusammen. Am Anfang viel kleiner: Größe .2 + .8·(1−e^(−(n−1)/5)) → 1: .20, 2: .35, 3: .47, 5: .64, 10: .86. -->
+<!-- Start V38: Form deutlich größer (bis fast an Pfeil/Rand) und wächst am Anfang sehr schnell, danach langsam, aber nie ganz still: Größe .45 + .40·(1−e^(−n/2)) + .15·(1−e^(−n/25)) → 1: .61, 2: .71, 3: .76, 5: .84, 10: .90, 30: .96. Rahmen misst die echte (gedrehte) Ausdehnung der Teile statt pauschal. Weil die Form mittig steht und rechts der Pfeil begrenzt, nutzt sie die Höhe: hochkant (Spalten × 1,5 Reihen, z. B. 2×3, 3×5), dadurch viel größer. -->
+<!-- Start V37: Form wächst schneller (zweite Emotion schon deutlich größer) und zeigt die Gewichtung zuverlässig: mindestens 2×2 Teile, ab der zweiten Emotion 3×3, Farben nach Anteil verteilt (bis zu 6 Farben). Kreise oben nur Emotionen (keine Blütenblätter/Schlüssel). Verschmelzen einheitlich: Teile überdecken sich, nichts wird heller. Teile bleiben in ihrem Rahmen (Abstand zum Pfeil und zu den Kanten, auch gedreht). -->
+<!-- Start V36: Interaktion extremer – Drehen hat Schwung (dreht nach dem Loslassen weiter und läuft aus); lange drücken sprengt (so weit, wie der Rahmen erlaubt) die Form weit auseinander, die Teile kippen dabei; schon leichtes Schnippen reißt Teile los, sie fliegen weit, prallen von den Rändern ab und drehen sich stark; Tippen auf freie Fläche gibt einen Stoß, der alle Teile kurz wegdrückt. Kreise oben im Look der Form: flache Farbflächen, kurze weiche Nähte, Grenzen leicht organisch. -->
+<!-- Start V35: kein Pulsieren/Atmen mehr (auch die Tropfen nicht). Farben klar voneinander getrennt (fast harte Nähte statt Verlauf); stattdessen bewegen sich die Grenzen zwischen den Farben langsam organisch – die Kontur der Form bleibt ruhig und geometrisch. Startfrage ohne „Heute festgehalten. Bis später“: nach einer Emotion heute fragt sie „Hat sich seit vorhin etwas verändert?“. Kreise oben: Farben klar abgeteilt statt Verlauf. -->
+<!-- Start V34 (nach Moodboard): Farbe wie Licht – reine, flache Farben, Kontur klar gerundet, innen fließen die Farben weich ineinander (Mischung wie Licht: Rot+Grün → Gelb, alles zusammen → Weiß). Teile übereinander ziehen mischt sie additiv. Tropfen tragen den Verlauf ihrer Emotion; Weiß entsteht nur, wo sich Farben überlagern. Weichheit der Nähte passt sich der Teilgröße an. Leuchten von innen, Herzschlag, Schein und Finger-Licht aus V33 entfallen. -->
+<!-- Start V33: Farbform im Look der Emotionen, Form bleibt gleich: jedes Teil leuchtet von innen (helle Mitte, satter Rand), das Licht wandert langsam; ein leiser Herzschlag (72/min); ein farbiger Schein um die Form. Interaktion: dein Finger ist die Lichtquelle – die Teile werden zu ihm hin hell; je schneller du bewegst, desto stärker leuchtet der Schein, danach klingt er ab. -->
+<!-- Start V32: Farbform experimenteller, Formen bleiben geometrisch (gerundete Quadrate, Kreise): auf freier Fläche um die Form kreisen → sie dreht sich mit; lange drücken → Explosionsansicht (Teile rücken auseinander, loslassen → zusammen); Teil antippen → klappt um und zeigt eine andere deiner Farben; Verschmelzen schärfer (Teile bleiben klar geometrisch); Teil schnell wegschnippen → reißt los und dreht sich beim Gleiten; nahe an seinen Platz gelegt → zieht es sich wieder ein und richtet sich aus; Teil langsam ziehen → Form folgt; doppelt tippen → alles zurück. -->
+<!-- Start V31: Punkte „heute archiviert“ ohne grauen Rand; leere Farbform in Tinte statt Grau (Theme V30). -->
+<!-- Start V30: Die Form bleibt klar (Quadrat aus Teilen + Tropfen) – organisch ist nur, wie sie reagiert: Ziehst du ein Teil, folgt die ganze Form weich hinterher (Teile ziehen kurz nach, ohne Nachwackeln). Schnell wegschnippen → das Teil reißt sich los und gleitet aus; legst du es nahe an seinen Platz, wird es sanft wieder eingezogen. Mit dem Finger auf freier Fläche durch die Form streichen → sie gibt nach und formt sich wieder. Antippen → das Teil wird kurz eingedellt; doppelt tippen → alles fließt zurück in die Mitte. Theme V29 (Seitenwechsel ohne Aufblitzen). -->
+<!-- Start V29: Farbform in der Mitte des Bildschirms (nicht des freien Raums); ihre Größe richtet sich danach, dass sie die Linie rechts nicht berührt. Theme V28. -->
+<!-- Start V28: Farbform wächst – mit der ersten Emotion klein, mit jeder weiteren größer und vielfältiger (ab 3 Emotionen aus 4 Teilen, ab 8 aus 9, ab 20 aus 16; die Teile tragen deine häufigsten Farben; mehr Tropfen). Interaktionen: Stück ziehen/werfen, Stück antippen → schubst es weg, freie Fläche ziehen → alles, doppelt tippen → setzt sich wieder zusammen. -->
+<!-- Start V27: Pfeil beginnt nach dem letzten Wort (auf dessen Höhe) und läuft rechts am Rand gerade hinunter in den Pfeil der Leiste. Text oben bleibt immer links der Linie (Abstand rechts wird gemessen), nichts überlappt. Farbform mittig im freien Raum links der Linie. -->
+<!-- Start V26: Pfeil rahmt die Farbform ein – vom Kalender-Kreis hoch, unter der Frage entlang, rechts hinunter direkt in den Pfeil der Leiste (ohne Knick); unten schließt die Linie der Zeile den Rahmen. Farbform: lässt sich zerlegen – vier Viertel und die Tropfen einzeln greifen, verschieben, werfen (gleitet aus, kein Wackeln); auf freie Fläche greifen verschiebt alles. Bleibt im Rahmen. Jedes Mal, wenn du auf den Bildschirm kommst, wieder zusammengesetzt. -->
+<!-- Start V25: Theme V27 (untere Zeile: größere Kreise, gleichmäßig verteilt). -->
+<!-- Start V24: Farbform (aus Profil V32) auf den Startbildschirm – deine Emotionen als Form unter der Frage, mittig; anfassen, ziehen, antippen wie bisher. Pfeil bleibt an der Seite: Weg „Quer“ entfernt (Unterstrich, gerade, Außenkante bleiben). Theme V26 (Schrift bei jeder Breite gleich groß). -->
+<!-- Start V23: Vierter Weg „Quer“: vom Satzende zur rechten Satzkante, hinunter, quer über den ganzen Bildschirm zur linken Satzkante, hinunter, wieder nach rechts bis über den Pfeil und hinein. Aufbau jetzt auch nach dem Einstieg (Einwilligung schließt) und beim Zurückkommen aus dem Verlauf. Theme V25 (Archivieren-Leiste nur so breit wie nötig). -->
+<!-- Start V22: Der Pfeil baut sich beim Öffnen der Startseite auf – und nimmt jedes Mal einen anderen, nachvollziehbaren Weg nach unten (der Reihe nach): (1) gerade: vom Satzende waagrecht, senkrecht hinunter; (2) Unterstrich: unter der letzten Zeile von der linken Satzkante bis über den Pfeil, dann hinunter; (3) Außenkante: vom Satzende bis zur rechten Satzkante, hinunter bis über die Leiste, zurück bis über den Pfeil, hinein. Immer rechtwinklig mit gleichem Radius, immer als Pfeil in die Leiste. Beim Hover kein neuer Aufbau. -->
+<!-- Start V21: Linie wieder gerade (Satzende → waagrecht → senkrecht hinunter → als Pfeil in die Leiste), ohne Aufbau-Animation – sie steht einfach da. Geht bei jeder Breite in die Leiste. Hover wie alle Leisten: Leiste wächst (1,04), Pfeil rückt 4 px vor – die Linie rechnet beides mit. Theme V24. -->
+<!-- Start V20: Theme V23: Leisten auch unter 370 px Breite mit 40/32 px Innenabstand; eigene Schmal-Regel (12 px, zentriert) entfernt. -->
+<!-- Start V19: Linie mit nachvollziehbaren Ecken: vom Satzende waagrecht bis zur rechten Satzkante (Kante der Leiste und des Hell/Dunkel-Schalters), dort hinunter bis kurz über die Leiste (16 px), nach links bis über den Pfeilanfang, hinunter in die Leiste und als Pfeil nach rechts. Hover repariert: kein CSS-Transform mehr auf SVG (Safari skalierte vom Seitenursprung aus) – Spitze und Schaft werden neu berechnet und rücken wie bei allen Leisten 4 px vor. Theme V22. „Mehr dazu“/„Ablehnen“ auf den neuen Innenkanten. -->
+<!-- Start V18: Schlaufe raus – die Linie geht stattdessen um zwei Ecken mehr (rechts außen hinunter, einen Absatz nach links, dann in die Leiste). Hover wie bei allen Leisten: nur der Pfeil rückt vor (kein Neuzeichnen). „Mehr dazu“/„Ablehnen“/„Nein“ in der Größe der Leistenschrift (17 px) statt Textgröße. -->
+<!-- Start V17: Linie macht unterwegs eine Schlaufe (einmal ganz rum) und endet als Pfeil der Leiste; Hover auf „Archivieren“: Linie zieht sich neu, Spitze rückt vor. Theme V21 (Wort 36 px, Pfeil 28 px vom Rand). -->
+<!-- Start V16: Die Linie von der Frage geht in den Pfeil der Archivieren-Leiste über – sie biegt in die Leiste ein und endet selbst als deren Pfeil (innerhalb der Leiste hell); der eigene Leistenpfeil ist dafür ausgeblendet. -->
+<!-- Start V15: Frage nicht mehr antippbar (war nie besprochen) – stattdessen zeichnet sich vom Satzende eine Linie mit Pfeilspitze in die Archivieren-Leiste. Erklärsatz bei Ort und Wetter entfernt. „Mehr dazu“/„Ablehnen“ auf der Innenkante der Leiste (--bar-in). Theme V20 (Wort und Pfeil in Leisten 32 px nach innen). -->
+<!-- Start V14: „Mehr dazu“ und „Ablehnen“ optisch einen Tick nach innen (8 px) – an der runden Leiste ausgerichtet wirkten sie zu weit außen. Theme V19 (Pfeil in der Archivieren-Leiste wieder mit voller Luft). -->
+<!-- Start V13: Theme V18 (Schrift kräftiger, Pfeil mit Luft). -->
+<!-- Start V12: Inhalt oben bündig (Titel immer an derselben Stelle wie der Kalendermonat, direkt unter der Kopfzeile) – das Auge springt nicht mehr zwischen oben und unten; unten bleibt nur die Zeile/Leiste am Daumen. -->
+<!-- Start V11: Einstieg aufgeräumt – beide Schritte gleich gebaut: Satz groß (+ eine Zeile Text), darunter die Leiste,
+     darunter EINE Zeile Nebenwege (links „Mehr dazu“, rechts „Ablehnen“ bzw. „Nein“). Ja/Nein-Pillen entfallen – die Leiste ist das Ja.
+     Theme V17 (Namenspille zurückgenommen). -->
+<!-- Start V10: Theme V16: Wort in Leisten ausgewogen; aktiver Bereich unten als Pille mit Namen (Orientierung). -->
+<!-- Start V9: Einstieg wieder zwei Schritte ohne Zähler (1 Datenschutz · 2 Ort und Wetter, ein Tipp). Das Profil legt man erst nach
+     der ersten archivierten Emotion an (Schlüssel V22). „Mehr dazu“/„Ablehnen“ ohne Unterstrich. Leisten nach Theme V15.
+     Start V8: Einstieg in drei Schritten – 1 Datenschutz · 2 Ort und Wetter (Ja/Nein unten am Daumen, ein Tipp genügt) ·
+     3 Profil (Name, ein Satz über dich) – erst danach kann archiviert werden. Schrift nach den vier Rollen aus Theme V14
+     (Titel/Bedienung/Text/Klein): Startfrage, Einstiegssätze und Blatt-Überschrift sind derselbe Titel.
+     Start V7: (1) Einstieg in zwei Schritten statt einem vollen Bildschirm: 1 von 2 Datenschutz (lesen → Einverstanden, Ablehnen klein),
+     2 von 2 Ort und Wetter (Frage groß, ein Satz wozu, Ja/Nein → Los geht's). Text und Seiten werden weich eingeblendet (nacheinander).
+     (2) Startseite fängt ein: eine Frage, die direkt ins Archivieren führt – je nach Tageszeit und ob heute schon etwas archiviert ist,
+     mit Namen aus dem Profil. Kein Feed auf dem Start: fremde Emotionen vor dem eigenen Festhalten färben ab (Gefühlsansteckung) und
+     würden die Forschungsdaten verzerren. Theme V13.
+     Start V6: Einwilligung mit klarer Reihenfolge – lesen (Satz groß, darunter klein „Mehr dazu“) → wählen (Ja/Nein) → bestätigen
+     („Einverstanden“ als einzige gefüllte Fläche, erst nach der Wahl). „Ablehnen“ klein als Text unter der Leiste.
+     Start V5: Einwilligung neu im Aufbau des Schlüssel-Angebots (kleine Pillen oben, Satz groß, Ja/Nein als verbundene Pillen,
+     unten die Leiste „Einverstanden“ an der festen Stelle; „Mehr dazu“ als eigenes Blatt). Untere Zeile: Gerüst V5.
+     Start V4: kein Datum, eine Zeile mit Icons. Start V1–V3: siehe Projektlog. -->
+<link rel="stylesheet" href="../Theme/theme.css">
+<script>try{const m=localStorage.getItem('modus');if(m==='dark'||m==='light')document.documentElement.dataset.theme=m}catch(e){}</script>
+<script src="../Speicher/speicher.js"></script>
+<style>
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fw-text) var(--fs-m)/var(--lh-text) var(--font);letter-spacing:var(--tr-text);font-variant-numeric:tabular-nums;overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.app{display:flex;flex-direction:column;height:100vh;height:100svh;max-width:640px;margin:0 auto;padding:env(safe-area-inset-top) var(--margin) 0}
+.inhalt{flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:var(--s4);padding:var(--s2) 0 var(--s6)}
+@keyframes ein{from{opacity:0;transform:translateY(12px)}}
+.auf>*{animation:ein .5s cubic-bezier(.2,.7,.2,1) both}
+.auf>*:nth-child(2){animation-delay:.12s}.auf>*:nth-child(3){animation-delay:.24s}.auf>*:nth-child(4){animation-delay:.36s}
+/* Startfrage */
+.frage-g{display:block;margin:0 0 var(--s2);color:var(--ink);text-decoration:none;font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l);transform-origin:left center}
+/* V15: Pfeil von der Frage in die Archivieren-Leiste – eine Linie (2 px), zeichnet sich beim Öffnen */
+.zeig{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+.zeig path{fill:none;stroke:var(--ink);stroke-width:var(--stroke);stroke-linecap:round;stroke-linejoin:round}
+.zeig .drin path{stroke:var(--bg)}
+/* V22: Aufbau beim Öffnen */
+.zeig.zieht .weg{stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:zieh 1.5s .35s cubic-bezier(.55,0,.25,1) forwards}
+.zeig.zieht .spitze{opacity:0;animation:da .25s 1.8s ease-out forwards}/* innerhalb der Leiste hell */
+#arch.mitzeig::after{visibility:hidden}/* Pfeil kommt von der Linie */
+@keyframes zieh{to{stroke-dashoffset:0}}@keyframes da{to{opacity:1}}
+.kx{margin:0;font-size:var(--fs-m)}
+.kx:empty{display:none}
+.chips{display:flex;align-items:center;gap:var(--s1);flex-wrap:wrap;min-height:var(--tap);text-decoration:none}
+.chips:empty{display:none}
+/* V26: Farbform im Rahmen des Pfeils – Stücke frei verschiebbar (Lage/Größe setzt das Skript) */
+.form{position:fixed;z-index:0;filter:url(#goo);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.form:active{cursor:grabbing}
+.form{isolation:isolate}
+.form i{position:absolute;display:block;background:var(--c);transform:translate(-50%,-50%)}
+@media (prefers-reduced-motion:reduce){.form .tropfen{animation:none}}
+.chips{position:relative;z-index:2}
+
+.chip{width:24px;height:24px;border-radius:50%;background:var(--c);filter:url(#flaeche)}
+.chip.key{border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+
+/* ---------- Gerüst V5 ----------
+   oben rechts Hell/Dunkel (Sonne/Mond) · unten EINE Zeile: Kalender · Netzwerk · Profil (runde Icons) und rechts „Archivieren“.
+   In einem Bereich bleibt nur dessen Icon stehen – gefüllt, an seinem Platz; die anderen verschwinden (Platz bleibt, nichts rutscht).
+   Nochmal darauf tippen schließt den Bereich (→ Start). Archivieren steht immer an derselben Stelle. */
+.head{flex:none;display:flex;align-items:center;gap:var(--s3);height:56px}
+.ringb{flex:none;width:var(--tap);height:var(--tap);margin-left:calc(var(--s3) * -1);border:0;padding:0;background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;border-radius:50%;text-decoration:none}
+.ringb svg{width:24px;height:24px}
+.ringb svg path{fill:none;stroke:currentColor;stroke-width:var(--stroke);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.ringb:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+.mode{margin-left:auto;display:flex;padding:3px;border:var(--stroke) solid var(--ink);border-radius:var(--r-pill)}
+.mode button{width:36px;height:28px;padding:0;border:0;border-radius:var(--r-pill);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
+.mode button svg{width:16px;height:16px}
+.mode button svg path{fill:none;stroke:currentColor;stroke-width:var(--stroke);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.mode button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.unten{flex:none;padding:var(--s4) 0 calc(var(--s5) + env(safe-area-inset-bottom));background:var(--bg)}
+.reihe{position:relative;display:flex;align-items:center;gap:var(--s2)}
+.reihe::before{content:"";position:absolute;left:var(--s6);right:var(--s6);top:50%;height:var(--stroke);margin-top:calc(var(--stroke) / -2);background:var(--ink)}
+.reihe.zu::before{left:calc(var(--s6) + var(--i,0) * (var(--pill) + var(--s2)))}/* Linie beginnt beim stehengebliebenen Icon */
+.rb{position:relative;flex:none;width:var(--pill);height:var(--pill);border-radius:50%;border:var(--stroke) solid var(--ink);background:var(--bg);color:var(--ink);display:grid;place-items:center;text-decoration:none}
+.rb.weg{visibility:hidden}
+.rb svg{width:22px;height:22px}
+.rb svg path{fill:none;stroke:currentColor;stroke-width:var(--stroke);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.rb[aria-current=page]{background:var(--ink);color:var(--bg)}
+.rb:active{background:var(--ink);color:var(--bg)}
+.rb:focus-visible,.bar:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.bar{position:relative;flex:1;display:flex;align-items:center;gap:var(--s2);height:56px;border:0;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);padding:0 var(--s4) 0 var(--s5);font:inherit;font-size:var(--fs-ui);font-weight:var(--fw-display);text-align:left;text-decoration:none;white-space:nowrap;cursor:pointer}
+.bar::after{content:"";flex:none;width:28px;height:20px;margin-left:auto;background:currentColor;-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat;font-size:0}
+.bar:disabled{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 var(--stroke) var(--ink);cursor:default}/* ausgegraut = Kontur */
+@media (hover:hover){
+ .rb:not(.weg),.ringb,.mode button{transition:transform var(--hover-dur) ease-out,background .2s,color .2s}
+ .rb:not(.weg):hover,.ringb:hover,.mode button:hover{transform:scale(var(--hover-scale))}
+ .bar::after{display:inline-block;transition:transform var(--hover-dur) ease-out}
+ .bar:not(:disabled):hover::after{transform:translateX(var(--hover-push))}
+}
+
+/* ---------- Einwilligung (V5): Aufbau wie das Schlüssel-Angebot ---------- */
+.ov{position:fixed;inset:0;z-index:20;background:var(--bg)}
+.ov .app{max-width:640px}
+.ein{flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:var(--s4);padding:var(--s2) 0 var(--s8)}
+.ov .unten .tabs{width:100%}.ov .unten .tab{height:56px;font-size:var(--fs-ui)}
+.feld{width:100%;padding:0 0 var(--s1);border:0;border-bottom:var(--stroke) solid var(--ink);border-radius:0;background:transparent;color:var(--ink);outline:0;font:inherit;font-size:var(--fs-l);letter-spacing:var(--tr-l);line-height:var(--lh-l)}
+.feld.klein-f{font-size:var(--fs-m);letter-spacing:var(--tr-text);margin-top:var(--s3)}
+.feld::placeholder{color:var(--ink);opacity:1}
+.feld:focus-visible{border-bottom-width:3px}
+.lesen{display:grid;gap:var(--s3);justify-items:start}
+/* Nebenwege: klein, als Text – nie in Konkurrenz zu Ja/Nein und Einverstanden */
+.lk{padding:var(--s2) 0;border:0;background:transparent;color:var(--ink);font-size:var(--fs-ui);font-weight:var(--fw-text);letter-spacing:var(--tr-text);text-decoration:none;cursor:pointer;transform-origin:left center}
+.lk:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ov .unten{display:grid;gap:var(--s3);padding-top:0}
+.neben{display:flex;justify-content:space-between;min-height:var(--tap);padding:0 var(--bar-in-r) 0 var(--bar-in-l)}/* auf der Innenkante der Leiste (Wort links, Pfeilspitze rechts) */
+.satz{margin:0;font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l)}
+.wozu{margin:0;font-size:var(--fs-m)}
+.schritt{font-size:var(--fs-s)}
+.tabs{position:relative;display:flex;gap:var(--s2)}
+.tabs::before{content:"";position:absolute;left:var(--s6);right:var(--s6);top:50%;height:var(--stroke);margin-top:calc(var(--stroke) / -2);background:var(--ink)}
+.tab{position:relative;flex:1;height:var(--pill);border:var(--stroke) solid var(--ink);border-radius:var(--r-pill);background:var(--bg);color:var(--ink);font-size:var(--fs-pill);font-weight:var(--fw-display);cursor:pointer}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ov .unten .bar{width:100%}/* allein, ohne Verbindungslinie */
+.ov .unten .lk{font-size:var(--fs-ui);padding:var(--s2) 0}/* V18: gleiche Größe wie die Leistenschrift */
+.ov .unten .lk:last-child{transform-origin:right center}
+.lk[hidden]+.lk{margin-left:auto}
+/* Blatt über der Seite (Datenschutz): deckend, Zurück-Pfeil oben links, Text in voller Farbe */
+.blatt{position:fixed;inset:0;z-index:30;overflow-y:auto;background:var(--bg);padding:env(safe-area-inset-top) var(--margin) calc(var(--s8) + env(safe-area-inset-bottom))}
+.blatt .in{max-width:640px;margin:0 auto}
+.blatt:not([hidden]) .in{animation:ein .35s ease-out both}
+.blatt h2{margin:var(--s2) 0 var(--s8);font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l)}
+.ds{margin:0;display:grid;gap:var(--s6)}
+.ds dt{font-size:var(--fs-m)}
+.ds dd{margin:var(--s1) 0 0;font-size:var(--fs-m)}
+
+@media (hover:hover){.tab{transition:transform var(--hover-dur) ease-out,background .2s,color .2s}.tab:hover{transform:scale(var(--hover-scale))}.lk{transition:transform var(--hover-dur) ease-out}.lk:hover{transform:scale(var(--hover-scale))}}
+</style>
+</head>
+<body>
+<main class="app">
+ <h1 class="vh">Emotionen</h1>
+ <header class="head"><div class="mode" role="group" aria-label="Darstellung"><button data-m="light" aria-pressed="true" aria-label="Hell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg></button><button data-m="dark" aria-pressed="false" aria-label="Dunkel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"/></svg></button></div></header>
+ <section class="inhalt auf" aria-label="Heute">
+  <p class="frage-g" id="frage">Wie geht's dir gerade?</p>
+  <p class="kx" id="kx" aria-live="polite"></p>
+ </section>
+ <svg class="zeig" id="zeig" aria-hidden="true"></svg>
+ <div class="form" id="form" aria-hidden="true"></div><svg width="0" height="0" style="position:absolute"><filter id="flaeche" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.13" numOctaves="2" seed="5" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/><feMerge result="m"><feMergeNode in="SourceGraphic"/><feMergeNode in="d"/></feMerge><feComposite in="m" in2="SourceAlpha" operator="in"/></filter><filter id="goo" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/><feColorMatrix in="b" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 20 -8" result="maske"/><feGaussianBlur id="weich" in="SourceGraphic" stdDeviation="1.2" result="weich"/><feColorMatrix in="weich" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 80 0" result="farbe"/><feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="2" seed="7" result="rausch"><animate attributeName="baseFrequency" dur="26s" values="0.011;0.017;0.013;0.011" repeatCount="indefinite"/></feTurbulence><feDisplacementMap id="fluss" in="farbe" in2="rausch" scale="14" xChannelSelector="R" yChannelSelector="G" result="fliesst"/><feMerge result="alle"><feMergeNode in="farbe"/><feMergeNode in="fliesst"/></feMerge><feComposite in="alle" in2="maske" operator="in"/></filter></svg>
+ <div class="unten"><nav class="reihe" aria-label="Bereiche"><a class="rb" href="../Kalender/kalender.html" aria-label="Kalender"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5h13a2.5 2.5 0 0 1 2.5 2.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-11A2.5 2.5 0 0 1 5.5 5zM3 10h18M8 3v4M16 3v4"/></svg></a><a class="rb" href="../Netzwerk/netzwerk.html" aria-label="Netzwerk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11.5a3.3 3.3 0 1 0 0-6.6 3.3 3.3 0 0 0 0 6.6zM2.8 20c.5-3.3 3-5.4 6.2-5.4s5.7 2.1 6.2 5.4M15.6 4.9a3.3 3.3 0 0 1 0 6.6M17.4 14.8c2.1.6 3.5 2.5 3.8 5.2"/></svg></a><a class="rb" href="../Profil/profil.html" aria-label="Profil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c.6-3.7 3.6-6 7.5-6s6.9 2.3 7.5 6"/></svg></a><a class="bar" id="arch" href="../Schluessel/schluessel.html">Archivieren</a></nav></div>
+</main>
+
+<!-- Einwilligung: beim ersten Öffnen -->
+<div class="ov" id="ovE" hidden role="dialog" aria-modal="true" aria-labelledby="eS">
+ <div class="app">
+  <header class="head"><button class="ringb" id="eZur" hidden aria-label="Zurück"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="mode" role="group" aria-label="Darstellung"><button data-m="light" aria-pressed="true" aria-label="Hell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg></button><button data-m="dark" aria-pressed="false" aria-label="Dunkel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"/></svg></button></div></header>
+  <section class="ein auf" id="eCard">
+   <p class="satz" id="eS">Was du archivierst, wird ohne deinen Namen für eine Forschungsarbeit gespeichert.</p>
+  </section>
+  <section class="ein auf" id="eOrt" hidden role="group" aria-labelledby="oT">
+   <p class="satz" id="oT">Ort und Wetter mitspeichern?</p>
+  </section>
+  <section class="ein auf" id="eAus" hidden>
+   <p class="satz">Ohne Einwilligung geht es nicht. Wenn du es dir anders überlegst, bist du jederzeit willkommen.</p>
+  </section>
+  <div class="unten"><button class="bar" id="eJa">Einverstanden</button><div class="neben"><button class="lk" id="eMehr">Mehr dazu</button><button class="lk" id="eNein">Ablehnen</button></div></div>
+ </div>
+</div>
+<div class="blatt" id="blatt" hidden role="dialog" aria-modal="true" aria-labelledby="bT">
+ <div class="in">
+  <header class="head"><button class="ringb" id="bZu" aria-label="Zurück"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></header>
+  <h2 id="bT">Datenschutz</h2>
+  <dl class="ds">
+ <div><dt>Was gespeichert wird</dt><dd>Deine geformten Emotionen und Schlüssel: Farben, Form, Kontur, Bewegung, der Name, den du vergibst, und der Weg dahin – welche Regler du wann bewegst. Dazu Datum und Uhrzeit.</dd></div>
+ <div><dt>Ort und Wetter</dt><dd>Nur wenn du es erlaubst: dein Ort, auf etwa 1 km gerundet, und das Wetter dort. Dafür wird nur der gerundete Ort an Open-Meteo (Wetter) und BigDataCloud (Ortsname) geschickt. Du kannst es im Profil jederzeit ändern.</dd></div>
+ <div><dt>Wie</dt><dd>Unter einer zufälligen Kennung, die nur auf diesem Handy entsteht. Ohne Namen, ohne Konto. Zuerst auf deinem Handy, dann in einer Forschungsdatenbank (Supabase, Frankfurt).</dd></div>
+ <div><dt>Wer forscht</dt><dd>tba – Hochschule, Name, Kontakt</dd></div>
+ <div><dt>Wie lange, löschen, widerrufen</dt><dd>Freiwillig, jederzeit widerrufbar. Details tba</dd></div>
+</dl>
+ </div>
+</div>
+
+<script>
+{
+const VERSION='start_V40';
+const $=id=>document.getElementById(id);
+const lj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const tagKey=d=>{const x=new Date(d);return x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate()};
+
+/* heute archiviert: Farbpunkte (Schlüssel als Blattform) */
+function heute(){const t=tagKey(new Date());
+ const alle=[...lj('emotionen',[]).map(r=>({r,key:false}))].filter(x=>x.r&&x.r.endzustand&&tagKey(x.r.gespeichert)===t).sort((a,b)=>a.r.gespeichert<b.r.gespeichert?-1:1);
+ const grad=r=>{const f=r.endzustand.farben,w=r.endzustand.anteile,s=w.reduce((a,b)=>a+b,0)||1;let c=0;
+  return f.length<2?(f[0]||'var(--form-neutral)'):'linear-gradient(135deg,'+f.map((x,i)=>{const a=c/s;c+=w[i];return x+' '+(a?a*100+4:0).toFixed(1)+'% '+(c/s*100-(c<s?4:0)).toFixed(1)+'%'}).join(',')+')'};/* Flächen mit kurzer weicher Naht */
+ if($('chips'))$('chips').innerHTML=alle.map(({r,key})=>`<span class="chip${key?' key':''}" style="--c:${grad(r)}"></span>`).join('')}
+heute();
+
+/* Ort und Wetter – nur zeigen, wenn wirklich erfasst */
+function kxZeigen(){const p=$('kx'),k=SP.einwilligung()&&SP.ortErlaubt()?SP.aktuell():null;
+ if(!k||k.ort.status!=='ok'){p.textContent='';return}
+ const w=k.wetter&&k.wetter.status==='ok'?`${Math.round(k.wetter.temperatur)} °C, ${k.wetter.text||''}`.replace(/, $/,''):'';
+ p.textContent=[k.ort.name,w].filter(Boolean).join(' · ')}
+addEventListener('kontext',kxZeigen);if(SP.ortErlaubt())SP.kontext();kxZeigen();
+
+/* Startfrage: Tageszeit + ob heute schon etwas festgehalten ist; mit Namen aus dem Profil */
+function frage(){const h=new Date().getHours(),n=(lj('profil',{}).name||'').trim(),tk=tagKey(new Date());
+ const heute=[...lj('emotionen',[]),...lj('schluessel',[])].filter(r=>r&&r.gespeichert&&tagKey(r.gespeichert)===tk).map(r=>+new Date(r.gespeichert));
+ const letzt=heute.length?Math.max(...heute):0,mitN=s=>n?s.replace(/\?$/,', '+n+'?'):s;let f;
+ if(letzt)f=mitN('Hat sich seit vorhin etwas verändert?');
+ else f=mitN(h>=5&&h<11?'Wie startest du in den Tag?':h<17&&h>=11?'Wie geht\'s dir gerade?':h<22&&h>=17?'Wie war dein Tag?':'Was beschäftigt dich noch?');
+ $('frage').textContent=f;zeig()}
+/* V15: Pfeil vom Ende der Frage in die Archivieren-Leiste (über dem Pfeil der Leiste) */
+function zeig(neu){const sv=$('zeig'),f=$('frage'),a=$('arch'),S0=f.parentElement;if(!sv||!f.firstChild)return;
+ if(!a.offsetWidth){sv.innerHTML='';a.classList.remove('mitzeig');zeig.vor=null;return}
+ const Q=a.getBoundingClientRect(),cx=Q.left+Q.width/2,cy=Q.top+Q.height/2,w=a.offsetWidth,h=a.offsetHeight,
+  pr=parseFloat(getComputedStyle(a).paddingRight),R=10,I=document.querySelector('.reihe .rb').getBoundingClientRect(),xv0=cx+(w/2-pr-20);
+ /* Text oben bleibt links der Linie: mindestens 36 px Luft bis zur senkrechten Linie */
+ S0.style.paddingRight='0px';const B=S0.getBoundingClientRect();S0.style.paddingRight=Math.max(0,B.right-(xv0-36)).toFixed(1)+'px';
+ const rg=document.createRange();rg.selectNodeContents(f);const rs=[...rg.getClientRects()],L=rs[rs.length-1],F=f.getBoundingClientRect();
+ if(!L){sv.innerHTML='';a.classList.remove('mitzeig');zeig.vor=null;return}
+ const x0=L.right+12,y0=L.top+L.height*.55,it=I.top;
+ sv.innerHTML='<defs><clipPath id="zP"><rect/></clipPath></defs><g><path class="weg"/><path class="spitze"/></g><g class="drin" clip-path="url(#zP)"><path class="weg"/><path class="spitze"/></g>';
+ const rect=sv.querySelector('rect');
+ /* V27: nach dem letzten Wort auf dessen Höhe nach rechts, dann am Rand gerade hinunter in den Pfeil */
+ const weg=xv=>[[x0,y0],[xv,y0]];
+ const ecke=(x1,y1,x2,y2,x3,y3)=>{const d1=Math.hypot(x2-x1,y2-y1)||1,d2=Math.hypot(x3-x2,y3-y2)||1,r=Math.min(R,d1/2,d2/2);
+  return `L${x2-(x2-x1)/d1*r} ${y2-(y2-y1)/d1*r}Q${x2} ${y2} ${x2+(x3-x2)/d2*r} ${y2+(y3-y2)/d2*r}`};
+ /* k = Wachsen beim Hover (1 … 1,04), p = Vorrücken des Pfeils (0 … 4 px) */
+ zeig.vor=(k,p)=>{const tip=cx+(w/2-pr)*k+p,xv=cx+(w/2-pr-20)*k,top=cy-h/2*k,P=[...weg(xv,cy-h/2),[xv,cy],[tip,cy]];
+  let d=`M${P[0][0]} ${P[0][1]}`;for(let i=1;i<P.length-1;i++)d+=ecke(...P[i-1],...P[i],...P[i+1]);d+=`L${tip} ${cy}`;
+  sv.querySelectorAll('.weg').forEach(e=>e.setAttribute('d',d));
+  sv.querySelectorAll('.spitze').forEach(e=>e.setAttribute('d',`M${tip-8} ${cy-8}L${tip} ${cy}L${tip-8} ${cy+8}`));
+  rect.setAttribute('x',cx-w/2*k);rect.setAttribute('y',top);rect.setAttribute('width',w*k);rect.setAttribute('height',h*k);rect.setAttribute('rx',h*k/2)};
+ zeig.vor(zeig.k||1,zeig.p||0);a.classList.add('mitzeig');
+ /* Innenraum des Rahmens für die Farbform (bei jedem Aufbau neu zusammengesetzt) */
+ const g=16,unt=Math.max(...[...S0.children].filter(e=>e.offsetHeight).map(e=>e.getBoundingClientRect().bottom));
+ zeig.box={l:B.left,t:unt+g,r:xv0-g,b:Math.min(it,Q.top)-g,mx:(B.left+B.right)/2};if(window.formRahmen)formRahmen(zeig.box);
+ /* Aufbau nur beim Öffnen der Seite, nicht beim Hover oder Drehen */
+ if(neu&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const l=Math.ceil(sv.querySelector('.weg').getTotalLength())+40;
+  sv.querySelectorAll('.weg').forEach(e=>e.style.setProperty('--l',l));sv.classList.add('zieht');
+  sv.querySelector('.spitze').addEventListener('animationend',()=>sv.classList.remove('zieht'),{once:true})}}
+/* Hover wie bei allen Leisten (Theme V24): Leiste wächst, Pfeil rückt vor – die Linie geht mit */
+if(matchMedia('(hover:hover)').matches){const a=$('arch'),css=getComputedStyle(document.documentElement),
+  K=parseFloat(css.getPropertyValue('--hover-scale-bar'))||1.04,PU=parseFloat(css.getPropertyValue('--hover-push'))||4;let zk=1,zp=0,lauf=0;
+ const schritt=()=>{const k=zeig.k||1,p=zeig.p||0,nk=Math.abs(zk-k)<.0005?zk:k+(zk-k)*.3,np=Math.abs(zp-p)<.05?zp:p+(zp-p)*.3;
+  zeig.k=nk;zeig.p=np;zeig.vor&&zeig.vor(nk,np);lauf=(nk!==zk||np!==zp)?requestAnimationFrame(schritt):0};
+ const hin=(k,p)=>{zk=k;zp=p;if(!lauf)lauf=requestAnimationFrame(schritt)};
+ a.addEventListener('mouseenter',()=>hin(K,PU));a.addEventListener('mouseleave',()=>hin(1,0))}
+document.fonts.ready.then(()=>zeig(true));addEventListener('resize',()=>zeig(false));
+/* auch beim Zurückkommen aus dem Verlauf (Seite wird nicht neu geladen) */
+addEventListener('pageshow',e=>{if(e.persisted)zeig(true)});
+frage();
+ /* Farbform V39 (nach Moodboard): Bausteine – gerundete Rechtecke in deinen Farben, Fläche nach Anteil.
+    Was sich berührt, verschmilzt (goo); an den Berührungen gehen die Farben weich ineinander über.
+    Ziehen: Baustein abnehmen und woanders ansetzen (nah an einem anderen → dockt an; sonst bleibt er allein liegen).
+    Schwung: fliegt, prallt am Rahmen ab. Nachbarn wackeln mit, Bausteine stauchen sich. Antippen: wabbelt.
+    Auf freier Fläche ziehen: ganze Form folgt zäh. Doppelt tippen: baut sich wieder zusammen. */
+(function(){const E=lj('emotionen',[]).filter(r=>r&&r.endzustand&&r.endzustand.farben),n=E.length,hs=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0)/4294967296};
+ const sum={};E.forEach(r=>{const f=r.endzustand.farben,w=r.endzustand.anteile||f.map(()=>1),s=w.reduce((a,b)=>a+b,0)||1;f.forEach((c,i)=>sum[c]=(sum[c]||0)+w[i]/s)});
+ const rang=Object.keys(sum).sort((a,b)=>sum[b]-sum[a]),F=$('form'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ /* Wachstum: am Anfang klein, wächst schnell, dann langsam */
+ const GR=n?.2+.8*(1-Math.exp(-(n-1)/5)):.16;
+ /* Bausteine: eine Farbe = ein Baustein, Fläche nach Anteil (bis zu 6 Farben) */
+ const top=rang.length?rang.slice(0,6):['var(--form-neutral)'],tot=top.reduce((a,c)=>a+(sum[c]||1),0);
+ const B=top.map((c,i)=>{const el=document.createElement('i');el.style.setProperty('--c',c);F.appendChild(el);
+  const a=(sum[c]||1)/tot,asp=i?.55+hs(c+'f')*1.1:1.2;return {el,i,uw:Math.sqrt(a*asp),uh:Math.sqrt(a/asp),x:0,y:0,vx:0,vy:0,sx:1,sy:1,vsx:0,vsy:0,frei:false}});
+ /* Startanordnung: größter Baustein in der Mitte, die anderen setzen reihum an (rechts, unten, links, oben), leicht überlappend */
+ {let bb={l:-B[0].uw/2,r:B[0].uw/2,t:-B[0].uh/2,b:B[0].uh/2};B[0].ux=0;B[0].uy=0;
+  B.slice(1).forEach((o,k)=>{const s=k%4,ov=.22*Math.min(o.uw,o.uh),sh=hs(top[o.i]+'s')-.5;
+   if(s===0){o.ux=bb.r+o.uw/2-ov;o.uy=(bb.t+bb.b)/2+sh*(bb.b-bb.t)*.5}
+   else if(s===1){o.uy=bb.b+o.uh/2-ov;o.ux=(bb.l+bb.r)/2+sh*(bb.r-bb.l)*.5}
+   else if(s===2){o.ux=bb.l-o.uw/2+ov;o.uy=(bb.t+bb.b)/2+sh*(bb.b-bb.t)*.5}
+   else{o.uy=bb.t-o.uh/2+ov;o.ux=(bb.l+bb.r)/2+sh*(bb.r-bb.l)*.5}
+   bb={l:Math.min(bb.l,o.ux-o.uw/2),r:Math.max(bb.r,o.ux+o.uw/2),t:Math.min(bb.t,o.uy-o.uh/2),b:Math.max(bb.b,o.uy+o.uh/2)}});
+  const mx=(bb.l+bb.r)/2,my=(bb.t+bb.b)/2;B.forEach(o=>{o.ux-=mx;o.uy-=my});B.bw=bb.r-bb.l;B.bh=bb.b-bb.t}
+ let W=0,H=0,z=1,griff=null,lauf=0,tipp=0;
+ const zeichne=o=>{o.el.style.left=o.x.toFixed(1)+'px';o.el.style.top=o.y.toFixed(1)+'px';o.el.style.scale=o.sx.toFixed(3)+' '+o.sy.toFixed(3)};
+ const halb=o=>[o.w*Math.max(1,o.sx)/2+4,o.h*Math.max(1,o.sy)/2+4];
+ const klemm=o=>{const rx=o.w/2+4,ry=o.h/2+4;o.px=Math.max(rx,Math.min(W-rx,o.px));o.py=Math.max(ry,Math.min(H-ry,o.py))};
+ function setze(b){W=Math.max(40,b.r-b.l);H=Math.max(40,b.b-b.t);Object.assign(F.style,{left:b.l+'px',top:b.t+'px',width:W+'px',height:H+'px'});
+  const cx=b.mx!=null?b.mx-b.l:W/2,cy=H/2,k=Math.min((2*Math.min(cx,W-cx)-14)/B.bw,(H-14)/B.bh)*GR;/* mittig im Bildschirm */
+  let mn=1e9;B.forEach(o=>{o.w=o.uw*k;o.h=o.uh*k;o.hx=cx+o.ux*k;o.hy=cy+o.uy*k;mn=Math.min(mn,o.w,o.h);
+   Object.assign(o.el.style,{width:o.w.toFixed(1)+'px',height:o.h.toFixed(1)+'px',borderRadius:(Math.min(o.w,o.h)*.32).toFixed(1)+'px',zIndex:''})});
+  const wb=$('weich'),fl=$('fluss');if(wb)wb.setAttribute('stdDeviation',Math.max(2,mn*.14).toFixed(1));if(fl)fl.setAttribute('scale',still?0:Math.max(4,mn*.18).toFixed(0));
+  cancelAnimationFrame(lauf);lauf=0;griff=null;
+  B.forEach(o=>{o.px=o.x=o.hx;o.py=o.y=o.hy;o.vx=o.vy=o.vsx=o.vsy=0;o.sx=o.sy=1;o.frei=false;zeichne(o)})}
+ window.formRahmen=setze;if(zeig.box)setze(zeig.box);
+ addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&zeig.box)setze(zeig.box)});
+ const start=()=>{if(!lauf)lauf=requestAnimationFrame(schritt)};
+ /* loslassen in der Nähe eines anderen Bausteins → setzt an (leicht überlappend, damit sie verschmelzen) */
+ function andocken(o){klemm(o);let best=null,bg=1e9;
+  B.forEach(p=>{if(p===o)return;const gx=Math.abs(o.px-p.px)-(o.w+p.w)/2,gy=Math.abs(o.py-p.py)-(o.h+p.h)/2,g=Math.max(gx,gy);if(g<bg){bg=g;best={p,gx,gy}}});
+  if(!best||bg<=0||bg>Math.min(o.w,o.h)*.8)return;const {p,gx,gy}=best,ov=Math.min(o.w,o.h)*.14;
+  if(gx>0)o.px=p.px+Math.sign(o.px-p.px||1)*((o.w+p.w)/2-ov);
+  if(gy>0)o.py=p.py+Math.sign(o.py-p.py||1)*((o.h+p.h)/2-ov);klemm(o)}
+ function schritt(){let bew=0;
+  B.forEach(o=>{const gez=griff&&griff.o===o;
+   if(!gez){if(o.frei){o.vx*=.955;o.vy*=.955;if(Math.hypot(o.vx,o.vy)<.6){o.frei=false;o.px=o.x;o.py=o.y;andocken(o)}}
+    else{o.vx+=(o.px-o.x)*.085;o.vy+=(o.py-o.y)*.085;o.vx*=.8;o.vy*=.8}}                         /* federt an seinen Platz – darf etwas wabbeln */
+   /* stauchen in Bewegungsrichtung, federnd */
+   const ax=Math.abs(o.vx),ay=Math.abs(o.vy),tx=1+Math.min(.22,ax*.018)-Math.min(.12,ay*.009),ty=1+Math.min(.22,ay*.018)-Math.min(.12,ax*.009);
+   o.vsx+=(tx-o.sx)*.18;o.vsy+=(ty-o.sy)*.18;o.vsx*=.78;o.vsy*=.78;o.sx+=o.vsx;o.sy+=o.vsy;
+   if(!gez){let nx=o.x+o.vx,ny=o.y+o.vy;const [rx,ry]=halb(o),pr=o.frei?-.6:0;
+    if(nx<rx||nx>W-rx){nx=Math.max(rx,Math.min(W-rx,nx));o.vx*=pr}if(ny<ry||ny>H-ry){ny=Math.max(ry,Math.min(H-ry,ny));o.vy*=pr}
+    bew+=Math.abs(nx-o.x)+Math.abs(ny-o.y);o.x=nx;o.y=ny}else{o.vx*=.85;o.vy*=.85}
+   bew+=Math.abs(o.vsx)+Math.abs(o.vsy)+Math.abs(o.sx-1)+Math.abs(o.sy-1);zeichne(o)});
+  lauf=(griff||bew>.03)?requestAnimationFrame(schritt):0}
+ const lokal=e=>{const b=F.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]};
+ F.addEventListener('pointerdown',e=>{const el=e.target.closest('i'),o=el&&B.find(q=>q.el===el),p=lokal(e),t=performance.now();
+  if(o){el.style.zIndex=++z;o.frei=false}
+  griff={o,p,t,t0:t,weg:0,vx:0,vy:0,dx:o?o.x-p[0]:0,dy:o?o.y-p[1]:0,
+   nb:o?B.filter(q=>q!==o&&Math.abs(q.x-o.x)<(q.w+o.w)/2+6&&Math.abs(q.y-o.y)<(q.h+o.h)/2+6):[]};
+  try{F.setPointerCapture(e.pointerId)}catch(_){}start()});
+ F.addEventListener('pointermove',e=>{if(!griff)return;const t=performance.now(),dt=Math.max(1,t-griff.t),p=lokal(e),mx=p[0]-griff.p[0],my=p[1]-griff.p[1];
+  griff.weg+=Math.hypot(mx,my);griff.vx=griff.vx*.5+mx/dt*16*.5;griff.vy=griff.vy*.5+my/dt*16*.5;griff.p=p;griff.t=t;
+  if(griff.o){const o=griff.o,[rx,ry]=halb(o);o.x=Math.max(rx,Math.min(W-rx,p[0]+griff.dx));o.y=Math.max(ry,Math.min(H-ry,p[1]+griff.dy));o.vx=griff.vx;o.vy=griff.vy;
+   if(!still&&griff.weg<80)griff.nb.forEach(q=>{q.vx+=mx*.2;q.vy+=my*.2})}                   /* Nachbarn wackeln mit, bis er sich löst */
+  else B.forEach(q=>{q.px+=mx;q.py+=my;klemm(q)});                                            /* ganze Form folgt zäh */
+  start()});
+ const los=()=>{if(!griff)return;const G=griff,j=performance.now();griff=null;
+  if(j-G.t0<250&&G.weg<6){
+   if(j-tipp<340){tipp=0;B.forEach(q=>{q.frei=false;q.px=q.hx;q.py=q.hy});start();return}     /* doppelt tippen: zusammenbauen */
+   tipp=j;if(G.o&&!still){G.o.vsx+=.32;G.o.vsy-=.32}start();return}                             /* antippen: wabbelt */
+  if(G.o){const o=G.o;
+   if(Math.hypot(G.vx,G.vy)>9&&j-G.t<90&&!still){o.frei=true;o.vx=G.vx*1.4;o.vy=G.vy*1.4}    /* Schwung: fliegt */
+   else{o.px=o.x;o.py=o.y;andocken(o);o.vx=o.vy=0}}
+  start()};
+ F.addEventListener('pointerup',los);F.addEventListener('pointercancel',los);
+})();
+/* Einstieg in zwei Schritten: 1 Datenschutz · 2 Ort und Wetter (Ja/Nein = Bestätigung). Profil erst nach der ersten Emotion */
+let SCHRITT=1;
+function zeige(s){SCHRITT=s;$('eCard').hidden=s!==1;$('eOrt').hidden=s!==2;$('eAus').hidden=s!=='aus';
+ $('eZur').hidden=s!==2;$('eMehr').hidden=s!==1;$('eNein').hidden=s==='aus';
+ $('eJa').textContent=s===1?'Einverstanden':s===2?'Ja, mitspeichern':'Zurück';$('eNein').textContent=s===2?'Nein':'Ablehnen';
+ $('ovE').setAttribute('aria-labelledby',s===2?'oT':'eS')}
+function fertig(ort){SP.einwilligen(ort);kxZeigen();$('ovE').hidden=true;zeig(true);if(new URLSearchParams(location.search).get('weiter')==='archivieren')location.href=$('arch').href}
+$('eJa').addEventListener('click',()=>{if(SCHRITT==='aus')return zeige(1);if(SCHRITT===1)return zeige(2);fertig(true)});
+$('eNein').addEventListener('click',()=>{if(SCHRITT===2)return fertig(false);zeige('aus')});
+$('eZur').addEventListener('click',()=>zeige(1));
+$('eMehr').addEventListener('click',()=>{$('blatt').hidden=false});
+$('bZu').addEventListener('click',()=>{$('blatt').hidden=true});
+if(!SP.einwilligung()){zeige(1);$('ovE').hidden=false}
+}
+
+/* Hell/Dunkel – gleiche Regel wie beim Archivieren: folgt dem Handy; eigene Wahl wird gemerkt; Wahl = Handy → wieder automatisch */
+(function(){const R=document.documentElement,sys=()=>{try{return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){return 'light'}};
+ const jetzt=()=>getComputedStyle(R).colorScheme.includes('dark')?'dark':'light';
+ const mark=()=>{const m=jetzt();document.querySelectorAll('.mode button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===m)))};
+ document.querySelectorAll('.mode button').forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.m;
+  try{if(m===sys()){localStorage.removeItem('modus');delete R.dataset.theme}else{localStorage.setItem('modus',m);R.dataset.theme=m}}catch(e){}mark();dispatchEvent(new Event('modus'))}));
+ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{try{localStorage.removeItem('modus')}catch(e){}delete R.dataset.theme;mark();dispatchEvent(new Event('modus'))})}catch(e){}
+ mark()})();
+</script>
+</body>
+</html>
