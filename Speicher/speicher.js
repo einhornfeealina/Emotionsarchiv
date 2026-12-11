@@ -1,3 +1,4 @@
+/* Speicher V2: Ort und Wetter werden auch dann noch ergänzt, wenn die Seite beim Speichern zu früh verlassen wurde. */
 /* ============================================================
    SPEICHER V1 – gemeinsamer Baustein für alle Seiten
    1. Einwilligung (Datenschutz) – ohne sie wird nichts archiviert und nichts gesendet.
@@ -81,6 +82,12 @@ function nachtragen(speicherKey,id){if(!ortErlaubt()||(K&&K.ort.status!=='laeuft
   r.kontext.ort=k.ort;r.kontext.wetter=k.wetter;sj(speicherKey,a);senden('nachtrag_kontext',{id,ort:k.ort,wetter:k.wetter},id)})}
 function aktuell(){return K}
 
-window.SP={einwilligung,einwilligen,ortErlaubt,teilnehmer,senden,nachschicken,offen,kontext,schnappschuss,nachtragen,aktuell,WMO,VERSION:'speicher_V1'};
+window.SP={einwilligung,einwilligen,ortErlaubt,teilnehmer,senden,nachschicken,offen,kontext,schnappschuss,nachtragen,aktuell,WMO,VERSION:'speicher_V2'};
 if(einwilligung()&&ortErlaubt())kontext();
+/* V2: Wurde eine Seite verlassen, bevor Ort und Wetter da waren, blieb der Eintrag ohne Ort. Jetzt wird beim nächsten Öffnen
+   jeder Eintrag der letzten 3 Stunden ergänzt, dessen Ort noch „läuft“. */
+(function(){if(!ortErlaubt())return;const grenze=Date.now()-3*36e5,offen=r=>r&&r.kontext&&r.kontext.ort&&r.kontext.ort.status==='laeuft'&&Date.parse(r.gespeichert)>grenze;
+ ['emotionen','schluessel'].forEach(sk=>{if(!lj(sk,[]).some(offen))return;
+  kontext().then(k=>{if(!k||!k.ort||k.ort.status==='laeuft')return;const a=lj(sk,[]);
+   a.forEach(r=>{if(!offen(r))return;r.kontext.ort=k.ort;r.kontext.wetter=k.wetter;senden('nachtrag_kontext',{id:r.id,ort:k.ort,wetter:k.wetter},r.id)});sj(sk,a)})})})();
 })();

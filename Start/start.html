@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Emotionen</title>
+<!-- Start V47: Schlüssel-Fenster nennt nur noch, welches Gefühl dran ist („Als Nächstes: Ekel.“) – die Frage dazu kommt im Zwischenschritt beim Formen (Schlüssel V45). -->
+<!-- Start V46: Die Form wird nicht mehr neu zentriert – Bausteine bleiben genau da, wo du sie hingelegt hast; nur der Rand hält sie im Feld. Die Größe hängt nur von der Menge der Farben ab, nicht davon, wo die Bausteine liegen (wegziehen lässt nichts schrumpfen). -->
+<!-- Start V45: Ohne archivierte Emotion keine Form – die Fläche bleibt leer. Kreuz im Schlüssel-Fenster bekommt beim Öffnen keinen Fokus mehr (kein aufblitzender Kreis); Fokusrahmen an Kreuz/Pfeilen nie rund. -->
+<!-- Start V44: Schlüssel-Fenster ohne „Später“ (das Kreuz tut dasselbe). Form: Bausteine bleiben in der Grundgröße, solange die Form in den Platz passt – gemessen an ihrer tatsächlichen Ausdehnung (die Form wird dafür als Ganzes mittig gesetzt); erst wenn es eng wird, wird alles kleiner. -->
+<!-- Start V43: Die Form bleibt, wie du sie gebaut hast (Lage wird gespeichert). Jede Farbe jeder Emotion kommt als Baustein dazu – sehr ähnliche Farben werden einer, der dann wächst; neue setzen an die Form an und ploppen auf. Doppelt tippen sortiert nach Farbton (Regenbogen in Reihen). Nur der angefasste Baustein bewegt sich. Vibration bei Andocken, Abprallen, Antippen (Haptik V1). Die Form wird als Bild fürs Profil gemerkt. Kreuz wieder ohne Kreis. -->
+<!-- Start V42: Schlüssel als Fenster von unten, 5 s nach dem Ankommen auf dem Start (nach dem Archivieren, wenn einer dran ist); beim ersten Mal mit dem Grund. Kreuz = diesmal nicht (kommt nach der nächsten Emotion wieder), „Später“ einmal je Gefühl. Form: Bausteine deutlich größer – auch der kleinste ist mindestens gut ein Viertel so breit wie der Platz –, kleine Farben weniger winzig; es bewegt sich nur, was man anfasst (kein Mitwackeln, freie Fläche schiebt nichts); dafür kippt und staucht ein Baustein stärker. Neue Fragen je Tageszeit (mehrere, bleibt den Tag über gleich). Speicher V2. -->
 <!-- Start V41: Bausteine von Anfang an größer (eine Emotion: 30 % statt 20 % der Fläche, wächst weiter bis 100 %). Gegen Ruckeln: Filterfläche eng um die Form statt fast doppelt so groß, Rauschen einfacher, Farbfluss wird 8-mal statt 60-mal pro Sekunde neu gerechnet und ruht, wenn die Seite nicht sichtbar ist. -->
 <!-- Start V40: die kleinen Kreise (heute archiviert) unter der Frage entfallen – die Form zeigt das schon. -->
 <!-- Start V39 (nach Moodboard): Farbform aus Bausteinen statt Raster – wenige gerundete Rechtecke in deinen Farben, Fläche nach Anteil; wo sie sich berühren, verschmelzen sie und die Farben gehen weich ineinander über. Keine Kugeln mehr. Bausteine abnehmen und woanders ansetzen (in der Nähe eines anderen dockt er an, sonst bleibt er allein liegen); Schwung: fliegt, prallt am Rahmen ab; Nachbarn wackeln mit; Bausteine stauchen sich in der Bewegung; antippen: wabbelt; auf freier Fläche ziehen: ganze Form folgt zäh; doppelt tippen: baut sich wieder zusammen. Am Anfang viel kleiner: Größe .2 + .8·(1−e^(−(n−1)/5)) → 1: .20, 2: .35, 3: .47, 5: .64, 10: .86. -->
@@ -57,6 +63,7 @@
 <link rel="stylesheet" href="../Theme/theme.css">
 <script>try{const m=localStorage.getItem('modus');if(m==='dark'||m==='light')document.documentElement.dataset.theme=m}catch(e){}</script>
 <script src="../Speicher/speicher.js"></script>
+<script src="../Haptik/haptik.js"></script>
 <style>
 *{box-sizing:border-box;min-width:0}html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:var(--fw-text) var(--fs-m)/var(--lh-text) var(--font);letter-spacing:var(--tr-text);font-variant-numeric:tabular-nums;overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
@@ -86,7 +93,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:none!i
 /* V26: Farbform im Rahmen des Pfeils – Stücke frei verschiebbar (Lage/Größe setzt das Skript) */
 .form{position:fixed;z-index:0;filter:url(#goo);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.form:active{cursor:grabbing}
 .form{isolation:isolate}
-.form i{position:absolute;display:block;background:var(--c);transform:translate(-50%,-50%)}
+.form i{position:absolute;display:block;background:var(--c);transform:translate(-50%,-50%);transform-origin:0 0}/* V42: stauchen und kippen um die Mitte */
 @media (prefers-reduced-motion:reduce){.form .tropfen{animation:none}}
 .chips{position:relative;z-index:2}
 
@@ -98,10 +105,19 @@ button{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:none!i
    In einem Bereich bleibt nur dessen Icon stehen – gefüllt, an seinem Platz; die anderen verschwinden (Platz bleibt, nichts rutscht).
    Nochmal darauf tippen schließt den Bereich (→ Start). Archivieren steht immer an derselben Stelle. */
 .head{flex:none;display:flex;align-items:center;gap:var(--s3);height:56px}
-.ringb{flex:none;width:var(--tap);height:var(--tap);margin-left:calc(var(--s3) * -1);border:0;padding:0;background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;border-radius:50%;text-decoration:none}
+.ringb{flex:none;width:var(--tap);height:var(--tap);margin-left:calc(var(--s3) * -1);border:0;padding:0;background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;text-decoration:none}
 .ringb svg{width:24px;height:24px}
+/* V42: Schlüssel-Fenster von unten */
+.angebot{position:fixed;left:0;right:0;bottom:0;z-index:30;max-width:640px;margin:0 auto;background:var(--bg);color:var(--ink);border-radius:28px 28px 0 0;box-shadow:0 0 0 var(--stroke) var(--ink);padding:var(--s4) var(--margin) calc(var(--s6) + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:var(--s4);max-height:88dvh;overflow-y:auto;animation:hoch .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes hoch{from{transform:translateY(100%)}}
+@media (prefers-reduced-motion:reduce){.angebot{animation:none}}
+.angebot .ahead{display:flex;height:var(--tap)}.angebot .ringb{margin-left:calc(var(--s3) * -1)}
+.angebot .aT{margin:0;font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l)}
+.angebot .aTx{margin:0;font-size:var(--fs-m);letter-spacing:var(--tr-text);line-height:var(--lh-text)}
+.angebot .arow{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);margin-top:var(--s2)}
+.angebot .bar{flex:none;width:auto;margin-left:auto;padding-left:var(--bar-in-l);padding-right:var(--bar-in-r)}
 .ringb svg path{fill:none;stroke:currentColor;stroke-width:var(--stroke);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.ringb:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+.ringb:focus-visible{outline:2px solid var(--ink);outline-offset:-4px;border-radius:var(--r-s)}.ringb:focus:not(:focus-visible){outline:none}
 .mode{margin-left:auto;display:flex;padding:3px;border:var(--stroke) solid var(--ink);border-radius:var(--r-pill)}
 .mode button{width:36px;height:28px;padding:0;border:0;border-radius:var(--r-pill);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
 .mode button svg{width:16px;height:16px}
@@ -175,7 +191,13 @@ button{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:none!i
   <p class="kx" id="kx" aria-live="polite"></p>
  </section>
  <svg class="zeig" id="zeig" aria-hidden="true"></svg>
- <div class="form" id="form" aria-hidden="true"></div><svg width="0" height="0" style="position:absolute"><filter id="flaeche" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.13" numOctaves="2" seed="5" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/><feMerge result="m"><feMergeNode in="SourceGraphic"/><feMergeNode in="d"/></feMerge><feComposite in="m" in2="SourceAlpha" operator="in"/></filter><filter id="goo" x="-6%" y="-6%" width="112%" height="112%"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/><feColorMatrix in="b" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 20 -8" result="maske"/><feGaussianBlur id="weich" in="SourceGraphic" stdDeviation="1.2" result="weich"/><feColorMatrix in="weich" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 80 0" result="farbe"/><feTurbulence id="rausch" type="fractalNoise" baseFrequency="0.013" numOctaves="1" seed="7" result="rausch"/><feDisplacementMap id="fluss" in="farbe" in2="rausch" scale="14" xChannelSelector="R" yChannelSelector="G" result="fliesst"/><feMerge result="alle"><feMergeNode in="farbe"/><feMergeNode in="fliesst"/></feMerge><feComposite in="alle" in2="maske" operator="in"/></filter></svg>
+ <div class="form" id="form" aria-hidden="true"></div>
+ <section class="angebot" id="ang" hidden role="dialog" aria-labelledby="aT">
+  <header class="ahead"><button class="ringb" id="aZu" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></header>
+  <p class="aT" id="aT">Dein Schlüssel</p>
+  <p class="aTx" id="aTx"></p>
+  <div class="arow"><a class="bar" id="aGo">Formen</a></div>
+ </section><svg width="0" height="0" style="position:absolute"><filter id="flaeche" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.13" numOctaves="2" seed="5" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/><feMerge result="m"><feMergeNode in="SourceGraphic"/><feMergeNode in="d"/></feMerge><feComposite in="m" in2="SourceAlpha" operator="in"/></filter><filter id="goo" x="-6%" y="-6%" width="112%" height="112%"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/><feColorMatrix in="b" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 20 -8" result="maske"/><feGaussianBlur id="weich" in="SourceGraphic" stdDeviation="1.2" result="weich"/><feColorMatrix in="weich" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 80 0" result="farbe"/><feTurbulence id="rausch" type="fractalNoise" baseFrequency="0.013" numOctaves="1" seed="7" result="rausch"/><feDisplacementMap id="fluss" in="farbe" in2="rausch" scale="14" xChannelSelector="R" yChannelSelector="G" result="fliesst"/><feMerge result="alle"><feMergeNode in="farbe"/><feMergeNode in="fliesst"/></feMerge><feComposite in="alle" in2="maske" operator="in"/></filter></svg>
  <div class="unten"><nav class="reihe" aria-label="Bereiche"><a class="rb" href="../Kalender/kalender.html" aria-label="Kalender"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5h13a2.5 2.5 0 0 1 2.5 2.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-11A2.5 2.5 0 0 1 5.5 5zM3 10h18M8 3v4M16 3v4"/></svg></a><a class="rb" href="../Netzwerk/netzwerk.html" aria-label="Netzwerk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11.5a3.3 3.3 0 1 0 0-6.6 3.3 3.3 0 0 0 0 6.6zM2.8 20c.5-3.3 3-5.4 6.2-5.4s5.7 2.1 6.2 5.4M15.6 4.9a3.3 3.3 0 0 1 0 6.6M17.4 14.8c2.1.6 3.5 2.5 3.8 5.2"/></svg></a><a class="rb" href="../Profil/profil.html" aria-label="Profil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c.6-3.7 3.6-6 7.5-6s6.9 2.3 7.5 6"/></svg></a><a class="bar" id="arch" href="../Schluessel/schluessel.html">Archivieren</a></nav></div>
 </main>
 
@@ -211,7 +233,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:none!i
 
 <script>
 {
-const VERSION='start_V41';
+const VERSION='start_V47';
 const $=id=>document.getElementById(id);
 const lj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 const tagKey=d=>{const x=new Date(d);return x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate()};
@@ -235,8 +257,13 @@ addEventListener('kontext',kxZeigen);if(SP.ortErlaubt())SP.kontext();kxZeigen();
 function frage(){const h=new Date().getHours(),n=(lj('profil',{}).name||'').trim(),tk=tagKey(new Date());
  const heute=[...lj('emotionen',[]),...lj('schluessel',[])].filter(r=>r&&r.gespeichert&&tagKey(r.gespeichert)===tk).map(r=>+new Date(r.gespeichert));
  const letzt=heute.length?Math.max(...heute):0,mitN=s=>n?s.replace(/\?$/,', '+n+'?'):s;let f;
- if(letzt)f=mitN('Hat sich seit vorhin etwas verändert?');
- else f=mitN(h>=5&&h<11?'Wie startest du in den Tag?':h<17&&h>=11?'Wie geht\'s dir gerade?':h<22&&h>=17?'Wie war dein Tag?':'Was beschäftigt dich noch?');
+  /* V42: mehrere Fragen je Tageszeit; welche, entscheidet der Tag (bleibt bis morgen gleich) */
+ const Q=letzt?['Und jetzt?','Ist es noch dasselbe Gefühl?','Was hat sich seit vorhin verschoben?']
+  :h>=5&&h<11?['Mit welchem Gefühl bist du aufgewacht?','Welche Farbe hat dein Morgen?','Wie fühlt sich der Morgen an?']
+  :h>=11&&h<17?['Was ist gerade in dir los?','Welche Farbe hat dieser Moment?','Was fühlst du gerade?']
+  :h>=17&&h<22?['Was ist vom Tag geblieben?','Welche Farbe hatte dein Tag?','Was nimmst du aus dem Tag mit?']
+  :['Was hält dich noch wach?','Was ist noch da, bevor du schläfst?','Was nimmst du mit in die Nacht?'];
+ let hq=0;for(const c of tk)hq=(hq*31+c.charCodeAt(0))>>>0;f=mitN(Q[hq%Q.length]);
  $('frage').textContent=f;zeig()}
 /* V15: Pfeil vom Ende der Frage in die Archivieren-Leiste (über dem Pfeil der Leiste) */
 function zeig(neu){const sv=$('zeig'),f=$('frage'),a=$('arch'),S0=f.parentElement;if(!sv||!f.firstChild)return;
@@ -279,82 +306,113 @@ document.fonts.ready.then(()=>zeig(true));addEventListener('resize',()=>zeig(fal
 /* auch beim Zurückkommen aus dem Verlauf (Seite wird nicht neu geladen) */
 addEventListener('pageshow',e=>{if(e.persisted)zeig(true)});
 frage();
- /* Farbform V39 (nach Moodboard): Bausteine – gerundete Rechtecke in deinen Farben, Fläche nach Anteil.
-    Was sich berührt, verschmilzt (goo); an den Berührungen gehen die Farben weich ineinander über.
-    Ziehen: Baustein abnehmen und woanders ansetzen (nah an einem anderen → dockt an; sonst bleibt er allein liegen).
-    Schwung: fliegt, prallt am Rahmen ab. Nachbarn wackeln mit, Bausteine stauchen sich. Antippen: wabbelt.
-    Auf freier Fläche ziehen: ganze Form folgt zäh. Doppelt tippen: baut sich wieder zusammen. */
-(function(){const E=lj('emotionen',[]).filter(r=>r&&r.endzustand&&r.endzustand.farben),n=E.length,hs=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0)/4294967296};
- const sum={};E.forEach(r=>{const f=r.endzustand.farben,w=r.endzustand.anteile||f.map(()=>1),s=w.reduce((a,b)=>a+b,0)||1;f.forEach((c,i)=>sum[c]=(sum[c]||0)+w[i]/s)});
- const rang=Object.keys(sum).sort((a,b)=>sum[b]-sum[a]),F=$('form'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
- /* Wachstum: am Anfang klein, wächst schnell, dann langsam */
- const GR=n?.3+.7*(1-Math.exp(-(n-1)/5)):.24;
- /* Bausteine: eine Farbe = ein Baustein, Fläche nach Anteil (bis zu 6 Farben) */
- const top=rang.length?rang.slice(0,6):['var(--form-neutral)'],tot=top.reduce((a,c)=>a+(sum[c]||1),0);
- const B=top.map((c,i)=>{const el=document.createElement('i');el.style.setProperty('--c',c);F.appendChild(el);
-  const a=(sum[c]||1)/tot,asp=i?.55+hs(c+'f')*1.1:1.2;return {el,i,uw:Math.sqrt(a*asp),uh:Math.sqrt(a/asp),x:0,y:0,vx:0,vy:0,sx:1,sy:1,vsx:0,vsy:0,frei:false}});
- /* Startanordnung: größter Baustein in der Mitte, die anderen setzen reihum an (rechts, unten, links, oben), leicht überlappend */
- {let bb={l:-B[0].uw/2,r:B[0].uw/2,t:-B[0].uh/2,b:B[0].uh/2};B[0].ux=0;B[0].uy=0;
-  B.slice(1).forEach((o,k)=>{const s=k%4,ov=.22*Math.min(o.uw,o.uh),sh=hs(top[o.i]+'s')-.5;
+/* V42: Schlüssel – ein paar Sekunden nach dem Ankommen, wenn beim Archivieren einer dran war */
+(function(){const sj=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}},A=lj('schluessel_angebot',null);if(!A||!A.emotion)return;
+ const EN={freude:'Freude',trauer:'Trauer',wut:'Wut',angst:'Angst',ekel:'Ekel',ueberraschung:'Überraschung'},E=A.emotion,m=E==='ekel',n=EN[E]||E;
+ const log=(typ)=>{const p=lj('schluessel_plan',null);if(!p)return p;p.ereignisse=p.ereignisse||[];p.ereignisse.push({typ,emotion:E,zeit:new Date().toISOString(),nach:A.nach||null});sj('schluessel_plan',p);return p};
+ const weg=()=>{try{localStorage.removeItem('schluessel_angebot')}catch(_){}$('ang').hidden=true},erst=!lj('schluessel_einfuehrung',null);
+ const zeigen=()=>{if(!$('ovE').hidden||!(lj('profil',{}).name||'').trim())return;log('angeboten');
+  $('aTx').textContent=(erst?'Jeder Mensch gibt Gefühlen eigene Farben und Formen. Forme nach und nach die sechs Grundgefühle so, wie du sie kennst – das ist dein Schlüssel. Mit ihm können andere im Netzwerk deine Emotionen lesen, und du erkennst auch später noch, was deine Farben bedeuten. ':'')
+   +`Als Nächstes: ${n}.`;
+  const u=$('arch').getAttribute('href');$('aGo').href=u+(u.includes('?')?'&':'?')+'schluessel='+E+'&nach='+encodeURIComponent(A.nach||'');
+  $('ang').hidden=false};
+ $('aGo').addEventListener('click',()=>{sj('schluessel_einfuehrung',new Date().toISOString());log('angenommen');try{localStorage.removeItem('schluessel_angebot')}catch(_){}});
+ $('aZu').addEventListener('click',()=>{log('angebot_verlassen');weg()});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ang').hidden){log('angebot_verlassen');weg()}});
+ setTimeout(zeigen,5000)})();
+ /* Farbform V43: bleibt, wie du sie gebaut hast. Jede Farbe jeder Emotion ist ein Baustein (sehr ähnliche Farben werden einer, der dann wächst).
+    Lage wird gespeichert (form_lage, in Einheiten um die Mitte); neue Bausteine setzen reihum an (rechts, unten, links, oben) und ploppen auf.
+    Ziehen bewegt nur den angefassten Baustein; Schwung: fliegt, prallt ab; nah an einem anderen loslassen: dockt an.
+    Antippen: wabbelt. Doppelt tippen: nach Farbton sortieren. */
+(function(){const E=lj('emotionen',[]).filter(r=>r&&r.endzustand&&r.endzustand.farben),F=$('form'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const hs=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0)/4294967296};
+ const sjL=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}},hp=(ms,m)=>{if(window.haptik)haptik(ms,m)};
+ const rgbv=h=>/^#[0-9a-f]{6}$/i.test(h)?[1,3,5].map(i=>parseInt(h.substr(i,2),16)):null;
+ const G=[];E.forEach(r=>{const f=r.endzustand.farben,w=r.endzustand.anteile||f.map(()=>1),s=w.reduce((a,b)=>a+b,0)||1;
+  f.forEach((c,i)=>{const v=rgbv(c);if(!v)return;let g=G.find(g=>Math.hypot(g.v[0]-v[0],g.v[1]-v[1],g.v[2]-v[2])<40);if(!g){g={c:c.toLowerCase(),v,w:0};G.push(g)}g.w+=(w[i]||0)/s})});
+ G.sort((a,b)=>b.w-a.w);if(G.length>36)G.length=36;
+ if(!G.length){window.formRahmen=()=>{};return}/* V45: ohne Emotion keine Form */
+ const leer=false;
+ const ton=v=>{if(!v)return 0;const [r,g,b]=v.map(x=>x/255),mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;if(d<.08)return 400+mx;const h=mx===r?((g-b)/d+6)%6:mx===g?(b-r)/d+2:(r-g)/d+4;return h*60};
+ const LG=lj('form_lage',null),POS=(LG&&LG.pos)||{};
+ const B=G.map(g=>{const el=document.createElement('i');el.style.setProperty('--c',g.c);F.appendChild(el);
+  const a=.55+.45*Math.min(4,g.w),asp=.6+hs(g.c+'f')*.9,p=leer?null:POS[g.c];
+  return {el,g,key:g.c,uw:Math.sqrt(a*asp),uh:Math.sqrt(a/asp),ux:p?p[0]:null,uy:p?p[1]:null,neu:!!LG&&!p,x:0,y:0,vx:0,vy:0,sx:1,sy:1,vsx:0,vsy:0,r:0,vr:0,frei:false}});
+ const um=o=>({l:o.ux-o.uw/2,r:o.ux+o.uw/2,t:o.uy-o.uh/2,b:o.uy+o.uh/2}),plus=(a,o)=>{const c=um(o);return a?{l:Math.min(a.l,c.l),r:Math.max(a.r,c.r),t:Math.min(a.t,c.t),b:Math.max(a.b,c.b)}:c};
+ function ansetzen(reihe){let bb=null,n=0;B.forEach(o=>{if(o.ux!=null){bb=plus(bb,o);n++}});
+  reihe.forEach(o=>{if(!bb){o.ux=0;o.uy=0;bb=um(o);n++;return}const s=n%4,ov=.22*Math.min(o.uw,o.uh),sh=hs(o.key+'s')-.5;
    if(s===0){o.ux=bb.r+o.uw/2-ov;o.uy=(bb.t+bb.b)/2+sh*(bb.b-bb.t)*.5}
    else if(s===1){o.uy=bb.b+o.uh/2-ov;o.ux=(bb.l+bb.r)/2+sh*(bb.r-bb.l)*.5}
    else if(s===2){o.ux=bb.l-o.uw/2+ov;o.uy=(bb.t+bb.b)/2+sh*(bb.b-bb.t)*.5}
    else{o.uy=bb.t-o.uh/2+ov;o.ux=(bb.l+bb.r)/2+sh*(bb.r-bb.l)*.5}
-   bb={l:Math.min(bb.l,o.ux-o.uw/2),r:Math.max(bb.r,o.ux+o.uw/2),t:Math.min(bb.t,o.uy-o.uh/2),b:Math.max(bb.b,o.uy+o.uh/2)}});
-  const mx=(bb.l+bb.r)/2,my=(bb.t+bb.b)/2;B.forEach(o=>{o.ux-=mx;o.uy-=my});B.bw=bb.r-bb.l;B.bh=bb.b-bb.t}
- let W=0,H=0,z=1,griff=null,lauf=0,tipp=0;
- const zeichne=o=>{o.el.style.left=o.x.toFixed(1)+'px';o.el.style.top=o.y.toFixed(1)+'px';o.el.style.scale=o.sx.toFixed(3)+' '+o.sy.toFixed(3)};
+   bb=plus(bb,o);n++})}
+ ansetzen(B.filter(o=>o.ux==null));
+ /* sortieren: nach Farbton in Reihen, leicht überlappend, mittig */
+ function sortieren(){const R=B.slice().sort((a,b)=>ton(a.g.v)-ton(b.g.v)),N=R.length,pro=Math.max(1,Math.round(Math.sqrt(N*1.4)));let y=0;const zeilen=[];
+  for(let i=0;i<N;i+=pro)zeilen.push(R.slice(i,i+pro));
+  zeilen.forEach(z=>{const h=Math.max(...z.map(o=>o.uh));let x=0;z.forEach(o=>{o.ux=x+o.uw/2;o.uy=y+h/2;x+=o.uw*.86});const w=x+z[z.length-1].uw*.14;z.forEach(o=>o.ux-=w/2);y+=h*.86});
+  B.forEach(o=>o.uy-=y/2)}
+ let W=0,H=0,cx=0,cy=0,OX=0,OY=0,u=1,z=1,griff=null,lauf=0,tipp=0,erst=true;
+ const zeichne=o=>{o.el.style.left=o.x.toFixed(1)+'px';o.el.style.top=o.y.toFixed(1)+'px';o.el.style.scale=o.sx.toFixed(3)+' '+o.sy.toFixed(3);o.el.style.rotate=o.r.toFixed(2)+'deg'};
  const halb=o=>[o.w*Math.max(1,o.sx)/2+4,o.h*Math.max(1,o.sy)/2+4];
  const klemm=o=>{const rx=o.w/2+4,ry=o.h/2+4;o.px=Math.max(rx,Math.min(W-rx,o.px));o.py=Math.max(ry,Math.min(H-ry,o.py))};
+ /* Profilbild: die Form als kleines SVG merken */
+ function bildMerken(){if(leer)return;let l=1e9,t=1e9,r=-1e9,b=-1e9;B.forEach(o=>{l=Math.min(l,o.px-o.w/2);r=Math.max(r,o.px+o.w/2);t=Math.min(t,o.py-o.h/2);b=Math.max(b,o.py+o.h/2)});
+  const S=Math.max(r-l,b-t)+40,x0=(l+r)/2-S/2,y0=(t+b)/2-S/2,sd=Math.max(2,Math.min(...B.map(o=>Math.min(o.w,o.h)))*.14).toFixed(1);
+  const re=B.map(o=>`<rect x="${(o.px-o.w/2).toFixed(1)}" y="${(o.py-o.h/2).toFixed(1)}" width="${o.w.toFixed(1)}" height="${o.h.toFixed(1)}" rx="${(Math.min(o.w,o.h)*.32).toFixed(1)}" fill="${o.g.c}"/>`).join('');
+  sjL('form_bild',`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${S.toFixed(1)} ${S.toFixed(1)}"><filter id="g" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/><feColorMatrix in="b" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 20 -8" result="m"/><feGaussianBlur in="SourceGraphic" stdDeviation="${sd}" result="w"/><feColorMatrix in="w" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 80 0" result="f"/><feComposite in="f" in2="m" operator="in"/></filter><g filter="url(#g)">${re}</g></svg>`)}
+ function merken(){if(leer||!u)return;B.forEach(o=>{POS[o.key]=[+((o.px-cx)/u+OX).toFixed(3),+((o.py-cy)/u+OY).toFixed(3)]});sjL('form_lage',{pos:POS,geaendert:new Date().toISOString()});bildMerken()}
+ /* V44: Grundgröße bleibt, solange die Form (tatsächliche Ausdehnung, als Ganzes mittig) in den Platz passt */
+ function lage(){OX=OY=0;/* V46: nicht zentrieren – Lage bleibt, der Rand (klemm) hält alles im Feld */
+  const A=B.reduce((a,o)=>a+o.uw*o.uh,0);u=Math.min(Math.min(W,H)*.42,(Math.min(W,H)-14)/(1.5*Math.sqrt(A)));/* Größe nur nach Menge der Farben */
+  let mn=1e9;B.forEach(o=>{o.w=o.uw*u;o.h=o.uh*u;o.px=cx+(o.ux-OX)*u;o.py=cy+(o.uy-OY)*u;mn=Math.min(mn,o.w,o.h);
+   Object.assign(o.el.style,{width:o.w.toFixed(1)+'px',height:o.h.toFixed(1)+'px',borderRadius:(Math.min(o.w,o.h)*.32).toFixed(1)+'px'})});
+  const wb=$('weich'),fl=$('fluss');if(wb)wb.setAttribute('stdDeviation',Math.max(2,mn*.14).toFixed(1));if(fl)fl.setAttribute('scale',still?0:Math.max(4,mn*.18).toFixed(0))}
  function setze(b){W=Math.max(40,b.r-b.l);H=Math.max(40,b.b-b.t);Object.assign(F.style,{left:b.l+'px',top:b.t+'px',width:W+'px',height:H+'px'});
-  const cx=b.mx!=null?b.mx-b.l:W/2,cy=H/2,k=Math.min((2*Math.min(cx,W-cx)-14)/B.bw,(H-14)/B.bh)*GR;/* mittig im Bildschirm */
-  let mn=1e9;B.forEach(o=>{o.w=o.uw*k;o.h=o.uh*k;o.hx=cx+o.ux*k;o.hy=cy+o.uy*k;mn=Math.min(mn,o.w,o.h);
-   Object.assign(o.el.style,{width:o.w.toFixed(1)+'px',height:o.h.toFixed(1)+'px',borderRadius:(Math.min(o.w,o.h)*.32).toFixed(1)+'px',zIndex:''})});
-  const wb=$('weich'),fl=$('fluss');if(wb)wb.setAttribute('stdDeviation',Math.max(2,mn*.14).toFixed(1));if(fl)fl.setAttribute('scale',still?0:Math.max(4,mn*.18).toFixed(0));
-  cancelAnimationFrame(lauf);lauf=0;griff=null;
-  B.forEach(o=>{o.px=o.x=o.hx;o.py=o.y=o.hy;o.vx=o.vy=o.vsx=o.vsy=0;o.sx=o.sy=1;o.frei=false;zeichne(o)})}
- window.formRahmen=setze;
+  cx=b.mx!=null?b.mx-b.l:W/2;cy=H/2;lage();
+  griff=null;B.forEach(o=>{klemm(o);o.x=o.px;o.y=o.py;o.vx=o.vy=0;o.frei=false;
+   if(erst){o.sx=o.sy=(o.neu&&!still)?.05:1;o.vsx=o.vsy=o.r=o.vr=0}zeichne(o)});
+  if(erst){erst=false;if(!leer&&(!LG||B.some(o=>o.neu)))merken();else bildMerken();if(B.some(o=>o.neu))setTimeout(start,350)}}
+ window.formRahmen=setze;if(zeig.box)setze(zeig.box);
  /* Farbfluss: langsam, 8 Schritte pro Sekunde, nur wenn sichtbar */
- if(!still){const tu=$('rausch'),t0=performance.now();setInterval(()=>{if(document.hidden||!tu)return;const t=(performance.now()-t0)/26000*6.2832;tu.setAttribute('baseFrequency',(.013+.0025*Math.sin(t)+.001*Math.sin(t*2.3)).toFixed(5))},125)}if(zeig.box)setze(zeig.box);
+ if(!still){const tu=$('rausch'),t0=performance.now();setInterval(()=>{if(document.hidden||!tu)return;const t=(performance.now()-t0)/26000*6.2832;tu.setAttribute('baseFrequency',(.013+.0025*Math.sin(t)+.001*Math.sin(t*2.3)).toFixed(5))},125)}
  addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&zeig.box)setze(zeig.box)});
- const start=()=>{if(!lauf)lauf=requestAnimationFrame(schritt)};
+ function start(){if(!lauf)lauf=requestAnimationFrame(schritt)}
  /* loslassen in der Nähe eines anderen Bausteins → setzt an (leicht überlappend, damit sie verschmelzen) */
  function andocken(o){klemm(o);let best=null,bg=1e9;
   B.forEach(p=>{if(p===o)return;const gx=Math.abs(o.px-p.px)-(o.w+p.w)/2,gy=Math.abs(o.py-p.py)-(o.h+p.h)/2,g=Math.max(gx,gy);if(g<bg){bg=g;best={p,gx,gy}}});
   if(!best||bg<=0||bg>Math.min(o.w,o.h)*.8)return;const {p,gx,gy}=best,ov=Math.min(o.w,o.h)*.14;
   if(gx>0)o.px=p.px+Math.sign(o.px-p.px||1)*((o.w+p.w)/2-ov);
-  if(gy>0)o.py=p.py+Math.sign(o.py-p.py||1)*((o.h+p.h)/2-ov);klemm(o)}
- function schritt(){let bew=0;
+  if(gy>0)o.py=p.py+Math.sign(o.py-p.py||1)*((o.h+p.h)/2-ov);klemm(o);hp(10)}
+ function schritt(){let bew=0,gelandet=false;
   B.forEach(o=>{const gez=griff&&griff.o===o;
-   if(!gez){if(o.frei){o.vx*=.955;o.vy*=.955;if(Math.hypot(o.vx,o.vy)<.6){o.frei=false;o.px=o.x;o.py=o.y;andocken(o)}}
-    else{o.vx+=(o.px-o.x)*.085;o.vy+=(o.py-o.y)*.085;o.vx*=.8;o.vy*=.8}}                         /* federt an seinen Platz – darf etwas wabbeln */
-   /* stauchen in Bewegungsrichtung, federnd */
-   const ax=Math.abs(o.vx),ay=Math.abs(o.vy),tx=1+Math.min(.22,ax*.018)-Math.min(.12,ay*.009),ty=1+Math.min(.22,ay*.018)-Math.min(.12,ax*.009);
+   if(!gez){if(o.frei){o.vx*=.955;o.vy*=.955;if(Math.hypot(o.vx,o.vy)<.6){o.frei=false;o.px=o.x;o.py=o.y;andocken(o);gelandet=true}}
+    else{o.vx+=(o.px-o.x)*.085;o.vy+=(o.py-o.y)*.085;o.vx*=.8;o.vy*=.8}}
+   const ax=Math.abs(o.vx),ay=Math.abs(o.vy),tx=1+Math.min(.32,ax*.026)-Math.min(.16,ay*.012),ty=1+Math.min(.32,ay*.026)-Math.min(.16,ax*.012);
    o.vsx+=(tx-o.sx)*.18;o.vsy+=(ty-o.sy)*.18;o.vsx*=.78;o.vsy*=.78;o.sx+=o.vsx;o.sy+=o.vsy;
+   if(!still){o.vr+=(Math.max(-14,Math.min(14,o.vx*1.6))-o.r)*.14;o.vr*=.74;o.r+=o.vr}
    if(!gez){let nx=o.x+o.vx,ny=o.y+o.vy;const [rx,ry]=halb(o),pr=o.frei?-.6:0;
-    if(nx<rx||nx>W-rx){nx=Math.max(rx,Math.min(W-rx,nx));o.vx*=pr}if(ny<ry||ny>H-ry){ny=Math.max(ry,Math.min(H-ry,ny));o.vy*=pr}
+    if(nx<rx||nx>W-rx){nx=Math.max(rx,Math.min(W-rx,nx));if(o.frei&&ax>3)hp(8);o.vx*=pr}if(ny<ry||ny>H-ry){ny=Math.max(ry,Math.min(H-ry,ny));if(o.frei&&ay>3)hp(8);o.vy*=pr}
     bew+=Math.abs(nx-o.x)+Math.abs(ny-o.y);o.x=nx;o.y=ny}else{o.vx*=.85;o.vy*=.85}
-   bew+=Math.abs(o.vsx)+Math.abs(o.vsy)+Math.abs(o.sx-1)+Math.abs(o.sy-1);zeichne(o)});
+   bew+=Math.abs(o.vsx)+Math.abs(o.vsy)+Math.abs(o.sx-1)+Math.abs(o.sy-1)+Math.abs(o.vr)*.1+Math.abs(o.r)*.05;zeichne(o)});
+  if(gelandet)merken();
   lauf=(griff||bew>.03)?requestAnimationFrame(schritt):0}
  const lokal=e=>{const b=F.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]};
  F.addEventListener('pointerdown',e=>{const el=e.target.closest('i'),o=el&&B.find(q=>q.el===el),p=lokal(e),t=performance.now();
   if(o){el.style.zIndex=++z;o.frei=false}
-  griff={o,p,t,t0:t,weg:0,vx:0,vy:0,dx:o?o.x-p[0]:0,dy:o?o.y-p[1]:0,
-   nb:o?B.filter(q=>q!==o&&Math.abs(q.x-o.x)<(q.w+o.w)/2+6&&Math.abs(q.y-o.y)<(q.h+o.h)/2+6):[]};
+  griff={o,p,t,t0:t,weg:0,vx:0,vy:0,dx:o?o.x-p[0]:0,dy:o?o.y-p[1]:0};
   try{F.setPointerCapture(e.pointerId)}catch(_){}start()});
  F.addEventListener('pointermove',e=>{if(!griff)return;const t=performance.now(),dt=Math.max(1,t-griff.t),p=lokal(e),mx=p[0]-griff.p[0],my=p[1]-griff.p[1];
   griff.weg+=Math.hypot(mx,my);griff.vx=griff.vx*.5+mx/dt*16*.5;griff.vy=griff.vy*.5+my/dt*16*.5;griff.p=p;griff.t=t;
-  if(griff.o){const o=griff.o,[rx,ry]=halb(o);o.x=Math.max(rx,Math.min(W-rx,p[0]+griff.dx));o.y=Math.max(ry,Math.min(H-ry,p[1]+griff.dy));o.vx=griff.vx;o.vy=griff.vy;
-   if(!still&&griff.weg<80)griff.nb.forEach(q=>{q.vx+=mx*.2;q.vy+=my*.2})}                   /* Nachbarn wackeln mit, bis er sich löst */
-  else B.forEach(q=>{q.px+=mx;q.py+=my;klemm(q)});                                            /* ganze Form folgt zäh */
+  if(griff.o){const o=griff.o,[rx,ry]=halb(o);o.x=Math.max(rx,Math.min(W-rx,p[0]+griff.dx));o.y=Math.max(ry,Math.min(H-ry,p[1]+griff.dy));o.vx=griff.vx;o.vy=griff.vy}
   start()});
  const los=()=>{if(!griff)return;const G=griff,j=performance.now();griff=null;
   if(j-G.t0<250&&G.weg<6){
-   if(j-tipp<340){tipp=0;B.forEach(q=>{q.frei=false;q.px=q.hx;q.py=q.hy});start();return}     /* doppelt tippen: zusammenbauen */
-   tipp=j;if(G.o&&!still){G.o.vsx+=.32;G.o.vsy-=.32}start();return}                             /* antippen: wabbelt */
+   if(j-tipp<340){tipp=0;if(!leer){sortieren();lage();B.forEach(o=>{o.frei=false;klemm(o)});hp(18,0);merken()}start();return}  /* doppelt tippen: nach Farbton sortieren */
+   tipp=j;if(G.o&&!still){G.o.vsx+=.46;G.o.vsy-=.46;G.o.vr+=(hs(j)-.5)*14;hp(8)}start();return}                                                   /* antippen: wabbelt */
   if(G.o){const o=G.o;
-   if(Math.hypot(G.vx,G.vy)>9&&j-G.t<90&&!still){o.frei=true;o.vx=G.vx*1.4;o.vy=G.vy*1.4}    /* Schwung: fliegt */
-   else{o.px=o.x;o.py=o.y;andocken(o);o.vx=o.vy=0}}
+   if(Math.hypot(G.vx,G.vy)>9&&j-G.t<90&&!still){o.frei=true;o.vx=G.vx*1.4;o.vy=G.vy*1.4}
+   else{o.px=o.x;o.py=o.y;andocken(o);o.vx=o.vy=0;merken()}}
   start()};
  F.addEventListener('pointerup',los);F.addEventListener('pointercancel',los);
 })();
