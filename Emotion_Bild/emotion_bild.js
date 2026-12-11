@@ -1,4 +1,5 @@
-/* Emotion_Bild V2 – zeigt archivierte Emotionen bewegt, genau wie beim Formen (gleicher Shader wie Schlüssel V38).
+/* Emotion_Bild V3: Auflösung höchstens 1,5-fach (weich gezeichnet, sieht gleich aus, spart gut die Hälfte Rechenzeit).
+   Emotion_Bild V2 – zeigt archivierte Emotionen bewegt, genau wie beim Formen (gleicher Shader wie Schlüssel V38).
    V2: Zeichner und Zustand getrennt → viele Emotionen mit EINEM WebGL-Zeichner (Kalender-Raster; Browser erlauben nur wenige WebGL-Flächen).
    EmotionBild(canvas, eintrag)            → eine Emotion, eigene Fläche, läuft bis .stop()
    EmotionBild.raster([{ziel, eintraege}]) → viele kleine 2D-Flächen; ein versteckter Zeichner malt reihum, Ausschnitt mittig (Emotion füllt die Zelle).
@@ -234,7 +235,7 @@ function Zeichner(cv){
 
 /* eine Emotion, eigene Fläche */
 window.EmotionBild=function(cv,r){const Z=Zeichner(cv);if(!Z)return {stop(){}};const S=zustand(r);let raf=0,aus=false;
- const gr=()=>{const dpr=Math.min(devicePixelRatio||1,2),b=cv.getBoundingClientRect();Z.groesse(b.width*dpr,b.height*dpr)};gr();const ro=new ResizeObserver(gr);ro.observe(cv);
+ const gr=()=>{const dpr=Math.min(devicePixelRatio||1,1.5),b=cv.getBoundingClientRect();Z.groesse(b.width*dpr,b.height*dpr)};gr();const ro=new ResizeObserver(gr);ro.observe(cv);
  (function frame(){if(aus)return;Z.zeichne(S);if(!still())raf=requestAnimationFrame(frame)})();
  return {stop(){aus=true;cancelAnimationFrame(raf);ro.disconnect();Z.weg()}}};
 
@@ -242,7 +243,7 @@ window.EmotionBild=function(cv,r){const Z=Zeichner(cv);if(!Z)return {stop(){}};c
 window.EmotionBild.raster=function(liste,o){o=o||{};const AUS=o.ausschnitt||.62,PRO=o.proBild||3,WECHSEL=o.wechsel||6000;
  const cv=document.createElement('canvas'),Z=Zeichner(cv);if(!Z||!liste.length)return {stop(){}};
  const F=liste.map(({ziel,eintraege})=>({ziel,ctx:ziel.getContext('2d'),S:eintraege.map(zustand),i:0}));let raf=0,aus=false,k=0,t0=performance.now();
- function frame(){if(aus)return;const dpr=Math.min(devicePixelRatio||1,2);
+ function frame(){if(aus)return;const dpr=Math.min(devicePixelRatio||1,1.5);
   const n=Math.min(F.length,PRO),ws=Math.floor((performance.now()-t0)/WECHSEL);
   for(let m=0;m<n;m++){const f=F[k++%F.length],b=f.ziel.getBoundingClientRect();if(b.width<2)continue;
    const w=Math.round(b.width*dpr),h=Math.round(b.height*dpr);if(f.ziel.width!==w||f.ziel.height!==h){f.ziel.width=w;f.ziel.height=h}

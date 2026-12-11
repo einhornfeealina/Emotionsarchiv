@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kalender</title>
+<!-- Kalender V32: Emotion_Bild V3 (weniger Rechenlast in der großen Ansicht). -->
 <!-- Kalender V31: Tag antippen wählt ihn (Ring) und zeigt darunter seine Emotionen als Liste – runde Farbfläche (Look der Startform), Name, Uhrzeit. Eintrag antippen → groß. In der großen Ansicht bei mehreren Emotionen eines Tags Pfeile oben rechts (wie beim Monat) zum Blättern; Wischen geht weiter. -->
 <!-- Kalender V30: Fehler behoben – nach Schließen und erneutem Öffnen war die Emotion weg (die Zeichenfläche war nach dem Schließen verbraucht; jetzt bekommt jedes Öffnen eine frische). Wischen gilt auf der ganzen großen Ansicht. Tage im Look der Startform: flache Farbflächen, kurze weiche Nähte, Grenzen leicht organisch (ruhig, ohne Bewegung). -->
 <!-- Kalender V29: Raster wieder ruhige Farbflächen (keine bewegten Emotionen in den Tagen). Farben klar voneinander abgeteilt statt Verlauf, Anteile bleiben sichtbar. Groß ansehen (antippen) zeigt weiter die bewegte Emotion. -->
@@ -148,7 +149,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:none!i
 <div class="gross" id="voll" role="dialog" aria-modal="true" aria-labelledby="vName" hidden><header class="head"><button class="ringb" id="vZu" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button><button class="ringb pf" id="vVor" aria-label="Vorherige Emotion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="ringb" id="vNach" aria-label="Nächste Emotion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button></header><h2 id="vName"></h2><canvas id="vCv" aria-label="Emotion"></canvas></div>
 <script>
 {
-const VERSION='kalender_V31';
+const VERSION='kalender_V32';
 const $=id=>document.getElementById(id);
 const lj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

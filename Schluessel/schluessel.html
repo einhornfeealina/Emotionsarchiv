@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Emotion formen</title>
+<!-- Schlüssel V40: Nach dem Archivieren erscheint die Emotion groß und bewegt (wie im Kalender: Kreuz oben links, Name, Datum · Uhrzeit). Steht danach noch etwas an, führt „Weiter“ dorthin – Reihenfolge: Emotion groß → (beim ersten Mal) Wie heißt du? → (beim ersten Schlüssel) Fenster „Dein Schlüssel“ mit dem Grund → Angebot im Blütenrad. Regler-Bild höchstens 1,5-fach aufgelöst und pausiert, solange ein Fenster darüber liegt (weniger Ruckeln). -->
 <!-- Schlüssel V39: keine Bestätigungstexte mehr („… ist archiviert. Danke.“). Nach dem Archivieren geht es direkt zurück zum Start – die gewachsene Form dort ist die Rückmeldung. Nur wenn nicht gespeichert werden konnte, kommt ein Hinweis. Namensfrage nur noch „Wie heißt du?“. -->
 <!-- Schlüssel V38: Zurück/Speichern und „Fertig“ nur so breit wie ihr Wort (wie alle Leisten); Dialog-Titel im Grundschnitt wie alle Titel; Namensfeld ohne graue Fläche – Kontur in Tinte; kein Grau mehr (Theme V30). -->
 <!-- Schlüssel V37: Theme V29 (Seitenwechsel ohne Aufblitzen, sanftes Überblenden). -->
@@ -33,6 +34,7 @@
 <!-- Alle Gestaltungswerte kommen aus der Theme-Datei (CI später dort einsetzen) -->
 <link rel="stylesheet" href="../Theme/theme.css">
 <script src="../Speicher/speicher.js"></script>
+<script src="../Emotion_Bild/emotion_bild.js"></script>
 <script>/* V17: ohne Einwilligung nichts archivieren → erst zum Startscreen (dort die Einwilligung), danach direkt zurück */
 if(!SP.einwilligung())location.replace('../Start/start.html?weiter=archivieren')</script>
 <style>
@@ -180,6 +182,12 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .fertig .head{display:flex;align-items:center;height:56px}
 .fertig .titel{margin-top:var(--s2);animation:dEin .5s cubic-bezier(.2,.7,.2,1) .1s both}
 @keyframes dEin{from{opacity:0;transform:translateY(12px)}}
+/* V40: Emotion groß nach dem Archivieren; Fenster „Dein Schlüssel“ */
+.fertig h2{flex:none;margin:var(--s2) 0 0;font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l);overflow-wrap:anywhere}
+.fertig h2 .zeit{display:block;font-size:var(--fs-m);letter-spacing:var(--tr-text);line-height:var(--lh-text);margin-top:var(--s1)}
+.fertig canvas{flex:1;min-height:0;width:100%;display:block;margin-bottom:var(--s4)}
+.fertig .txt{margin:var(--s4) 0 0;font-size:var(--fs-m);letter-spacing:var(--tr-text);line-height:var(--lh-text);animation:dEin .5s cubic-bezier(.2,.7,.2,1) .2s both}
+.fertig.an{animation:aufz .28s ease-out}@keyframes aufz{from{opacity:0}}
 .fertig form{flex:1;display:flex;flex-direction:column;gap:var(--s4);margin-top:var(--s6);animation:dEin .5s cubic-bezier(.2,.7,.2,1) .25s both}
 .fertig .feld{width:100%;height:56px;padding:0 calc(var(--s6) + var(--s1));border:0;border-radius:var(--r-pill);background:transparent;box-shadow:inset 0 0 0 var(--stroke) var(--ink);color:var(--ink);outline:0;font:inherit;font-size:var(--fs-ui);letter-spacing:var(--tr-text)}
 .fertig .feld::placeholder{color:var(--ink);opacity:1}
@@ -322,6 +330,23 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
  </div>
 </div>
 
+<div class="fertig" id="ovBild" hidden role="dialog" aria-modal="true" aria-labelledby="bName">
+ <div class="in">
+  <header class="head"><a class="ringb" id="bZu" href="../Start/start.html" aria-label="Schließen – zum Start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a></header>
+  <h2 id="bName"></h2>
+  <canvas id="bCv" aria-hidden="true"></canvas>
+  <button class="bar" id="bWeiter" hidden>Weiter</button>
+ </div>
+</div>
+<div class="fertig" id="ovIntro" hidden role="dialog" aria-modal="true" aria-labelledby="iTit">
+ <div class="in">
+  <header class="head"><a class="ringb" id="iZu" href="../Start/start.html" aria-label="Schließen – zum Start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a></header>
+  <p class="titel" id="iTit">Dein Schlüssel</p>
+  <p class="txt">Jeder Mensch gibt Gefühlen eigene Farben und Formen. Forme nach und nach die sechs Grundgefühle so, wie du sie kennst – das ist dein Schlüssel. Mit ihm können andere im Netzwerk deine Emotionen lesen, und du erkennst auch später noch, was deine Farben bedeuten.</p>
+  <button class="bar" id="iWeiter">Weiter</button>
+ </div>
+</div>
+
 <!-- V5: Schlüssel-Ansicht (Angebot und nach dem Formen) im Aufbau der Regler-Ansicht -->
 <div class="scr" id="scr" hidden>
  <div class="app">
@@ -339,7 +364,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 {
 /* V2: Regler haben nur eine Überschrift, starten alle in der Mitte. Licht ist fest (0,75). */
 const SL=[{k:'form',n:'Form'},{k:'kontur',n:'Kontur'},{k:'bew',n:'Bewegung'}];
-const START=.5,LICHT=.75,VERSION='schluessel_V39';
+const START=.5,LICHT=.75,VERSION='schluessel_V40';
 const S={};SL.forEach(s=>S[s.k]=START);S.ver=START;/* V7: Verästelung (senkrechte Achse im Formfeld) */
 let cols=[],wts=[],sel=-1;
 let seed=[Math.random(),Math.random(),Math.random(),Math.random()];
@@ -737,7 +762,7 @@ function mkT(){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
  [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(p=>gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE));
  const f=gl.createFramebuffer();return {t,f}}
 const RT=[mkT(),mkT(),mkT()];
-function size(){const dpr=Math.min(devicePixelRatio||1,2);const r=cv.getBoundingClientRect();cv.width=Math.max(2,Math.round(r.width*dpr));cv.height=Math.max(2,Math.round(r.height*dpr));
+function size(){const dpr=Math.min(devicePixelRatio||1,1.5);const r=cv.getBoundingClientRect();cv.width=Math.max(2,Math.round(r.width*dpr));cv.height=Math.max(2,Math.round(r.height*dpr));
  RT.forEach(o=>{gl.bindTexture(gl.TEXTURE_2D,o.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,cv.width,cv.height,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
   gl.bindFramebuffer(gl.FRAMEBUFFER,o.f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,o.t,0)});
  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height)}
@@ -792,6 +817,7 @@ document.querySelectorAll('.mode button').forEach(b=>b.addEventListener('click',
 /* V12: stellt das Handy um (z. B. automatisch abends), folgt die App wieder dem Handy */
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{try{localStorage.removeItem('modus')}catch(e){}applyMode(null,true)})}catch(e){}
 function frame(){
+ if(!$('ovBild').hidden||!$('ovIntro').hidden){requestAnimationFrame(frame);return}
  tpF.classList.toggle('editing',!pk.hidden);
  for(const k in cur)cur[k]+=(S[k]-cur[k])*.12;
  sd=sd.map((v,i)=>v+(seed[i]-v)*.05);
@@ -851,10 +877,17 @@ function save(){
  LAST=rec;let ok=true;
  try{const a=laden();a.push(rec);localStorage.setItem('emotionen',JSON.stringify(a))}catch(e){ok=false}
  SP.senden('emotion',rec);SP.nachtragen('emotionen',rec.id);/* V17: an die Forschungsdatenbank; Ort/Wetter ggf. nachtragen */
- $('dTxt').textContent=ok?'':'Nur in diesem Fenster gespeichert.';
- const E=faellig(),weiter=E?()=>{planLog('angeboten',E,rec.id);anbieten(E,rec.id)}:null;
- if(!profilDa()){profilFragen(weiter);return}
- if(weiter)weiter();else if(!ok)$('ovDone').hidden=false;else location.href=$('dZu').href}
+ const E=faellig(),angebot=E?()=>{planLog('angeboten',E,rec.id);einfuehrung(()=>anbieten(E,rec.id))}:null;
+ zeigeBild(rec,ok,profilDa()?angebot:()=>profilFragen(angebot))}
+/* V40: die gerade archivierte Emotion groß und bewegt */
+let BILD=null;const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function zeigeBild(rec,ok,weiter){const d=new Date(rec.gespeichert),V=$('ovBild');
+ $('bName').innerHTML=esc(rec.name)+`<span class="zeit">${d.toLocaleDateString('de-DE',{day:'numeric',month:'long'})} · ${d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}${ok?'':' · Nur in diesem Fenster gespeichert.'}</span>`;
+ $('bWeiter').hidden=!weiter;$('bWeiter').onclick=()=>{if(BILD){BILD.stop();BILD=null}V.hidden=true;weiter()};
+ V.hidden=false;V.classList.add('an');if(window.EmotionBild)BILD=EmotionBild($('bCv'),rec);$('bZu').focus()}
+/* V40: vor dem ersten Schlüssel ein Fenster mit dem Grund */
+function einfuehrung(weiter){if(lj('schluessel_einfuehrung',null))return weiter();const V=$('ovIntro');V.hidden=false;V.classList.add('an');$('iZu').focus();
+ $('iWeiter').onclick=()=>{sj('schluessel_einfuehrung',new Date().toISOString());V.hidden=true;weiter()}}
 /* V22: Profil nach der ersten Emotion anlegen – Name nötig */
 const profilDa=()=>!!((lj('profil',{})||{}).name||'').trim();
 let NACH_PROFIL=null;
@@ -868,7 +901,7 @@ $('dProf').addEventListener('submit',e=>{e.preventDefault();const n=$('dName').v
 function exportieren(){const a=laden(),k=keys();if(LAST&&LAST.typ!=='schluessel'&&!a.some(r=>r.id===LAST.id))a.push(LAST);if(LAST&&LAST.typ==='schluessel'&&!k.some(r=>r.id===LAST.id))k.push(LAST);
  const b=new Blob([JSON.stringify({emotionen:a,schluessel:k,schluessel_plan:lj('schluessel_plan',null)},null,2)],{type:'application/json'}),u=URL.createObjectURL(b),l=document.createElement('a');
  l.href=u;l.download='emotionen-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ovDone').hidden)location.href=$('dZu').href});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(!$('ovDone').hidden||!$('ovBild').hidden||!$('ovIntro').hidden))location.href=$('dZu').href});
 /* ---------- Schlüssel anbieten, formen, Schlüsselbund ---------- */
 let OFFER=null;
 /* Satz zum Schlüssel – du-Form; der Ekel → ihm/ihn, sonst feminin */
