@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kalender</title>
+<!-- Kalender V36: Große Ansicht zeigt unter Name und Zeit die eigenen Gedanken zur Emotion, falls notiert. -->
 <!-- Kalender V35: Große Ansicht fokussiert beim Öffnen nicht mehr das Kreuz (kein aufblitzender Kreis); Fokusrahmen an Kreuz/Pfeilen nie rund. -->
 <!-- Kalender V34: Liste der Emotionen eines Tags fährt hoch, sobald man in ihr nach oben wischt (Monat klappt weg) – so ist sie ganz zu sehen; oben in der Liste nach unten ziehen oder den Griff antippen bringt den Monat zurück. Kreuz wieder ohne Kreis. -->
 <!-- Kalender V33: Kreuz der großen Ansicht im Kreis (wie überall). -->
@@ -96,6 +97,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:none!i
 .gross canvas{flex:1;min-height:0;width:100%;display:block;touch-action:pan-y}
 .gross .zahl{white-space:nowrap}
 .gross:focus{outline:none}
+.gross .ged{flex:none;margin:var(--s3) 0 0;max-height:7.5em;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:var(--fs-m);letter-spacing:var(--tr-text);line-height:var(--lh-text)}
 .gross.an{animation:aufz .28s ease-out}@keyframes aufz{from{opacity:0}}
 /* Monat: gleiche Größe wie Schlüssel-Satz, Einwilligung und Einstellungen (--fs-l); Pfeile schlicht rechts */
 .mon{flex:none;display:flex;align-items:center;gap:var(--s1);margin:var(--s5) 0 var(--s5)}
@@ -156,10 +158,10 @@ button{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:none!i
  <div class="unten"><nav class="reihe zu" aria-label="Bereiche" style="--i:0"><a class="rb" href="../Start/start.html" aria-current="page" data-name="Kalender" aria-label="Kalender – antippen schließt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5h13a2.5 2.5 0 0 1 2.5 2.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-11A2.5 2.5 0 0 1 5.5 5zM3 10h18M8 3v4M16 3v4"/></svg></a><span class="rb weg" aria-hidden="true"></span><span class="rb weg" aria-hidden="true"></span><a class="bar" id="arch" href="../Schluessel/schluessel.html">Archivieren</a></nav></div>
 </main>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="flaeche" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="3" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/><feMerge result="m"><feMergeNode in="SourceGraphic"/><feMergeNode in="d"/></feMerge><feComposite in="m" in2="SourceAlpha" operator="in"/></filter><filter id="flaeche2" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="11" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/><feMerge result="m"><feMergeNode in="SourceGraphic"/><feMergeNode in="d"/></feMerge><feComposite in="m" in2="SourceAlpha" operator="in"/></filter><filter id="flaeche3" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="23" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/><feMerge result="m"><feMergeNode in="SourceGraphic"/><feMergeNode in="d"/></feMerge><feComposite in="m" in2="SourceAlpha" operator="in"/></filter></svg>
-<div class="gross" id="voll" role="dialog" aria-modal="true" aria-labelledby="vName" hidden><header class="head"><button class="ringb" id="vZu" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button><button class="ringb pf" id="vVor" aria-label="Vorherige Emotion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="ringb" id="vNach" aria-label="Nächste Emotion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button></header><h2 id="vName"></h2><canvas id="vCv" aria-label="Emotion"></canvas></div>
+<div class="gross" id="voll" role="dialog" aria-modal="true" aria-labelledby="vName" hidden><header class="head"><button class="ringb" id="vZu" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button><button class="ringb pf" id="vVor" aria-label="Vorherige Emotion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="ringb" id="vNach" aria-label="Nächste Emotion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button></header><h2 id="vName"></h2><p class="ged" id="vGed" hidden></p><canvas id="vCv" aria-label="Emotion"></canvas></div>
 <script>
 {
-const VERSION='kalender_V35';
+const VERSION='kalender_V36';
 const $=id=>document.getElementById(id);
 const lj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -217,7 +219,7 @@ let RASTER=null;const titel=(r,key)=>key?r.emotion_name:(r.name||'ohne Namen');
 let GROSS=null,TAG=null,NR=0;
 function oeffne(k,i){const xs=(PRO_TAG[k]||[]).slice().reverse();if(!xs.length)return;const V=$('voll'),neu=V.hidden;TAG=k;NR=(i+xs.length)%xs.length;const {r,key}=xs[NR];
  $('vName').innerHTML=esc(titel(r,key))+`<span class="zeit">${esc((key?'Schlüssel · ':'')+new Date(r.gespeichert).toLocaleDateString('de-DE',{day:'numeric',month:'long'})+' · '+meta(r))}${xs.length>1?` · <span class="zahl">${NR+1} von ${xs.length}</span>`:''}</span>`;
- $('vVor').hidden=$('vNach').hidden=xs.length<2;
+ $('vVor').hidden=$('vNach').hidden=xs.length<2;$('vGed').textContent=r.gedanken||'';$('vGed').hidden=!r.gedanken;
  if(neu){if(RASTER){RASTER.stop();RASTER=null}V.hidden=false;V.classList.remove('an');void V.offsetWidth;V.classList.add('an')}
  if(GROSS)GROSS.stop();const alt=$('vCv'),cv=alt.cloneNode(false);alt.replaceWith(cv);if(window.EmotionBild)GROSS=EmotionBild(cv,r);if(neu){V.tabIndex=-1;V.focus({preventScroll:true})}}
 function schliesse(){const V=$('voll');if(V.hidden)return;V.hidden=true;if(GROSS){GROSS.stop();GROSS=null}

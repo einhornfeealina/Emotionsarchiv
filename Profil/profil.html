@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Profil</title>
+<!-- Profil V44: „keine Angabe“ in derselben Schriftgröße und -stärke wie die Pillen. -->
+<!-- Profil V43: Datenschutz ausführlicher (wie Start V48). Geschlecht: „keine Angabe“ als kleiner Textlink statt Pille. -->
+<!-- Profil V42: Datenschutz nennt die Gedanken zu Emotionen (bleiben auf dem Handy). -->
+<!-- Profil V41: Enter/Häkchen springt zum nächsten Feld (Name → Nutzername → Satz über dich → Alter), am Ende schließt die Tastatur; „Profil bearbeiten“ setzt den Fokus gleich ins Namensfeld. -->
 <!-- Profil V40: Blätter fokussieren beim Öffnen nicht mehr den Zurück-Knopf (kein aufblitzender Kreis); Fokusrahmen nie rund. -->
 <!-- Profil V39: Nutzername (@…) unter dem Namen; bearbeitbar. -->
 <!-- Profil V38: Profilbild oben (eigenes Bild oder – ohne eigenes – die Form vom Start, wie du sie zuletzt gebaut hast). Bearbeiten: Name, Satz über dich, Alter, Geschlecht, Bild wählen/entfernen. Datenschutz nennt Alter und Geschlecht. -->
@@ -108,6 +112,7 @@ button,input{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:
 .wahl,.bildw{display:flex;flex-wrap:wrap;gap:var(--s2)}
 .wahl .pill,.bildw .pill{display:inline-flex;align-items:center;height:var(--pill);padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:transparent;box-shadow:inset 0 0 0 var(--stroke) var(--ink);color:var(--ink);font:inherit;font-size:var(--fs-pill);cursor:pointer}
 .wahl .pill[aria-checked=true]{background:var(--ink);color:var(--bg)}
+.wahl .lk{flex-basis:100%;padding:var(--s2) 0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:var(--fs-pill);text-align:left;cursor:pointer}.wahl .lk[aria-checked=true]{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:var(--stroke)}
 .feld{width:100%;height:56px;padding:0 calc(var(--s6) + var(--s1));border:0;border-radius:var(--r-pill);background:transparent;box-shadow:inset 0 0 0 var(--stroke) var(--ink);color:var(--ink);outline:0;font:inherit;font-size:var(--fs-ui);letter-spacing:var(--tr-text)}
 .feld::placeholder{color:var(--ink);opacity:1}
 .feld:focus-visible{box-shadow:inset 0 0 0 var(--stroke) var(--ink)}
@@ -156,11 +161,11 @@ button,input{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:
   <header class="head"><button class="ringb" id="bPZu" aria-label="Fertig – zurück zu den Einstellungen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></header>
   <h2 id="bPT">Profil bearbeiten</h2>
   <div class="wer">
-   <label class="vh" for="eName">Dein Name</label><input class="feld" id="eName" placeholder="Dein Name" autocomplete="nickname" maxlength="40">
-   <label class="vh" for="eNick">Nutzername</label><input class="feld" id="eNick" placeholder="nutzername" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20">
-   <label class="vh" for="eUeber">Ein Satz über dich</label><input class="feld t" id="eUeber" placeholder="Ein Satz über dich" maxlength="80">
-   <label class="vh" for="eAlter">Alter</label><input class="feld" id="eAlter" placeholder="Alter" inputmode="numeric" maxlength="3" autocomplete="off">
-   <div class="wahl" id="eG" role="radiogroup" aria-label="Geschlecht"><button type="button" class="pill" role="radio" aria-checked="false" data-g="weiblich">weiblich</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="männlich">männlich</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="divers">divers</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="keine Angabe">keine Angabe</button></div>
+   <label class="vh" for="eName">Dein Name</label><input class="feld" id="eName" enterkeyhint="next" placeholder="Dein Name" autocomplete="nickname" maxlength="40">
+   <label class="vh" for="eNick">Nutzername</label><input class="feld" id="eNick" enterkeyhint="next" placeholder="nutzername" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20">
+   <label class="vh" for="eUeber">Ein Satz über dich</label><input class="feld t" id="eUeber" enterkeyhint="next" placeholder="Ein Satz über dich" maxlength="80">
+   <label class="vh" for="eAlter">Alter</label><input class="feld" id="eAlter" enterkeyhint="done" placeholder="Alter" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off">
+   <div class="wahl" id="eG" role="radiogroup" aria-label="Geschlecht"><button type="button" class="pill" role="radio" aria-checked="false" data-g="weiblich">weiblich</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="männlich">männlich</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="divers">divers</button><button type="button" class="lk" role="radio" aria-checked="false" data-g="keine Angabe">keine Angabe</button></div>
    <div class="bildw"><label class="pill" for="eBild" id="eBildL">Profilbild wählen</label><input type="file" id="eBild" accept="image/*" class="vh"><button class="pill" id="eBildX" hidden>Bild entfernen</button></div>
   </div>
  </div>
@@ -170,17 +175,22 @@ button,input{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:
   <header class="head"><button class="ringb" id="bZu" aria-label="Zurück zu den Einstellungen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></header>
   <h2 id="bT">Datenschutz</h2>
   <dl class="ds">
- <div><dt>Was gespeichert wird</dt><dd>Deine geformten Emotionen und Schlüssel: Farben, Form, Kontur, Bewegung, der Name, den du vergibst, und der Weg dahin – welche Regler du wann bewegst. Dazu Datum und Uhrzeit, dein Herzschlag, wenn du ihn tippst, sowie Alter und Geschlecht. Name, Nutzername und Profilbild bleiben auf deinem Handy.</dd></div>
- <div><dt>Ort und Wetter</dt><dd>Nur wenn du es erlaubst: dein Ort, auf etwa 1 km gerundet, und das Wetter dort. Dafür wird nur der gerundete Ort an Open-Meteo (Wetter) und BigDataCloud (Ortsname) geschickt. Du kannst es im Profil jederzeit ändern.</dd></div>
- <div><dt>Wie</dt><dd>Unter einer zufälligen Kennung, die nur auf diesem Handy entsteht. Ohne Namen, ohne Konto. Zuerst auf deinem Handy, dann in einer Forschungsdatenbank (Supabase, Frankfurt).</dd></div>
- <div><dt>Wer forscht</dt><dd>tba – Hochschule, Name, Kontakt</dd></div>
- <div><dt>Wie lange, löschen, widerrufen</dt><dd>Freiwillig, jederzeit widerrufbar. Details tba</dd></div>
+ <div><dt>Worum es geht</dt><dd>Diese App ist Teil eines Forschungsprojekts. Untersucht wird, wie Menschen Gefühle mit Farbe, Form, Kontur und Bewegung darstellen – und wie sich das über die Zeit verändert.</dd></div>
+ <div><dt>Wer verantwortlich ist</dt><dd>tba – Hochschule, Projektleitung, Anschrift, E-Mail. Datenschutzbeauftragte:r der Hochschule: tba.</dd></div>
+ <div><dt>Was an die Forschung geht</dt><dd>Deine geformten Emotionen und Schlüssel: Farben, Form, Kontur, Bewegung, der Name, den du der Emotion gibst, und der Weg dahin – welche Regler du wann bewegst. Dazu Datum und Uhrzeit, dein Herzschlag, wenn du ihn tippst, Alter und Geschlecht, Wartezeiten zwischen Emotionen und ob du hell oder dunkel nutzt.</dd></div>
+ <div><dt>Was auf deinem Handy bleibt</dt><dd>Dein Name, dein Nutzername, dein Profilbild und deine Gedanken zu einer Emotion. Sie werden nicht verschickt.</dd></div>
+ <div><dt>Ort und Wetter</dt><dd>Nur wenn du es erlaubst: dein Ort, auf etwa 1 km gerundet, und das Wetter dort. Dafür wird nur der gerundete Ort an Open-Meteo (Wetter) und BigDataCloud (Ortsname) geschickt. Du kannst es im Profil jederzeit ausschalten.</dd></div>
+ <div><dt>Wie</dt><dd>Unter einer zufälligen Kennung, die nur auf diesem Handy entsteht – ohne Namen, ohne Konto (pseudonym). Zuerst auf deinem Handy, dann verschlüsselt übertragen in eine Forschungsdatenbank bei Supabase mit Servern in Frankfurt. Die Seite selbst liegt bei GitHub Pages; beim Aufruf verarbeitet GitHub technisch nötige Daten wie deine IP-Adresse.</dd></div>
+ <div><dt>Rechtsgrundlage</dt><dd>Deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Herzschlag und Angaben zu Gefühlen können besonders schützenswert sein; auch dafür gilt deine ausdrückliche Einwilligung (Art. 9 Abs. 2 lit. a DSGVO).</dd></div>
+ <div><dt>Wie lange</dt><dd>tba – zum Beispiel bis zum Ende des Projekts; danach werden die Daten gelöscht oder so zusammengefasst, dass niemand mehr zugeordnet werden kann.</dd></div>
+ <div><dt>Freiwillig und widerrufbar</dt><dd>Mitmachen ist freiwillig. Du kannst deine Einwilligung jederzeit widerrufen – über den Kontakt oben, mit deiner Kennung. Was bis dahin geschah, bleibt rechtmäßig. Was auf deinem Handy liegt, löschst du, indem du die Website-Daten im Browser löschst.</dd></div>
+ <div><dt>Deine Rechte</dt><dd>Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Widerspruch und Datenübertragbarkeit – eine Kopie deiner Daten bekommst du jederzeit im Profil unter „Daten exportieren“. Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren.</dd></div>
 </dl>
  </div>
 </div>
 <script>
 {
-const VERSION='profil_V40';
+const VERSION='profil_V44';
 const $=id=>document.getElementById(id);
 const lj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 /* Name und „über dich“: nur lokal; Anzeige hier, Bearbeiten im Blatt */
@@ -194,15 +204,15 @@ $('eName').value=P.name||'';$('eUeber').value=P.ueber||'';
 const merke=()=>{try{localStorage.setItem('profil',JSON.stringify(P))}catch(e){}profilZeigen()};
 $('eAlter').value=P.alter||'';$('eNick').value=P.nutzername||'';
 $('eNick').addEventListener('input',()=>{const v=$('eNick').value.toLowerCase().replace(/[^a-z0-9._]/g,'');$('eNick').value=v;if(/^[a-z0-9._]{3,20}$/.test(v)){P.nutzername=v;merke()}});
-$('eG').querySelectorAll('.pill').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.g===P.geschlecht)));
+$('eG').querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.g===P.geschlecht)));
 const angaben=()=>SP.senden('profil',{alter:P.alter||null,geschlecht:P.geschlecht||null});/* pseudonym, ohne Name und Bild */
 $('eAlter').addEventListener('change',()=>{const a=+$('eAlter').value.replace(/\D/g,'');if(Number.isInteger(a)&&a>=8&&a<=120){P.alter=a;merke();angaben()}else $('eAlter').value=P.alter||''});
-$('eG').querySelectorAll('.pill').forEach(b=>b.addEventListener('click',()=>{P.geschlecht=b.dataset.g;$('eG').querySelectorAll('.pill').forEach(x=>x.setAttribute('aria-checked',String(x===b)));merke();angaben()}));
+$('eG').querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{P.geschlecht=b.dataset.g;$('eG').querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-checked',String(x===b)));merke();angaben()}));
 function bildKlein(file,fertig){const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const N=320,c=document.createElement('canvas');c.width=c.height=N;
   const s=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,N,N);fertig(c.toDataURL('image/jpeg',.85))};im.src=fr.result};fr.readAsDataURL(file)}
 $('eBild').addEventListener('change',()=>{const f=$('eBild').files[0];if(f)bildKlein(f,u=>{P.bild=u;merke()})});
 $('eBildX').addEventListener('click',()=>{delete P.bild;merke()});
-$('eName').addEventListener('keydown',e=>{if(e.key==='Enter')$('eUeber').focus()});$('eUeber').addEventListener('keydown',e=>{if(e.key==='Enter')$('eUeber').blur()});
+{const K=['eName','eNick','eUeber','eAlter'];K.forEach((id,i)=>$(id).addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();const n=K[i+1];if(n)$(n).focus();else $(id).blur()}))}
 /* Einstellungen */
 /* Ort und Wetter: sofort an/aus – ändert die Einwilligung und wird mitgeschrieben */
 function ortZeigen(){const an=SP.ortErlaubt();$('ortW').textContent=an?'an':'aus';$('ort').setAttribute('aria-checked',String(an))}
@@ -216,7 +226,7 @@ $('exp').addEventListener('click',()=>{const b=new Blob([JSON.stringify({emotion
 const auf=b=>{const e=$(b);e.hidden=false;e.tabIndex=-1;e.focus({preventScroll:true})};
 $('eAuf').addEventListener('click',()=>auf('bE'));$('bEZu').addEventListener('click',()=>{$('bE').hidden=true;$('eAuf').focus()});
 $('ds').addEventListener('click',()=>auf('blatt'));
-$('pBe').addEventListener('click',()=>auf('bP'));$('bPZu').addEventListener('click',()=>{$('eName').value=P.name||'';$('bP').hidden=true;$('pBe').focus()});$('bZu').addEventListener('click',()=>{$('blatt').hidden=true;$('ds').focus()});
+$('pBe').addEventListener('click',()=>{auf('bP');$('eName').focus({preventScroll:true})});$('bPZu').addEventListener('click',()=>{$('eName').value=P.name||'';$('bP').hidden=true;$('pBe').focus()});$('bZu').addEventListener('click',()=>{$('blatt').hidden=true;$('ds').focus()});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('bP').hidden)$('bPZu').click();else if(!$('blatt').hidden)$('bZu').click();else if(!$('bE').hidden)$('bEZu').click()});
 if(new URLSearchParams(location.search).get('blatt')==='einstellungen')$('bE').hidden=false;
 }

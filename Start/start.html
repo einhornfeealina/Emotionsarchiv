@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Emotionen</title>
+<!-- Start V48: Datenschutz ausführlicher (Zweck, Verantwortliche, was geht an die Forschung, was bleibt auf dem Handy, Empfänger, Rechtsgrundlage, Dauer, Widerruf, Rechte) – Platzhalter tba für Hochschule, Kontakt und Dauer. -->
 <!-- Start V47: Schlüssel-Fenster nennt nur noch, welches Gefühl dran ist („Als Nächstes: Ekel.“) – die Frage dazu kommt im Zwischenschritt beim Formen (Schlüssel V45). -->
 <!-- Start V46: Die Form wird nicht mehr neu zentriert – Bausteine bleiben genau da, wo du sie hingelegt hast; nur der Rand hält sie im Feld. Die Größe hängt nur von der Menge der Farben ab, nicht davon, wo die Bausteine liegen (wegziehen lässt nichts schrumpfen). -->
 <!-- Start V45: Ohne archivierte Emotion keine Form – die Fläche bleibt leer. Kreuz im Schlüssel-Fenster bekommt beim Öffnen keinen Fokus mehr (kein aufblitzender Kreis); Fokusrahmen an Kreuz/Pfeilen nie rund. -->
@@ -222,18 +223,23 @@ button{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:none!i
   <header class="head"><button class="ringb" id="bZu" aria-label="Zurück"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></header>
   <h2 id="bT">Datenschutz</h2>
   <dl class="ds">
- <div><dt>Was gespeichert wird</dt><dd>Deine geformten Emotionen und Schlüssel: Farben, Form, Kontur, Bewegung, der Name, den du vergibst, und der Weg dahin – welche Regler du wann bewegst. Dazu Datum und Uhrzeit.</dd></div>
- <div><dt>Ort und Wetter</dt><dd>Nur wenn du es erlaubst: dein Ort, auf etwa 1 km gerundet, und das Wetter dort. Dafür wird nur der gerundete Ort an Open-Meteo (Wetter) und BigDataCloud (Ortsname) geschickt. Du kannst es im Profil jederzeit ändern.</dd></div>
- <div><dt>Wie</dt><dd>Unter einer zufälligen Kennung, die nur auf diesem Handy entsteht. Ohne Namen, ohne Konto. Zuerst auf deinem Handy, dann in einer Forschungsdatenbank (Supabase, Frankfurt).</dd></div>
- <div><dt>Wer forscht</dt><dd>tba – Hochschule, Name, Kontakt</dd></div>
- <div><dt>Wie lange, löschen, widerrufen</dt><dd>Freiwillig, jederzeit widerrufbar. Details tba</dd></div>
+ <div><dt>Worum es geht</dt><dd>Diese App ist Teil eines Forschungsprojekts. Untersucht wird, wie Menschen Gefühle mit Farbe, Form, Kontur und Bewegung darstellen – und wie sich das über die Zeit verändert.</dd></div>
+ <div><dt>Wer verantwortlich ist</dt><dd>tba – Hochschule, Projektleitung, Anschrift, E-Mail. Datenschutzbeauftragte:r der Hochschule: tba.</dd></div>
+ <div><dt>Was an die Forschung geht</dt><dd>Deine geformten Emotionen und Schlüssel: Farben, Form, Kontur, Bewegung, der Name, den du der Emotion gibst, und der Weg dahin – welche Regler du wann bewegst. Dazu Datum und Uhrzeit, dein Herzschlag, wenn du ihn tippst, Alter und Geschlecht, Wartezeiten zwischen Emotionen und ob du hell oder dunkel nutzt.</dd></div>
+ <div><dt>Was auf deinem Handy bleibt</dt><dd>Dein Name, dein Nutzername, dein Profilbild und deine Gedanken zu einer Emotion. Sie werden nicht verschickt.</dd></div>
+ <div><dt>Ort und Wetter</dt><dd>Nur wenn du es erlaubst: dein Ort, auf etwa 1 km gerundet, und das Wetter dort. Dafür wird nur der gerundete Ort an Open-Meteo (Wetter) und BigDataCloud (Ortsname) geschickt. Du kannst es im Profil jederzeit ausschalten.</dd></div>
+ <div><dt>Wie</dt><dd>Unter einer zufälligen Kennung, die nur auf diesem Handy entsteht – ohne Namen, ohne Konto (pseudonym). Zuerst auf deinem Handy, dann verschlüsselt übertragen in eine Forschungsdatenbank bei Supabase mit Servern in Frankfurt. Die Seite selbst liegt bei GitHub Pages; beim Aufruf verarbeitet GitHub technisch nötige Daten wie deine IP-Adresse.</dd></div>
+ <div><dt>Rechtsgrundlage</dt><dd>Deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Herzschlag und Angaben zu Gefühlen können besonders schützenswert sein; auch dafür gilt deine ausdrückliche Einwilligung (Art. 9 Abs. 2 lit. a DSGVO).</dd></div>
+ <div><dt>Wie lange</dt><dd>tba – zum Beispiel bis zum Ende des Projekts; danach werden die Daten gelöscht oder so zusammengefasst, dass niemand mehr zugeordnet werden kann.</dd></div>
+ <div><dt>Freiwillig und widerrufbar</dt><dd>Mitmachen ist freiwillig. Du kannst deine Einwilligung jederzeit widerrufen – über den Kontakt oben, mit deiner Kennung. Was bis dahin geschah, bleibt rechtmäßig. Was auf deinem Handy liegt, löschst du, indem du die Website-Daten im Browser löschst.</dd></div>
+ <div><dt>Deine Rechte</dt><dd>Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Widerspruch und Datenübertragbarkeit – eine Kopie deiner Daten bekommst du jederzeit im Profil unter „Daten exportieren“. Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren.</dd></div>
 </dl>
  </div>
 </div>
 
 <script>
 {
-const VERSION='start_V47';
+const VERSION='start_V48';
 const $=id=>document.getElementById(id);
 const lj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 const tagKey=d=>{const x=new Date(d);return x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate()};

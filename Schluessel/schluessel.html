@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Emotion formen</title>
+<!-- Schluessel V48: „keine Angabe“ in derselben Schriftgröße und -stärke wie die Pillen. -->
+<!-- Schlüssel V47: Unter dem Namen der Emotion ein freiwilliges Feld „Deine Gedanken“ (wie ein Tagebucheintrag) – bleibt auf dem Handy, geht nicht an die Forschungsdatenbank. Enter im Namen springt ins Gedankenfeld. Geschlecht: „keine Angabe“ als kleiner Textlink statt Pille. Wartezeit: Wurden die letzten zwei Emotionen innerhalb von 5 Minuten archiviert, geht die nächste erst 5 Minuten nach der letzten (Anzeige mit Countdown, danach geht es von selbst weiter; mitgeschrieben). -->
+<!-- Schlüssel V46: Jedes Textfeld bekommt sofort den Fokus (noch in der Berührung → Handy öffnet die Tastatur); Enter/Häkchen auf der Tastatur führt weiter. Alter (Ziffernblock ohne Enter-Taste): geht nach zwei gültigen Ziffern von selbst weiter. -->
 <!-- Schlüssel V45: Zwischenschritt vor dem Schlüssel – Blütenrad mit dem Gefühl hervorgehoben, darunter „Wie fühlt sich Ekel für dich an? …“, dann „Los“ → Formen. Kein schwarzes Aufblitzen mehr: die Formfläche ist von Anfang an unsichtbar und blendet erst mit der ersten Farbe ein. -->
 <!-- Schlüssel V44: Ohne Farbe keine Form – die Fläche bleibt leer, bis die erste Farbe gewählt ist (nichts vorgegeben). Herzschlag: Fläche gerade und kleiner, Wabbeln ruhiger, Wellen bleiben; kein Anleitungssatz mehr. Fokusrahmen am Kreuz nie rund. -->
 <!-- Schlüssel V43: Herzschlag – Anleitung („Tippe im Takt …“) nur beim ersten Mal; Fläche wie die Bausteine vom Start (gerundetes Rechteck), wabbelt bei jedem Tippen und schickt eine Welle; kein „Überspringen“ – „Weiter“ geht immer (ohne genug Tippen: Puls nicht gemessen). Profil nacheinander, je ein Schritt: Name → Nutzername → Alter → Geschlecht → Profilbild (freiwillig). Ohne Erklärsatz zum Bild. Ansicht startet immer bei Farbe (kein angepasster Einstieg mehr). -->
@@ -172,6 +175,10 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .card p{margin:0;font-size:var(--fs-m);color:var(--ink-soft)}
 .card input[type=text]{width:100%;height:56px;border-radius:0;border:0;border-bottom:var(--stroke) solid var(--ink);background:transparent;color:var(--ink);font:var(--fw-text) var(--fs-l) var(--font);letter-spacing:var(--tr-l);padding:0}
 .card input[type=text]:focus-visible{outline:none;border-bottom-width:2px}
+.card textarea{width:100%;min-height:7.5em;max-height:40vh;resize:none;border:0;border-radius:var(--r-m);box-shadow:inset 0 0 0 var(--stroke) var(--ink);background:transparent;color:var(--ink);font:var(--fw-text) var(--fs-m)/var(--lh-text) var(--font);letter-spacing:var(--tr-text);padding:var(--s4)}
+.card textarea::placeholder{color:var(--ink);opacity:1}
+.card textarea:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--ink)}
+.card textarea[hidden]{display:none}
 .row{display:flex;gap:var(--s2);flex-wrap:wrap}.row>*{flex:none;padding:0 var(--s8)}
 
 @media(min-width:768px){
@@ -194,7 +201,8 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .fertig canvas{flex:1;min-height:0;width:100%;display:block;margin-bottom:var(--s4)}
 .fertig .txt{margin:var(--s4) 0 0;font-size:var(--fs-m);letter-spacing:var(--tr-text);line-height:var(--lh-text);animation:dEin .5s cubic-bezier(.2,.7,.2,1) .2s both}
 .ic.x{background:transparent}.ic.x svg{width:24px;height:24px;stroke-width:var(--stroke)}/* V42: Kreuz ohne Kreis */
-.wahl{display:flex;flex-wrap:wrap;gap:var(--s2)}.schritt[hidden]{display:none!important}
+.wahl{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.wahl .lk{flex-basis:100%;margin-top:var(--s2);padding:var(--s2) 0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:var(--fs-pill);font-weight:var(--fw-display);text-align:left;cursor:pointer}.wahl .lk[aria-checked=true]{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:var(--stroke)}.schritt[hidden]{display:none!important}
 .wahl .pl[aria-checked=true],.bildw .pl.an{background:var(--ink);color:var(--bg)}
 .bildw{display:flex;align-items:center;gap:var(--s4)}.bildw .pl{display:inline-flex;align-items:center}
 .vorschau{width:64px;height:64px;border-radius:50%;background:center/cover no-repeat}
@@ -347,7 +355,8 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 <div class="ov" id="ovName" hidden>
  <form class="card" id="fName">
   <h2 id="nTitle">Wie heißt diese Emotion?</h2>
-  <input type="text" id="nIn" maxlength="80" autocomplete="off" aria-label="Name der Emotion">
+  <input type="text" id="nIn" enterkeyhint="next" maxlength="80" autocomplete="off" aria-label="Name der Emotion">
+  <textarea id="nGed" rows="4" maxlength="2000" placeholder="Deine Gedanken" aria-label="Deine Gedanken (freiwillig)"></textarea>
   <div class="row"><button type="button" class="big ghost" id="nBack">Zurück</button><button class="big" id="nOk" disabled>Weiter</button></div>
  </form>
 </div>
@@ -357,13 +366,13 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
   <p class="titel" id="dTxt"></p>
   <p class="txt" id="dHin" hidden>Zum Archivieren brauchst du ein Profil.</p>
   <form id="dProf" hidden>
-   <label class="vh" for="dName">Dein Name</label><input class="feld" id="dName" placeholder="Dein Name" autocomplete="nickname" maxlength="40">
+   <label class="vh" for="dName">Dein Name</label><input class="feld" id="dName" enterkeyhint="next" placeholder="Dein Name" autocomplete="nickname" maxlength="40">
    <button class="bar" id="dOk" disabled>Weiter</button>
   </form>
   <form id="dMehr" hidden>
-   <div class="schritt" data-s="nutzer" hidden><label class="vh" for="dNick">Nutzername</label><input class="feld" id="dNick" placeholder="nutzername" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20"></div>
-   <div class="schritt" data-s="alter" hidden><label class="vh" for="dAlter">Alter</label><input class="feld" id="dAlter" placeholder="Alter" inputmode="numeric" maxlength="3" autocomplete="off"></div>
-   <div class="schritt wahl" data-s="geschlecht" id="dG" role="radiogroup" aria-label="Geschlecht" hidden><button type="button" class="pl" role="radio" aria-checked="false" data-g="weiblich">weiblich</button><button type="button" class="pl" role="radio" aria-checked="false" data-g="männlich">männlich</button><button type="button" class="pl" role="radio" aria-checked="false" data-g="divers">divers</button><button type="button" class="pl" role="radio" aria-checked="false" data-g="keine Angabe">keine Angabe</button></div>
+   <div class="schritt" data-s="nutzer" hidden><label class="vh" for="dNick">Nutzername</label><input class="feld" id="dNick" enterkeyhint="next" placeholder="nutzername" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20"></div>
+   <div class="schritt" data-s="alter" hidden><label class="vh" for="dAlter">Alter</label><input class="feld" id="dAlter" enterkeyhint="next" placeholder="Alter" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off"></div>
+   <div class="schritt wahl" data-s="geschlecht" id="dG" role="radiogroup" aria-label="Geschlecht" hidden><button type="button" class="pl" role="radio" aria-checked="false" data-g="weiblich">weiblich</button><button type="button" class="pl" role="radio" aria-checked="false" data-g="männlich">männlich</button><button type="button" class="pl" role="radio" aria-checked="false" data-g="divers">divers</button><button type="button" class="lk" role="radio" aria-checked="false" data-g="keine Angabe">keine Angabe</button></div>
    <div class="schritt bildw" data-s="bild" hidden><span class="vorschau" id="dVor" hidden></span><label class="pl" for="dBild" id="dBildL">Bild wählen</label><input type="file" id="dBild" accept="image/*" class="vh"></div>
    <button class="bar" id="dFertig" disabled>Weiter</button>
   </form>
@@ -387,6 +396,14 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
  </div>
 </div>
 
+<div class="scr herz" id="sperre" hidden role="dialog" aria-modal="true" aria-labelledby="spT">
+ <div class="hin">
+  <header class="head"><a class="ringb" href="../Start/start.html" aria-label="Zum Start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a></header>
+  <p class="titel" id="spT">Lass es kurz wirken.</p>
+  <p class="htx">Die nächste Emotion kannst du in <span id="spZ"></span> archivieren.</p>
+ </div>
+</div>
+
 <!-- V5: Schlüssel-Ansicht (Angebot und nach dem Formen) im Aufbau der Regler-Ansicht -->
 <div class="scr" id="scr" hidden>
  <div class="app">
@@ -404,7 +421,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 {
 /* V2: Regler haben nur eine Überschrift, starten alle in der Mitte. Licht ist fest (0,75). */
 const SL=[{k:'form',n:'Form'},{k:'kontur',n:'Kontur'},{k:'bew',n:'Bewegung'}];
-const START=.5,LICHT=.75,VERSION='schluessel_V45';
+const START=.5,LICHT=.75,VERSION='schluessel_V48';
 const S={};SL.forEach(s=>S[s.k]=START);S.ver=START;/* V7: Verästelung (senkrechte Achse im Formfeld) */
 let cols=[],wts=[],sel=-1;
 let seed=[Math.random(),Math.random(),Math.random(),Math.random()];
@@ -857,7 +874,7 @@ document.querySelectorAll('.mode button').forEach(b=>b.addEventListener('click',
 /* V12: stellt das Handy um (z. B. automatisch abends), folgt die App wieder dem Handy */
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{try{localStorage.removeItem('modus')}catch(e){}applyMode(null,true)})}catch(e){}
 function frame(){
- if(!$('ovBild').hidden||!$('ovDone').hidden||!$('herz').hidden||!$('scr').hidden){requestAnimationFrame(frame);return}
+ if(!$('ovBild').hidden||!$('ovDone').hidden||!$('herz').hidden||!$('scr').hidden||!$('sperre').hidden){requestAnimationFrame(frame);return}
  tpF.classList.toggle('editing',!pk.hidden);
  for(const k in cur)cur[k]+=(S[k]-cur[k])*.12;
  sd=sd.map((v,i)=>v+(seed[i]-v)*.05);
@@ -894,13 +911,16 @@ const $=id=>document.getElementById(id);
 const ovN=$('ovName'),fN=$('fName'),nIn=$('nIn'),nOk=$('nOk'),nBack=$('nBack'),sv=$('sv'),nmShow=$('nmShow');
 let NAME='';const START_Z=zustand();
 nIn.addEventListener('input',()=>{nOk.disabled=!nIn.value.trim()});
-function askName(){ovN.hidden=false;nIn.value='';nOk.disabled=true;
+/* V47: Enter im Namen → ins Gedankenfeld (sofern sichtbar) */
+nIn.addEventListener('keydown',e=>{if(e.key!=='Enter'||$('nGed').hidden)return;e.preventDefault();$('nGed').focus()});
+let GEDANKEN=null;
+function askName(){ovN.hidden=false;nIn.value='';$('nGed').value='';$('nGed').hidden=VARIANTE==='vorher';nOk.disabled=true;
  if(VARIANTE==='vorher'){$('nTitle').textContent='Wie heißt die Emotion, die du formen möchtest?';nBack.hidden=true;nOk.textContent='Los geht’s'}
  else{$('nTitle').textContent='Wie heißt diese Emotion?';nBack.hidden=false;nOk.textContent='Speichern'}
  nIn.focus();setTimeout(()=>nIn.focus(),50)}/* V41: sofort – so öffnet auch das Handy die Tastatur */
 nBack.addEventListener('click',()=>{push('benennen_abgebrochen');ovN.hidden=true});
 fN.addEventListener('submit',e=>{e.preventDefault();const v=nIn.value.trim();if(!v)return;
- NAME=v;push('name',{name:v});ovN.hidden=true;nmShow.textContent=v;
+ NAME=v;GEDANKEN=($('nGed').value||'').trim()||null;push('name',{name:v,gedanken:!!GEDANKEN});ovN.hidden=true;nmShow.textContent=v;
  if(VARIANTE==='nachher')save()});
 sv.addEventListener('archivieren',()=>{if(!cols.length||pm)return;push('speichern_gedrueckt');
  if(KEY){NAME=EN[KEY];saveKey();return}
@@ -916,7 +936,9 @@ function save(){
   seed,start_ansicht:START_ANSICHT,start_angepasst:START_ANGEPASST,darstellung:{leuchten:LEUCHTEN==='alt'?'alt':'nach_kontur',modus:MODUS,modus_quelle:MODUS_Q},startzustand:START_Z,endzustand:zustand(),verlauf:LOG.slice()};
  LAST=rec;let ok=true;
  try{const a=laden();a.push(rec);localStorage.setItem('emotionen',JSON.stringify(a))}catch(e){ok=false}
- SP.senden('emotion',rec);SP.nachtragen('emotionen',rec.id);/* V17: an die Forschungsdatenbank; Ort/Wetter ggf. nachtragen */
+ if(GEDANKEN)rec.gedanken=GEDANKEN;
+ {const {gedanken,...ohne}=rec;SP.senden('emotion',ohne)}/* V47: Gedanken bleiben auf dem Handy */
+ SP.nachtragen('emotionen',rec.id);/* V17: an die Forschungsdatenbank; Ort/Wetter ggf. nachtragen */
  const E=faellig();if(E)sj('schluessel_angebot',{emotion:E,nach:rec.id,zeit:new Date().toISOString()});/* V41: kommt ein paar Sekunden später auf dem Start */
  zeigeBild(rec,ok,profilDa()?null:()=>profilFragen(null))}
 /* V40: die gerade archivierte Emotion groß und bewegt */
@@ -930,7 +952,7 @@ function zeigeBild(rec,ok,weiter){const d=new Date(rec.gespeichert),V=$('ovBild'
 /* V22: Profil nach der ersten Emotion anlegen – Name nötig */
 const profilDa=()=>!!((lj('profil',{})||{}).name||'').trim();
 let NACH_PROFIL=null;
-function profilFragen(weiter){NACH_PROFIL=weiter;$('dTxt').textContent='Wie heißt du?';$('dHin').hidden=false;$('dProf').hidden=false;$('dZu').hidden=true;$('ovDone').hidden=false;setTimeout(()=>$('dName').focus(),400)}
+function profilFragen(weiter){NACH_PROFIL=weiter;$('dTxt').textContent='Wie heißt du?';$('dHin').hidden=false;$('dProf').hidden=false;$('dZu').hidden=true;$('ovDone').hidden=false;$('dName').focus()}/* V46: sofort – Tastatur geht auf */
 $('dName').addEventListener('input',()=>{$('dOk').disabled=!$('dName').value.trim()});
 $('dProf').addEventListener('submit',e=>{e.preventDefault();const n=$('dName').value.trim();if(!n)return;
  const P=lj('profil',{})||{};P.name=n;P.angelegt=P.angelegt||new Date().toISOString();sj('profil',P);
@@ -943,8 +965,9 @@ function schritt(i){SI=i;const s=SCHR[i],t=$('dTxt');t.textContent=TIT[s];t.styl
 function pruefe(){const s=SCHR[SI],a=+$('dAlter').value;
  $('dFertig').disabled=!(s==='nutzer'?/^[a-z0-9._]{3,20}$/.test($('dNick').value):s==='alter'?(Number.isInteger(a)&&a>=8&&a<=120):s==='geschlecht'?!!GESCHLECHT:true)}
 $('dNick').addEventListener('input',()=>{$('dNick').value=$('dNick').value.toLowerCase().replace(/[^a-z0-9._]/g,'');pruefe()});
-$('dAlter').addEventListener('input',()=>{$('dAlter').value=$('dAlter').value.replace(/\D/g,'');pruefe()});
-$('dG').querySelectorAll('.pl').forEach(b=>b.addEventListener('click',()=>{GESCHLECHT=b.dataset.g;$('dG').querySelectorAll('.pl').forEach(x=>x.setAttribute('aria-checked',String(x===b)));if(window.haptik)haptik(8);pruefe()}));
+let ALT_T=0;$('dAlter').addEventListener('input',()=>{$('dAlter').value=$('dAlter').value.replace(/\D/g,'');pruefe();
+ clearTimeout(ALT_T);if(SCHR[SI]==='alter'&&!$('dFertig').disabled&&$('dAlter').value.length>=2)ALT_T=setTimeout(()=>{if(SCHR[SI]==='alter'&&!$('dFertig').disabled)schritt(SI+1)},$('dAlter').value.length>=3?150:900)});/* V46: Ziffernblock hat kein Enter */
+$('dG').querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{GESCHLECHT=b.dataset.g;$('dG').querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-checked',String(x===b)));if(window.haptik)haptik(8);pruefe()}));
 $('dBild').addEventListener('change',()=>{const f=$('dBild').files[0];if(!f)return;bildKlein(f,u=>{PBILD=u;$('dVor').style.backgroundImage=`url("${u}")`;$('dVor').hidden=false;$('dBildL').textContent='Anderes Bild'})});
 function bildKlein(file,fertig){const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const N=320,c=document.createElement('canvas');c.width=c.height=N;
   const s=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,N,N);fertig(c.toDataURL('image/jpeg',.85))};im.src=fr.result};fr.readAsDataURL(file)}
@@ -1075,8 +1098,16 @@ if(VARIANTE==='vorher')askName();
 var HERZ=null;const HT={};function tick(k,v){const st=Math.round(v*20);if(HT[k]!==st){if(HT[k]!=null&&window.haptik)haptik(6,30);HT[k]=st}}
 /* V42: Herzschlag – im Takt tippen. Viele tippen doppelt (ba-dum): Abstände in kurz/lang teilen; sind es zwei klar getrennte Gruppen
    in etwa gleicher Zahl, gehört ein kurzer Abstand zum selben Schlag. Puls = Median der Abstände zwischen den Schlägen. */
+/* V47: Wartezeit – zwei Emotionen innerhalb von 5 Minuten → die nächste erst 5 Minuten nach der letzten */
+const SPERRE_MIN=5;
+function sperreBis(){try{const a=JSON.parse(localStorage.getItem('emotionen')||'[]').map(r=>Date.parse(r&&r.gespeichert)).filter(x=>x).sort((x,y)=>x-y);if(a.length<2)return 0;
+ const l=a[a.length-1],v=a[a.length-2],M=SPERRE_MIN*6e4;return (l-v<M&&Date.now()-l<M)?l+M:0}catch(e){return 0}}
+function warten(bis,dann){const S=document.getElementById('sperre'),z=document.getElementById('spZ');S.hidden=false;
+ if(window.SP)SP.senden('sperre',{bis:new Date(bis).toISOString(),zeit:new Date().toISOString(),minuten:SPERRE_MIN});
+ const t=()=>{const r=Math.max(0,bis-Date.now()),m=Math.floor(r/6e4),sek=Math.ceil(r%6e4/1e3)%60;z.textContent=(sek===0&&r>0?m+1:m)+':'+String(sek).padStart(2,'0');
+  if(r<=0){clearInterval(iv);S.hidden=true;dann()}};const iv=setInterval(t,1000);t()}
 (function(){const H=document.getElementById('herz');if(!H||new URLSearchParams(location.search).get('schluessel'))return;
-  H.hidden=false;const T=[],t0=performance.now(),fl=document.getElementById('hFl'),k=document.getElementById('hK'),z=document.getElementById('hZ'),ok=document.getElementById('hOk');let erg=null;
+  {const bis=sperreBis();if(bis)warten(bis,()=>{H.hidden=false});else H.hidden=false}const T=[],t0=performance.now(),fl=document.getElementById('hFl'),k=document.getElementById('hK'),z=document.getElementById('hZ'),ok=document.getElementById('hOk');let erg=null;
  const mittel=a=>a.reduce((x,y)=>x+y,0)/a.length;
  function messen(){if(T.length<4)return null;const iv=[];for(let i=1;i<T.length;i++)iv.push(T[i]-T[i-1]);
   const s=iv.slice().sort((a,b)=>a-b);let lo=s[0],hi=s[s.length-1],A=s,B=[];
