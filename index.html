@@ -9,7 +9,7 @@
 <title>Emotionen – Index</title>
 <!-- Automatisch erzeugt (GitHub_Upload) – nicht von Hand bearbeiten -->
 <script>
-const NEU={"haptik": "Haptik/haptik.js", "emotion_bild": "Emotion_Bild/emotion_bild.js", "start": "Start/start.html", "schluessel": "Schluessel/schluessel.html", "kalender": "Kalender/kalender.html", "profil": "Profil/profil.html", "schluesselbund": "Schluesselbund/schluesselbund.html", "netzwerk": "Netzwerk/netzwerk.html", "emotion-darstellung": "Darstellung_Regler/emotion-darstellung.html", "theme": "Theme/theme.css", "speicher": "Speicher/speicher.js", "uebersicht": "Start/start.html"};
+const NEU={"haptik": "Haptik/haptik.js", "tour": "Tour/tour.js", "emotion_bild": "Emotion_Bild/emotion_bild.js", "start": "Start/start.html", "schluessel": "Schluessel/schluessel.html", "kalender": "Kalender/kalender.html", "profil": "Profil/profil.html", "schluesselbund": "Schluesselbund/schluesselbund.html", "netzwerk": "Netzwerk/netzwerk.html", "emotion-darstellung": "Darstellung_Regler/emotion-darstellung.html", "theme": "Theme/theme.css", "speicher": "Speicher/speicher.js", "forschung": "Forschung/forschung.html", "uebersicht": "Start/start.html"};
 (function(){const q=new URLSearchParams(location.search),z=q.get('zu');if(z&&NEU[z]){q.delete('zu');const r=q.toString();location.replace(NEU[z]+(r?'?'+r:''))}})();
 try{const m=localStorage.getItem('modus');if(m==='dark'||m==='light')document.documentElement.dataset.theme=m}catch(e){}
 </script>
@@ -33,17 +33,19 @@ li i{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;font-size:va
 <h1>Emotionen</h1>
 <a class="go" href="Start/start.html">App öffnen</a>
 <ul>
-<li><a href="Start/start.html"><b>Start</b><span>was man beim Öffnen sieht, Einwilligung</span><i>V48</i></a></li>
-<li><a href="Schluessel/schluessel.html"><b>Archivieren</b><span>Emotion formen und archivieren, Schlüssel</span><i>V48</i></a></li>
-<li><a href="Kalender/kalender.html"><b>Kalender</b><span>archivierte Emotionen nach Tagen</span><i>V36</i></a></li>
-<li><a href="Netzwerk/netzwerk.html"><b>Netzwerk</b><span>tba</span><i>V24</i></a></li>
+<li><a href="Start/start.html"><b>Start</b><span>was man beim Öffnen sieht, Einwilligung</span><i>V84</i></a></li>
+<li><a href="Schluessel/schluessel.html"><b>Archivieren</b><span>Emotion formen und archivieren, Schlüssel</span><i>V70</i></a></li>
+<li><a href="Kalender/kalender.html"><b>Kalender</b><span>archivierte Emotionen nach Tagen</span><i>V40</i></a></li>
+<li><a href="Netzwerk/netzwerk.html"><b>Netzwerk</b><span>tba</span><i>V27</i></a></li>
 <li><a href="Speicher/speicher.js"><b>Speicher</b><span>Einwilligung, Datenbank, Ort und Wetter</span><i>V2</i></a></li>
+<li><a href="Forschung/forschung.html"><b>Forschung</b><span>Übersicht der Daten fürs Team (mit Anmeldung)</span><i>V2</i></a></li>
 <li><a href="Haptik/haptik.js"><b>Haptik</b><span>Vibration bei Berührungen</span><i>V1</i></a></li>
-<li><a href="Emotion_Bild/emotion_bild.js"><b>Emotion-Bild</b><span>archivierte Emotion bewegt zeigen (Kalender)</span><i>V3</i></a></li>
-<li><a href="Profil/profil.html"><b>Profil</b><span>Einstellungen</span><i>V44</i></a></li>
-<li><a href="Schluesselbund/schluesselbund.html"><b>Schlüsselbund</b><span>Blüte, Blätter neu formen – über Profil</span><i>V19</i></a></li>
+<li><a href="Tour/tour.js"><b>Tour</b><span>Erklär-Fenster beim ersten Durchlauf</span><i>V14</i></a></li>
+<li><a href="Emotion_Bild/emotion_bild.js"><b>Emotion-Bild</b><span>archivierte Emotion bewegt zeigen (Kalender)</span><i>V4</i></a></li>
+<li><a href="Profil/profil.html"><b>Profil</b><span>Einstellungen</span><i>V47</i></a></li>
+<li><a href="Schluesselbund/schluesselbund.html"><b>Schlüsselbund</b><span>Blüte, Blätter neu formen – über Profil</span><i>V20</i></a></li>
 <li><a href="Darstellung_Regler/emotion-darstellung.html"><b>Darstellung</b><span>Labor für Regler und Look</span><i>V25</i></a></li>
-<li><a href="Theme/theme.css"><b>Theme</b><span>alle Gestaltungswerte</span><i>V30</i></a></li>
+<li><a href="Theme/theme.css"><b>Theme</b><span>alle Gestaltungswerte</span><i>V31</i></a></li>
 </ul>
 </main>
 </body>

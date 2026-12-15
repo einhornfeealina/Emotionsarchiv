@@ -5,6 +5,42 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Emotionen</title>
+<!-- Start V84: Frage nicht mehr auf dem Startbildschirm, sondern als eigener Bildschirm nur beim Öffnen der App (ab dem zweiten Mal). Allererstes Mal: Wortmarke → Hallo → Datenschutz → Anleitung, ohne Frage. -->
+<!-- Start V83: Frage wieder über die volle Breite (die Linie beginnt an der Wortmarke, oben braucht es keinen Abstand mehr). Wortmarke immer etwas höher (24 px über der Mitte). -->
+<!-- Start V82: Frage steht wieder oben (wie gehabt), aber nur beim Öffnen der App. Öffnen = erster Aufruf in dieser Sitzung oder länger als 30 min nicht auf dem Start (Zeitstempel beim Laden und Verlassen) – Menüwechsel und Neuladen zeigen sie nicht. Beim Öffnen: zuerst die Wortmarke allein, dann baut sich der Rest drumherum auf. -->
+<!-- Start V81: Wortmarke mit fester Größe (passt ohne Nachjustieren; nur lange Namen werden kleiner) und erst sichtbar, wenn die Schrift geladen ist – kein Springen beim Anfang. Erster Startbildschirm: Form und Linie werden vor dem Einblenden gesetzt; die Anleitung startet erst nach einer kurzen Pause (1,8 s). -->
+<!-- Start V80: Ganz am Anfang (allererstes Öffnen) erscheint zuerst die Wortmarke allein, dann das Hallo. Frage nur beim Öffnen: Wechsel aus dem Menü (über index.html?zu=…) zählt als „zurück“. Wortmarke wird nach dem Laden der Schrift neu eingepasst (kein Springen). -->
+<!-- Start V79: Frage beim Öffnen auch über „App öffnen“ (Index) – „zurück“ zählt nur, wenn man von einer App-Seite kommt.  Wortmarke wird zum eigenen Namen – beim Öffnen „archive of emotions“, danach blendet „emotions“ in den Namen über („archive of Alina“). Die Linie beginnt rechts hinter dem letzten Wort der Wortmarke (wie früher hinter der Frage); die Wortmarke wird bei Bedarf kleiner, damit sie links der Linie bleibt. -->
+<!-- Start V78: Linie zum Archivieren beginnt über der Wortmarke; weichere Ecken (Radius 22). Datenschutz- und Ort/Wetter-Schritt blenden bei jedem Schritt weich ein (wie das Hallo). Tour V14. -->
+<!-- Start V77: Die Frage steht nicht mehr auf dem Start, sondern beim Öffnen allein in der Mitte; danach blenden Wortmarke, Form und Rest ein. Die Linie zum Archivieren beginnt unter der Wortmarke. -->
+<!-- Start V76: Kein Durchscheinen der Startseite vor dem Hallo (Fläche sofort deckend, nur Inhalt blendet ein). Hallo nacheinander: „Hallo.“ → „Schön, dass du da bist.“ → „Weiter“, alles weich eingeblendet; Datenschutz-Fenster blendet weich ein. Tour-Texte ohne vorangestellten Namen und ohne Schlüssel; Abschluss „Viel Spaß beim Archivieren!“ ohne X. Tour V13. -->
+<!-- Start V75: Menüknöpfe gefüllt wie „Archivieren“ (Schriftfarbe als Fläche, Symbol invertiert). Wortmarke steht dauerhaft in der Mitte über der Form (beim Öffnen zuerst allein, dann baut sich der Rest drumherum auf; beim Zurückkommen gleich da). Die Linie zum Archivieren beginnt immer rechts neben dem Fragenblock (nicht direkt hinter dem letzten Wort). -->
+<!-- Start V74: Bausteine ziehen sich beim Loslassen nicht mehr gegenseitig an (kein Andocken) – sie bleiben, wo man sie hinlegt; beim Anfassen weiter leicht organisch. Am Ende der Tour: „Viel Spaß!“. -->
+<!-- Start V73: Tour V12 (X statt Überspringen, Nachfrage). Hell/Dunkel-Schalter erst auf dem Start, nicht beim Hallo/Datenschutz. Tour wiederholbar (Profil setzt tour_wieder). -->
+<!-- Start V72: Tour V11. Fenster zu Profil/Netzwerk/Kalender nennen den Menüpunkt zuerst. Wortmarke: kommt beim Öffnen und Neuladen wieder zuverlässig; nur wenn man gerade von einem Menüpunkt (Profil, Kalender, Netzwerk, Archivieren) zurückkommt, nicht. -->
+<!-- Start V71: „Hallo. Schön, dass du da bist.“ steht zuerst allein, „Weiter“ blendet danach ein. Tour V10 (flache Fenster, volle Breite). Archivieren-Text nicht markierbar. -->
+<!-- Start V70: Bausteine weniger „Wackelpudding“: kaum Stauchen/Strecken (max. 5 % statt 32 %), kein Kippen/Drehen mehr, gedämpft ohne Nachschwingen. Startfragen ergänzt (passend je Tageszeit). -->
+<!-- Start V69: Startfragen nach Auswahl: keine „seit vorhin“-Fragen mehr, abends wie tagsüber; bildhafte Fragen („Welche Farbe …“, „Was nimmst du mit …“) gestrichen. -->
+<!-- Start V68: Startseite baut sich nicht mehr schrittweise auf – alle Menüpunkte sind von Anfang an da; nach der ersten Emotion erklärt die Tour Profil, Netzwerk und Kalender nacheinander (je „Weiter“). Wortmarke nur beim ersten Öffnen pro Sitzung (bzw. Neuladen/?intro), nie beim Wechsel zwischen den Menüpunkten – auch nicht, wenn der Browser keinen Referrer mitgibt (z. B. lokal geöffnet). -->
+<!-- Start V67: Tour V9 – Fenster ohne Überschriften. Hallo ohne Zusatztext. -->
+<!-- Start V66: Tour-Texte sachlicher (weniger „Gefühl“-Ton, klare Handlung + Zweck). -->
+<!-- Start V65: Tour V8 (einheitliche Fenster). -->
+<!-- Start V64: Hallo wieder in den normalen Schriften (Satz + Text wie überall), ohne großes Wort und Sprachwechsel. Tour-Texte kürzer und mit dem Warum. -->
+<!-- Start V63: Tour-Fenster „Das ist deine Form“ gestrichen. -->
+<!-- Start V62: Hallo-Bildschirm als Auftritt (Begrüßung wie beim Einrichten eines neuen Geräts): großes „Hallo“, Buchstaben steigen weich auf, wechselt langsam durch Sprachen; danach erscheinen nacheinander „schön, dass du da bist.“, der Satz und „Weiter“. Weicher Übergang zum Datenschutz. -->
+<!-- Start V61: Profil wieder erst nach der ersten Emotion (wie gehabt). Ablauf: Startscreen → Hallo → Datenschutz → Tour. -->
+<!-- Start V60: Reihenfolge beim ersten Öffnen: Startscreen → „Hallo, schön, dass du da bist“ → Datenschutz (+ Ort/Wetter) → Profil anlegen (im Archivieren-Fenster, ?anmelden) → zurück zum Start → Tour durch das Tun. Das Willkommen ist jetzt Teil dieses Ablaufs, kein Tour-Fenster mehr. -->
+<!-- Start V59: Tour V7 (bei Aufgaben bleibt alles bedienbar, Fenster geht mit). -->
+<!-- Start V58: Tour V6 (Fenster direkt an der Stelle, nichts überlappt, kein angeschnittener Ring). -->
+<!-- Start V57: Tour V5 (Hover auf den Tour-Knöpfen). -->
+<!-- Start V56: Tour V4 (kein lila Fokusrahmen am „Weiter“). -->
+<!-- Start V55: Tour V3 („Weiter“ rechts). -->
+<!-- Start V54: Reihenfolge beim ersten Öffnen: Startscreen → Willkommen (was und warum) → Datenschutz → Tour. Während des Startscreens ist der Datenschutz unsichtbar (vorher lag sein Text über der Wortmarke). Tour-Fenster kommen nie über dem Datenschutz. Wo man etwas tun soll (Archivieren, Profil, Netzwerk, Kalender), gibt es keinen „Verstanden“-Knopf – das Fenster geht, sobald man tippt. Tour V2. -->
+<!-- Start V53: Tour (Baustein Tour V1) – beim allerersten Mal erklären kleine Fenster, was man wo und warum macht: Willkommen → Archivieren; nach der ersten Emotion: deine Form → Profil; dann Netzwerk; dann Kalender. Die gemeinte Stelle bleibt frei, der Rest tritt zurück. Erst nach Einwilligung und Startscreen. Schlüssel-Fenster nie während der Tour. -->
+<!-- Start V52: Bausteine bleiben, wo man sie hinlegt (Fehler: gemerkte Lage wurde beim nächsten Neuaufbau – z. B. wenn Ort/Wetter ankam – wieder überschrieben). Startscreen: Wortmarke immer in der Bildschirmmitte, steht 2,4 s; danach baut sich die Seite weich auf (Frage gleitet ein, Leiste kommt hoch, Pfeil zeichnet sich neu). -->
+<!-- Start V51: Anleitung beim allerersten Start – die App baut sich auf. Schritt 0: nur Frage „Wie fühlst du dich gerade?“ und „Archivieren“. Nach der ersten Emotion erscheint Profil, nach dem Besuch dort Netzwerk, dann Kalender, zuletzt der Hell/Dunkel-Schalter. Jeder neue Knopf springt kurz auf. Schlüssel-Fenster erst, wenn die Anleitung durch ist. Bestehende Nutzer:innen (schon Emotionen) sehen alles sofort. Fortschritt wird mitgeschrieben (typ „anleitung“). -->
+<!-- Start V50: Startscreen überarbeitet – die Wortmarke steht mittig genau auf der eigenen Form (ihrem Mittelpunkt); ohne Emotionen dort, wo die Form entstehen wird. Alles andere (Frage, Leiste) ist ausgeblendet und kommt nach 1,6 s dazu – die Form bleibt an ihrem Platz, der Startscreen wird zum Start. Erscheint beim Öffnen und Neuladen, nicht beim Wechsel innerhalb der App. -->
+<!-- Start V49: Startscreen (Entwurf) – Wortmarke „archive of emotions“ in App-Schrift und Schriftfarbe, oben bündig. Beim ersten Öffnen nur die Wortmarke; sobald es Emotionen gibt, steht darunter die eigene Form (form_bild). Einmal pro Sitzung, ca. 1,6 s, Tippen überspringt. -->
 <!-- Start V48: Datenschutz ausführlicher (Zweck, Verantwortliche, was geht an die Forschung, was bleibt auf dem Handy, Empfänger, Rechtsgrundlage, Dauer, Widerruf, Rechte) – Platzhalter tba für Hochschule, Kontakt und Dauer. -->
 <!-- Start V47: Schlüssel-Fenster nennt nur noch, welches Gefühl dran ist („Als Nächstes: Ekel.“) – die Frage dazu kommt im Zwischenschritt beim Formen (Schlüssel V45). -->
 <!-- Start V46: Die Form wird nicht mehr neu zentriert – Bausteine bleiben genau da, wo du sie hingelegt hast; nur der Rand hält sie im Feld. Die Größe hängt nur von der Menge der Farben ab, nicht davon, wo die Bausteine liegen (wegziehen lässt nichts schrumpfen). -->
@@ -65,6 +101,7 @@
 <script>try{const m=localStorage.getItem('modus');if(m==='dark'||m==='light')document.documentElement.dataset.theme=m}catch(e){}</script>
 <script src="../Speicher/speicher.js"></script>
 <script src="../Haptik/haptik.js"></script>
+<script src="../Tour/tour.js"></script>
 <style>
 *{box-sizing:border-box;min-width:0}html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:var(--fw-text) var(--fs-m)/var(--lh-text) var(--font);letter-spacing:var(--tr-text);font-variant-numeric:tabular-nums;overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
@@ -171,6 +208,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:none!i
 .ov .unten .lk{font-size:var(--fs-ui);padding:var(--s2) 0}/* V18: gleiche Größe wie die Leistenschrift */
 .ov .unten .lk:last-child{transform-origin:right center}
 .lk[hidden]+.lk{margin-left:auto}
+.zus{margin:var(--s5) 0 0;font-size:var(--fs-m);font-weight:var(--fw-text);letter-spacing:var(--tr-text);line-height:var(--lh-m,1.4);color:var(--ink)}
 /* Blatt über der Seite (Datenschutz): deckend, Zurück-Pfeil oben links, Text in voller Farbe */
 .blatt{position:fixed;inset:0;z-index:30;overflow-y:auto;background:var(--bg);padding:env(safe-area-inset-top) var(--margin) calc(var(--s8) + env(safe-area-inset-bottom))}
 .blatt .in{max-width:640px;margin:0 auto}
@@ -181,9 +219,91 @@ button{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:none!i
 .ds dd{margin:var(--s1) 0 0;font-size:var(--fs-m)}
 
 @media (hover:hover){.tab{transition:transform var(--hover-dur) ease-out,background .2s,color .2s}.tab:hover{transform:scale(var(--hover-scale))}.lk{transition:transform var(--hover-dur) ease-out}.lk:hover{transform:scale(var(--hover-scale))}}
+
+/* V51: Anleitung – die App baut sich auf (Profil → Netzwerk → Kalender → Schalter) */
+.rb.neu,.mode.neu{animation:none}
+@keyframes anlAuf{from{scale:.4;opacity:0}}
+@media (prefers-reduced-motion:reduce){.rb.neu,.mode.neu{animation:none}}
+/* V50: Startscreen – Wortmarke mittig auf der eigenen Form, der Rest blendet danach ein */
+#intro{position:fixed;z-index:30;left:50%;top:50%;translate:-50% -50%;margin:0;text-align:center;color:var(--ink);font-size:clamp(44px,15vw,var(--fs-xl));font-weight:var(--fw-display);line-height:var(--lh-display);letter-spacing:-.02em;white-space:nowrap;pointer-events:none;transition:opacity .6s ease}
+html.intro .head,html.intro .inhalt,html.intro .unten,html.intro #zeig,html.intro #ovE{opacity:0;pointer-events:none}
+#ovE{transition:opacity .5s ease}
+html.introaus .head,html.introaus #zeig{transition:opacity .7s ease}
+.unten.hoch{animation:ein .6s cubic-bezier(.2,.7,.2,1) .15s both}
+#intro{z-index:15}
+body:has(#ovE:not([hidden])) #intro{opacity:0}/* V75: Wortmarke bleibt, außer beim Hallo/Datenschutz */
+@media (prefers-reduced-motion:reduce){#intro,html.introaus *{transition:none!important}}
+@keyframes einbl{from{opacity:0}}
+#ovE:not([hidden])>*{animation:einbl .5s ease both}
+html.erst main.app,html.erst #intro{visibility:hidden}
+#eH .h1,#eH .h2{display:inline-block}
+#ovE.hallo-an #eH .h1{animation:einbl .8s ease .3s both}
+#ovE.hallo-an #eH .h2{animation:einbl .8s ease 1.3s both}
+#ovE.hallo-an .unten{animation:einbl .7s ease 2.3s both}
+@media (prefers-reduced-motion:reduce){#ovE.hallo-an .unten,#ovE.hallo-an #eH span,#ovE:not([hidden])>*{animation:none}}
+.bar,.rb{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#ovE .mode{display:none}
+.app .reihe .rb{background:var(--ink);color:var(--bg)}/* V75: alle Pillen gefüllt */
+#frage{display:none}/* V84: Frage nur als eigener Bildschirm beim Öffnen */
+html.intro:not(.erst) #intro{opacity:0}
+#vorfrage{position:fixed;z-index:30;left:var(--margin);right:var(--margin);top:50%;translate:0 -50%;margin:0;text-align:center;color:var(--ink);font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l);pointer-events:none;opacity:0;transition:opacity .6s ease}
+html.intro #vorfrage{opacity:1;animation:einbl .8s ease .2s both}
+html.erst #vorfrage{visibility:hidden}
+html.intro .form{opacity:0}
+.form{transition:opacity .8s ease}
+@media (prefers-reduced-motion:reduce){#vorfrage{animation:none!important}}
+.schritt-ein{animation:einbl .7s ease both}
+#ovE .unten.schritt-ein{animation-delay:.35s}
+@media (prefers-reduced-motion:reduce){.schritt-ein{animation:none!important}}
+#wmN{transition:opacity .5s ease}
+/* V80: allererstes Öffnen – Wortmarke allein, dann Hallo */
+html.erst.intro #intro{visibility:visible;opacity:1;animation:einbl .9s ease .2s both}
+html.erst.introaus #intro{visibility:visible;opacity:0}
+#intro{font-size:clamp(34px,11vw,var(--fs-xl))}/* V81: feste Größe */
+html.schrift-wart #intro,html.schrift-wart #vorfrage{visibility:hidden!important}
+#intro{translate:-50% calc(-50% - 24px)}/* V83: etwas höher */
 </style>
 </head>
 <body>
+<script>/* V51: Anleitungsschritt früh setzen, damit nichts aufblitzt */
+(function(){try{const H=document.documentElement,n=(JSON.parse(localStorage.getItem('emotionen')||'[]')||[]).length;let a=localStorage.getItem('anleitung');
+ if(a===null){a=n?4:0;localStorage.setItem('anleitung',a)}a=+a;if(a===0&&n){a=1;localStorage.setItem('anleitung',1);window.ANL_NEU=true}
+ if(a<4)H.dataset.anl=a;window.ANL=a}catch(e){window.ANL=4}})();
+</script>
+<script>document.documentElement.classList.add('schrift-wart');(function(){const f=()=>document.documentElement.classList.remove('schrift-wart');if(document.fonts&&document.fonts.ready){document.fonts.ready.then(f);setTimeout(f,1500)}else f()})();</script>
+<p id="intro" aria-hidden="true">archive of<br><span id="wmN">emotions</span></p>
+<p id="vorfrage" aria-hidden="true"></p>
+<script>/* V79: Wortmarke → eigener Name */
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(typeof zeig==='function')zeig()});/* V80: nach dem Laden der Schrift neu einpassen */
+window.nameMarke=function(anim){const n=(()=>{try{return (JSON.parse(localStorage.getItem('profil')||'{}').name||'').trim()}catch(_){return ''}})(),e=document.getElementById('wmN');
+ if(!n||!e||e.textContent===n)return;const neu=()=>{e.textContent=n;if(typeof zeig==='function')zeig(anim)};
+ if(!anim||matchMedia('(prefers-reduced-motion:reduce)').matches){neu();return}
+ e.style.opacity='0';setTimeout(()=>{neu();e.style.opacity='1'},520)};
+</script>
+<script>/* V50: Startscreen beim Öffnen/Neuladen, nicht beim Wechsel innerhalb der App */
+addEventListener('pagehide',()=>{try{sessionStorage.setItem('app_offen',String(Date.now()))}catch(_){}});
+(function(){const I=document.getElementById('intro'),H=document.documentElement;let zeig=true;
+ try{const q=new URLSearchParams(location.search);const t=(performance.getEntriesByType('navigation')[0]||{}).type;
+  const intern=document.referrer&&new URL(document.referrer).origin===location.origin;
+  /* V72: zurück von einem Menüpunkt = Start wurde vor kurzem verlassen (Zeitstempel beim Verlassen) */
+  let zurueck=false;try{const w=+sessionStorage.getItem('app_offen')||0;zurueck=!!w&&Date.now()-w<30*60*1000;sessionStorage.setItem('app_offen',String(Date.now()))}catch(_){}
+  zeig=q.has('intro')||(!zurueck&&t!=='back_forward')}catch(e){}
+ if(zeig)H.classList.add('mitfrage');
+ if(!zeig){addEventListener('DOMContentLoaded',()=>nameMarke(false));return}H.classList.add('intro');
+ const mitte=()=>{const bs=[...document.querySelectorAll('#form i')].map(e=>e.getBoundingClientRect()).filter(r=>r.width);
+  let r;if(bs.length){const l=Math.min(...bs.map(b=>b.left)),t=Math.min(...bs.map(b=>b.top)),rr=Math.max(...bs.map(b=>b.right)),bb=Math.max(...bs.map(b=>b.bottom));r={x:(l+rr)/2,y:(t+bb)/2}}
+  else{const f=document.getElementById('form').getBoundingClientRect();r={x:f.left+f.width/2,y:f.top+f.height/2}}
+  if(r.y)I.style.top=r.y+'px';if(r.x)I.style.left=r.x+'px'};
+ let zu=false;const weg=()=>{if(zu)return;zu=true;H.classList.add('introaus');H.classList.remove('intro');
+  /* V52: Seite baut sich auf – Frage gleitet ein, Leiste kommt hoch, Pfeil zeichnet sich neu */
+  const S=document.querySelector('.inhalt');if(S){S.classList.remove('auf');void S.offsetWidth;S.classList.add('auf')}
+  const U=document.querySelector('.unten');if(U){U.classList.add('hoch');setTimeout(()=>U.classList.remove('hoch'),1200)}
+  setTimeout(()=>{if(typeof zeig==='function')zeig(true)},380);
+  setTimeout(()=>{H.classList.remove('introaus')},800);setTimeout(()=>nameMarke(true),1600)};
+ addEventListener('DOMContentLoaded',()=>{setTimeout(weg,2400)});/* V52: immer mittig, etwas länger */
+ addEventListener('pointerdown',weg,{once:true,capture:true})})();
+</script>
+<script>try{const e=JSON.parse(localStorage.getItem('einwilligung')||'null');if(!(e&&e.ja))document.documentElement.classList.add('erst')}catch(_){}</script>
 <main class="app">
  <h1 class="vh">Emotionen</h1>
  <header class="head"><div class="mode" role="group" aria-label="Darstellung"><button data-m="light" aria-pressed="true" aria-label="Hell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg></button><button data-m="dark" aria-pressed="false" aria-label="Dunkel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"/></svg></button></div></header>
@@ -199,13 +319,16 @@ button{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:none!i
   <p class="aTx" id="aTx"></p>
   <div class="arow"><a class="bar" id="aGo">Formen</a></div>
  </section><svg width="0" height="0" style="position:absolute"><filter id="flaeche" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.13" numOctaves="2" seed="5" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/><feMerge result="m"><feMergeNode in="SourceGraphic"/><feMergeNode in="d"/></feMerge><feComposite in="m" in2="SourceAlpha" operator="in"/></filter><filter id="goo" x="-6%" y="-6%" width="112%" height="112%"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/><feColorMatrix in="b" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 20 -8" result="maske"/><feGaussianBlur id="weich" in="SourceGraphic" stdDeviation="1.2" result="weich"/><feColorMatrix in="weich" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 80 0" result="farbe"/><feTurbulence id="rausch" type="fractalNoise" baseFrequency="0.013" numOctaves="1" seed="7" result="rausch"/><feDisplacementMap id="fluss" in="farbe" in2="rausch" scale="14" xChannelSelector="R" yChannelSelector="G" result="fliesst"/><feMerge result="alle"><feMergeNode in="farbe"/><feMergeNode in="fliesst"/></feMerge><feComposite in="alle" in2="maske" operator="in"/></filter></svg>
- <div class="unten"><nav class="reihe" aria-label="Bereiche"><a class="rb" href="../Kalender/kalender.html" aria-label="Kalender"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5h13a2.5 2.5 0 0 1 2.5 2.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-11A2.5 2.5 0 0 1 5.5 5zM3 10h18M8 3v4M16 3v4"/></svg></a><a class="rb" href="../Netzwerk/netzwerk.html" aria-label="Netzwerk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11.5a3.3 3.3 0 1 0 0-6.6 3.3 3.3 0 0 0 0 6.6zM2.8 20c.5-3.3 3-5.4 6.2-5.4s5.7 2.1 6.2 5.4M15.6 4.9a3.3 3.3 0 0 1 0 6.6M17.4 14.8c2.1.6 3.5 2.5 3.8 5.2"/></svg></a><a class="rb" href="../Profil/profil.html" aria-label="Profil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c.6-3.7 3.6-6 7.5-6s6.9 2.3 7.5 6"/></svg></a><a class="bar" id="arch" href="../Schluessel/schluessel.html">Archivieren</a></nav></div>
+ <div class="unten"><nav class="reihe" aria-label="Bereiche"><a class="rb" data-a="3" href="../Kalender/kalender.html" aria-label="Kalender"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5h13a2.5 2.5 0 0 1 2.5 2.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-11A2.5 2.5 0 0 1 5.5 5zM3 10h18M8 3v4M16 3v4"/></svg></a><a class="rb" data-a="2" href="../Netzwerk/netzwerk.html" aria-label="Netzwerk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11.5a3.3 3.3 0 1 0 0-6.6 3.3 3.3 0 0 0 0 6.6zM2.8 20c.5-3.3 3-5.4 6.2-5.4s5.7 2.1 6.2 5.4M15.6 4.9a3.3 3.3 0 0 1 0 6.6M17.4 14.8c2.1.6 3.5 2.5 3.8 5.2"/></svg></a><a class="rb" data-a="1" href="../Profil/profil.html" aria-label="Profil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c.6-3.7 3.6-6 7.5-6s6.9 2.3 7.5 6"/></svg></a><a class="bar" id="arch" href="../Schluessel/schluessel.html">Archivieren</a></nav></div>
 </main>
 
 <!-- Einwilligung: beim ersten Öffnen -->
 <div class="ov" id="ovE" hidden role="dialog" aria-modal="true" aria-labelledby="eS">
  <div class="app">
   <header class="head"><button class="ringb" id="eZur" hidden aria-label="Zurück"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="mode" role="group" aria-label="Darstellung"><button data-m="light" aria-pressed="true" aria-label="Hell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg></button><button data-m="dark" aria-pressed="false" aria-label="Dunkel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"/></svg></button></div></header>
+  <section class="ein auf" id="eHallo" hidden>
+   <p class="satz" id="eH"><span class="h1">Hallo.</span> <span class="h2">Schön, dass du da bist.</span></p>
+  </section>
   <section class="ein auf" id="eCard">
    <p class="satz" id="eS">Was du archivierst, wird ohne deinen Namen für eine Forschungsarbeit gespeichert.</p>
   </section>
@@ -239,7 +362,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:none!i
 
 <script>
 {
-const VERSION='start_V48';
+const VERSION='start_V84';
 const $=id=>document.getElementById(id);
 const lj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 const tagKey=d=>{const x=new Date(d);return x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate()};
@@ -264,23 +387,24 @@ function frage(){const h=new Date().getHours(),n=(lj('profil',{}).name||'').trim
  const heute=[...lj('emotionen',[]),...lj('schluessel',[])].filter(r=>r&&r.gespeichert&&tagKey(r.gespeichert)===tk).map(r=>+new Date(r.gespeichert));
  const letzt=heute.length?Math.max(...heute):0,mitN=s=>n?s.replace(/\?$/,', '+n+'?'):s;let f;
   /* V42: mehrere Fragen je Tageszeit; welche, entscheidet der Tag (bleibt bis morgen gleich) */
- const Q=letzt?['Und jetzt?','Ist es noch dasselbe Gefühl?','Was hat sich seit vorhin verschoben?']
-  :h>=5&&h<11?['Mit welchem Gefühl bist du aufgewacht?','Welche Farbe hat dein Morgen?','Wie fühlt sich der Morgen an?']
-  :h>=11&&h<17?['Was ist gerade in dir los?','Welche Farbe hat dieser Moment?','Was fühlst du gerade?']
-  :h>=17&&h<22?['Was ist vom Tag geblieben?','Welche Farbe hatte dein Tag?','Was nimmst du aus dem Tag mit?']
-  :['Was hält dich noch wach?','Was ist noch da, bevor du schläfst?','Was nimmst du mit in die Nacht?'];
+ const Q=h>=5&&h<11?['Mit welchem Gefühl bist du aufgewacht?','Wie fühlt sich der Morgen an?','Wie fühlst du dich heute Morgen?','Wie startest du in den Tag?']
+  :h>=11&&h<17?['Was ist gerade in dir los?','Was fühlst du gerade?','Wie fühlst du dich gerade?','Wie geht es dir gerade?']
+  :h>=17&&h<22?['Wie fühlst du dich heute Abend?','Wie geht es dir nach dem Tag?','Was fühlst du gerade?','Wie geht es dir am Abend?']
+  :['Was hält dich noch wach?','Wie fühlst du dich vor dem Schlafen?','Wie geht es dir so spät noch?'];/* V69: Auswahl Alina */
  let hq=0;for(const c of tk)hq=(hq*31+c.charCodeAt(0))>>>0;f=mitN(Q[hq%Q.length]);
- $('frage').textContent=f;zeig()}
+ if(window.ANL===0)f=mitN('Wie fühlst du dich gerade?');/* V51: erste Frage der Anleitung */
+ $('frage').textContent=f;const vf=$('vorfrage');if(vf)vf.textContent=f;zeig()}
 /* V15: Pfeil vom Ende der Frage in die Archivieren-Leiste (über dem Pfeil der Leiste) */
 function zeig(neu){const sv=$('zeig'),f=$('frage'),a=$('arch'),S0=f.parentElement;if(!sv||!f.firstChild)return;
  if(!a.offsetWidth){sv.innerHTML='';a.classList.remove('mitzeig');zeig.vor=null;return}
  const Q=a.getBoundingClientRect(),cx=Q.left+Q.width/2,cy=Q.top+Q.height/2,w=a.offsetWidth,h=a.offsetHeight,
-  pr=parseFloat(getComputedStyle(a).paddingRight),R=10,I=document.querySelector('.reihe .rb').getBoundingClientRect(),xv0=cx+(w/2-pr-20);
+  pr=parseFloat(getComputedStyle(a).paddingRight),R=22,I=document.querySelector('.reihe .rb').getBoundingClientRect(),xv0=cx+(w/2-pr-20);
  /* Text oben bleibt links der Linie: mindestens 36 px Luft bis zur senkrechten Linie */
- S0.style.paddingRight='0px';const B=S0.getBoundingClientRect();S0.style.paddingRight=Math.max(0,B.right-(xv0-36)).toFixed(1)+'px';
+ S0.style.paddingRight='0px';const B=S0.getBoundingClientRect();/* V83: volle Breite */
  const rg=document.createRange();rg.selectNodeContents(f);const rs=[...rg.getClientRects()],L=rs[rs.length-1],F=f.getBoundingClientRect();
- if(!L){sv.innerHTML='';a.classList.remove('mitzeig');zeig.vor=null;return}
- const x0=L.right+12,y0=L.top+L.height*.55,it=I.top;
+ const WM=$('intro');WM.style.fontSize='';{const c=innerWidth/2,frei=2*Math.min(c-parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--margin')||20),xv0-28-c),bw=WM.getBoundingClientRect().width;
+  if(bw>frei&&frei>0)WM.style.fontSize=(parseFloat(getComputedStyle(WM).fontSize)*frei/bw).toFixed(1)+'px'}
+ const NR=$('wmN').getBoundingClientRect(),x0=NR.right+14,y0=NR.top+NR.height*.55,it=I.top;/* V79: hinter dem letzten Wort der Wortmarke *//* V77: Linie beginnt unter der Wortmarke */
  sv.innerHTML='<defs><clipPath id="zP"><rect/></clipPath></defs><g><path class="weg"/><path class="spitze"/></g><g class="drin" clip-path="url(#zP)"><path class="weg"/><path class="spitze"/></g>';
  const rect=sv.querySelector('rect');
  /* V27: nach dem letzten Wort auf dessen Höhe nach rechts, dann am Rand gerade hinunter in den Pfeil */
@@ -295,7 +419,7 @@ function zeig(neu){const sv=$('zeig'),f=$('frage'),a=$('arch'),S0=f.parentElemen
   rect.setAttribute('x',cx-w/2*k);rect.setAttribute('y',top);rect.setAttribute('width',w*k);rect.setAttribute('height',h*k);rect.setAttribute('rx',h*k/2)};
  zeig.vor(zeig.k||1,zeig.p||0);a.classList.add('mitzeig');
  /* Innenraum des Rahmens für die Farbform (bei jedem Aufbau neu zusammengesetzt) */
- const g=16,unt=Math.max(...[...S0.children].filter(e=>e.offsetHeight).map(e=>e.getBoundingClientRect().bottom));
+ const g=16,unt=Math.max(B.top,...[...S0.children].filter(e=>e.offsetHeight).map(e=>e.getBoundingClientRect().bottom));
  zeig.box={l:B.left,t:unt+g,r:xv0-g,b:Math.min(it,Q.top)-g,mx:(B.left+B.right)/2};if(window.formRahmen)formRahmen(zeig.box);
  /* Aufbau nur beim Öffnen der Seite, nicht beim Hover oder Drehen */
  if(neu&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const l=Math.ceil(sv.querySelector('.weg').getTotalLength())+40;
@@ -312,12 +436,38 @@ document.fonts.ready.then(()=>zeig(true));addEventListener('resize',()=>zeig(fal
 /* auch beim Zurückkommen aus dem Verlauf (Seite wird nicht neu geladen) */
 addEventListener('pageshow',e=>{if(e.persisted)zeig(true)});
 frage();
+/* V51: Anleitung – neuer Knopf springt auf; antippen → nächster Schritt */
+(function(){const a=window.ANL;if(a>=4)return;const H=document.documentElement,sj=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
+ const melde=x=>{if(window.SP)SP.senden('anleitung',{schritt:x,zeit:new Date().toISOString()})};
+ if(window.ANL_NEU)melde(1);
+ const b=document.querySelector('.reihe .rb[data-a="'+a+'"]');if(!b)return;
+ b.classList.add('neu');if(window.haptik)setTimeout(()=>haptik(12),850);
+ b.addEventListener('click',()=>{const n=a+1;sj('anleitung',String(n));melde(n)},{once:true})})();
+/* V51: nach dem letzten Schritt (zurück vom Kalender) kommt der Schalter dazu */
+(function(){try{if(localStorage.getItem('anleitung_schalter')||window.ANL!==4||!localStorage.getItem('anleitung_lief'))return;localStorage.setItem('anleitung_schalter','1');document.querySelector('.mode').classList.add('neu')}catch(_){}})();
+if(window.ANL<4)try{localStorage.setItem('anleitung_lief','1')}catch(_){}
+/* V53: Tour – kleine Fenster erklären, was man wo und warum macht */
+const WILLKOMMEN={text:'Hier hältst du fest, wie du dich fühlst – nicht in Worten, sondern in Farbe, Form, Kontur und Bewegung. Mit der Zeit entsteht daraus dein eigenes Bild.',knopf:'Weiter'};
+function startTour(){if(!window.Tour||startTour.lief||window.ANL>=4)return;const frei=()=>$('ovE').hidden&&(window.FREI_SEIT?Date.now()-FREI_SEIT>1800:true)&&!document.documentElement.classList.contains('intro');startTour.lief=true;const a=window.ANL;
+ const formR=()=>{const bs=[...document.querySelectorAll('#form i')].map(e=>e.getBoundingClientRect()).filter(r=>r.width);if(!bs.length)return null;
+  const l=Math.min(...bs.map(b=>b.left)),t=Math.min(...bs.map(b=>b.top)),r=Math.max(...bs.map(b=>b.right)),b=Math.max(...bs.map(b=>b.bottom));return{left:l,top:t,width:r-l,height:b-t}};
+ setTimeout(()=>{
+  const WIEDER=localStorage.getItem('tour_wieder')==='1';
+  if(a===0||(WIEDER&&!Tour.gesehen('archivieren'))){
+   Tour.station('archivieren',{ziel:'#arch',warte:frei,aktion:true,text:'Tippe auf „Archivieren“, um deine aktuelle Emotion festzuhalten. Jeder Eintrag landet in deinem Archiv.'})}
+  else{/* V68: alle Menüpunkte sind da – nacheinander erklären */
+   Tour.station('profil',{ziel:'.reihe .rb[data-a="1"]',aktion:true,knopf:'Weiter',warte:frei,text:'Hier findest du dein Profil mit deinen Angaben.'});
+   Tour.station('netzwerk',{ziel:'.reihe .rb[data-a="2"]',aktion:true,knopf:'Weiter',warte:frei,text:'Hier siehst du die Emotionen der Menschen, mit denen du verbunden bist.'});
+   Tour.station('kalender',{ziel:'.reihe .rb[data-a="3"]',aktion:true,knopf:'Weiter',warte:frei,text:'Alle Einträge nach Tagen. So siehst du, wie sich deine Emotionen über die Zeit verändern.'});
+   Tour.station('ende',{warte:frei,zu:false,knopf:'Los geht’s',text:'Viel Spaß beim Archivieren!'}).then(()=>{try{localStorage.setItem('anleitung','4');localStorage.removeItem('tour_wieder')}catch(_){}if(window.SP)SP.senden('anleitung',{schritt:4,zeit:new Date().toISOString()})})}
+ },document.getElementById('intro')?3100:900)}
+startTour();
 /* V42: Schlüssel – ein paar Sekunden nach dem Ankommen, wenn beim Archivieren einer dran war */
-(function(){const sj=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}},A=lj('schluessel_angebot',null);if(!A||!A.emotion)return;
+(function(){const sj=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}},A=lj('schluessel_angebot',null);if(!A||!A.emotion||window.ANL<4)return;/* V51: erst nach der Anleitung */
  const EN={freude:'Freude',trauer:'Trauer',wut:'Wut',angst:'Angst',ekel:'Ekel',ueberraschung:'Überraschung'},E=A.emotion,m=E==='ekel',n=EN[E]||E;
  const log=(typ)=>{const p=lj('schluessel_plan',null);if(!p)return p;p.ereignisse=p.ereignisse||[];p.ereignisse.push({typ,emotion:E,zeit:new Date().toISOString(),nach:A.nach||null});sj('schluessel_plan',p);return p};
  const weg=()=>{try{localStorage.removeItem('schluessel_angebot')}catch(_){}$('ang').hidden=true},erst=!lj('schluessel_einfuehrung',null);
- const zeigen=()=>{if(!$('ovE').hidden||!(lj('profil',{}).name||'').trim())return;log('angeboten');
+ const zeigen=()=>{if(window.Tour&&Tour.aktiv()){setTimeout(zeigen,1500);return}if(!$('ovE').hidden||!(lj('profil',{}).name||'').trim())return;log('angeboten');
   $('aTx').textContent=(erst?'Jeder Mensch gibt Gefühlen eigene Farben und Formen. Forme nach und nach die sechs Grundgefühle so, wie du sie kennst – das ist dein Schlüssel. Mit ihm können andere im Netzwerk deine Emotionen lesen, und du erkennst auch später noch, was deine Farben bedeuten. ':'')
    +`Als Nächstes: ${n}.`;
   const u=$('arch').getAttribute('href');$('aGo').href=u+(u.includes('?')?'&':'?')+'schluessel='+E+'&nach='+encodeURIComponent(A.nach||'');
@@ -367,7 +517,7 @@ frage();
   const S=Math.max(r-l,b-t)+40,x0=(l+r)/2-S/2,y0=(t+b)/2-S/2,sd=Math.max(2,Math.min(...B.map(o=>Math.min(o.w,o.h)))*.14).toFixed(1);
   const re=B.map(o=>`<rect x="${(o.px-o.w/2).toFixed(1)}" y="${(o.py-o.h/2).toFixed(1)}" width="${o.w.toFixed(1)}" height="${o.h.toFixed(1)}" rx="${(Math.min(o.w,o.h)*.32).toFixed(1)}" fill="${o.g.c}"/>`).join('');
   sjL('form_bild',`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${S.toFixed(1)} ${S.toFixed(1)}"><filter id="g" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/><feColorMatrix in="b" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 20 -8" result="m"/><feGaussianBlur in="SourceGraphic" stdDeviation="${sd}" result="w"/><feColorMatrix in="w" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 80 0" result="f"/><feComposite in="f" in2="m" operator="in"/></filter><g filter="url(#g)">${re}</g></svg>`)}
- function merken(){if(leer||!u)return;B.forEach(o=>{POS[o.key]=[+((o.px-cx)/u+OX).toFixed(3),+((o.py-cy)/u+OY).toFixed(3)]});sjL('form_lage',{pos:POS,geaendert:new Date().toISOString()});bildMerken()}
+ function merken(){if(leer||!u)return;B.forEach(o=>{o.ux=+((o.px-cx)/u+OX).toFixed(3);o.uy=+((o.py-cy)/u+OY).toFixed(3);POS[o.key]=[o.ux,o.uy]});/* V52: auch die Lage im Speicher der Bausteine – sonst springt alles beim nächsten Neuaufbau zurück */sjL('form_lage',{pos:POS,geaendert:new Date().toISOString()});bildMerken()}
  /* V44: Grundgröße bleibt, solange die Form (tatsächliche Ausdehnung, als Ganzes mittig) in den Platz passt */
  function lage(){OX=OY=0;/* V46: nicht zentrieren – Lage bleibt, der Rand (klemm) hält alles im Feld */
   const A=B.reduce((a,o)=>a+o.uw*o.uh,0);u=Math.min(Math.min(W,H)*.42,(Math.min(W,H)-14)/(1.5*Math.sqrt(A)));/* Größe nur nach Menge der Farben */
@@ -385,7 +535,7 @@ frage();
  addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&zeig.box)setze(zeig.box)});
  function start(){if(!lauf)lauf=requestAnimationFrame(schritt)}
  /* loslassen in der Nähe eines anderen Bausteins → setzt an (leicht überlappend, damit sie verschmelzen) */
- function andocken(o){klemm(o);let best=null,bg=1e9;
+ function andocken(o){klemm(o);return;/* V74: kein gegenseitiges Anziehen */let best=null,bg=1e9;
   B.forEach(p=>{if(p===o)return;const gx=Math.abs(o.px-p.px)-(o.w+p.w)/2,gy=Math.abs(o.py-p.py)-(o.h+p.h)/2,g=Math.max(gx,gy);if(g<bg){bg=g;best={p,gx,gy}}});
   if(!best||bg<=0||bg>Math.min(o.w,o.h)*.8)return;const {p,gx,gy}=best,ov=Math.min(o.w,o.h)*.14;
   if(gx>0)o.px=p.px+Math.sign(o.px-p.px||1)*((o.w+p.w)/2-ov);
@@ -394,9 +544,9 @@ frage();
   B.forEach(o=>{const gez=griff&&griff.o===o;
    if(!gez){if(o.frei){o.vx*=.955;o.vy*=.955;if(Math.hypot(o.vx,o.vy)<.6){o.frei=false;o.px=o.x;o.py=o.y;andocken(o);gelandet=true}}
     else{o.vx+=(o.px-o.x)*.085;o.vy+=(o.py-o.y)*.085;o.vx*=.8;o.vy*=.8}}
-   const ax=Math.abs(o.vx),ay=Math.abs(o.vy),tx=1+Math.min(.32,ax*.026)-Math.min(.16,ay*.012),ty=1+Math.min(.32,ay*.026)-Math.min(.16,ax*.012);
-   o.vsx+=(tx-o.sx)*.18;o.vsy+=(ty-o.sy)*.18;o.vsx*=.78;o.vsy*=.78;o.sx+=o.vsx;o.sy+=o.vsy;
-   if(!still){o.vr+=(Math.max(-14,Math.min(14,o.vx*1.6))-o.r)*.14;o.vr*=.74;o.r+=o.vr}
+   const ax=Math.abs(o.vx),ay=Math.abs(o.vy),tx=1+Math.min(.05,ax*.004)-Math.min(.025,ay*.002),ty=1+Math.min(.05,ay*.004)-Math.min(.025,ax*.002);/* V70: ruhiger */
+   o.vsx+=(tx-o.sx)*.2;o.vsy+=(ty-o.sy)*.2;o.vsx*=.55;o.vsy*=.55;o.sx+=o.vsx;o.sy+=o.vsy;
+   o.r*=.8;o.vr=0;/* V70: kein Kippen */
    if(!gez){let nx=o.x+o.vx,ny=o.y+o.vy;const [rx,ry]=halb(o),pr=o.frei?-.6:0;
     if(nx<rx||nx>W-rx){nx=Math.max(rx,Math.min(W-rx,nx));if(o.frei&&ax>3)hp(8);o.vx*=pr}if(ny<ry||ny>H-ry){ny=Math.max(ry,Math.min(H-ry,ny));if(o.frei&&ay>3)hp(8);o.vy*=pr}
     bew+=Math.abs(nx-o.x)+Math.abs(ny-o.y);o.x=nx;o.y=ny}else{o.vx*=.85;o.vy*=.85}
@@ -424,17 +574,21 @@ frage();
 })();
 /* Einstieg in zwei Schritten: 1 Datenschutz · 2 Ort und Wetter (Ja/Nein = Bestätigung). Profil erst nach der ersten Emotion */
 let SCHRITT=1;
-function zeige(s){SCHRITT=s;$('eCard').hidden=s!==1;$('eOrt').hidden=s!==2;$('eAus').hidden=s!=='aus';
- $('eZur').hidden=s!==2;$('eMehr').hidden=s!==1;$('eNein').hidden=s==='aus';
- $('eJa').textContent=s===1?'Einverstanden':s===2?'Ja, mitspeichern':'Zurück';$('eNein').textContent=s===2?'Nein':'Ablehnen';
- $('ovE').setAttribute('aria-labelledby',s===2?'oT':'eS')}
-function fertig(ort){SP.einwilligen(ort);kxZeigen();$('ovE').hidden=true;zeig(true);if(new URLSearchParams(location.search).get('weiter')==='archivieren')location.href=$('arch').href}
-$('eJa').addEventListener('click',()=>{if(SCHRITT==='aus')return zeige(1);if(SCHRITT===1)return zeige(2);fertig(true)});
+const ERSTMAL=window.ANL===0;
+function zeige(s){const vorher=SCHRITT;SCHRITT=s;$('eHallo').hidden=s!==0;$('ovE').classList.toggle('hallo-an',s===0);
+ $('eCard').classList.toggle('von-hallo',vorher===0&&s===1);$('eCard').hidden=s!==1;$('eOrt').hidden=s!==2;$('eAus').hidden=s!=='aus';
+ $('eZur').hidden=!(s===2||(s===1&&ERSTMAL));$('eMehr').hidden=s!==1;$('eNein').hidden=s==='aus'||s===0;
+ $('eJa').textContent=s===0?'Weiter':s===1?'Einverstanden':s===2?'Ja, mitspeichern':'Zurück';$('eNein').textContent=s===2?'Nein':'Ablehnen';
+ $('ovE').setAttribute('aria-labelledby',s===0?'eH':s===2?'oT':'eS');
+ /* V78: jeder Schritt blendet weich ein */
+ if(s!==0){const el=$(s===1?'eCard':s===2?'eOrt':'eAus'),u=$('ovE').querySelector('.unten');[el,u].forEach(e=>{if(!e)return;e.classList.remove('schritt-ein');void e.offsetWidth;e.classList.add('schritt-ein')})}}
+function fertig(ort){window.FREI_SEIT=Date.now();SP.einwilligen(ort);zeig();document.documentElement.classList.remove('erst');setTimeout(()=>{if(typeof startTour==='function')startTour()},1800);/* V81: kurz innehalten */kxZeigen();$('ovE').hidden=true;zeig(true);if(new URLSearchParams(location.search).get('weiter')==='archivieren')location.href=$('arch').href}
+$('eJa').addEventListener('click',()=>{if(SCHRITT===0||SCHRITT==='aus')return zeige(1);if(SCHRITT===1)return zeige(2);fertig(true)});
 $('eNein').addEventListener('click',()=>{if(SCHRITT===2)return fertig(false);zeige('aus')});
-$('eZur').addEventListener('click',()=>zeige(1));
+$('eZur').addEventListener('click',()=>zeige(SCHRITT===2?1:0));
 $('eMehr').addEventListener('click',()=>{$('blatt').hidden=false});
 $('bZu').addEventListener('click',()=>{$('blatt').hidden=true});
-if(!SP.einwilligung()){zeige(1);$('ovE').hidden=false}
+if(!SP.einwilligung()){const los=()=>{{const H=document.documentElement.classList;if(H.contains('intro')||H.contains('introaus'))return setTimeout(los,120)}zeige(ERSTMAL?0:1);$('ovE').hidden=false};los()}/* V62: Hallo erst nach dem Startscreen *//* V60: erst Hallo, dann Datenschutz */
 }
 
 /* Hell/Dunkel – gleiche Regel wie beim Archivieren: folgt dem Handy; eigene Wahl wird gemerkt; Wahl = Handy → wieder automatisch */

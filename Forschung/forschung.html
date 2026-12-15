@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>archive of emotions – Forschung</title>
+<!-- Forschung V2: Hover auf allen Pillen. -->
+<!-- Forschung V1: Übersicht für das Forschungsteam. Anmeldung mit Supabase-Konto (nur Konten in der Tabelle „forscher“ dürfen lesen). Kennzahlen, Emotionen pro Tag, alle Emotionen mit Farben, Herzschlag, Ort/Wetter, Schlüssel je Grundgefühl, Teilnehmende, Export als CSV/JSON. Ohne Datenbank: „Testdaten dieses Browsers“ zeigt die noch nicht gesendete Warteschlange dieses Geräts. -->
+<link rel="stylesheet" href="../Theme/theme.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:var(--fs-m);font-weight:var(--fw-text);letter-spacing:var(--tr-text);line-height:var(--lh-text)}
+.seite{max-width:1200px;margin:0 auto;padding:var(--s8) var(--margin) 80px}
+.kopf{display:flex;align-items:flex-start;gap:var(--s4);flex-wrap:wrap}
+.wm{margin:0;font-size:var(--fs-l);font-weight:var(--fw-display);line-height:var(--lh-display);letter-spacing:-.01em}
+.kopf .rechts{margin-left:auto;display:flex;gap:var(--s2);flex-wrap:wrap}
+.pl{height:var(--pill);display:inline-flex;align-items:center;padding:0 var(--s5);border:0;border-radius:var(--r-pill);box-shadow:inset 0 0 0 var(--stroke) var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:var(--fs-pill);font-weight:var(--fw-display);cursor:pointer;text-decoration:none}
+.pl.voll{background:var(--ink);color:var(--bg)}
+.pl:disabled{opacity:.4;cursor:default}
+h2{margin:72px 0 var(--s5);font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l)}
+/* Anmeldung */
+.login{max-width:420px;margin-top:72px;display:grid;gap:var(--s4)}
+.login input{width:100%;height:56px;border:0;border-bottom:var(--stroke) solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:var(--fs-l);padding:0;border-radius:0}
+.login input:focus-visible{outline:none;border-bottom-width:2px}
+.login input::placeholder{color:var(--ink);opacity:1}
+.login .reihe{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s4)}
+.meld{margin:0;min-height:1.4em}
+/* Kennzahlen */
+.zahlen{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:var(--s5) var(--s4);margin-top:56px}
+.zahl b{display:block;font-size:var(--fs-xl);font-weight:var(--fw-display);line-height:1;letter-spacing:-.02em}
+/* Filter */
+.filter{display:flex;gap:var(--s2);flex-wrap:wrap;align-items:center;margin-top:var(--s6)}
+select.pl{appearance:none;-webkit-appearance:none;padding-right:var(--s8);background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+/* Tage */
+.tage{display:flex;gap:6px;align-items:flex-end;overflow-x:auto;padding-bottom:var(--s3);min-height:200px}
+.tag{flex:none;width:34px;display:flex;flex-direction:column-reverse;gap:3px}
+.tag i{display:block;height:22px;border-radius:6px}
+.tag span{font-size:var(--fs-s);text-align:center;margin-top:var(--s1)}
+/* Emotionen */
+.kacheln{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:var(--s5) var(--s4)}
+.kachel{display:grid;gap:var(--s2);align-content:start}
+.fl{aspect-ratio:4/3;border-radius:var(--r-m)}
+.kachel p{margin:0;font-size:var(--fs-s);line-height:1.35}
+.kachel .n{font-size:var(--fs-m);overflow-wrap:anywhere}
+/* Schlüssel */
+.schl{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:var(--s6) var(--s4)}
+.schl h3{margin:0 0 var(--s3);font-size:var(--fs-m);font-weight:var(--fw-display)}
+.schl .fl{aspect-ratio:3/1;border-radius:10px;margin-bottom:6px}
+/* Tabelle */
+.tab-w{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:var(--fs-s)}
+th,td{text-align:left;padding:var(--s2) var(--s3) var(--s2) 0;border-bottom:var(--stroke) solid var(--ink);white-space:nowrap}
+th{font-weight:var(--fw-display)}
+.leer{margin:0}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (hover:hover){.pl{transition:transform var(--hover-dur) ease-out;transform-origin:center}.pl:hover{transform:scale(var(--hover-scale))}}
+</style>
+</head>
+<body>
+<main class="seite">
+ <header class="kopf">
+  <p class="wm">archive of<br>emotions</p>
+  <div class="rechts" id="werk" hidden>
+   <button class="pl" id="neu">Neu laden</button>
+   <button class="pl" id="csv">CSV</button>
+   <button class="pl" id="json">JSON</button>
+   <button class="pl" id="aus">Abmelden</button>
+  </div>
+ </header>
+
+ <form class="login" id="login">
+  <p class="titel">Forschung</p>
+  <label class="vh" for="mail">E-Mail</label><input id="mail" type="email" placeholder="E-Mail" autocomplete="username" enterkeyhint="next" required>
+  <label class="vh" for="pw">Passwort</label><input id="pw" type="password" placeholder="Passwort" autocomplete="current-password" enterkeyhint="go" required>
+  <div class="reihe"><button class="pl voll" id="los">Anmelden</button><button type="button" class="pl" id="demo">Testdaten dieses Browsers</button></div>
+  <p class="meld" id="meld" role="status"></p>
+ </form>
+
+ <div id="inhalt" hidden>
+  <p class="meld" id="quelle"></p>
+  <div class="zahlen" id="zahlen"></div>
+  <div class="filter"><label class="vh" for="fT">Teilnehmende</label><select class="pl" id="fT"><option value="">Alle Teilnehmenden</option></select></div>
+
+  <h2>Emotionen pro Tag</h2>
+  <div class="tage" id="tage"></div>
+
+  <h2>Emotionen</h2>
+  <div class="kacheln" id="emo"></div>
+
+  <h2>Schlüssel</h2>
+  <div class="schl" id="schl"></div>
+
+  <h2>Teilnehmende</h2>
+  <div class="tab-w"><table id="teil"></table></div>
+ </div>
+</main>
+
+<script>
+/* ============================================================
+   DATENBANK – dieselben Werte wie in Speicher/speicher_V….js
+   Nur Project URL und öffentlicher anon-Schlüssel. NIE den service_role-Schlüssel.
+   ============================================================ */
+const DB={url:'',key:'',tabelle:'eintraege'};
+const VERSION='forschung_V2';
+
+const $=id=>document.getElementById(id);
+const EN={freude:'Freude',trauer:'Trauer',wut:'Wut',angst:'Angst',ekel:'Ekel',ueberraschung:'Überraschung'};
+let ALLE=[],QUELLE='';
+
+/* ---------- Anmeldung (Supabase Auth, ohne Bibliothek) ---------- */
+const basis=()=>DB.url.replace(/\/$/,'');
+function token(){try{const t=JSON.parse(sessionStorage.getItem('forschung_token'));return t&&t.bis>Date.now()?t:null}catch(e){return null}}
+async function anmelden(mail,pw){
+ const r=await fetch(basis()+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:DB.key,'Content-Type':'application/json'},body:JSON.stringify({email:mail,password:pw})});
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error_description||j.msg||'Anmeldung fehlgeschlagen');
+ const t={access:j.access_token,bis:Date.now()+(j.expires_in||3600)*1000-60e3};sessionStorage.setItem('forschung_token',JSON.stringify(t));return t}
+async function laden(t){const out=[];const N=1000;
+ for(let a=0;;a+=N){const r=await fetch(basis()+'/rest/v1/'+DB.tabelle+'?select=*&order=erstellt.asc',{headers:{apikey:DB.key,Authorization:'Bearer '+t.access,Range:a+'-'+(a+N-1),'Range-Unit':'items'}});
+  if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.message||('Fehler '+r.status))}
+  const p=await r.json();out.push(...p);if(p.length<N)break}
+ return out}
+
+$('login').addEventListener('submit',async e=>{e.preventDefault();
+ if(!DB.url||!DB.key){$('meld').textContent='Noch keine Datenbank eingetragen (DB oben im Code).';return}
+ $('los').disabled=true;$('meld').textContent='';
+ try{const t=await anmelden($('mail').value.trim(),$('pw').value);$('pw').value='';await holen(t)}
+ catch(err){$('meld').textContent=err.message}finally{$('los').disabled=false}});
+async function holen(t){const d=await laden(t);if(!d.length){$('meld').textContent='Angemeldet – aber keine Einträge lesbar. Ist dein Konto in der Tabelle „forscher“?'}
+ zeige(d,'Datenbank · Stand '+new Date().toLocaleString('de-DE'))}
+$('demo').addEventListener('click',()=>{let q=[];try{q=JSON.parse(localStorage.getItem('warteschlange')||'[]')}catch(e){}
+ zeige(q,'Testdaten dieses Browsers (noch nicht gesendete Warteschlange) · '+q.length+' Einträge')});
+$('aus').addEventListener('click',()=>{sessionStorage.removeItem('forschung_token');ALLE=[];$('inhalt').hidden=true;$('werk').hidden=true;$('login').hidden=false;$('meld').textContent=''});
+$('neu').addEventListener('click',async()=>{const t=token();if(t){try{await holen(t)}catch(e){$('quelle').textContent=e.message}}else if(QUELLE.startsWith('Test'))$('demo').click();else $('aus').click()});
+
+/* ---------- Aufbereiten ---------- */
+const kurz=id=>String(id||'').slice(0,6);
+const zeit=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleString('de-DE',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'})};
+const tag=s=>{const d=new Date(s);return isNaN(d)?null:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function verlauf(f,a){f=(f||[]).filter(Boolean);if(!f.length)return'transparent';if(f.length===1)return f[0];
+ const s=(a&&a.length===f.length)?a.reduce((x,y)=>x+y,0)||1:f.length;let p=0;const st=[];
+ f.forEach((c,i)=>{const w=(a&&a.length===f.length?a[i]:1)/s*100;st.push(c+' '+(p+w*.2).toFixed(1)+'%',c+' '+(p+w*.8).toFixed(1)+'%');p+=w});
+ return'linear-gradient(135deg,'+st.join(',')+')'}
+function aufbereiten(roh){
+ const nach={};roh.filter(e=>e.typ==='nachtrag_kontext').forEach(e=>{nach[e.bezug]=e.daten});
+ const profil={};roh.filter(e=>e.typ==='profil').forEach(e=>{profil[e.teilnehmer]=e.daten||{}});
+ const emo=roh.filter(e=>e.typ==='emotion').map(e=>{const d=e.daten||{},z=d.endzustand||{},k=Object.assign({},d.kontext||{},nach[d.id]||{});
+  return{id:d.id||e.id,t:e.teilnehmer,zeit:d.gespeichert||e.erstellt,name:d.name||'',farben:z.farben||[],anteile:z.anteile||[],regler:z.regler||{},
+   bpm:z.herzschlag&&z.herzschlag.quelle!=='platzhalter'&&z.herzschlag.quelle!=='nicht_getippt'?z.herzschlag.bpm:null,herz:z.herzschlag||null,
+   ort:k.ort&&k.ort.status==='ok'?k.ort:null,wetter:k.wetter&&k.wetter.status==='ok'?k.wetter:null,dauer:d.dauer_ms||null,licht:z.licht||null,roh:d}});
+ const schl=roh.filter(e=>e.typ==='schluessel').map(e=>{const d=e.daten||{},z=d.endzustand||{};
+  return{t:e.teilnehmer,zeit:d.gespeichert||e.erstellt,emotion:d.emotion,farben:z.farben||[],anteile:z.anteile||[]}});
+ return{roh,emo,schl,profil}}
+
+/* ---------- Zeigen ---------- */
+function zeige(roh,quelle){ALLE=roh;QUELLE=quelle;$('login').hidden=true;$('inhalt').hidden=false;$('werk').hidden=false;$('quelle').textContent=quelle;
+ const ts=[...new Set(roh.map(e=>e.teilnehmer).filter(Boolean))],sel=$('fT'),alt=sel.value;
+ sel.innerHTML='<option value="">Alle Teilnehmenden</option>'+ts.map(t=>`<option value="${t}">${kurz(t)}</option>`).join('');if(ts.includes(alt))sel.value=alt;
+ male()}
+$('fT').addEventListener('change',male);
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function male(){const f=$('fT').value,roh=f?ALLE.filter(e=>e.teilnehmer===f):ALLE,D=aufbereiten(roh),all=aufbereiten(ALLE);
+ const ts=new Set(roh.map(e=>e.teilnehmer).filter(Boolean));
+ const bpms=D.emo.map(e=>e.bpm).filter(x=>x),mb=bpms.length?Math.round(bpms.reduce((a,b)=>a+b,0)/bpms.length):null;
+ const letzt=roh.reduce((m,e)=>e.erstellt>m?e.erstellt:m,'');
+ $('zahlen').innerHTML=[[ts.size,'Teilnehmende'],[D.emo.length,'Emotionen'],[D.schl.length,'Schlüssel'],[mb||'–','Herzschlag Ø'],[roh.length,'Einträge'],[letzt?zeit(letzt):'–','letzter Eintrag']]
+  .map(([z,l])=>`<div class="zahl"><b>${esc(z)}</b>${l}</div>`).join('');
+ /* pro Tag */
+ const T={};D.emo.forEach(e=>{const k=tag(e.zeit);if(k)(T[k]=T[k]||[]).push(e)});
+ const ks=Object.keys(T).sort();let tage='';
+ if(ks.length){const a=new Date(ks[0]+'T12:00'),b=new Date(ks[ks.length-1]+'T12:00');
+  for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1)){const k=tag(d),xs=T[k]||[];
+   tage+=`<div class="tag" title="${k}: ${xs.length}"><span>${d.getDate()}.${d.getMonth()+1}.</span>${xs.map(e=>`<i style="background:${verlauf(e.farben,e.anteile)}"></i>`).join('')}</div>`}}
+ $('tage').innerHTML=tage||'<p class="leer">Noch keine Emotionen.</p>';
+ /* Emotionen */
+ $('emo').innerHTML=D.emo.slice().reverse().map(e=>`<div class="kachel"><div class="fl" style="background:${verlauf(e.farben,e.anteile)}"></div>
+  <p class="n">${esc(e.name)||'–'}</p>
+  <p>${zeit(e.zeit)} · ${kurz(e.t)}${e.bpm?' · '+e.bpm+' bpm':''}</p>
+  ${e.ort||e.wetter?`<p>${esc([e.ort&&e.ort.name,e.wetter&&(Math.round(e.wetter.temperatur)+' °C '+(e.wetter.text||''))].filter(Boolean).join(' · '))}</p>`:''}
+  <p>Form ${fx(e.regler.form)} · Kontur ${fx(e.regler.kontur)} · Bewegung ${fx(e.regler.bewegung)}</p></div>`).join('')||'<p class="leer">Noch keine Emotionen.</p>';
+ /* Schlüssel je Grundgefühl: jeweils letzter Stand je Teilnehmer:in */
+ $('schl').innerHTML=Object.keys(EN).map(k=>{const m={};D.schl.filter(s=>s.emotion===k).forEach(s=>{m[s.t]=s});const xs=Object.values(m);
+  return`<div><h3>${EN[k]} <span class="klein">${xs.length}</span></h3>${xs.map(s=>`<div class="fl" title="${kurz(s.t)}" style="background:${verlauf(s.farben,s.anteile)}"></div>`).join('')}</div>`}).join('');
+ /* Teilnehmende */
+ const zeilen=[...ts].map(t=>{const p=all.profil[t]||{},em=all.emo.filter(e=>e.t===t),sc=all.schl.filter(s=>s.t===t),zs=ALLE.filter(e=>e.teilnehmer===t).map(e=>e.erstellt).sort();
+  return`<tr><td>${kurz(t)}</td><td>${esc(p.alter||'–')}</td><td>${esc(p.geschlecht||'–')}</td><td>${em.length}</td><td>${new Set(sc.map(s=>s.emotion)).size}/6</td><td>${zeit(zs[0])}</td><td>${zeit(zs[zs.length-1])}</td></tr>`});
+ $('teil').innerHTML='<tr><th>Kennung</th><th>Alter</th><th>Geschlecht</th><th>Emotionen</th><th>Schlüssel</th><th>erster Eintrag</th><th>letzter Eintrag</th></tr>'+zeilen.join('')}
+const fx=v=>v==null?'–':(+v).toFixed(2);
+
+/* ---------- Export ---------- */
+function laden_datei(name,typ,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:typ}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+const stempel=()=>new Date().toISOString().slice(0,16).replace(/[:T]/g,'-');
+$('json').addEventListener('click',()=>laden_datei('archive-of-emotions_'+stempel()+'.json','application/json',JSON.stringify(ALLE,null,1)));
+$('csv').addEventListener('click',()=>{const D=aufbereiten(ALLE);
+ const q=v=>{const s=v==null?'':String(v);return/[",;\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+ const kopf=['id','teilnehmer','alter','geschlecht','zeit','name','farben','anteile','form','verzweigung','kontur','bewegung','bpm','herz_quelle','dauer_ms','ort','lat','lon','temperatur','wetter','licht'];
+ const z=D.emo.map(e=>{const p=D.profil[e.t]||{};return[e.id,e.t,p.alter,p.geschlecht,e.zeit,e.name,e.farben.join(' '),e.anteile.join(' '),e.regler.form,e.regler.verzweigung,e.regler.kontur,e.regler.bewegung,
+  e.bpm,e.herz&&e.herz.quelle,e.dauer,e.ort&&e.ort.name,e.ort&&e.ort.lat,e.ort&&e.ort.lon,e.wetter&&e.wetter.temperatur,e.wetter&&e.wetter.text,e.licht].map(q).join(',')});
+ laden_datei('emotionen_'+stempel()+'.csv','text/csv;charset=utf-8','﻿'+kopf.join(',')+'\n'+z.join('\n'))});
+
+/* schon angemeldet? */
+(async()=>{const t=token();if(t&&DB.url){try{await holen(t)}catch(e){sessionStorage.removeItem('forschung_token')}}})();
+</script>
+</body>
+</html>

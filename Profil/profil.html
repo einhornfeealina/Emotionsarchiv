@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Profil</title>
+<!-- Profil V47: „Tour wiederholen“ in den Einstellungen. Hell/Dunkel-Schalter nur auf dem Start. -->
+<!-- Profil V46: Hover auf den Geschlecht-Pillen, „keine Angabe“ und Profilbild-Pillen. -->
+<!-- Profil V45: Geschlecht – mehr Auswahl (weiblich, männlich, nicht-binär, divers, genderfluid, agender) und „selbst beschreiben“ mit eigenem Feld. -->
 <!-- Profil V44: „keine Angabe“ in derselben Schriftgröße und -stärke wie die Pillen. -->
 <!-- Profil V43: Datenschutz ausführlicher (wie Start V48). Geschlecht: „keine Angabe“ als kleiner Textlink statt Pille. -->
 <!-- Profil V42: Datenschutz nennt die Gedanken zu Emotionen (bleiben auf dem Handy). -->
@@ -112,6 +115,7 @@ button,input{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:
 .wahl,.bildw{display:flex;flex-wrap:wrap;gap:var(--s2)}
 .wahl .pill,.bildw .pill{display:inline-flex;align-items:center;height:var(--pill);padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:transparent;box-shadow:inset 0 0 0 var(--stroke) var(--ink);color:var(--ink);font:inherit;font-size:var(--fs-pill);cursor:pointer}
 .wahl .pill[aria-checked=true]{background:var(--ink);color:var(--bg)}
+.wahl .eig{flex-basis:100%}.wahl .eig[hidden]{display:none}
 .wahl .lk{flex-basis:100%;padding:var(--s2) 0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:var(--fs-pill);text-align:left;cursor:pointer}.wahl .lk[aria-checked=true]{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:var(--stroke)}
 .feld{width:100%;height:56px;padding:0 calc(var(--s6) + var(--s1));border:0;border-radius:var(--r-pill);background:transparent;box-shadow:inset 0 0 0 var(--stroke) var(--ink);color:var(--ink);outline:0;font:inherit;font-size:var(--fs-ui);letter-spacing:var(--tr-text)}
 .feld::placeholder{color:var(--ink);opacity:1}
@@ -127,6 +131,8 @@ button,input{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:
 .ein span{font-size:var(--fs-m);letter-spacing:var(--tr-text)}
 .ein:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media (hover:hover){.ein{transition:transform var(--hover-dur) ease-out;transform-origin:left center}.ein:hover{transform:scale(var(--hover-scale))}}
+@media (hover:hover){.wahl .pill,.bildw .pill{transition:transform var(--hover-dur) ease-out;transform-origin:center}.wahl .pill:hover,.bildw .pill:hover{transform:scale(var(--hover-scale))}}@media (hover:hover){.wahl .lk{transition:transform var(--hover-dur) ease-out;transform-origin:left center}.wahl .lk:hover{transform:scale(var(--hover-scale))}}
+.mode{display:none!important}/* nur auf dem Start */
 </style>
 </head>
 <body>
@@ -152,6 +158,7 @@ button,input{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:
    <li><a class="ein" href="../Schluesselbund/schluesselbund.html">Schlüssel</a></li>
    <li><button class="ein" id="ort" role="switch" aria-checked="false">Ort und Wetter <span id="ortW">aus</span></button></li>
    <li><button class="ein" id="exp">Daten exportieren</button></li>
+   <li><button class="ein" id="tourW">Tour wiederholen</button></li>
    <li><button class="ein" id="ds">Datenschutz</button></li>
   </ul>
  </div>
@@ -165,7 +172,7 @@ button,input{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:
    <label class="vh" for="eNick">Nutzername</label><input class="feld" id="eNick" enterkeyhint="next" placeholder="nutzername" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20">
    <label class="vh" for="eUeber">Ein Satz über dich</label><input class="feld t" id="eUeber" enterkeyhint="next" placeholder="Ein Satz über dich" maxlength="80">
    <label class="vh" for="eAlter">Alter</label><input class="feld" id="eAlter" enterkeyhint="done" placeholder="Alter" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off">
-   <div class="wahl" id="eG" role="radiogroup" aria-label="Geschlecht"><button type="button" class="pill" role="radio" aria-checked="false" data-g="weiblich">weiblich</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="männlich">männlich</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="divers">divers</button><button type="button" class="lk" role="radio" aria-checked="false" data-g="keine Angabe">keine Angabe</button></div>
+   <div class="wahl" id="eG" role="radiogroup" aria-label="Geschlecht"><button type="button" class="pill" role="radio" aria-checked="false" data-g="weiblich">weiblich</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="männlich">männlich</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="nicht-binär">nicht-binär</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="divers">divers</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="genderfluid">genderfluid</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="agender">agender</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="eigene" id="eGe">selbst beschreiben</button><label class="vh" for="eGt">Geschlecht selbst beschreiben</label><input class="feld eig" id="eGt" maxlength="40" placeholder="Wie beschreibst du dich?" enterkeyhint="done" hidden><button type="button" class="lk" role="radio" aria-checked="false" data-g="keine Angabe">keine Angabe</button></div>
    <div class="bildw"><label class="pill" for="eBild" id="eBildL">Profilbild wählen</label><input type="file" id="eBild" accept="image/*" class="vh"><button class="pill" id="eBildX" hidden>Bild entfernen</button></div>
   </div>
  </div>
@@ -190,7 +197,7 @@ button,input{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:
 </div>
 <script>
 {
-const VERSION='profil_V44';
+const VERSION='profil_V47';
 const $=id=>document.getElementById(id);
 const lj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 /* Name und „über dich“: nur lokal; Anzeige hier, Bearbeiten im Blatt */
@@ -204,10 +211,12 @@ $('eName').value=P.name||'';$('eUeber').value=P.ueber||'';
 const merke=()=>{try{localStorage.setItem('profil',JSON.stringify(P))}catch(e){}profilZeigen()};
 $('eAlter').value=P.alter||'';$('eNick').value=P.nutzername||'';
 $('eNick').addEventListener('input',()=>{const v=$('eNick').value.toLowerCase().replace(/[^a-z0-9._]/g,'');$('eNick').value=v;if(/^[a-z0-9._]{3,20}$/.test(v)){P.nutzername=v;merke()}});
-$('eG').querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.g===P.geschlecht)));
+{const fest=['weiblich','männlich','nicht-binär','divers','genderfluid','agender','keine Angabe'],eig=P.geschlecht&&!fest.includes(P.geschlecht);
+ $('eG').querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-checked',String(eig?b.dataset.g==='eigene':b.dataset.g===P.geschlecht)));$('eGt').hidden=!eig;if(eig)$('eGt').value=P.geschlecht}
 const angaben=()=>SP.senden('profil',{alter:P.alter||null,geschlecht:P.geschlecht||null});/* pseudonym, ohne Name und Bild */
 $('eAlter').addEventListener('change',()=>{const a=+$('eAlter').value.replace(/\D/g,'');if(Number.isInteger(a)&&a>=8&&a<=120){P.alter=a;merke();angaben()}else $('eAlter').value=P.alter||''});
-$('eG').querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{P.geschlecht=b.dataset.g;$('eG').querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-checked',String(x===b)));merke();angaben()}));
+$('eGt').addEventListener('change',()=>{const v=$('eGt').value.trim();if(v){P.geschlecht=v;merke();angaben()}});$('eGt').addEventListener('keydown',e=>{if(e.key==='Enter')$('eGt').blur()});
+$('eG').querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{$('eGt').hidden=b.dataset.g!=='eigene';if(b.dataset.g==='eigene'){$('eGt').focus();const v=$('eGt').value.trim();if(!v){$('eG').querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-checked',String(x===b)));return}P.geschlecht=v}else P.geschlecht=b.dataset.g;$('eG').querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-checked',String(x===b)));merke();angaben()}));
 function bildKlein(file,fertig){const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const N=320,c=document.createElement('canvas');c.width=c.height=N;
   const s=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,N,N);fertig(c.toDataURL('image/jpeg',.85))};im.src=fr.result};fr.readAsDataURL(file)}
 $('eBild').addEventListener('change',()=>{const f=$('eBild').files[0];if(f)bildKlein(f,u=>{P.bild=u;merke()})});
@@ -221,6 +230,7 @@ $('ort').addEventListener('click',()=>{const e=SP.einwilligung();if(!e)return;e.
  if(e.ort_wetter)SP.kontext(true);else{try{sessionStorage.removeItem('kontext')}catch(_){}}ortZeigen()});
 ortZeigen();
 /* Daten exportieren: Emotionen, Schlüssel und Schlüssel-Plan als Datei */
+$('tourW').addEventListener('click',()=>{try{localStorage.setItem('tour','{}');localStorage.setItem('tour_wieder','1');localStorage.setItem('anleitung','1')}catch(_){}location.href='../Start/start.html'});
 $('exp').addEventListener('click',()=>{const b=new Blob([JSON.stringify({emotionen:lj('emotionen',[]),schluessel:lj('schluessel',[]),schluessel_plan:lj('schluessel_plan',null),profil:lj('profil',null),einwilligung:lj('einwilligung',null)},null,2)],{type:'application/json'}),
  u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download='emotionen-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)});
 const auf=b=>{const e=$(b);e.hidden=false;e.tabIndex=-1;e.focus({preventScroll:true})};

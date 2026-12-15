@@ -1,3 +1,4 @@
+/* THEME V31: Pillen gleiche Schriftgröße wie alle Bedienelemente (17 px); runde Menüknöpfe wachsen beim Hover deutlicher (wie Griffe, 1,1); Hover auch für Monatsnamen, Archivieren-Griff und Herzfläche. */
 /* ============================================================
    THEME V30 – Kein Grau: alle abgeschwächten Töne (Text, Linien, Raster, Felder, leere Form) laufen auf Tinte bzw. Hintergrund. Kreise unten ab 430 px 56 px (so hoch wie die Leiste).
    THEME V29 – Seitenwechsel fließend: Hintergrund sofort in Hell/Dunkel, sanftes Überblenden zwischen den Seiten; die untere Zeile bleibt dabei stehen.
@@ -197,3 +198,20 @@ main.app>.unten{view-transition-name:unten}
 /* V30: kein Grau in der App – abgeschwächte Töne laufen auf Tinte (Linien, Text, Raster) bzw. Hintergrund (Felder).
    Höhere Gewichtung als die Hell/Dunkel-Blöcke, damit es in beiden Modi gilt. */
 html:root:root{--ink-soft:var(--ink);--line:var(--ink);--track:var(--ink);--dot:var(--ink);--rule:var(--ink);--glass:var(--bg);--form-neutral:var(--ink)}
+
+/* V31: eine Bedienschrift */
+html:root:root{--fs-pill:var(--fs-ui)}
+/* V31: Hover sichtbarer bzw. vollständig */
+@media (hover:hover){
+ .rb:not(.weg){transition:transform var(--hover-dur) ease-out,background .2s,color .2s}
+ .rb:not(.weg):hover{transform:scale(var(--hover-scale-handle))}
+ #mName{transition:transform var(--hover-dur) ease-out;transform-origin:left center}
+ #mName:hover{transform:scale(var(--hover-scale))}
+ .slide:hover .sk{scale:var(--hover-scale-handle)}/* scale statt transform: das Ziehen nutzt transform */
+ .hfl .hk{transition:scale var(--hover-dur) ease-out,background .2s}
+ .hfl:hover .hk{scale:var(--hover-scale-bar)}
+}
+/* V31: schmale Bildschirme – Reiter rücken enger, Schrift bleibt gleich groß */
+/* Reiter behalten Abstand und Innenraum (wie auf breiten Bildschirmen); nur die Schrift wird auf sehr schmalen etwas kleiner */
+@media (max-width:359px){html:root:root{--fs-pill:15px}}
+@media (max-width:339px){.tabs .tab{padding:0 10px}}

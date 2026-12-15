@@ -1,3 +1,4 @@
+/* Emotion_Bild V4: senkrechte Formachse = Ebenen (wie Schlüssel V68) statt Verästelung. */
 /* Emotion_Bild V3: Auflösung höchstens 1,5-fach (weich gezeichnet, sieht gleich aus, spart gut die Hälfte Rechenzeit).
    Emotion_Bild V2 – zeigt archivierte Emotionen bewegt, genau wie beim Formen (gleicher Shader wie Schlüssel V38).
    V2: Zeichner und Zustand getrennt → viele Emotionen mit EINEM WebGL-Zeichner (Kalender-Raster; Browser erlauben nur wenige WebGL-Flächen).
@@ -62,9 +63,7 @@ float field(vec2 q){
  else if(f<3.){A=bandF(q,t);B=butterF(q,t);k=f-2.;}
  else{A=butterF(q,t);B=sparkF(q,t);k=f-3.;}
  float base=mix(A,B,smoothstep(0.,1.,k));
- float v=clamp((uV-.3)/.7,0.,1.);/* unteres Drittel: geschlossen wie bisher */
- if(v<.002)return base;
- return max(base,tendr(q,max(0.,-base),v));/* Form bleibt ganz erhalten, Äste kommen dazu */
+ return base;/* V4: Ebenen siehe main */
 }
 vec3 pal(float x,float bw){vec3 c=uC[0];
  for(int i=1;i<6;i++){if(i<uN)c=mix(c,uC[i],smoothstep(uS[i]-bw,uS[i]+bw,x));}
@@ -137,8 +136,16 @@ void main(){
  float dy=smoothstep(-.03,.02,field((q-off)*(1.-k1*.5))+ev);
  float d0=smoothstep(-.03,.02,fdS+ev);
  c+=vec3(max(dr-dy,0.),max(dy-d0,0.)*.9,max(dy-d0,0.)*.25)*cov*.9*uL;
+ /* V4: Ebenen um den Kern */
+ float A=d;float lv=clamp(uV,0.,1.);
+ for(int i=1;i<=3;i++){float fi=float(i);
+  float w=smoothstep((fi-1.)*.28+.04,fi*.28+.08,lv);
+  float sc=1.+.42*fi*w;float ei=e+.06*fi*fi;
+  float la=smoothstep(-ei,ei*.6,field(q/sc)*sc)*w*(1.-.2*fi);
+  vec3 lc=pal(clamp(.2+.3*fi,0.,1.),.3)*(1.02-.1*fi);
+  c+=lc*la*(1.-A);A+=la*(1.-A);}
  /* Hintergrund mit leisem Schimmer */
- float dm=d*em*uOn;c*=uOn*em;
+ float dm=A*em*uOn;c*=uOn*em;
  vec3 bg=uBg+.03*(.5+.5*cos(6.2831*(p.y*.3+p.x*.18+uT*.012+vec3(0.,.33,.67))))*max(0.,1.-.7*length(p));
 
  float m=max(c.r,max(c.g,c.b));c/=max(1.,1.+(m-1.)*.85);c=clamp(c,0.,1.);
