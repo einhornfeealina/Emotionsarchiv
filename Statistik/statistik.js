@@ -1,3 +1,4 @@
+/* Statistik V22: meldet für die Forschung, wann Mappen freigeschaltet, geöffnet oder gesperrt angetippt werden und wann der Wochenrückblick angesehen, angetippt, freigeschaltet oder geteilt wird (SP.melde, nur mit Einwilligung). */
 /* Statistik V21: alles etwas ruhiger – Mappen erscheinen langsamer, das Schloss öffnet langsamer, mehrere neue Mappen gehen nacheinander auf. */
 /* Statistik V20: Werte nachgerechnet – Farbe nach Anteil, Helligkeit wahrgenommen (L*) und nach Mehrheit, Tag-Satz „archivierst du am häufigsten“. Wochenrückblick: sieben Tage in Folge, Stand „k von 7 Tagen in Folge“ unter den Pillen, Antippen sagt, wie viele Tage noch fehlen. */
 /* Statistik V19: erste Mappe (Archiviert) bunt als ganze Durchschnittsemotion; Freischalt-Animation zuverlässiger (merkt sich Neues pro Seitenaufruf, auch beim ersten Besuch, startet schon bei 35 % sichtbar). */
@@ -261,12 +262,15 @@ function entsperren(d,rang=0){if(matchMedia('(prefers-reduced-motion: reduce)').
  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();/* V21: mehrere neue Mappen gehen nacheinander auf, nicht alle zugleich */if(!REIHE)REIHE=Date.now()+600;const t=Math.max(Date.now()+600,REIHE+rang*1100);setTimeout(los,t-Date.now())}},{threshold:.35});requestAnimationFrame(()=>io.observe(d))}else setTimeout(los,500)}
 /* V19: Was beim Öffnen der Seite neu ist, merkt sich die Seite – auch wenn die Mappen danach neu gezeichnet werden (z. B. Hell/Dunkel), läuft die Animation noch */
 const SPIEL=new Set();let NEU=null,REIHE=0;
+/* V22: Ereignisse für die Forschung */
+const melde=(a,d)=>{try{if(window.SP&&SP.melde)SP.melde(a,d)}catch(_){}};
+const einmal=k=>{try{const s=JSON.parse(sessionStorage.getItem('stat_ev')||'{}');if(s[k])return false;s[k]=1;sessionStorage.setItem('stat_ev',JSON.stringify(s));return true}catch(_){return true}};
 window.Statistik=function(el){const E=lade(),N=E.length,F=felder(E);let gesehen=0,hat=false;try{const v=localStorage.getItem('stat_frei');hat=v!==null;gesehen=+v||0}catch(_){}
- if(NEU===null){NEU=new Set();let z=0;F.forEach(f=>{if(f.frei){z++;if(z>gesehen&&(hat||z>1))NEU.add(f.t)}})}
+ if(NEU===null){NEU=new Set();let z=0;F.forEach(f=>{if(f.frei){z++;if(z>gesehen&&(hat||z>1))NEU.add(f.t)}});NEU.forEach(t=>melde('karte_frei',{karte:t}))}
  el.innerHTML='';el.classList.add('stat');const ges=F.length;let frei=0,offen=null;
  const zu=()=>{if(!offen)return;const o=offen;offen=null;o.classList.add('geht');setTimeout(()=>{o.remove();if(GB){GB.stop();GB=null}},260)};
  let GB=null,RA=null;
- const auf=(f,i,von)=>{if(window.haptik)haptik(6);const g=$e('div','stat stat-gross');g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');g.setAttribute('aria-label',f.t);
+ const auf=(f,i,von)=>{if(window.haptik)haptik(6);melde('karte_geoeffnet',{karte:f.t});const g=$e('div','stat stat-gross');g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');g.setAttribute('aria-label',f.t);
   const kopf=$e('header','head sx');kopf.innerHTML='<button type="button" class="ringb" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>';
   const k=karte(f,i);if(von.classList.contains('um'))k.classList.add('um');g.append(kopf,k);document.body.append(g);offen=g;
   {const c=k.querySelector('canvas.em');if(c){if(window.EmotionBild)GB=EmotionBild(c,c._e,{gegen:true});else GB=zeichnen(k)}}
@@ -281,7 +285,7 @@ window.Statistik=function(el){const E=lade(),N=E.length,F=felder(E);let gesehen=
   d.setAttribute('aria-label',fehlt?`Nächste Karte – noch ${fehlt} ${fehlt===1?'Emotion':'Emotionen'}`:'Nächste Karte, noch gesperrt');
   d.innerHTML=MAPPE(true)+SCHLOSS+`<span class="bahn" style="--p:${Math.max(0,Math.min(1,N/naechste.ab)).toFixed(3)}"><i></i></span>`;
   /* V12: kein erklärender Satz – antippen lässt nur das Schloss kurz wackeln */
-  d.addEventListener('click',()=>{if(window.haptik)haptik(6);const l=d.querySelector('.sl');if(l&&l.animate)l.animate([{transform:'rotate(0)'},{transform:'rotate(-12deg)'},{transform:'rotate(10deg)'},{transform:'rotate(-6deg)'},{transform:'rotate(0)'}],{duration:420,easing:'ease-out'})});
+  d.addEventListener('click',()=>{if(window.haptik)haptik(6);melde('karte_gesperrt_getippt',{fehlt});const l=d.querySelector('.sl');if(l&&l.animate)l.animate([{transform:'rotate(0)'},{transform:'rotate(-12deg)'},{transform:'rotate(10deg)'},{transform:'rotate(-6deg)'},{transform:'rotate(0)'}],{duration:420,easing:'ease-out'})});
   el.append(d)}
  /* V12: kein Info-Satz bei leerem Archiv */
  /* lange Werte passen sich der Karte an */
@@ -296,7 +300,8 @@ window.Statistik.woche=function(el){const E=lade(),T=[...new Set(E.map(r=>tag(r.
  const WTK=['So','Mo','Di','Mi','Do','Fr','Sa'],heute=tag(Date.now());
  /* V20: Freigeschaltet nach sieben Tagen in Folge (einmal erreicht, bleibt er offen). Die Serie zählt bis heute oder gestern – heute kann man sie noch fortsetzen. */
  let S=0;if(T.length&&heute-T[T.length-1]<=864e5+36e5){S=1;for(let i=T.length-1;i>0;i--){if(Math.round((T[i]-T[i-1])/864e5)===1)S++;else break}}
- let frei=false;try{frei=localStorage.getItem('woche_frei')==='1'}catch(_){}if(S>=7){frei=true;try{localStorage.setItem('woche_frei','1')}catch(_){}}S=Math.min(S,7);
+ let frei=false;try{frei=localStorage.getItem('woche_frei')==='1'}catch(_){}if(S>=7){if(!frei)melde('woche_frei',{});frei=true;try{localStorage.setItem('woche_frei','1')}catch(_){}}S=Math.min(S,7);
+ if(einmal((frei?'woche_':'wochezu_')+heute))melde(frei?'woche_angesehen':'woche_gesperrt_angesehen',frei?{}:{tage:Math.min(S,7)});
  if(!frei){const z=$e('div','zu');z.setAttribute('aria-label',`Wochenrückblick – ${S} von 7 Tagen in Folge archiviert. Antippen für mehr.`);
   let gest=0;try{gest=+localStorage.getItem('woche_tage')||0}catch(_){}
   const n=7-S,hHeute=T.length&&T[T.length-1]===heute;
@@ -304,7 +309,7 @@ window.Statistik.woche=function(el){const E=lade(),T=[...new Set(E.map(r=>tag(r.
   try{localStorage.setItem('woche_tage',String(S))}catch(_){}
   /* V20: Antippen erklärt, was noch fehlt */
   z.setAttribute('role','button');z.tabIndex=0;
-  const sag=()=>{if(window.haptik)haptik(6);const u=z.querySelector('.unten');
+  const sag=()=>{if(window.haptik)haptik(6);melde('woche_gesperrt_getippt',{tage:S});const u=z.querySelector('.unten');
    u.textContent=S===0?'Archiviere an sieben Tagen in Folge, dann öffnet sich dein Rückblick.':`Noch ${n} ${n===1?'Tag':'Tage'} in Folge archivieren, dann öffnet sich dein Rückblick.${hHeute?'':' Heute zählt mit.'}`;
    const l=z.querySelector('.sl');if(l&&l.animate)l.animate([{transform:'rotate(0)'},{transform:'rotate(-12deg)'},{transform:'rotate(10deg)'},{transform:'rotate(-6deg)'},{transform:'rotate(0)'}],{duration:420,easing:'ease-out'})};
   z.addEventListener('click',sag);z.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sag()}});
@@ -324,7 +329,7 @@ window.Statistik.woche=function(el){const E=lade(),T=[...new Set(E.map(r=>tag(r.
   <div class="zl"><p>${W.length} ${W.length===1?'Emotion':'Emotionen'}</p><p>an ${aktiv} von 7 Tagen</p>${fm?`<p>meist ${esc(fm[0])}</p>`:''}${bpm?`<p>Herz ${bpm} pro Minute</p>`:''}</div>
   <button type="button" class="teil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>Teilen</button>`;
  el.append(k);
- k.querySelector('.teil').addEventListener('click',()=>teilen({tage,W,WTK,dd,von,bis,aktiv,fm,bpm}));
+ k.querySelector('.teil').addEventListener('click',()=>{melde('woche_geteilt',{});teilen({tage,W,WTK,dd,von,bis,aktiv,fm,bpm})});
  return {stop(){}}};
 function teilen(o){const cs=getComputedStyle(document.documentElement),ink=cs.getPropertyValue('--ink').trim()||'#0b0b0c',bg=cs.getPropertyValue('--bg').trim()||'#e9e9e4',ff=getComputedStyle(document.body).fontFamily;
  const c=document.createElement('canvas'),W=1080,H=1350;c.width=W;c.height=H;const g=c.getContext('2d');

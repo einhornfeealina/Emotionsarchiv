@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Profil</title>
+<!-- Profil V85: Datenschutz – Datenbank liegt in Irland (EU), nicht Frankfurt. -->
+<!-- Profil V84: Mindestalter 16 – Alter erst ab 16 eintragbar, Datenschutz nennt es. Schrift nicht mehr von Google (Theme V42). -->
+<!-- Profil V83: Datenschutz vollständig – Zweck mit Vernetzung/Anreizen und Studienvarianten, alles Gesendete einzeln, keine Cookies/kein Tracking, Dienste mit Sitz (Open-Meteo, BigDataCloud, GitHub, Google Fonts, Supabase) und Übermittlung in Drittländer, wer die Daten sieht, keine automatisierten Entscheidungen, Aufsichtsbehörde. -->
+<!-- Profil V82: Datenschutz – Speicherdauer bis 31. August 2027; bei Änderung wird neu gefragt. -->
+<!-- Profil V81: Datenschutz – verantwortlich Alina Schröder mit Kontakt-E-Mail (ohne Hochschule); auch Vernetzung, Einladungen und Nutzung von Archiv/Wochenrückblick genannt. -->
+<!-- Profil V80: Datenschutz zeigt „Deine Kennung“ (die ersten 8 Zeichen des Pseudonyms) mit Kopieren – damit man bei Widerruf oder Löschwunsch sagen kann, welche Daten gemeint sind. -->
+<!-- Profil V79: Statistik V22 und Speicher V5 – Wochenrückblick und Freischaltungen werden für die Forschung erfasst. -->
 <!-- Profil V76: Umschalter in der Reihenfolge Archiv | Woche. -->
 <!-- Profil V74: Profil bearbeiten nur als Kontur (weniger Schwarz). Umschalter Woche | Archiv über den Mappen; Wochenrückblick (Statistik V18) – gesperrt bis zu sieben Tagen mit Archiv, dann eine Karte zum Teilen. Bilder werden bei Hell/Dunkel neu gezeichnet. -->
 <!-- Profil V73: Statistik V17 (neutrale Rückseiten-Sätze, große Schrift). -->
@@ -250,6 +257,9 @@ input.feld:focus-visible{box-shadow:none;border-bottom-width:2px}
 #bP .gk .pill{box-shadow:inset 0 0 0 var(--stroke) var(--ink);color:var(--ink)}
 #bP .gk .pill[aria-checked=true]{background:var(--ink);color:var(--bg)}
 #bP .gk .pill:focus-visible{outline-color:var(--ink)}
+.kp{display:inline-flex;align-items:center;height:var(--pill);margin-top:var(--s3);padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:transparent;box-shadow:inset 0 0 0 var(--stroke) var(--ink);color:var(--ink);font:inherit;font-size:var(--fs-pill);font-weight:var(--fw-ui);cursor:pointer}
+@media (hover:hover){.kp{transition:transform var(--hover-dur) var(--hover-ease)}.kp:hover{transform:scale(var(--hover-scale))}}
+.ds dd b{font-weight:640}
 </style>
 </head>
 <body>
@@ -315,16 +325,19 @@ input.feld:focus-visible{box-shadow:none;border-bottom-width:2px}
   <header class="head"><button class="ringb" id="bZu" aria-label="Zurück zu den Einstellungen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></header>
   <h2 id="bT">Datenschutz</h2>
   <dl class="ds">
- <div><dt>Worum es geht</dt><dd>Diese App ist Teil eines Forschungsprojekts. Untersucht wird, wie Menschen Gefühle mit Farbe, Form, Kontur und Bewegung darstellen – und wie sich das über die Zeit verändert.</dd></div>
- <div><dt>Wer verantwortlich ist</dt><dd>tba – Hochschule, Projektleitung, Anschrift, E-Mail. Datenschutzbeauftragte:r der Hochschule: tba.</dd></div>
- <div><dt>Was an die Forschung geht</dt><dd>Deine geformten Emotionen und Schlüssel: Farben, Form, Kontur, Bewegung, der Name, den du der Emotion gibst, und der Weg dahin – welche Regler du wann bewegst. Dazu Datum und Uhrzeit, dein Herzschlag, wenn du ihn tippst, Alter und Geschlecht, Wartezeiten zwischen Emotionen und ob du hell oder dunkel nutzt.</dd></div>
- <div><dt>Was auf deinem Handy bleibt</dt><dd>Dein Name, dein Nutzername, dein Profilbild und deine Gedanken zu einer Emotion. Sie werden nicht verschickt.</dd></div>
- <div><dt>Ort und Wetter</dt><dd>Nur wenn du es erlaubst: dein Ort, auf etwa 1 km gerundet, und das Wetter dort. Dafür wird nur der gerundete Ort an Open-Meteo (Wetter) und BigDataCloud (Ortsname) geschickt. Du kannst es im Profil jederzeit ausschalten.</dd></div>
- <div><dt>Wie</dt><dd>Unter einer zufälligen Kennung, die nur auf diesem Handy entsteht – ohne Namen, ohne Konto (pseudonym). Zuerst auf deinem Handy, dann verschlüsselt übertragen in eine Forschungsdatenbank bei Supabase mit Servern in Frankfurt. Die Seite selbst liegt bei GitHub Pages; beim Aufruf verarbeitet GitHub technisch nötige Daten wie deine IP-Adresse.</dd></div>
- <div><dt>Rechtsgrundlage</dt><dd>Deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Herzschlag und Angaben zu Gefühlen können besonders schützenswert sein; auch dafür gilt deine ausdrückliche Einwilligung (Art. 9 Abs. 2 lit. a DSGVO).</dd></div>
- <div><dt>Wie lange</dt><dd>tba – zum Beispiel bis zum Ende des Projekts; danach werden die Daten gelöscht oder so zusammengefasst, dass niemand mehr zugeordnet werden kann.</dd></div>
- <div><dt>Freiwillig und widerrufbar</dt><dd>Mitmachen ist freiwillig. Du kannst deine Einwilligung jederzeit widerrufen – über den Kontakt oben, mit deiner Kennung. Was bis dahin geschah, bleibt rechtmäßig. Was auf deinem Handy liegt, löschst du, indem du die Website-Daten im Browser löschst.</dd></div>
- <div><dt>Deine Rechte</dt><dd>Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Widerspruch und Datenübertragbarkeit – eine Kopie deiner Daten bekommst du jederzeit im Profil unter „Daten exportieren“. Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren.</dd></div>
+ <div><dt>Worum es geht</dt><dd>Diese App ist Teil eines Forschungsprojekts. Untersucht wird, wie Menschen Gefühle mit Farbe, Form, Kontur und Bewegung darstellen und wie sich das über die Zeit verändert. Außerdem, ob das Vernetzen mit anderen und die freischaltbaren Teile der App (Mappen im Archiv, Wochenrückblick) damit zusammenhängen, wie oft archiviert wird.<br><br>Es gibt zwei Varianten der App, die zufällig verteilt werden: In der einen benennst du eine Emotion vor dem Formen, in der anderen danach. Welche Variante du hast, wird mitgespeichert.</dd></div>
+ <div><dt>Wer verantwortlich ist</dt><dd>Alina Schröder. Kontakt für Fragen, Widerruf, Auskunft und Löschung: alina.schroeder@hm.edu</dd></div>
+ <div><dt>Wer mitmachen kann</dt><dd>Alle ab 16 Jahren. Mit dem Einverständnis bestätigst du, dass du mindestens 16 bist. Im Profil lässt sich nur ein Alter ab 16 eintragen.</dd></div>
+ <div><dt>Was an die Forschung geht</dt><dd><b>Deine Emotionen und Schlüssel:</b> Farben und ihre Anteile, Form, Ebenen, Kontur, Bewegung und Licht, der Name, den du der Emotion gibst, und der Weg dahin – welche Farben, Regler und Ansichten du wann benutzt, welche Hinweise du siehst und wie lange das Formen dauert. Bei Schlüsseln außerdem, welches Grundgefühl es ist, wann er fällig war und ob du ihn später überarbeitest.<br><br><b>Dein Herzschlag</b>, wenn du ihn tippst: Schläge pro Minute und wie oft du getippt hast.<br><br><b>Zeit:</b> Datum, Uhrzeit und Zeitzone jeder Emotion, Wartezeiten zwischen Emotionen.<br><br><b>Angaben zu dir</b>, wenn du sie machst: Alter und Geschlecht.<br><br><b>Wie du die App nutzt:</b> welche Schritte der Anleitung und der Einführung du ansiehst oder überspringst, womit du beim Archivieren beginnen möchtest, ob du hell oder dunkel nutzt, ob du während der 5-Minuten-Pause archivieren wolltest, wann du Ort und Wetter ein- oder ausschaltest, wie du Archiv und Wochenrückblick nutzt (wann etwas freigeschaltet, geöffnet, angetippt oder geteilt wird).<br><br><b>Vernetzung:</b> ob du dich vernetzen möchtest, ob du andere einlädst und ob jemand über deine Einladung dazukommt – über einen zufälligen Einladecode, nicht über deinen Namen.<br><br><b>Technisch:</b> deine zufällige Kennung, die Version der App und wann ein Eintrag angekommen ist.</dd></div>
+ <div><dt>Was auf deinem Handy bleibt</dt><dd>Dein Name, dein Nutzername, dein Profilbild und deine Gedanken zu einer Emotion. Sie werden nicht verschickt.<br><br>Alles wird zuerst auf deinem Handy gespeichert, im Speicher des Browsers. Es gibt keine Cookies, keine Werbung, keine Analyse-Dienste und kein Tracking.</dd></div>
+ <div><dt>Ort und Wetter</dt><dd>Nur wenn du es erlaubst. Dein Ort wird auf etwa 1 km gerundet. An die Forschung gehen der gerundete Ort, der Ortsname und das Wetter dort (Temperatur, gefühlte Temperatur, Bewölkung, Wind, Niederschlag, Wetterlage). Dafür wird der gerundete Ort an Open-Meteo (Wetter, Schweiz) und BigDataCloud (Ortsname, Australien) geschickt; diese Dienste sehen dabei technisch deine IP-Adresse. Du kannst Ort und Wetter im Profil jederzeit ausschalten.</dd></div>
+ <div><dt>Wo die Daten liegen</dt><dd>Unter deiner zufälligen Kennung, die nur auf diesem Handy entsteht – ohne Namen, ohne Konto (pseudonym). Verschlüsselt übertragen (HTTPS) in eine Forschungsdatenbank bei Supabase mit Servern in Irland (EU). Die App selbst kann dort nur Einträge hinzufügen, nicht lesen.<br><br>Beim Aufruf der App verarbeiten technisch nötige Daten wie deine IP-Adresse: GitHub Pages (GitHub, USA), wo die App liegt. Die Schrift liegt mit in der App, es wird nichts von Google geladen. Supabase und GitHub sind US-Unternehmen; Übermittlungen in die USA sind über das EU-US Data Privacy Framework bzw. Standardvertragsklauseln abgesichert. Für die Übermittlung nach Australien (BigDataCloud) gibt es keinen solchen Beschluss; sie geschieht nur mit deiner Einwilligung zu Ort und Wetter.</dd></div>
+ <div><dt>Wer die Daten sieht</dt><dd>Nur das Forschungsteam, mit eigener Anmeldung. Die Daten werden nicht verkauft und nicht an andere weitergegeben. Veröffentlicht werden nur zusammengefasste Ergebnisse, aus denen niemand erkennbar ist. Andere Teilnehmende sehen nichts davon.</dd></div>
+ <div><dt>Rechtsgrundlage</dt><dd>Deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Herzschlag und Angaben zu Gefühlen können Gesundheitsdaten und damit besonders schützenswert sein; auch dafür gilt deine ausdrückliche Einwilligung (Art. 9 Abs. 2 lit. a DSGVO), ebenso für die Übermittlung nach Australien (Art. 49 Abs. 1 lit. a DSGVO). Es gibt keine automatisierten Entscheidungen über dich.</dd></div>
+ <div><dt>Wie lange</dt><dd>In der Forschungsdatenbank bis zum 31. August 2027. Danach werden die Daten gelöscht oder so zusammengefasst, dass niemand mehr zugeordnet werden kann. Ändert sich das, wirst du in der App vorher noch einmal gefragt. Auf deinem Handy bleiben die Daten, bis du sie löschst.</dd></div>
+ <div><dt>Deine Kennung</dt><dd><span id="kenn">–</span></dd><button class="kp" type="button" id="kennK">Kennung kopieren</button></div>
+ <div><dt>Freiwillig und widerrufbar</dt><dd>Mitmachen ist freiwillig. Du kannst deine Einwilligung jederzeit widerrufen – per E-Mail an alina.schroeder@hm.edu, mit deiner Kennung (im Profil unter Datenschutz). Ebenso kannst du verlangen, dass deine Daten in der Forschungsdatenbank gelöscht werden. Was bis zum Widerruf geschah, bleibt rechtmäßig. Was auf deinem Handy liegt, löschst du, indem du die Website-Daten im Browser löschst.</dd></div>
+ <div><dt>Deine Rechte</dt><dd>Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Widerspruch und Datenübertragbarkeit – eine Kopie deiner Daten bekommst du jederzeit im Profil unter „Daten exportieren“. Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Bayerischen Landesamt für Datenschutzaufsicht (BayLDA).</dd></div>
 </dl>
  </div>
 </div>
@@ -339,6 +352,9 @@ function profilZeigen(){const fb=lj('form_bild',null),pb=$('pbild');pb.style.bac
  $('eBildX').hidden=!P.bild;$('eBildL').textContent=P.bild?'Anderes Bild':'Profilbild wählen';
  {const n=$('name');n.textContent='';n.append('archive of',document.createElement('br'));const sp=document.createElement('span');sp.textContent=(P.name||'').trim()||'emotions';n.append(sp);n.setAttribute('aria-label','Archiv von '+((P.name||'').trim()||'dir'))}/* V67: Wortmarke wie auf dem Start */$('nick').textContent=P.nutzername?'@'+P.nutzername:'';$('nick').hidden=!P.nutzername;$('ueber').textContent=P.ueber||'';$('ueber').hidden=!P.ueber}
 profilZeigen();
+/* V80: Kennung anzeigen und kopieren */
+{const k=(window.SP&&SP.teilnehmer?SP.teilnehmer():'').slice(0,8);$('kenn').textContent=k||'–';
+ $('kennK').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(k);$('kennK').textContent='Kopiert';setTimeout(()=>$('kennK').textContent='Kennung kopieren',2000)}catch(_){}})}
 $('eName').value=P.name||'';$('eUeber').value=P.ueber||'';
 [['eName','name'],['eUeber','ueber']].forEach(([id,k])=>$(id).addEventListener('input',()=>{const v=$(id).value.trim();P[k]=v;try{localStorage.setItem('profil',JSON.stringify(P))}catch(e){}profilZeigen()}));
 const merke=()=>{try{localStorage.setItem('profil',JSON.stringify(P))}catch(e){}profilZeigen()};
@@ -347,7 +363,7 @@ $('eNick').addEventListener('input',()=>{const v=$('eNick').value.toLowerCase().
 {const fest=['weiblich','männlich','nicht-binär','divers','genderfluid','agender','keine Angabe'],eig=P.geschlecht&&!fest.includes(P.geschlecht);
  $('eG').querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-checked',String(eig?b.dataset.g==='eigene':b.dataset.g===P.geschlecht)));$('eGt').hidden=!eig;if(eig)$('eGt').value=P.geschlecht}
 const angaben=()=>SP.senden('profil',{alter:P.alter||null,geschlecht:P.geschlecht||null});/* pseudonym, ohne Name und Bild */
-$('eAlter').addEventListener('change',()=>{const a=+$('eAlter').value.replace(/\D/g,'');if(Number.isInteger(a)&&a>=8&&a<=120){P.alter=a;merke();angaben()}else $('eAlter').value=P.alter||''});
+$('eAlter').addEventListener('change',()=>{const a=+$('eAlter').value.replace(/\D/g,'');if(Number.isInteger(a)&&a>=16&&a<=120){P.alter=a;merke();angaben()}else $('eAlter').value=P.alter||''});
 $('eGt').addEventListener('change',()=>{const v=$('eGt').value.trim();if(v){P.geschlecht=v;merke();angaben()}});$('eGt').addEventListener('keydown',e=>{if(e.key==='Enter')$('eGt').blur()});
 $('eG').querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{$('eGt').hidden=b.dataset.g!=='eigene';if(b.dataset.g==='eigene'){$('eGt').focus();const v=$('eGt').value.trim();if(!v){$('eG').querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-checked',String(x===b)));return}P.geschlecht=v}else P.geschlecht=b.dataset.g;$('eG').querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-checked',String(x===b)));merke();angaben()}));
 function bildKlein(file,fertig){const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const N=320,c=document.createElement('canvas');c.width=c.height=N;

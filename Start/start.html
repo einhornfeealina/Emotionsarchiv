@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Emotionen</title>
+<!-- Start V102: Datenschutz – Datenbank liegt in Irland (EU), nicht Frankfurt. -->
+<!-- Start V101: Mindestalter 16 – die Einwilligungsfrage fragt es mit ab, Datenschutz nennt es. Schrift nicht mehr von Google (Theme V42). -->
+<!-- Start V100: Datenschutz vollständig – Zweck mit Vernetzung/Anreizen und Studienvarianten, alles Gesendete einzeln, keine Cookies/kein Tracking, Dienste mit Sitz (Open-Meteo, BigDataCloud, GitHub, Google Fonts, Supabase) und Übermittlung in Drittländer, wer die Daten sieht, keine automatisierten Entscheidungen, Aufsichtsbehörde. -->
+<!-- Start V99: Datenschutz – Speicherdauer bis 31. August 2027; bei Änderung wird neu gefragt. -->
+<!-- Start V98: Datenschutz in der Anleitung wie im Profil V81 (verantwortlich, Kontakt, neue Datenarten); Speicher V5. -->
 <!-- Start V97: Tour V19 – Fenster ohne X sind gleich hoch wie die anderen. -->
 <!-- Start V96: Schrift: keine dünne/kleine Textschrift mehr – alle Texte unter Titelgröße im Schnitt der Bedienelemente (580), 13 px → 17 px (Theme V41). -->
 <!-- Start V95: Beim Öffnen mit Frage (ab dem zweiten Mal) füllen die eigenen Farben weich den ganzen Bildschirm; wenn die Frage geht, ziehen sie sich in der Mitte zur Form zusammen. -->
@@ -293,6 +298,7 @@ html.introaus #flut{opacity:0;transition:opacity .5s ease .1s}
 html.intro.mitfrage #intro,html.intro.mitfrage #vorfrage{z-index:31}
 @media (prefers-reduced-motion:reduce){#flut b{transition:none}}
 
+.ds dd b{font-weight:640}
 </style>
 </head>
 <body>
@@ -381,7 +387,7 @@ addEventListener('pagehide',()=>{try{sessionStorage.setItem('app_offen',String(D
    <p class="satz" id="eH"><span class="h1">Hallo.</span> <span class="h2">Schön, dass du da bist.</span></p>
   </section>
   <section class="ein auf" id="eCard">
-   <p class="satz" id="eS">Bist du mit dem Datenschutz einverstanden?</p>
+   <p class="satz" id="eS">Bist du mit dem Datenschutz einverstanden und mindestens 16 Jahre alt?</p>
   </section>
   <section class="ein auf" id="eOrt" hidden role="group" aria-labelledby="oT">
    <p class="satz" id="oT">Ort und Wetter mitspeichern, um zu sehen, was sie mit deinen Gefühlen machen?</p>
@@ -397,16 +403,18 @@ addEventListener('pagehide',()=>{try{sessionStorage.setItem('app_offen',String(D
   <header class="head"><button class="ringb" id="bZu" aria-label="Zurück"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></header>
   <h2 id="bT">Datenschutz</h2>
   <dl class="ds">
- <div><dt>Worum es geht</dt><dd>Diese App ist Teil eines Forschungsprojekts. Untersucht wird, wie Menschen Gefühle mit Farbe, Form, Kontur und Bewegung darstellen – und wie sich das über die Zeit verändert.</dd></div>
- <div><dt>Wer verantwortlich ist</dt><dd>tba – Hochschule, Projektleitung, Anschrift, E-Mail. Datenschutzbeauftragte:r der Hochschule: tba.</dd></div>
- <div><dt>Was an die Forschung geht</dt><dd>Deine geformten Emotionen und Schlüssel: Farben, Form, Kontur, Bewegung, der Name, den du der Emotion gibst, und der Weg dahin – welche Regler du wann bewegst. Dazu Datum und Uhrzeit, dein Herzschlag, wenn du ihn tippst, Alter und Geschlecht, Wartezeiten zwischen Emotionen und ob du hell oder dunkel nutzt.</dd></div>
- <div><dt>Was auf deinem Handy bleibt</dt><dd>Dein Name, dein Nutzername, dein Profilbild und deine Gedanken zu einer Emotion. Sie werden nicht verschickt.</dd></div>
- <div><dt>Ort und Wetter</dt><dd>Nur wenn du es erlaubst: dein Ort, auf etwa 1 km gerundet, und das Wetter dort. Dafür wird nur der gerundete Ort an Open-Meteo (Wetter) und BigDataCloud (Ortsname) geschickt. Du kannst es im Profil jederzeit ausschalten.</dd></div>
- <div><dt>Wie</dt><dd>Unter einer zufälligen Kennung, die nur auf diesem Handy entsteht – ohne Namen, ohne Konto (pseudonym). Zuerst auf deinem Handy, dann verschlüsselt übertragen in eine Forschungsdatenbank bei Supabase mit Servern in Frankfurt. Die Seite selbst liegt bei GitHub Pages; beim Aufruf verarbeitet GitHub technisch nötige Daten wie deine IP-Adresse.</dd></div>
- <div><dt>Rechtsgrundlage</dt><dd>Deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Herzschlag und Angaben zu Gefühlen können besonders schützenswert sein; auch dafür gilt deine ausdrückliche Einwilligung (Art. 9 Abs. 2 lit. a DSGVO).</dd></div>
- <div><dt>Wie lange</dt><dd>tba – zum Beispiel bis zum Ende des Projekts; danach werden die Daten gelöscht oder so zusammengefasst, dass niemand mehr zugeordnet werden kann.</dd></div>
- <div><dt>Freiwillig und widerrufbar</dt><dd>Mitmachen ist freiwillig. Du kannst deine Einwilligung jederzeit widerrufen – über den Kontakt oben, mit deiner Kennung. Was bis dahin geschah, bleibt rechtmäßig. Was auf deinem Handy liegt, löschst du, indem du die Website-Daten im Browser löschst.</dd></div>
- <div><dt>Deine Rechte</dt><dd>Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Widerspruch und Datenübertragbarkeit – eine Kopie deiner Daten bekommst du jederzeit im Profil unter „Daten exportieren“. Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren.</dd></div>
+ <div><dt>Worum es geht</dt><dd>Diese App ist Teil eines Forschungsprojekts. Untersucht wird, wie Menschen Gefühle mit Farbe, Form, Kontur und Bewegung darstellen und wie sich das über die Zeit verändert. Außerdem, ob das Vernetzen mit anderen und die freischaltbaren Teile der App (Mappen im Archiv, Wochenrückblick) damit zusammenhängen, wie oft archiviert wird.<br><br>Es gibt zwei Varianten der App, die zufällig verteilt werden: In der einen benennst du eine Emotion vor dem Formen, in der anderen danach. Welche Variante du hast, wird mitgespeichert.</dd></div>
+ <div><dt>Wer verantwortlich ist</dt><dd>Alina Schröder. Kontakt für Fragen, Widerruf, Auskunft und Löschung: alina.schroeder@hm.edu</dd></div>
+ <div><dt>Wer mitmachen kann</dt><dd>Alle ab 16 Jahren. Mit dem Einverständnis bestätigst du, dass du mindestens 16 bist. Im Profil lässt sich nur ein Alter ab 16 eintragen.</dd></div>
+ <div><dt>Was an die Forschung geht</dt><dd><b>Deine Emotionen und Schlüssel:</b> Farben und ihre Anteile, Form, Ebenen, Kontur, Bewegung und Licht, der Name, den du der Emotion gibst, und der Weg dahin – welche Farben, Regler und Ansichten du wann benutzt, welche Hinweise du siehst und wie lange das Formen dauert. Bei Schlüsseln außerdem, welches Grundgefühl es ist, wann er fällig war und ob du ihn später überarbeitest.<br><br><b>Dein Herzschlag</b>, wenn du ihn tippst: Schläge pro Minute und wie oft du getippt hast.<br><br><b>Zeit:</b> Datum, Uhrzeit und Zeitzone jeder Emotion, Wartezeiten zwischen Emotionen.<br><br><b>Angaben zu dir</b>, wenn du sie machst: Alter und Geschlecht.<br><br><b>Wie du die App nutzt:</b> welche Schritte der Anleitung und der Einführung du ansiehst oder überspringst, womit du beim Archivieren beginnen möchtest, ob du hell oder dunkel nutzt, ob du während der 5-Minuten-Pause archivieren wolltest, wann du Ort und Wetter ein- oder ausschaltest, wie du Archiv und Wochenrückblick nutzt (wann etwas freigeschaltet, geöffnet, angetippt oder geteilt wird).<br><br><b>Vernetzung:</b> ob du dich vernetzen möchtest, ob du andere einlädst und ob jemand über deine Einladung dazukommt – über einen zufälligen Einladecode, nicht über deinen Namen.<br><br><b>Technisch:</b> deine zufällige Kennung, die Version der App und wann ein Eintrag angekommen ist.</dd></div>
+ <div><dt>Was auf deinem Handy bleibt</dt><dd>Dein Name, dein Nutzername, dein Profilbild und deine Gedanken zu einer Emotion. Sie werden nicht verschickt.<br><br>Alles wird zuerst auf deinem Handy gespeichert, im Speicher des Browsers. Es gibt keine Cookies, keine Werbung, keine Analyse-Dienste und kein Tracking.</dd></div>
+ <div><dt>Ort und Wetter</dt><dd>Nur wenn du es erlaubst. Dein Ort wird auf etwa 1 km gerundet. An die Forschung gehen der gerundete Ort, der Ortsname und das Wetter dort (Temperatur, gefühlte Temperatur, Bewölkung, Wind, Niederschlag, Wetterlage). Dafür wird der gerundete Ort an Open-Meteo (Wetter, Schweiz) und BigDataCloud (Ortsname, Australien) geschickt; diese Dienste sehen dabei technisch deine IP-Adresse. Du kannst Ort und Wetter im Profil jederzeit ausschalten.</dd></div>
+ <div><dt>Wo die Daten liegen</dt><dd>Unter deiner zufälligen Kennung, die nur auf diesem Handy entsteht – ohne Namen, ohne Konto (pseudonym). Verschlüsselt übertragen (HTTPS) in eine Forschungsdatenbank bei Supabase mit Servern in Irland (EU). Die App selbst kann dort nur Einträge hinzufügen, nicht lesen.<br><br>Beim Aufruf der App verarbeiten technisch nötige Daten wie deine IP-Adresse: GitHub Pages (GitHub, USA), wo die App liegt. Die Schrift liegt mit in der App, es wird nichts von Google geladen. Supabase und GitHub sind US-Unternehmen; Übermittlungen in die USA sind über das EU-US Data Privacy Framework bzw. Standardvertragsklauseln abgesichert. Für die Übermittlung nach Australien (BigDataCloud) gibt es keinen solchen Beschluss; sie geschieht nur mit deiner Einwilligung zu Ort und Wetter.</dd></div>
+ <div><dt>Wer die Daten sieht</dt><dd>Nur das Forschungsteam, mit eigener Anmeldung. Die Daten werden nicht verkauft und nicht an andere weitergegeben. Veröffentlicht werden nur zusammengefasste Ergebnisse, aus denen niemand erkennbar ist. Andere Teilnehmende sehen nichts davon.</dd></div>
+ <div><dt>Rechtsgrundlage</dt><dd>Deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Herzschlag und Angaben zu Gefühlen können Gesundheitsdaten und damit besonders schützenswert sein; auch dafür gilt deine ausdrückliche Einwilligung (Art. 9 Abs. 2 lit. a DSGVO), ebenso für die Übermittlung nach Australien (Art. 49 Abs. 1 lit. a DSGVO). Es gibt keine automatisierten Entscheidungen über dich.</dd></div>
+ <div><dt>Wie lange</dt><dd>In der Forschungsdatenbank bis zum 31. August 2027. Danach werden die Daten gelöscht oder so zusammengefasst, dass niemand mehr zugeordnet werden kann. Ändert sich das, wirst du in der App vorher noch einmal gefragt. Auf deinem Handy bleiben die Daten, bis du sie löschst.</dd></div>
+ <div><dt>Freiwillig und widerrufbar</dt><dd>Mitmachen ist freiwillig. Du kannst deine Einwilligung jederzeit widerrufen – per E-Mail an alina.schroeder@hm.edu, mit deiner Kennung (im Profil unter Datenschutz). Ebenso kannst du verlangen, dass deine Daten in der Forschungsdatenbank gelöscht werden. Was bis zum Widerruf geschah, bleibt rechtmäßig. Was auf deinem Handy liegt, löschst du, indem du die Website-Daten im Browser löschst.</dd></div>
+ <div><dt>Deine Rechte</dt><dd>Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Widerspruch und Datenübertragbarkeit – eine Kopie deiner Daten bekommst du jederzeit im Profil unter „Daten exportieren“. Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Bayerischen Landesamt für Datenschutzaufsicht (BayLDA).</dd></div>
 </dl>
  </div>
 </div>

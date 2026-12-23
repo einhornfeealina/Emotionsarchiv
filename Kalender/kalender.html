@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kalender</title>
+<!-- Kalender V67: Monatsraster ohne leere sechste Woche; auf kurzen Handyhöhen größere Zeilen (mind. 38 px), damit es nicht gequetscht wirkt. -->
 <!-- Kalender V66: Datum und Uhrzeit auf der großen Karte ohne Trennpunkt und ohne „Schlüssel“. -->
 <!-- Kalender V65: Karton neu – Ordner auf fester Bühne, nächster Ordner folgt dem Finger 1:1, oberer klappt zu; kein Mitscrollen + Verschieben gleichzeitig (kein Zittern). -->
 <!-- Kalender V64: Nach dem Schließen der großen Karte bleibt die Liste beim zuletzt angesehenen Ordner (auch nach Blättern mit den Pfeilen). -->
@@ -312,6 +313,9 @@ button{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:none!i
 .liste.karton .buehne{position:sticky;top:var(--gh,24px);z-index:1;overflow:hidden;pointer-events:none}
 .liste.karton .buehne .it{pointer-events:auto;top:0!important;will-change:transform}
 .liste.karton .kst{scroll-snap-stop:always}
+/* V67: Kalender auf kurzen Handyhöhen (Safari mit Leisten) nicht mehr gequetscht – Zeilen mind. 38 px, Liste bekommt den Rest */
+.grid{grid-auto-rows:max(38px,min(calc((min(100vw,640px) - 2 * var(--margin) - 6 * var(--s1)) / 7 * .9),calc((100svh - 400px) / 6)))}
+@media (max-height:700px){.grid{gap:var(--s1)}.mon{margin:var(--s2) 0 var(--s3)}}
 </style>
 </head>
 <body>
@@ -368,7 +372,7 @@ function zeigeMonat(){const erster=new Date(J,M,1),tage=new Date(J,M+1,0).getDat
   const lab=new Date(J,M,t).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})+(xs.length?`, ${xs.length} archiviert`:'');
   
   h+=`<button class="d${xs.length?' voll':' leer'}${heute?' heute':''}${spaet?' spaet':''}" data-k="${k}" aria-label="${esc(lab)}" aria-pressed="${k===SEL}"${xs.length?` style="--f:${verlauf(farbteile(xs),160)};--t:${tinte(farbteile(xs))}"`:''}><span>${t}</span></button>`}
- for(let i=off+tage;i<42;i++)h+='<div class="d aus" aria-hidden="true"></div>';/* V6: immer 6 Wochen → gleiche Höhe in jedem Monat */
+ for(let i=off+tage;i<Math.ceil((off+tage)/7)*7;i++)h+='<div class="d aus" aria-hidden="true"></div>';/* V67: keine leere sechste Woche mehr – der Platz geht an die Liste *//* V6: immer 6 Wochen → gleiche Höhe in jedem Monat */
  $('grid').innerHTML=h;
  $('grid').querySelectorAll('.d[data-k]').forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('leer'))return;waehle(b.dataset.k)}));
  zeigeTag()}
