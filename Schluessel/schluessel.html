@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Emotion formen</title>
+<!-- Schlüssel V100: Überschrift der Wartefläche neutral – „Kurze Pause“ statt „Lass es kurz wirken.“ -->
+<!-- Schlüssel V99: Karte nach dem Archivieren wieder mittig; Datum und Uhrzeit ohne Trennpunkt. -->
 <!-- Schlüssel V98: Seite nach dem Archivieren neu angeordnet – Dankessatz als Titel oben, Karte darunter bündig links, Datum ohne „Schlüssel ·“ in einer Zeile. -->
 <!-- Schlüssel V97: Vorschaukarte – Datum und Uhrzeit groß, unten auf der Karte. -->
 <!-- Schlüssel V96: Benennen-Feld nur als Kontur wie beim Formen; Speichern/Weiter/Fertig überall an derselben Stelle unten rechts. Vorschaukarte in Ordnerform wie im Kalender, Gedanken-Symbol statt „i“. Herzschlag: Berührung immer zusätzlich ausgewertet. -->
@@ -489,10 +491,11 @@ body:has(#ovName.unten:not([hidden])) .app>.head,body:has(#ovName.unten:not([hid
 /* V98: Seite nach dem Archivieren wie die anderen Seiten – Satz als Titel oben, darunter die Karte bündig links, Weiter unten rechts */
 #ovBild .in>.head{order:0}
 #ovBild .dank{order:1;margin:var(--s2) 0 var(--s6);max-width:22ch}
-#ovBild .ekarte{order:2;align-self:flex-start;margin:0}
+#ovBild .ekarte{order:2;align-self:center;margin:0}/* V99: Karte mittig */
 #ovBild .in>.bar{order:3}
 #ovBild:not(:has(.dank:not([hidden]))) .ekarte{margin-top:var(--s2)}
 .ekarte .zt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bOrt{display:none}/* V99: Ort nicht auf der Karte – die Zeile bleibt nur Datum und Uhrzeit (Ort wird weiter gespeichert) */
 </style>
 </head>
 <body>
@@ -592,7 +595,7 @@ body:has(#ovName.unten:not([hidden])) .app>.head,body:has(#ovName.unten:not([hid
 <div class="scr herz" id="sperre" hidden role="dialog" aria-modal="true" aria-labelledby="spT">
  <div class="hin">
   <header class="head"><a class="ringb" href="../Start/start.html" aria-label="Zum Start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a></header>
-  <p class="titel" id="spT">Lass es kurz wirken.</p>
+  <p class="titel" id="spT">Kurze Pause</p>
   <p class="htx">Die nächste Emotion kannst du in <span id="spZ"></span> archivieren.</p>
  </div>
 </div>
@@ -1135,7 +1138,7 @@ nIn.addEventListener('input',()=>{nOk.disabled=!nIn.value.trim()});
 nIn.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();if($('nGed').hidden){if(!nOk.disabled)fN.requestSubmit()}else $('nGed').focus()});
 let GEDANKEN=null;
 /* V90: Benennen direkt auf der Karte – Titel oben links, Datum · Uhrzeit, die Emotion, unten zwei Zeilen Gedanken */
-let NBILD=null;const zeitText=d=>d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'2-digit'})+' · '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+let NBILD=null;const zeitText=d=>d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'2-digit'})+'\u2002'+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});/* V99: ohne Trennpunkt – die Datumspunkte reichen */
 /* V92: Gedankenfeld wächst mit */{const g=$('nGed');g.addEventListener('input',()=>{g.style.height='auto';g.style.height=g.scrollHeight+'px'})}
 /* V92: Gedanken stehen auf der Rückseite – Antippen der Karte (oder des Markers) dreht sie um */
 function karteGedanken(k,p,mk,t){k.classList.remove('um','dreht');p.textContent=t||'';mk.hidden=!t;k.classList.toggle('hatged',!!t);mk.setAttribute('aria-pressed','false');
@@ -1209,7 +1212,7 @@ let BILD=null;const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt
 const ortVon=o=>o&&o.status==='ok'&&o.name?' · '+o.name:'';
 function zeigeBild(rec,ok,weiter){const d=new Date(rec.gespeichert),V=$('ovBild');
  /* V90: dieselbe Karte wie beim Benennen und im Kalender */
- $('bName').textContent=rec.name;$('bZeit').innerHTML=esc(zeitText(d))+`<span id="bOrt">${esc(ortVon(rec.kontext&&rec.kontext.ort))}</span>${ok?'':' · Nur in diesem Fenster gespeichert.'}`;
+ $('bName').textContent=rec.name;$('bZeit').innerHTML=esc(zeitText(d))+`<span id="bOrt">${esc(ortVon(rec.kontext&&rec.kontext.ort))}</span>${ok?'':'\u2002Nur in diesem Fenster gespeichert.'}`;
  karteGedanken($('bKarte'),$('bGed'),$('bMk'),rec.gedanken);
  if(!ortVon(rec.kontext&&rec.kontext.ort)&&SP.ortErlaubt())SP.kontext().then(k=>{const o=$('bOrt');if(o&&k)o.textContent=ortVon(k.ort)});
  $('bWeiter').onclick=()=>{if(BILD){BILD.stop();BILD=null}if(!weiter)return void(location.href=$('dZu').href);V.hidden=true;weiter()};

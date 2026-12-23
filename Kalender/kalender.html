@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kalender</title>
+<!-- Kalender V66: Datum und Uhrzeit auf der großen Karte ohne Trennpunkt und ohne „Schlüssel“. -->
 <!-- Kalender V65: Karton neu – Ordner auf fester Bühne, nächster Ordner folgt dem Finger 1:1, oberer klappt zu; kein Mitscrollen + Verschieben gleichzeitig (kein Zittern). -->
 <!-- Kalender V64: Nach dem Schließen der großen Karte bleibt die Liste beim zuletzt angesehenen Ordner (auch nach Blättern mit den Pfeilen). -->
 <!-- Kalender V63: klare Kante unter dem Griff statt weichem Verlauf; große Karte nicht mehr oben abgeschnitten. -->
@@ -485,7 +486,7 @@ function oeffne(k,i){const xs=(PRO_TAG[k]||[]).slice().reverse();if(!xs.length)r
  /* V53: Sammelkarte – Name groß unten, Datum und Uhrzeit als Kartenzeichen oben; Ort/Wetter in der Vorlese-Beschriftung */
  const dd=new Date(r.gespeichert);$('vName').textContent=titel(r,key);
  /* V57: Titel oben links, darunter Datum und Uhrzeit in einer Zeile */
- $('vZeit').textContent=(key?'Schlüssel · ':'')+dd.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'2-digit'})+' · '+dd.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});$('vKarte').setAttribute('aria-label',titel(r,key)+', '+dd.toLocaleDateString('de-DE',{day:'numeric',month:'long'})+', '+meta(r));
+ $('vZeit').textContent=dd.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'2-digit'})+'\u2002'+dd.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});$('vKarte').setAttribute('aria-label',titel(r,key)+', '+dd.toLocaleDateString('de-DE',{day:'numeric',month:'long'})+', '+meta(r));
  $('vVor').hidden=$('vNach').hidden=xs.length<2;gedanken($('vKarte'),$('vGed'),$('vMk'),r.gedanken);
  if(neu){if(RASTER){RASTER.stop();RASTER=null}V.hidden=false;V.classList.remove('an');void V.offsetWidth;V.classList.add('an')}
  if(GROSS)GROSS.stop();const alt=$('vCv'),cv=alt.cloneNode(false);alt.replaceWith(cv);if(window.EmotionBild)GROSS=EmotionBild(cv,r,{gegen:true});if(neu){V.tabIndex=-1;V.focus({preventScroll:true})}}

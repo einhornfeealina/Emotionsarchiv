@@ -1,3 +1,5 @@
+/* Statistik V21: alles etwas ruhiger – Mappen erscheinen langsamer, das Schloss öffnet langsamer, mehrere neue Mappen gehen nacheinander auf. */
+/* Statistik V20: Werte nachgerechnet – Farbe nach Anteil, Helligkeit wahrgenommen (L*) und nach Mehrheit, Tag-Satz „archivierst du am häufigsten“. Wochenrückblick: sieben Tage in Folge, Stand „k von 7 Tagen in Folge“ unter den Pillen, Antippen sagt, wie viele Tage noch fehlen. */
 /* Statistik V19: erste Mappe (Archiviert) bunt als ganze Durchschnittsemotion; Freischalt-Animation zuverlässiger (merkt sich Neues pro Seitenaufruf, auch beim ersten Besuch, startet schon bei 35 % sichtbar). */
 /* STATISTIK V18: Mappenbilder nur zum Thema (einfarbig außer Farbe/Helligkeit/Monate), kein Fortschrittssatz, Schloss springt beim Freischalten auf. Neu: Statistik.woche(el) – Wochenrückblick zum Teilen, gesperrt bis zu sieben Tagen mit Archiv. */
 /* STATISTIK V17: Rückseiten-Sätze neutral – nur noch der Fortschritt zur nächsten Karte, keine Vorschläge zu Farbe, Form, Zeit usw. In der großen Ansicht beide Sätze in großer Schrift. */
@@ -32,12 +34,18 @@ function meiste(xs,f){const m=new Map();xs.forEach(r=>{const k=f(r);if(k==null)r
 const zeit=r=>{const h=new Date(r.gespeichert).getHours();return TZ.find(z=>h>=z[1]&&h<z[2])[0]};
 
 
+/* V20: Anteile einer Emotion auf 1 normiert */
+const anteile=z=>{const a=z.anteile&&z.anteile.length===z.farben.length?z.anteile:z.farben.map(()=>1),s=a.reduce((p,q)=>p+(+q||0),0)||1;return a.map(q=>(+q||0)/s)};
+const lstern=hex=>{const y=lum(hex);return y>.008856?116*Math.cbrt(y)-16:903.3*y};
+/* V20: Farbfamilie nach Anteil – eine Farbe, die nur ein kleiner Teil ist, zählt weniger als die Hauptfarbe */
+function famAnteil(E){const m=new Map();E.forEach(r=>{const z=r.endzustand;if(z.ohne_farbe)return;const a=anteile(z);z.farben.forEach((c,i)=>{const f=familie(c),o=m.get(f)||{w:0,cs:[]};o.w+=a[i];o.cs.push(c);m.set(f,o)})});
+ let b=null;m.forEach((o,f)=>{if(!b||o.w>b[2])b=[f,o.cs.map(c=>({c})),o.w]});return b}
 const mittel=(E,f)=>{const v=E.map(f).filter(x=>x!=null&&!isNaN(x));return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
 const rg=(r,k)=>{const g=r.endzustand.regler||{},b=r.endzustand.beruehrt;return b&&b[k]===false?null:(g[k]!=null?+g[k]:null)};
 
 function felder(E){const N=E.length,F=[];
  F.push({ab:1,t:'Archiviert',w:`${N}`,satz:`${N} ${N===1?'Emotion hast':'Emotionen hast'} du archiviert.`,xs:()=>E});
- const fm=meiste(E.flatMap(r=>r.endzustand.ohne_farbe?[]:r.endzustand.farben.map(c=>({f:familie(c),c}))),x=>x.f);
+ const fm=famAnteil(E);
  if(fm)F.push({ab:2,t:'Farbe',w:fm[0],satz:`${fm[0]} wählst du am häufigsten.`,xs:()=>[{endzustand:{farben:fm[1].map(x=>x.c),anteile:fm[1].map(()=>1)}}]});
  else F.push({ab:2,t:'Farbe',braucht:false});
  const fo=mittel(E,r=>rg(r,'form'));const fw=fo==null?null:fo<.2?'Rund':fo<.45?'Weich':fo<.7?'Kantig':'Spitz';
@@ -49,11 +57,12 @@ function felder(E){const N=E.length,F=[];
  F.push({ab:6,t:'Herzschlag',braucht:hz.length>=2,ohne:'Tippe beim Archivieren deinen Herzschlag mit, dann sammelst du diese Karte.',w:bpm&&`${bpm}`,satz:bpm&&`Im Schnitt schlägt dein Herz ${bpm}-mal pro Minute, wenn du archivierst.`,xs:()=>E.filter(r=>{const h=r.endzustand.herzschlag;return h&&h.quelle==='getippt'})});
  const bw=mittel(E,r=>rg(r,'bewegung'));const bww=bw==null?null:bw<.38?'Ruhig':bw>.62?'Bewegt':'Wechselnd';
  F.push({ab:8,t:'Bewegung',braucht:bw!=null,w:bww,satz:bww&&`Deine Emotionen sind meist ${bww==='Wechselnd'?'mal ruhig, mal bewegt':bww.toLowerCase()}.`,xs:()=>E});
- const hl=mittel(E.filter(r=>!r.endzustand.ohne_farbe),r=>{const f=r.endzustand.farben;return f.reduce((a,c)=>a+hsl(c).l,0)/f.length});const hw=hl==null?null:hl<.42?'Dunkel':hl>.58?'Hell':'Gemischt';
- F.push({ab:10,t:'Helligkeit',braucht:hl!=null,w:hw,satz:hw&&(hw==='Gemischt'?'Du wählst helle und dunkle Farben gleich oft.':`Deine Farben sind meist ${hw.toLowerCase()}.`),xs:()=>E});
+ /* V20: wahrgenommene Helligkeit (L*, Gelb hell, Blau dunkel) je Farbe nach Anteil; „Hell“/„Dunkel“ erst ab 60 % */
+ let hS=0,hA=0;E.forEach(r=>{const z=r.endzustand;if(z.ohne_farbe)return;const a=anteile(z);z.farben.forEach((c,i)=>{hA+=a[i];if(lstern(c)>=55)hS+=a[i]})});const hl=hA?hS/hA:null;const hw=hl==null?null:hl>=.6?'Hell':hl<=.4?'Dunkel':'Gemischt';
+ F.push({ab:10,t:'Helligkeit',braucht:hl!=null,w:hw,satz:hw&&(hw==='Gemischt'?'Du wählst helle und dunkle Farben etwa gleich oft.':`Deine Farben sind meist ${hw.toLowerCase()}.`),xs:()=>E});
  const tage=[...new Set(E.map(r=>tag(r.gespeichert)))].sort((a,b)=>a-b);let serie=tage.length?1:0,s=1;for(let i=1;i<tage.length;i++){s=Math.round((tage[i]-tage[i-1])/864e5)===1?s+1:1;serie=Math.max(serie,s)}
  F.push({ab:12,t:'Serie',w:`${serie} ${serie===1?'Tag':'Tage'}`,satz:`${serie} ${serie===1?'Tag':'Tage'} am Stück – deine längste Serie.`,xs:()=>E.slice(-6)});
- const tm=meiste(E,r=>WT[new Date(r.gespeichert).getDay()]);F.push({ab:15,t:'Tag',w:tm&&tm[0],satz:tm&&`Am ${tm[0]} fühlst du am meisten.`,xs:()=>tm[1]});
+ const tm=meiste(E,r=>WT[new Date(r.gespeichert).getDay()]);F.push({ab:15,t:'Tag',w:tm&&tm[0],satz:tm&&`Am ${tm[0]} archivierst du am häufigsten.`,xs:()=>tm[1]});
  const mw=E.filter(r=>r.kontext&&r.kontext.wetter&&r.kontext.wetter.status==='ok'&&r.kontext.wetter.text);const wm=meiste(mw,r=>r.kontext.wetter.text);
  F.push({ab:20,braucht:mw.length>=3,ohne:'Schalte im Profil Ort und Wetter ein, dann sammelst du auch diese Karte.',t:'Wetter',w:wm&&wm[0],satz:wm&&`Bei „${wm[0]}“ archivierst du am häufigsten.`,xs:()=>wm[1]});
  const dabei=N?Math.floor((tag(Date.now())-tag(E[0].gespeichert))/864e5)+1:0;
@@ -123,8 +132,8 @@ if(!document.getElementById('statCss')){const st=$e('style');st.id='statCss';st.
 .stat .zu .sl{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:var(--stroke);stroke-linejoin:round;stroke-linecap:round}
 .stat .zu .bahn{width:46%;height:var(--stroke);border-radius:2px;background:color-mix(in srgb,var(--ink) 18%,transparent);overflow:hidden}
 .stat .zu .bahn i{display:block;height:100%;width:calc(var(--p) * 100%);background:var(--ink)}
-.stat .k{animation:statEin .6s var(--hover-ease) both;animation-delay:calc(var(--n) * 55ms)}
-.stat .k.neu{animation:statNeu 1.1s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(var(--n) * 55ms + .25s)}
+.stat .k{animation:statEin 1s var(--hover-ease) both;animation-delay:calc(var(--n) * 110ms)}/* V21: ruhiger */
+.stat .k.neu{animation:statNeu 1.6s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(var(--n) * 110ms + .4s)}
 @keyframes statEin{from{opacity:0;transform:scale(.94)}}
 @keyframes statNeu{0%{opacity:0;transform:scale(.6) rotate(-4deg)}60%{opacity:1}100%{transform:none}}
 .stat-gross{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s5);padding:var(--margin);background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);cursor:pointer;animation:statAuf .3s ease both}
@@ -175,10 +184,10 @@ if(!document.getElementById('statCss')){const st=$e('style');st.id='statCss';st.
 .stat .k .ent .sl{width:28px;height:28px;fill:none;stroke:var(--ink);stroke-width:var(--stroke);stroke-linejoin:round;stroke-linecap:round;overflow:visible}
 .stat .k .ent .sl .bg{transform-box:view-box;transform-origin:16.5px 10.5px}
 .stat .k.wartet>:not(.ent):not(.mp){opacity:0}
-.stat .k.geht-auf .ent .sl .bg{animation:bgAuf .5s cubic-bezier(.3,1.6,.5,1) forwards}
-.stat .k.geht-auf .ent .sl{animation:slHuepf .5s ease-out .05s}
-.stat .k.geht-auf .ent{animation:entWeg .55s ease-in .8s forwards}
-.stat .k.geht-auf>:not(.ent):not(.mp){animation:entDa .6s cubic-bezier(.2,.9,.3,1) .95s forwards}
+.stat .k.geht-auf .ent .sl .bg{animation:bgAuf .8s cubic-bezier(.3,1.6,.5,1) forwards}
+.stat .k.geht-auf .ent .sl{animation:slHuepf .8s ease-out .1s}
+.stat .k.geht-auf .ent{animation:entWeg .9s ease-in 1.3s forwards}
+.stat .k.geht-auf>:not(.ent):not(.mp){animation:entDa 1s cubic-bezier(.2,.9,.3,1) 1.5s forwards}
 @keyframes bgAuf{0%{transform:none}45%{transform:translateY(-3.5px)}100%{transform:translateY(-3.5px) rotate(38deg)}}
 @keyframes slHuepf{0%,100%{transform:none}40%{transform:scale(1.12)}}
 @keyframes entWeg{to{opacity:0;transform:scale(1.04)}}
@@ -206,9 +215,12 @@ if(!document.getElementById('statCss')){const st=$e('style');st.id='statCss';st.
 .woche .zu .sieben{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;width:70%}
 .woche .zu .sieben i{height:10px;border-radius:var(--r-pill,999px);box-shadow:inset 0 0 0 var(--stroke) var(--ink)}
 .woche .zu .sieben i.voll{background:var(--ink)}
-.woche .zu .sieben i.heute{animation:wHeute 1.2s cubic-bezier(.2,.9,.3,1) .3s both}
+.woche .zu .sieben i.heute{animation:wHeute 1.8s cubic-bezier(.2,.9,.3,1) .5s both}
 @keyframes wHeute{from{background:transparent}to{background:var(--ink)}}
-.woche .zu .unten{min-height:1px}
+.woche .zu{cursor:pointer}
+.woche .zu .stand{margin:0;font-size:var(--fs-ui);font-weight:var(--fw-ui);color:var(--ink)}
+.woche .zu .unten{min-height:calc(2 * var(--lh-text,1.35) * 1em);margin:0;font-size:var(--fs-ui);font-weight:var(--fw-ui);color:var(--ink);text-wrap:pretty}
+.woche .zu:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.stat .k,.stat .k.neu,.stat-gross,.stat-gross.geht{animation:none}}`;document.head.append(st)}
 
 /* V11: Archivmappe – Lasche oben links (wie die Reiter im Kalender), dahinter schauen Blätter heraus; in der Mitte die Durchschnittsemotion der Kategorie (echtes Emotionsbild) */
@@ -243,12 +255,12 @@ function zeichnen(wurzel){const cvs=[...wurzel.querySelectorAll('canvas.em')];if
  cvs.forEach((c,i)=>{const z=c._e.endzustand;c.replaceWith(bild(z.farben.map((x,j)=>[x,z.anteile[j]]),i,{form:z.regler.form}))});return {stop(){}}}
 
 /* V18: Neu freigeschaltet → die Mappe liegt erst noch verschlossen da, das Schloss springt auf, dann kommt die Mappe zum Vorschein */
-function entsperren(d){if(matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('neu');return}
+function entsperren(d,rang=0){if(matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('neu');return}
  const h=$e('div','ent');h.setAttribute('aria-hidden','true');h.innerHTML=MAPPE(true)+SCHLOSS;d.append(h);d.classList.add('wartet');
- const los=()=>{d.classList.add('geht-auf');if(window.haptik)setTimeout(()=>haptik(10),520);setTimeout(()=>{d.classList.remove('wartet','geht-auf');h.remove();SPIEL.add(d.dataset.t)},1500)};
- if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();setTimeout(los,350)}},{threshold:.35});requestAnimationFrame(()=>io.observe(d))}else setTimeout(los,500)}
+ const los=()=>{d.classList.add('geht-auf');if(window.haptik)setTimeout(()=>haptik(10),820);setTimeout(()=>{d.classList.remove('wartet','geht-auf');h.remove();SPIEL.add(d.dataset.t)},2600)};
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();/* V21: mehrere neue Mappen gehen nacheinander auf, nicht alle zugleich */if(!REIHE)REIHE=Date.now()+600;const t=Math.max(Date.now()+600,REIHE+rang*1100);setTimeout(los,t-Date.now())}},{threshold:.35});requestAnimationFrame(()=>io.observe(d))}else setTimeout(los,500)}
 /* V19: Was beim Öffnen der Seite neu ist, merkt sich die Seite – auch wenn die Mappen danach neu gezeichnet werden (z. B. Hell/Dunkel), läuft die Animation noch */
-const SPIEL=new Set();let NEU=null;
+const SPIEL=new Set();let NEU=null,REIHE=0;
 window.Statistik=function(el){const E=lade(),N=E.length,F=felder(E);let gesehen=0,hat=false;try{const v=localStorage.getItem('stat_frei');hat=v!==null;gesehen=+v||0}catch(_){}
  if(NEU===null){NEU=new Set();let z=0;F.forEach(f=>{if(f.frei){z++;if(z>gesehen&&(hat||z>1))NEU.add(f.t)}})}
  el.innerHTML='';el.classList.add('stat');const ges=F.length;let frei=0,offen=null;
@@ -264,7 +276,7 @@ window.Statistik=function(el){const E=lade(),N=E.length,F=felder(E);let gesehen=
   g.addEventListener('click',zu);kopf.querySelector('button').addEventListener('click',e=>{e.stopPropagation();zu()});kopf.querySelector('button').focus({preventScroll:true})};
  const esc_=e=>{if(e.key==='Escape')zu()};addEventListener('keydown',esc_);
  const naechste=F.find(f=>!f.frei&&f.braucht!==false)||F.find(f=>!f.frei);
- F.forEach((f,i)=>{if(f.frei){frei++;const d=karte(f,i);d.dataset.t=f.t;if(NEU.has(f.t)&&!SPIEL.has(f.t))entsperren(d);else if(frei>gesehen)d.classList.add('neu');d.querySelector('.ka').addEventListener('click',()=>auf(f,i,d));el.append(d)}});
+ REIHE=0;let rg=0;/* V21: Reihenfolge von oben nach unten */F.forEach((f,i)=>{if(f.frei){frei++;const d=karte(f,i);d.dataset.t=f.t;if(NEU.has(f.t)&&!SPIEL.has(f.t))entsperren(d,rg++);else if(frei>gesehen)d.classList.add('neu');d.querySelector('.ka').addEventListener('click',()=>auf(f,i,d));el.append(d)}});
  if(naechste){const d=$e('div','k zu');d.style.setProperty('--n',frei);const fehlt=Math.max(0,naechste.ab-N);d.setAttribute('role','img');
   d.setAttribute('aria-label',fehlt?`Nächste Karte – noch ${fehlt} ${fehlt===1?'Emotion':'Emotionen'}`:'Nächste Karte, noch gesperrt');
   d.innerHTML=MAPPE(true)+SCHLOSS+`<span class="bahn" style="--p:${Math.max(0,Math.min(1,N/naechste.ab)).toFixed(3)}"><i></i></span>`;
@@ -282,18 +294,30 @@ window.Statistik.familie=familie;
 /* V18: Wochenrückblick – eine Karte mit der ganzen Woche zum Teilen. Gesperrt, bis an sieben Tagen archiviert wurde; jeder Tag füllt ein Stück der Leiste. */
 window.Statistik.woche=function(el){const E=lade(),T=[...new Set(E.map(r=>tag(r.gespeichert)))].sort((a,b)=>a-b);el.innerHTML='';el.classList.add('woche');
  const WTK=['So','Mo','Di','Mi','Do','Fr','Sa'],heute=tag(Date.now());
- if(T.length<7){const z=$e('div','zu');z.setAttribute('role','img');z.setAttribute('aria-label',`Wochenrückblick – an ${T.length} von 7 Tagen archiviert`);
+ /* V20: Freigeschaltet nach sieben Tagen in Folge (einmal erreicht, bleibt er offen). Die Serie zählt bis heute oder gestern – heute kann man sie noch fortsetzen. */
+ let S=0;if(T.length&&heute-T[T.length-1]<=864e5+36e5){S=1;for(let i=T.length-1;i>0;i--){if(Math.round((T[i]-T[i-1])/864e5)===1)S++;else break}}
+ let frei=false;try{frei=localStorage.getItem('woche_frei')==='1'}catch(_){}if(S>=7){frei=true;try{localStorage.setItem('woche_frei','1')}catch(_){}}S=Math.min(S,7);
+ if(!frei){const z=$e('div','zu');z.setAttribute('aria-label',`Wochenrückblick – ${S} von 7 Tagen in Folge archiviert. Antippen für mehr.`);
   let gest=0;try{gest=+localStorage.getItem('woche_tage')||0}catch(_){}
-  z.innerHTML=`<h3>Wochenrückblick</h3><div class="mitte">${SCHLOSS}<span class="sieben">${Array.from({length:7},(_,i)=>`<i class="${i<T.length?'voll':''}${i<T.length&&i>=gest&&gest>0?' heute':''}"></i>`).join('')}</span></div><span class="unten"></span>`;
-  try{localStorage.setItem('woche_tage',String(T.length))}catch(_){}
+  const n=7-S,hHeute=T.length&&T[T.length-1]===heute;
+  z.innerHTML=`<h3>Wochenrückblick</h3><div class="mitte">${SCHLOSS}<span class="sieben">${Array.from({length:7},(_,i)=>`<i class="${i<S?'voll':''}${i<S&&i>=gest&&gest>0?' heute':''}"></i>`).join('')}</span><p class="stand">${S} von 7 Tagen in Folge</p></div><p class="unten" aria-live="polite"></p>`;
+  try{localStorage.setItem('woche_tage',String(S))}catch(_){}
+  /* V20: Antippen erklärt, was noch fehlt */
+  z.setAttribute('role','button');z.tabIndex=0;
+  const sag=()=>{if(window.haptik)haptik(6);const u=z.querySelector('.unten');
+   u.textContent=S===0?'Archiviere an sieben Tagen in Folge, dann öffnet sich dein Rückblick.':`Noch ${n} ${n===1?'Tag':'Tage'} in Folge archivieren, dann öffnet sich dein Rückblick.${hHeute?'':' Heute zählt mit.'}`;
+   const l=z.querySelector('.sl');if(l&&l.animate)l.animate([{transform:'rotate(0)'},{transform:'rotate(-12deg)'},{transform:'rotate(10deg)'},{transform:'rotate(-6deg)'},{transform:'rotate(0)'}],{duration:420,easing:'ease-out'})};
+  z.addEventListener('click',sag);z.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sag()}});
   el.append(z);return {stop(){}}}
- const tage=Array.from({length:7},(_,i)=>heute-(6-i)*864e5),W=E.filter(r=>tag(r.gespeichert)>=tage[0]);
+ /* V20: Ist heute noch nichts archiviert, endet die Woche gestern – so zählt die gerade erreichte Serie ganz */
+ const letzt=T.length?T[T.length-1]:heute,ende=letzt<heute&&heute-letzt<=864e5+36e5?letzt:heute;
+ const tage=Array.from({length:7},(_,i)=>tag(ende-(6-i)*864e5+36e5*2)),W=E.filter(r=>{const t=tag(r.gespeichert);return t>=tage[0]&&t<=ende});
  const fv=xs=>{const cs=[];xs.forEach(r=>(r.endzustand.farben||[]).forEach(c=>cs.push(c)));if(!cs.length)return null;const u=[...new Set(cs)].slice(0,4);
   return u.length===1?u[0]:u.map((c,i)=>`radial-gradient(circle at ${[30,70,40,65][i]}% ${[30,40,75,70][i]}%,${c} 0%,${c} 22%,transparent 70%)`).join(',')+','+u[0]};
- const fm=meiste(W.flatMap(r=>r.endzustand.ohne_farbe?[]:(r.endzustand.farben||[]).map(c=>({f:familie(c)}))),x=>x.f);
+ const fm=famAnteil(W);
  const aktiv=tage.filter(t=>W.some(r=>tag(r.gespeichert)===t)).length;
  const hz=W.map(r=>r.endzustand.herzschlag).filter(h=>h&&h.quelle==='getippt'&&h.bpm),bpm=hz.length?Math.round(hz.reduce((a,h)=>a+h.bpm,0)/hz.length):null;
- const von=new Date(tage[0]),bis=new Date(heute),dd=d=>d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'});
+ const von=new Date(tage[0]),bis=new Date(ende),dd=d=>d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'});
  const k=$e('div','wk');
  k.innerHTML=`<div><h3>Deine Woche</h3><p class="wd">${dd(von)} – ${dd(bis)}</p></div>
   <div class="tage">${tage.map(t=>{const xs=W.filter(r=>tag(r.gespeichert)===t),f=fv(xs);return `<span class="tg"><span class="fl${f?'':' leer'}"${f?` style="--f:${esc(f)}"`:''}></span>${WTK[new Date(t).getDay()]}</span>`}).join('')}</div>
