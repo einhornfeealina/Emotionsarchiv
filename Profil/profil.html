@@ -4,6 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Profil</title>
+<!-- Profil V76: Umschalter in der Reihenfolge Archiv | Woche. -->
+<!-- Profil V74: Profil bearbeiten nur als Kontur (weniger Schwarz). Umschalter Woche | Archiv über den Mappen; Wochenrückblick (Statistik V18) – gesperrt bis zu sieben Tagen mit Archiv, dann eine Karte zum Teilen. Bilder werden bei Hell/Dunkel neu gezeichnet. -->
+<!-- Profil V73: Statistik V17 (neutrale Rückseiten-Sätze, große Schrift). -->
+<!-- Profil V72: Statistik V16 (gesperrte Mappe mit gleich dickem Umriss). -->
+<!-- Profil V71: Einstellungen – jede Zeile ist ein eigener Knopf (Leiste in Gegenfarbe), Gruppen mit mehr Abstand dazwischen. -->
+<!-- Profil V70: Mappen ein Stück tiefer; Statistik V15 (Linien der Mappen in voller Strichstärke). -->
+<!-- Profil V69: Einstellungen als drei ruhige Karten in Gegenfarbe (Zeilen, Wert rechts, ohne Linien und Pfeile). Profil bearbeiten: Fehler behoben (Kopf-Raster griff auch hier → Beschriftung links, Felder rechts); jetzt Karten wie „Wie heißt du?“: Angaben, Geschlecht („keine Angabe“ als Pille), Profilbild. Statistik V14. -->
+<!-- Profil V68: Statistik V13 (Mappen etwas kleiner, groß ohne Hover), Archiv sitzt tiefer unter dem Kopf. -->
+<!-- Profil V67: Kopf mit der Wortmarke „archive of <Name>“ wie auf dem Start, neben dem Profilbild (unten bündig). -->
+<!-- Profil V66: Statistik V12 (Mappen umdrehbar, Kreuz). Einstellungen feiner: Pillen nur so breit wie ihr Wort, ohne Pfeile, Wert als kleine Pille innen. -->
+<!-- Profil V65: Archivmappen (Statistik V11, Emotion_Bild V6). Einstellungen als Pillen-Kette: Zeilen im Schnitt der Bedienung, Werte als gefüllte Pille, Wege mit Pfeil, feine Verbindungslinie – Vergrößern beim Drüberfahren bleibt im Bild. -->
+<!-- Profil V64: Schrift: keine dünne/kleine Textschrift mehr – alle Texte unter Titelgröße im Schnitt der Bedienelemente (580), 13 px → 17 px (Theme V41). -->
+<!-- Profil V63: Statistik V9 (Karten hell schwarz, dunkel weiß). -->
+<!-- Profil V62: Statistik V8 – Archiv als Sammelkarten (dunkle Karten mit feinem Rahmen, mehr Werte, antippen = Karte groß mit einem Satz). -->
+<!-- Profil V61: Statistik V7 (Formen als Bilder wie das Profilbild – auch in Safari farbig; gesperrte Felder kleiner). -->
+<!-- Profil V60: Statistik V6 (Formen auch in Safari weich, gefüllte Icons statt Wörter). -->
+<!-- Profil V59: Einstellung „Beginnen mit“ (Farbe/Form/Kontur/Bewegung) – womit jede neue Emotion startet. -->
+<!-- Profil V58: Statistik V5 (freie Farbformen statt Kärtchen); Hover im Archiv wird am Rand nicht mehr abgeschnitten. -->
+<!-- Profil V57: Hell/Dunkel-Schalter wieder sichtbar. Theme V38 + Navigation V2 (Übergang ohne Abdeckstreifen). -->
+<!-- Profil V56: Statistik V4 (kein „X von 9 gesammelt“), Theme V37 auch lokal (Hover der unteren Leiste). -->
+<!-- Profil V55: Überschrift „Archiv von <Name>“ (statt nur Name + „Dein Archiv“); Sammelalbum Statistik V3. Profil bearbeiten – sichtbare kurze Überschrift über jeder Zeile, Zeilen selbst leer (keine Platzhalter). -->
+<!-- Profil V54: Navigation V1; Speicher V2; Statistik V2 (flächig farbig wie der Start, Kacheln werden nacheinander frei). -->
+<!-- Profil V53: „Dein Archiv“ – Statistik-Kacheln (Baustein Statistik V1) unter dem Profil; die Seite scrollt. -->
+<!-- Profil V52: Hover mit der weichen Kurve aus Theme V34. -->
+<!-- Profil V51: Profilbild erst beim Antippen – Karte im Look der Anleitung: eigenes Foto oder Farbform behalten. Nicht mehr im Bearbeiten-Formular. -->
+<!-- Profil V50: Schalter „Vernetzen“ ist ins Netzwerk gewandert. Hover aus dem Theme. -->
+<!-- Profil V49: Eingabefelder wie der Name der Emotion (Linie unten, Titelgröße). Name darf leer sein. Vernetzen-Schalter zeigt „nein“, bis man im Netzwerk gewählt hat. -->
+<!-- Profil V48: Schalter „Vernetzen“ (ja/nein) – ändert profil.sichtbarkeit und meldet die Änderung an die Forschung. Ohne Namen steht „Profil“ als Titel. -->
 <!-- Profil V47: „Tour wiederholen“ in den Einstellungen. Hell/Dunkel-Schalter nur auf dem Start. -->
 <!-- Profil V46: Hover auf den Geschlecht-Pillen, „keine Angabe“ und Profilbild-Pillen. -->
 <!-- Profil V45: Geschlecht – mehr Auswahl (weiblich, männlich, nicht-binär, divers, genderfluid, agender) und „selbst beschreiben“ mit eigenem Feld. -->
@@ -46,14 +74,18 @@
 <link rel="stylesheet" href="../Theme/theme.css">
 <script>try{const m=localStorage.getItem('modus');if(m==='dark'||m==='light')document.documentElement.dataset.theme=m}catch(e){}</script>
 <script src="../Speicher/speicher.js"></script>
+<script src="../Navigation/navigation.js"></script>
+<script src="../Haptik/haptik.js"></script>
+<script src="../Emotion_Bild/emotion_bild.js"></script>
+<script src="../Statistik/statistik.js"></script>
+<script>/* V53 */{let S=null,SW=null;const go=()=>{if(S)S.stop();S=Statistik(document.getElementById('stat'));if(SW)SW.stop();if(Statistik.woche)SW=Statistik.woche(document.getElementById('woche'))};/* V74: bei Hell/Dunkel neu zeichnen – die einfarbigen Bilder nehmen die Gegenfarbe */new MutationObserver(()=>{clearTimeout(go._t);go._t=setTimeout(go,60)}).observe(document.documentElement,{attributes:true,attributeFilter:['class','data-mode','data-theme','style']});addEventListener('DOMContentLoaded',go);addEventListener('pageshow',e=>{if(e.persisted)go()});addEventListener('pagehide',()=>{if(S)S.stop()})}</script>
 <style>
 *{box-sizing:border-box;min-width:0}html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:var(--fw-text) var(--fs-m)/var(--lh-text) var(--font);letter-spacing:var(--tr-text);font-variant-numeric:tabular-nums;overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fw-ui) var(--fs-m)/var(--lh-text) var(--font);letter-spacing:var(--tr-text);font-variant-numeric:tabular-nums;overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 button,input{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:none!important}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .app{display:flex;flex-direction:column;height:100vh;height:100svh;max-width:640px;margin:0 auto;padding:env(safe-area-inset-top) var(--margin) 0}
-
 /* ---------- Gerüst V5 ----------
    oben rechts Hell/Dunkel (Sonne/Mond) · unten EINE Zeile: Kalender · Netzwerk · Profil (runde Icons) und rechts „Archivieren“.
    In einem Bereich bleibt nur dessen Icon stehen – gefüllt, an seinem Platz; die anderen verschwinden (Platz bleibt, nichts rutscht).
@@ -83,9 +115,7 @@ button,input{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:
 .bar::after{content:"";flex:none;width:28px;height:20px;margin-left:auto;background:currentColor;-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat;font-size:0}
 .bar:disabled{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 var(--stroke) var(--ink);cursor:default}/* ausgegraut = Kontur */
 @media (hover:hover){
- .rb:not(.weg),.ringb,.mode button{transition:transform var(--hover-dur) ease-out,background .2s,color .2s}
- .rb:not(.weg):hover,.ringb:hover,.mode button:hover{transform:scale(var(--hover-scale))}
- .bar::after{display:inline-block;transition:transform var(--hover-dur) ease-out}
+ .bar::after{display:inline-block;transition:transform var(--hover-dur) var(--hover-ease)}
  .bar:not(:disabled):hover::after{transform:translateX(var(--hover-push))}
 }
 /* Blatt über der Seite (Datenschutz): deckend, Zurück-Pfeil oben links, Text in voller Farbe */
@@ -93,18 +123,17 @@ button,input{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:
 .blatt .in{max-width:640px;margin:0 auto}
 .blatt h2{margin:var(--s2) 0 var(--s8);font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l)}
 .ds{margin:0;display:grid;gap:var(--s6)}
-.ds dt{font-size:var(--fs-m)}
-.ds dd{margin:var(--s1) 0 0;font-size:var(--fs-m)}
-
+.ds dt{font-size:var(--fs-m);font-weight:var(--fw-ui)}
+.ds dd{margin:var(--s1) 0 0;font-size:var(--fs-m);font-weight:var(--fw-ui)}
 @keyframes ein{from{opacity:0;transform:translateY(10px)}}
 /* Profil: unten bündig, am Daumen */
 .inhalt{flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:var(--s6);padding-top:var(--s2);animation:ein .4s ease-out both}
 /* Fläche: weiche Farbfelder aus den eigenen Emotionen, randlos wie die Bühne; Blüte (Schlüsselbund) in der Mitte */
-.flaeche{position:relative;flex:1;min-height:0;margin:0 calc(var(--margin) * -1);animation:ein .6s .1s ease-out both;overflow:hidden;display:grid;place-items:center}/* außerhalb des Scrollbereichs: randlos ohne Querrollen; oben/unten weich ausgeblendet */
+.flaeche{position:relative;display:grid}/* außerhalb des Scrollbereichs: randlos ohne Querrollen; oben/unten weich ausgeblendet */
 .form{position:relative;width:min(58vw,240px);aspect-ratio:1;filter:url(#goo)}
 .form i{position:absolute;display:block;background:var(--c)}
 .form .haupt{inset:0;border-radius:24%}
-.flaeche{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.flaeche:active{cursor:grabbing}
+.flaeche{flex:1;min-height:0;margin:0 calc(var(--margin) * -1);animation:ein .6s .1s ease-out both;overflow:hidden;place-items:center;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.flaeche:active{cursor:grabbing}
 .form .tropfen.gezogen{animation-play-state:paused}
 .form .tropfen{aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);animation:atm 8s ease-in-out infinite alternate}
 @keyframes atm{from{transform:translate(-50%,-50%) scale(.86)}to{transform:translate(-50%,-50%) scale(1.08)}}
@@ -128,11 +157,99 @@ button,input{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:
 #bE .ls{margin-top:0}
 .ls{list-style:none;margin:0;padding:0}
 .ein{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s4);width:100%;min-height:56px;padding:var(--s2) 0;border:0;background:transparent;color:var(--ink);font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:1.12;text-align:left;text-decoration:none;cursor:pointer}
-.ein span{font-size:var(--fs-m);letter-spacing:var(--tr-text)}
+.ein span{font-size:var(--fs-m);letter-spacing:var(--tr-text);font-weight:var(--fw-ui)}
 .ein:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-@media (hover:hover){.ein{transition:transform var(--hover-dur) ease-out;transform-origin:left center}.ein:hover{transform:scale(var(--hover-scale))}}
-@media (hover:hover){.wahl .pill,.bildw .pill{transition:transform var(--hover-dur) ease-out;transform-origin:center}.wahl .pill:hover,.bildw .pill:hover{transform:scale(var(--hover-scale))}}@media (hover:hover){.wahl .lk{transition:transform var(--hover-dur) ease-out;transform-origin:left center}.wahl .lk:hover{transform:scale(var(--hover-scale))}}
-.mode{display:none!important}/* nur auf dem Start */
+@media (hover:hover){.ein{transition:transform var(--hover-dur) var(--hover-ease);transform-origin:left center}.ein:hover{transform:scale(var(--hover-scale))}}
+@media (hover:hover){.wahl .pill,.bildw .pill{transition:transform var(--hover-dur) var(--hover-ease);transform-origin:center}.wahl .pill:hover,.bildw .pill:hover{transform:scale(var(--hover-scale))}}@media (hover:hover){.wahl .lk{transition:transform var(--hover-dur) var(--hover-ease);transform-origin:left center}.wahl .lk:hover{transform:scale(var(--hover-scale))}}
+
+/* V49: Felder wie beim Archivieren */
+input.feld{height:56px;padding:0;border-radius:0;box-shadow:none;border-bottom:var(--stroke) solid var(--ink);font:var(--fw-text) var(--fs-l) var(--font);letter-spacing:var(--tr-l)}
+input.feld:focus-visible{box-shadow:none;border-bottom-width:2px}
+/* Profil V51: Karte wie die Anleitung */
+.karte{display:grid;gap:var(--s4);padding:var(--s5);border-radius:var(--r-m,20px);background:var(--ink);color:var(--bg);transition:opacity .3s ease}
+.karte.weg{opacity:0}
+.karte p{margin:0;font-size:var(--fs-m);font-weight:var(--fw-ui);letter-spacing:var(--tr-text);line-height:var(--lh-text);color:var(--bg)}
+.karte .kt{font-size:var(--fs-l);letter-spacing:var(--tr-l);line-height:var(--lh-l)}
+.kr{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);margin-top:var(--s2)}
+.kok{display:inline-flex;align-items:center;gap:var(--s2);height:var(--pill,52px);margin-left:auto;padding:0 var(--s5) 0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--bg);color:var(--ink);font:inherit;font-size:var(--fs-pill);font-weight:var(--fw-display);cursor:pointer}
+.kok::after{content:"";width:24px;height:18px;background:currentColor;-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat}
+.kok:disabled{background:transparent;color:var(--bg);box-shadow:inset 0 0 0 var(--stroke) var(--bg);cursor:default}
+.kweg{padding:var(--s2) 0;border:0;background:transparent;color:var(--bg);font:inherit;font-size:var(--fs-ui);font-weight:var(--fw-text);letter-spacing:var(--tr-text);cursor:pointer;transform-origin:left center}
+.pbild{display:block;padding:0;border:0;cursor:pointer;transition:transform var(--hover-dur) var(--hover-ease)}
+@media (hover:hover){.pbild:hover{transform:scale(var(--hover-scale))}}
+.pbild:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.karte{margin-top:var(--s5)}
+.bildw{display:none}
+.karte.blende{animation:kEin .4s ease both}@keyframes kEin{from{opacity:0}}
+/* V53 */
+.inhalt{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:var(--s8);scrollbar-width:none}
+.inhalt{margin-left:-8px;margin-right:-8px;padding-left:8px;padding-right:8px}/* V58: Luft für Hover – nichts wird am Rand abgeschnitten */
+.inhalt::-webkit-scrollbar{display:none}
+.sth{margin:var(--s6) 0 calc(var(--s3) - var(--s6));font-size:var(--fs-m);font-weight:var(--fw-display);letter-spacing:var(--tr-text)}
+/* V55: kurze Überschrift über jeder Eingabezeile */
+#bP .flab{display:block;margin:var(--s5) 0 0;font-size:var(--fs-m);line-height:var(--lh-text);letter-spacing:var(--tr-text);font-weight:var(--fw-ui)}
+#bP .wer>.flab:first-child{margin-top:0}
+#stat{margin-top:var(--s4)}
+.karte .kt{font-weight:var(--fw-text)}/* V64: Titel im Grundschnitt */
+/* V66: Einstellungen feiner – Pillen nur so breit wie ihr Wort (wie die Reiter beim Formen), ohne Pfeile; Wert als kleine Pille innen; feine Linie verbindet die Kette */
+#bE .ls{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3);padding:0 2px}
+#bE .ls li{position:relative}
+#bE .ls li+li::before{content:"";position:absolute;left:calc(var(--s5) + 2px);top:calc(-1 * var(--s3));width:var(--stroke);height:var(--s3);background:var(--ink)}
+#bE .ein{display:inline-flex;align-items:center;gap:var(--s3);width:auto;max-width:100%;min-height:0;height:var(--pill);padding:0 var(--s5);border-radius:var(--r-pill);box-shadow:inset 0 0 0 var(--stroke) var(--ink);font-size:var(--fs-ui);font-weight:var(--fw-ui);letter-spacing:var(--tr-text);line-height:1.2}
+#bE .ein:has(.wert){padding-right:6px}
+#bE .ein b{font-weight:inherit;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bE .ein .wert{flex:none;display:inline-flex;align-items:center;height:calc(var(--pill) - 12px);padding:0 var(--s4);border-radius:var(--r-pill);background:var(--ink);color:var(--bg);font-size:var(--fs-ui);font-weight:var(--fw-ui);letter-spacing:var(--tr-text)}
+#bE #ort[aria-checked=false] .wert{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 var(--stroke) var(--ink)}
+@media (hover:hover){#bE .ein{transform-origin:center}#bE .ein:hover{transform:scale(var(--hover-scale))}}
+.blatt h2{margin-bottom:var(--s6)}
+.blatt{scrollbar-width:none}.blatt::-webkit-scrollbar{display:none}
+.ds dt{font-weight:640}
+/* V67: Kopf wie der Start – Wortmarke „archive of <Name>“ neben dem Profilbild, unten bündig; gibt dem Archiv darunter das Gewicht zurück */
+.wer{grid-template-columns:auto 1fr;column-gap:var(--s4);align-items:end}
+.wer>.pbild{grid-column:1;grid-row:1;margin-bottom:0;width:clamp(84px,26vw,112px);height:clamp(84px,26vw,112px)}
+.wer>.wm{grid-column:2;grid-row:1;margin:0;min-width:0;color:var(--ink);font-size:clamp(30px,9.6vw,48px);font-weight:var(--fw-display);line-height:var(--lh-display);letter-spacing:-.02em;overflow-wrap:anywhere;padding-bottom:2px}
+.wer>#nick,.wer>#ueber{grid-column:1/-1}
+.wer>#nick{margin-top:var(--s2)}
+/* V68: Archiv sitzt etwas tiefer unter dem Kopf */
+#stat{margin-top:var(--s8)}
+/* V69: Einstellungen und „Profil bearbeiten“ als ruhige Karten in Gegenfarbe – wie „Wie heißt du?“ und das Benennen. Keine Linien, keine Pfeile, kein Vergrößern. */
+#bE .ls.gr{display:block;margin:0 0 var(--s4);padding:var(--s2) 0;border-radius:var(--r-m,20px);background:var(--ink)}
+#bE .ls.gr li::before{display:none}
+#bE .ls.gr .ein{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);width:100%;height:56px;padding:0 var(--s5);border-radius:0;box-shadow:none;background:transparent;color:var(--bg);font-size:var(--fs-m);font-weight:var(--fw-ui);letter-spacing:var(--tr-text);text-decoration:none;transform:none!important}
+#bE .ls.gr .ein:has(.wert){padding-right:var(--s5)}
+#bE .ls.gr .ein .wert,#bE .ls.gr #ort[aria-checked=false] .wert{height:auto;padding:0;border-radius:0;background:transparent;box-shadow:none;color:var(--bg);font-weight:var(--fw-display)}
+#bE .ls.gr .ein:focus-visible{outline:2px solid var(--bg);outline-offset:-4px;border-radius:var(--r-s,8px)}
+#bP .wer{display:block;grid-template-columns:none}
+#bP .gk{display:grid;gap:var(--s2);margin:0 0 var(--s4);padding:var(--s5);border-radius:var(--r-m,20px);background:var(--ink);color:var(--bg)}
+#bP .gk .flab{margin:var(--s4) 0 0;color:var(--bg)}#bP .gk>.flab:first-child{margin-top:0}
+#bP .gk input.feld{height:48px;color:var(--bg);border-bottom-color:var(--bg);caret-color:var(--bg)}
+#bP .gk .wahl{gap:var(--s2)}
+#bP .gk .pill{box-shadow:inset 0 0 0 var(--stroke) var(--bg);color:var(--bg);transform:none!important}
+#bP .gk .pill[aria-checked=true]{background:var(--bg);color:var(--ink)}
+#bP .gk .pill:focus-visible{outline:2px solid var(--bg);outline-offset:3px}
+#bP .gk.bildw{display:flex;flex-wrap:wrap}
+/* V70: Mappen sitzen ein Stück tiefer */
+#stat{margin-top:calc(var(--s8) * 2 + var(--s4))}
+/* V71: Jede Einstellung ein eigener Knopf (Leiste in Gegenfarbe) – man sieht sofort, was man antippen kann. Gruppen mit mehr Abstand. */
+#bE .ls.gr{display:grid;gap:var(--s2);margin:0 0 var(--s6);padding:0;background:transparent;border-radius:0}
+#bE .ls.gr .ein{height:var(--pill,56px);min-height:56px;padding:0 var(--s5);border-radius:var(--r-pill);background:var(--ink);color:var(--bg)}
+#bE .ls.gr .ein:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:var(--r-pill)}
+@media (hover:hover){#bE .ls.gr .ein{transition:transform var(--hover-dur) var(--hover-ease);transform-origin:center}#bE .ls.gr .ein:hover{transform:scale(var(--hover-scale-bar,1.02))!important}}
+/* V74: Umschalter Woche | Archiv – wie der Hell/Dunkel-Schalter */
+.ansicht{display:inline-flex;width:max-content;justify-self:start;align-self:flex-start;margin-top:calc(var(--s8) * 2);padding:3px;border:var(--stroke) solid var(--ink);border-radius:var(--r-pill)}
+.ansicht button{height:40px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:transparent;color:var(--ink);font:inherit;font-size:var(--fs-ui);font-weight:var(--fw-ui);cursor:pointer;transition:background .2s,color .2s}
+.ansicht button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.ansicht button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (hover:hover){.ansicht button{transition:transform var(--hover-dur) var(--hover-ease),background .2s,color .2s}.ansicht button:hover{transform:scale(var(--hover-scale))}}
+#stat,#woche{margin-top:var(--s5)}
+#woche[hidden],#stat[hidden]{display:none}
+/* V74: Profil bearbeiten – Karten nur als Kontur, nicht gefüllt (weniger Schwarz) */
+#bP .gk{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 var(--stroke) var(--ink)}
+#bP .gk .flab{color:var(--ink)}
+#bP .gk input.feld{color:var(--ink);border-bottom-color:var(--ink);caret-color:var(--ink)}
+#bP .gk .pill{box-shadow:inset 0 0 0 var(--stroke) var(--ink);color:var(--ink)}
+#bP .gk .pill[aria-checked=true]{background:var(--ink);color:var(--bg)}
+#bP .gk .pill:focus-visible{outline-color:var(--ink)}
 </style>
 </head>
 <body>
@@ -141,10 +258,17 @@ button,input{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:
  <header class="head"><button class="ringb" id="eAuf" aria-label="Einstellungen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h7M17.5 7.5h3M3.5 16.5h3M13.5 16.5h7M14 4.5a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM10 13.5a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg></button><div class="mode" role="group" aria-label="Darstellung"><button data-m="light" aria-pressed="true" aria-label="Hell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg></button><button data-m="dark" aria-pressed="false" aria-label="Dunkel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"/></svg></button></div></header>
  <section class="inhalt">
   <div class="wer">
-   <div class="pbild" id="pbild" role="img" aria-label="Profilbild"></div>
-   <p class="titel" id="name"></p>
+   <button class="pbild" id="pbild" aria-label="Profilbild ändern"></button>
+   <p class="wm" id="name"></p>
    <p class="text" id="nick" hidden></p>
    <p class="text" id="ueber"></p>
+  </div>
+  <div class="ansicht" role="tablist" aria-label="Ansicht"><button type="button" role="tab" id="aAr" aria-selected="true" aria-controls="stat">Archiv</button><button type="button" role="tab" id="aWo" aria-selected="false" aria-controls="woche">Woche</button></div>
+  <div id="woche" role="tabpanel" aria-labelledby="aWo" hidden></div>
+  <div id="stat" role="tabpanel" aria-labelledby="aAr"></div>
+  <div class="karte" id="bK" hidden role="dialog" aria-labelledby="bKt">
+   <p class="kt" id="bKt"></p><p id="bKx"></p>
+   <div class="kr"><button class="kweg" id="bKnein"></button><label class="kok" for="eBild" id="bKja" tabindex="0"></label></div>
   </div>
  </section>
  <div class="unten"><nav class="reihe zu" aria-label="Bereiche" style="--i:2"><span class="rb weg" aria-hidden="true"></span><span class="rb weg" aria-hidden="true"></span><a class="rb" href="../Start/start.html" aria-current="page" data-name="Profil" aria-label="Profil – antippen schließt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c.6-3.7 3.6-6 7.5-6s6.9 2.3 7.5 6"/></svg></a><a class="bar" id="arch" href="../Schluessel/schluessel.html">Archivieren</a></nav></div>
@@ -153,13 +277,18 @@ button,input{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:
  <div class="in">
   <header class="head"><button class="ringb" id="bEZu" aria-label="Zurück zum Profil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></header>
   <h2 id="bET">Einstellungen</h2>
-  <ul class="ls">
-   <li><button class="ein" id="pBe">Profil bearbeiten</button></li>
-   <li><a class="ein" href="../Schluesselbund/schluesselbund.html">Schlüssel</a></li>
-   <li><button class="ein" id="ort" role="switch" aria-checked="false">Ort und Wetter <span id="ortW">aus</span></button></li>
-   <li><button class="ein" id="exp">Daten exportieren</button></li>
-   <li><button class="ein" id="tourW">Tour wiederholen</button></li>
-   <li><button class="ein" id="ds">Datenschutz</button></li>
+  <ul class="ls gr">
+   <li><button class="ein" id="pBe"><b>Profil bearbeiten</b></button></li>
+   <li><a class="ein" href="../Schluesselbund/schluesselbund.html"><b>Schlüssel</b></a></li>
+  </ul>
+  <ul class="ls gr">
+   <li><button class="ein" id="beg"><b>Beginnen mit</b><span class="wert" id="begW">Farbe</span></button></li>
+   <li><button class="ein" id="ort" role="switch" aria-checked="false"><b>Ort und Wetter</b><span class="wert" id="ortW">aus</span></button></li>
+  </ul>
+  <ul class="ls gr">
+   <li><button class="ein" id="exp"><b>Daten exportieren</b></button></li>
+   <li><button class="ein" id="tourW"><b>Tour wiederholen</b></button></li>
+   <li><button class="ein" id="ds"><b>Datenschutz</b></button></li>
   </ul>
  </div>
 </div>
@@ -168,12 +297,16 @@ button,input{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:
   <header class="head"><button class="ringb" id="bPZu" aria-label="Fertig – zurück zu den Einstellungen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></header>
   <h2 id="bPT">Profil bearbeiten</h2>
   <div class="wer">
-   <label class="vh" for="eName">Dein Name</label><input class="feld" id="eName" enterkeyhint="next" placeholder="Dein Name" autocomplete="nickname" maxlength="40">
-   <label class="vh" for="eNick">Nutzername</label><input class="feld" id="eNick" enterkeyhint="next" placeholder="nutzername" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20">
-   <label class="vh" for="eUeber">Ein Satz über dich</label><input class="feld t" id="eUeber" enterkeyhint="next" placeholder="Ein Satz über dich" maxlength="80">
-   <label class="vh" for="eAlter">Alter</label><input class="feld" id="eAlter" enterkeyhint="done" placeholder="Alter" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off">
-   <div class="wahl" id="eG" role="radiogroup" aria-label="Geschlecht"><button type="button" class="pill" role="radio" aria-checked="false" data-g="weiblich">weiblich</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="männlich">männlich</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="nicht-binär">nicht-binär</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="divers">divers</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="genderfluid">genderfluid</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="agender">agender</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="eigene" id="eGe">selbst beschreiben</button><label class="vh" for="eGt">Geschlecht selbst beschreiben</label><input class="feld eig" id="eGt" maxlength="40" placeholder="Wie beschreibst du dich?" enterkeyhint="done" hidden><button type="button" class="lk" role="radio" aria-checked="false" data-g="keine Angabe">keine Angabe</button></div>
-   <div class="bildw"><label class="pill" for="eBild" id="eBildL">Profilbild wählen</label><input type="file" id="eBild" accept="image/*" class="vh"><button class="pill" id="eBildX" hidden>Bild entfernen</button></div>
+   <div class="gk">
+   <label class="flab" for="eName">Dein Name</label><input class="feld" id="eName" enterkeyhint="next" autocomplete="nickname" maxlength="40">
+   <label class="flab" for="eNick">Nutzername</label><input class="feld" id="eNick" enterkeyhint="next" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20">
+   <label class="flab" for="eUeber">Ein Satz über dich</label><input class="feld t" id="eUeber" enterkeyhint="next" maxlength="80">
+   <label class="flab" for="eAlter">Alter</label><input class="feld" id="eAlter" enterkeyhint="done" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off">
+   </div>
+   <div class="gk">
+   <p class="flab" aria-hidden="true">Geschlecht</p><div class="wahl" id="eG" role="radiogroup" aria-label="Geschlecht"><button type="button" class="pill" role="radio" aria-checked="false" data-g="weiblich">weiblich</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="männlich">männlich</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="nicht-binär">nicht-binär</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="divers">divers</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="genderfluid">genderfluid</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="agender">agender</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="eigene" id="eGe">selbst beschreiben</button><label class="vh" for="eGt">Geschlecht selbst beschreiben</label><input class="feld eig" id="eGt" maxlength="40" enterkeyhint="done" hidden><button type="button" class="pill" role="radio" aria-checked="false" data-g="keine Angabe">keine Angabe</button></div>
+   </div>
+   <div class="gk bildw"><label class="pill" for="eBild" id="eBildL">Profilbild wählen</label><input type="file" id="eBild" accept="image/*" class="vh"><button class="pill" id="eBildX" hidden>Bild entfernen</button></div>
   </div>
  </div>
 </div>
@@ -197,17 +330,17 @@ button,input{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:
 </div>
 <script>
 {
-const VERSION='profil_V47';
+const VERSION='profil_V55';
 const $=id=>document.getElementById(id);
 const lj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 /* Name und „über dich“: nur lokal; Anzeige hier, Bearbeiten im Blatt */
 const P=lj('profil',{});
 function profilZeigen(){const fb=lj('form_bild',null),pb=$('pbild');pb.style.backgroundImage=P.bild?`url("${P.bild}")`:fb?`url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(fb)}")`:'';pb.classList.toggle('leer',!P.bild&&!fb);
  $('eBildX').hidden=!P.bild;$('eBildL').textContent=P.bild?'Anderes Bild':'Profilbild wählen';
- $('name').textContent=P.name||'Dein Name';$('nick').textContent=P.nutzername?'@'+P.nutzername:'';$('nick').hidden=!P.nutzername;$('ueber').textContent=P.ueber||'';$('ueber').hidden=!P.ueber}
+ {const n=$('name');n.textContent='';n.append('archive of',document.createElement('br'));const sp=document.createElement('span');sp.textContent=(P.name||'').trim()||'emotions';n.append(sp);n.setAttribute('aria-label','Archiv von '+((P.name||'').trim()||'dir'))}/* V67: Wortmarke wie auf dem Start */$('nick').textContent=P.nutzername?'@'+P.nutzername:'';$('nick').hidden=!P.nutzername;$('ueber').textContent=P.ueber||'';$('ueber').hidden=!P.ueber}
 profilZeigen();
 $('eName').value=P.name||'';$('eUeber').value=P.ueber||'';
-[['eName','name'],['eUeber','ueber']].forEach(([id,k])=>$(id).addEventListener('input',()=>{const v=$(id).value.trim();if(k==='name'&&!v)return;P[k]=v;try{localStorage.setItem('profil',JSON.stringify(P))}catch(e){}profilZeigen()}));
+[['eName','name'],['eUeber','ueber']].forEach(([id,k])=>$(id).addEventListener('input',()=>{const v=$(id).value.trim();P[k]=v;try{localStorage.setItem('profil',JSON.stringify(P))}catch(e){}profilZeigen()}));
 const merke=()=>{try{localStorage.setItem('profil',JSON.stringify(P))}catch(e){}profilZeigen()};
 $('eAlter').value=P.alter||'';$('eNick').value=P.nutzername||'';
 $('eNick').addEventListener('input',()=>{const v=$('eNick').value.toLowerCase().replace(/[^a-z0-9._]/g,'');$('eNick').value=v;if(/^[a-z0-9._]{3,20}$/.test(v)){P.nutzername=v;merke()}});
@@ -221,6 +354,17 @@ function bildKlein(file,fertig){const fr=new FileReader();fr.onload=()=>{const i
   const s=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,N,N);fertig(c.toDataURL('image/jpeg',.85))};im.src=fr.result};fr.readAsDataURL(file)}
 $('eBild').addEventListener('change',()=>{const f=$('eBild').files[0];if(f)bildKlein(f,u=>{P.bild=u;merke()})});
 $('eBildX').addEventListener('click',()=>{delete P.bild;merke()});
+
+/* V51: Profilbild – erst beim Antippen fragen */
+function bildKarte(auf){const K=$('bK');if(!auf){K.classList.add('weg');setTimeout(()=>K.hidden=true,300);return}
+ const hat=!!P.bild;$('bKt').textContent=hat?'Anderes Foto?':'Möchtest du ein Foto zeigen?';
+ $('bKx').textContent=hat?'Oder zeig wieder deine Farbform – sie wächst mit jeder Emotion.':'Sonst bleibt deine Farbform – sie wächst mit jeder Emotion, die du archivierst.';
+ $('bKnein').textContent=hat?'Farbform zeigen':'Behalten';$('bKja').textContent=hat?'Anderes Foto':'Foto wählen';
+ K.hidden=false;K.classList.remove('weg','blende');void K.offsetWidth;K.classList.add('blende')}
+$('pbild').addEventListener('click',()=>bildKarte($('bK').hidden));
+$('bKnein').addEventListener('click',()=>{if(P.bild){delete P.bild;merke()}bildKarte(false)});
+$('bKja').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('eBild').click()}});
+$('eBild').addEventListener('change',()=>bildKarte(false));
 {const K=['eName','eNick','eUeber','eAlter'];K.forEach((id,i)=>$(id).addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();const n=K[i+1];if(n)$(n).focus();else $(id).blur()}))}
 /* Einstellungen */
 /* Ort und Wetter: sofort an/aus – ändert die Einwilligung und wird mitgeschrieben */
@@ -229,6 +373,12 @@ $('ort').addEventListener('click',()=>{const e=SP.einwilligung();if(!e)return;e.
  try{localStorage.setItem('einwilligung',JSON.stringify(e))}catch(_){}SP.senden('einstellung',{ort_wetter:e.ort_wetter,zeit:e.geaendert,quelle:VERSION});
  if(e.ort_wetter)SP.kontext(true);else{try{sessionStorage.removeItem('kontext')}catch(_){}}ortZeigen()});
 ortZeigen();
+/* V59: Womit jede Emotion beginnt – antippen wechselt Farbe → Form → Kontur → Bewegung (wie in der Anleitung gewählt) */
+{const A=['farbe','form','kontur','bew'],N={farbe:'Farbe',form:'Form',kontur:'Kontur',bew:'Bewegung'};const jetzt=()=>{const v=lj('start_ansicht','farbe');return A.includes(v)?v:'farbe'};
+ const zeigB=()=>{$('begW').textContent=N[jetzt()]};zeigB();
+ $('beg').addEventListener('click',()=>{const v=A[(A.indexOf(jetzt())+1)%A.length];try{localStorage.setItem('start_ansicht',JSON.stringify(v))}catch(_){}
+  if(window.SP)SP.senden('start_ansicht',{wert:v,quelle:'profil',zeit:new Date().toISOString()});if(window.haptik)haptik(8);zeigB()})}
+
 /* Daten exportieren: Emotionen, Schlüssel und Schlüssel-Plan als Datei */
 $('tourW').addEventListener('click',()=>{try{localStorage.setItem('tour','{}');localStorage.setItem('tour_wieder','1');localStorage.setItem('anleitung','1')}catch(_){}location.href='../Start/start.html'});
 $('exp').addEventListener('click',()=>{const b=new Blob([JSON.stringify({emotionen:lj('emotionen',[]),schluessel:lj('schluessel',[]),schluessel_plan:lj('schluessel_plan',null),profil:lj('profil',null),einwilligung:lj('einwilligung',null)},null,2)],{type:'application/json'}),
@@ -250,5 +400,10 @@ if(new URLSearchParams(location.search).get('blatt')==='einstellungen')$('bE').h
  try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{try{localStorage.removeItem('modus')}catch(e){}delete R.dataset.theme;mark();dispatchEvent(new Event('modus'))})}catch(e){}
  mark()})();
 </script>
+<script>/* V74: Woche | Archiv umschalten */{const a=document.getElementById('aWo'),b=document.getElementById('aAr'),w=document.getElementById('woche'),st=document.getElementById('stat');
+ const zeig=wo=>{a.setAttribute('aria-selected',String(wo));b.setAttribute('aria-selected',String(!wo));w.hidden=!wo;st.hidden=wo;try{sessionStorage.setItem('profil_ansicht',wo?'woche':'archiv')}catch(_){}if(window.haptik)haptik(6)};
+ a.addEventListener('click',()=>zeig(true));b.addEventListener('click',()=>zeig(false));
+ [a,b].forEach(x=>x.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const wo=x===b;zeig(wo);(wo?a:b).focus()/* V76: Reihenfolge Archiv | Woche – Pfeile wechseln einfach zur anderen Seite */}}));
+ try{if(sessionStorage.getItem('profil_ansicht')==='woche'){w.hidden=false;st.hidden=true;a.setAttribute('aria-selected','true');b.setAttribute('aria-selected','false')}}catch(_){}}</script>
 </body>
 </html>

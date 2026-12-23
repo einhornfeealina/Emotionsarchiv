@@ -1,3 +1,13 @@
+/* THEME V41 – Nur noch zwei Schriften: Titel (--fs-l, Grundschnitt) und alles andere im Schnitt der Bedienelemente (--fw-ui 580, 17 px). --fs-s = 17 px (vorher 13). */
+/* THEME V40: Herzschlag – Hover nur über dem Quadrat selbst, nicht über der ganzen Tippfläche; kein Sprung nach jedem Schlag. */
+/* THEME V39: Seitenwechsel als weiche Blende (0,5 s, sanfte Kurve) – Seiten laufen ineinander statt zu springen. */
+/* THEME V38: Linie der unteren Leiste ohne Abdeckstreifen – Übergang zwischen den Menüseiten ruckelt nicht mehr. */
+/* THEME V37: Hover für ALLE Knöpfe zentral und gleich – gleiche Dauer und Kurve, eigene Ebene (kein Nachschärfen der Schrift), Übergang auch im deaktivierten Zustand (kein Springen, wenn ein Knopf beim Tippen aktiv/inaktiv wird). Pfeil rückt bei allen Pfeil-Knöpfen vor. */
+/* THEME V36: Hover der unteren Knöpfe ruhig – die Abdeckung links vom stehengebliebenen Knopf wächst beim Hover nicht mehr mit (sie war bildschirmbreit und zuckte); Knopf, der beim Seitenwechsel gehalten wird (.halt, Navigation V1), startet ohne Übergang vergrößert. */
+/* THEME V35: Seitenwechsel – jeder Menüknopf hat seinen eigenen Übergang: der bleibende Knopf steht still, die anderen blenden nur ein/aus (vorher wurde die ganze Leiste als Bild überblendet → Doppelbild/Ruckeln). */
+/* THEME V34: Hover weicher – länger (.34 s), sanfte Kurve, Knöpfe unten etwas weniger stark (1.08). */
+/* THEME V33: Knöpfe der unteren Reihe auf eigener Ebene (will-change) – Hover läuft ohne Ruckeln. */
+/* THEME V32: Hover auf allen Leisten (vorher nur innerhalb .app/.in – „Weiter“ unter dem Herz bewegte sich nicht). */
 /* THEME V31: Pillen gleiche Schriftgröße wie alle Bedienelemente (17 px); runde Menüknöpfe wachsen beim Hover deutlicher (wie Griffe, 1,1); Hover auch für Monatsnamen, Archivieren-Griff und Herzfläche. */
 /* ============================================================
    THEME V30 – Kein Grau: alle abgeschwächten Töne (Text, Linien, Raster, Felder, leere Form) laufen auf Tinte bzw. Hintergrund. Kreise unten ab 430 px 56 px (so hoch wie die Leiste).
@@ -119,11 +129,12 @@
   /* V10/V11: Hover – nur was man anfasst, tritt hervor (Pillen, Knöpfe, Griffe). Große Felder und Leisten bleiben ruhig. */
   --hover-scale-bar: 1.04;   /* V24: Leisten wachsen beim Hover */
   --hover-scale: 1.06;       /* Pillen, Knöpfe, Kreuz, Blätter */
-  --hover-scale-handle: 1.1; /* V11: Schiebeknopf in der Archivieren-Leiste */
+  --hover-scale-handle: 1.08; /* V11: Schiebeknopf in der Archivieren-Leiste */
   --hover-push: 4px;        /* V19: 4 px (V18: 6, V12: 10) – Pfeil bleibt beim Hover klar vor der Rundung */
        /* V12: Pfeil in Leisten rückt beim Hover deutlich vor */
   --hover-knob: 1.25;        /* Griff der Regler */
-  --hover-dur: .18s;
+  --hover-dur: .34s;
+  --hover-ease: cubic-bezier(.25,.8,.3,1);
 
   /* Gemeinsame Emotionsfarben (übersetzte Sammlung) – Entwurf, CI hat das letzte Wort */
   --emo-freude:       #f2c200;
@@ -168,8 +179,8 @@
 @media (max-width:374px){.app .reihe .bar{padding-left:calc(var(--s6) + var(--s1));padding-right:var(--s6)}}
 @media (max-width:339px){:root{--margin:16px}.app .reihe{--pill:42px}.app .reihe .bar{padding-left:var(--s5);padding-right:18px}}
 /* V24: Hover auf allen Leisten: Leiste wächst leicht, Pfeil rückt vor (Pfeil-Regel steht in den Seiten) */
-@media (hover:hover){.app .bar:not(:disabled),.in .bar:not(:disabled){transition:transform var(--hover-dur) ease-out}
- .app .bar:not(:disabled):hover,.in .bar:not(:disabled):hover{transform:scale(var(--hover-scale-bar))}}
+@media (hover:hover){.bar:not(:disabled){transition:transform var(--hover-dur) var(--hover-ease)}
+ .bar:not(:disabled):hover{transform:scale(var(--hover-scale-bar))}/* V32: alle Leisten, auch in Fenstern (z. B. „Weiter“ unter dem Herz) */}
 .bar:not(:disabled),.tab[aria-pressed=true],.rb[aria-current=page],.mode button[aria-pressed=true]{font-weight:580}
 
 
@@ -185,14 +196,22 @@
 /* V27: Seiten mit stehengebliebenem Icon (Kalender, Netzwerk, Profil …) – Kreise sitzen wie auf dem Start verteilt;
    die Linie beginnt am sichtbaren Icon: links davon wird sie mit der Hintergrundfarbe abgedeckt. */
 .app .reihe.zu::before{left:var(--s6)}
-.app .reihe.zu .rb:not(.weg)::before{content:"";position:absolute;right:calc(100% + var(--stroke));top:50%;width:100vw;height:calc(var(--stroke) * 3);transform:translateY(-50%);background:var(--bg);pointer-events:none}
+/* V38: keine Abdeckung mehr – sie flog beim Seitenwechsel als breiter Streifen mit dem Knopf mit. Die Linie beginnt jetzt direkt am Knopf (Navigation V2 misst --zu-l). */
+.app .reihe.zu::before{left:var(--zu-l,var(--s6))}
+
+@media (hover:hover){.reihe .rb.halt{transform:scale(var(--hover-scale-handle));transition:none}.reihe .bar.halt{transform:scale(var(--hover-scale-bar));transition:none}}
 
 /* V29: Seitenwechsel ohne Aufblitzen – sanft überblenden (Browser mit View Transitions), untere Zeile bleibt stehen */
 html{background:var(--bg)}
 @view-transition{navigation:auto}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.24s;animation-timing-function:ease-out}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.5s;animation-timing-function:cubic-bezier(.4,0,.2,1)}/* V39: weiche Blende statt harter Schnitt */
 main.app>.unten{view-transition-name:unten}
-::view-transition-group(unten){animation-duration:.24s}
+::view-transition-group(unten){animation-duration:.5s}
+.unten .rb[aria-label^="Kalender"]{view-transition-name:nav-kal}
+.unten .rb[aria-label^="Netzwerk"]{view-transition-name:nav-netz}
+.unten .rb[aria-label^="Profil"]{view-transition-name:nav-prof}
+.unten .reihe .bar{view-transition-name:nav-arch}
+::view-transition-group(nav-kal),::view-transition-group(nav-netz),::view-transition-group(nav-prof),::view-transition-group(nav-arch){animation-duration:.5s;animation-timing-function:cubic-bezier(.25,.8,.3,1)}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 
 /* V30: kein Grau in der App – abgeschwächte Töne laufen auf Tinte (Linien, Text, Raster) bzw. Hintergrund (Felder).
@@ -203,15 +222,34 @@ html:root:root{--ink-soft:var(--ink);--line:var(--ink);--track:var(--ink);--dot:
 html:root:root{--fs-pill:var(--fs-ui)}
 /* V31: Hover sichtbarer bzw. vollständig */
 @media (hover:hover){
- .rb:not(.weg){transition:transform var(--hover-dur) ease-out,background .2s,color .2s}
+ .rb:not(.weg){transition:transform var(--hover-dur) var(--hover-ease),background .2s,color .2s;will-change:transform;backface-visibility:hidden}/* V33: eigene Ebene – kein Ruckeln/Nachschärfen beim Hover */
+ .reihe .bar{will-change:transform;backface-visibility:hidden}
+ .ringb,.mode button{transition:transform var(--hover-dur) var(--hover-ease),background .2s,color .2s}
+ .ringb:hover,.mode button:hover{transform:scale(var(--hover-scale))}/* V33: zentral statt in jeder Seite */
  .rb:not(.weg):hover{transform:scale(var(--hover-scale-handle))}
- #mName{transition:transform var(--hover-dur) ease-out;transform-origin:left center}
+ #mName{transition:transform var(--hover-dur) var(--hover-ease);transform-origin:left center}
  #mName:hover{transform:scale(var(--hover-scale))}
  .slide:hover .sk{scale:var(--hover-scale-handle)}/* scale statt transform: das Ziehen nutzt transform */
- .hfl .hk{transition:scale var(--hover-dur) ease-out,background .2s}
- .hfl:hover .hk{scale:var(--hover-scale-bar)}
+ .hfl .hk{transition:transform var(--hover-dur) var(--hover-ease),background .2s}
+ .hfl .hk:hover{transform:scale(var(--hover-scale-bar))}/* V40: nur über dem Quadrat; transform statt scale – das Wabbeln (scale) springt danach nicht mehr auf die Hover-Größe */
 }
 /* V31: schmale Bildschirme – Reiter rücken enger, Schrift bleibt gleich groß */
 /* Reiter behalten Abstand und Innenraum (wie auf breiten Bildschirmen); nur die Schrift wird auf sehr schmalen etwas kleiner */
 @media (max-width:359px){html:root:root{--fs-pill:15px}}
 @media (max-width:339px){.tabs .tab{padding:0 10px}}
+
+/* V36: Schriftschnitte einheitlich – drei Stufen: Text 540 · Knöpfe/Pillen 580 · Betonung (Zahlen, Überschriften) 640.
+   Vorher hatten gleiche Knöpfe auf verschiedenen Seiten 580 oder 640 und Pillen 540 oder 640. */
+.tour-ok,.kok,.aus,.pill,.pl,.lk,.tab,.bar,#nOk,#dFertig,#dGe,#dBildL,#kGo,#dOk,#hOk,#bWeiter,#aGo,#eJa{font-weight:580!important}
+
+/* V37: ein Hover für alle Knöpfe */
+:is(.rb:not(.weg),.bar,.ringb,.kok,.kweg,.aus,.pill,.pl,.lk,.ein,.tour-ok,.tour-weg,.tour-zu,.tour-wahl,.mode button,.stat button.k){transition:transform var(--hover-dur) var(--hover-ease),background-color .2s,color .2s,box-shadow .2s!important;backface-visibility:hidden}
+@media (hover:hover){
+ :is(.rb:not(.weg),.bar,.ringb,.kok,.kweg,.aus,.pill,.pl,.lk,.tour-ok,.tour-weg,.tour-zu,.tour-wahl){will-change:transform}
+ :is(.kok,.tour-ok,.bar)::after{transition:transform var(--hover-dur) var(--hover-ease)}
+ :is(.kok,.tour-ok):not(:disabled):hover::after{transform:translateX(var(--hover-push))}
+ .reihe .rb.halt{transition:none!important}
+}
+
+:root{--fw-ui:580;--fs-s:17px}
+.text,.klein{font-weight:var(--fw-ui)}

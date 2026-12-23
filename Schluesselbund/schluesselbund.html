@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Schlüsselbund</title>
+<!-- Schlüsselbund V30: Erklärung sitzt ganz unten und deckt die Leiste vollständig ab (Tour V20). -->
+<!-- Schlüsselbund V29: Tour V19 – Fenster ohne X sind gleich hoch wie die anderen. -->
+<!-- Schlüsselbund V28: Schrift: keine dünne/kleine Textschrift mehr – alle Texte unter Titelgröße im Schnitt der Bedienelemente (580), 13 px → 17 px (Theme V41). -->
+<!-- Schlüsselbund V27: Theme V39 (weiche Blende beim Seitenwechsel). -->
+<!-- Schlüsselbund V26: Hell/Dunkel-Schalter wieder sichtbar. Theme V38 + Navigation V2 (Übergang ohne Abdeckstreifen). -->
+<!-- Schlüsselbund V25: Theme V37 auch lokal. -->
+<!-- Schlüsselbund V24: Pillen größer (bis 56 px hoch, 24 px Rand) für die größere Schrift. Alle Verbindungen gerade – jede Pille überlappt die vorige. Beim ersten Öffnen kurze Erklärung (Anleitung). -->
+<!-- Schlüsselbund V23: Pillen so lang wie ihr Wort, Höhe und Ränder wie die Reiter Farbe/Form/Kontur/Bewegung. Verbindung gerade im Überlapp, sonst weicher S-Hals. -->
+<!-- Schlüsselbund V22: aufgeräumt – Reste des Blütenrads (Blattform, Textvermessung, Rad-Stile) und doppelte Hover-Regeln entfernt. -->
+<!-- Schlüsselbund V21: Pillen-Kette statt Blütenrad – sechs Grundgefühle als Pillen, versetzt untereinander und mit kurzen Linien verbunden (wie Reiter und Menü). Gefüllte Pille = Schlüssel angelegt (Farben des letzten Schlüssels). -->
 <!-- Schluesselbund V20: Hell/Dunkel-Schalter nur auf dem Start. -->
 <!-- Schlüsselbund V19: Theme V30 (kein Grau, Kreise unten ab 430 px größer). -->
 <!-- Schlüsselbund V18: Theme V29 (Seitenwechsel ohne Aufblitzen, sanftes Überblenden). -->
@@ -31,11 +41,12 @@
      Blatt antippen → hervorgehoben, Satz erscheint im Feld, Leiste „Formen“. Kein großer Titel, kein Zusatzsatz.
      Freiwilliges Formen setzt die 28 Tage für diese Emotion neu. Links über den Index → immer die aktuelle Version -->
 <link rel="stylesheet" href="../Theme/theme.css">
+<script src="../Navigation/navigation.js"></script>
 <script src="../Speicher/speicher.js"></script>
 <script>try{const m=localStorage.getItem('modus');if(m==='dark'||m==='light')document.documentElement.dataset.theme=m}catch(e){}</script>
 <style>
 *{box-sizing:border-box;min-width:0}html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:var(--fw-text) var(--fs-m)/var(--lh-text) var(--font);letter-spacing:var(--tr-text);overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fw-ui) var(--fs-m)/var(--lh-text) var(--font);letter-spacing:var(--tr-text);overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:none!important}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* gleiche Maße wie die Regler-Ansicht */
@@ -50,13 +61,6 @@ button{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:none!i
  .head{grid-column:1/-1}.stage{min-height:0;margin:0}.panel{align-content:start;padding:var(--s8) 0 0}
 }
 /* V4: Blütenrad wie die Pillen – durchgehende Kontur in Strichstärke, Name im Blatt; gefüllt = geformter Schlüssel */
-.wheel{width:100%;max-width:900px;justify-self:center;overflow:visible}
-.wheel .bl path{stroke:var(--ink);stroke-width:var(--stroke);stroke-linejoin:round;stroke-linecap:round;pointer-events:visible}/* V14: Kontur mit runden Ecken – Form bleibt *//* V7: ganzes Blatt antippbar, auch ungefüllt */
-.wheel .bl text{font-family:var(--font);font-size:var(--fs-l);font-weight:var(--fw-display);letter-spacing:var(--tr-l);pointer-events:none}
-.wheel .lbw{pointer-events:none}
-.wheel .bl[role=button]{cursor:pointer;outline:none}
-.wheel .bl[role=button]:focus-visible path{stroke-width:3}
-.wheel .neu{animation:auf 1s cubic-bezier(.2,.8,.2,1)}
 @keyframes auf{from{opacity:0}}
 /* V5: Schlüssel-Ansicht im selben Aufbau wie die Regler-Ansicht – Kopfzeile, Rad auf der Bühne (wo sonst die Emotion
    steht), darunter Pillen-Zeile, Feld (hier: Text), Leiste unten. Gleiche Pille, gleiche Leiste, gleiche Maße. */
@@ -64,20 +68,15 @@ button{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:none!i
 .kst{display:grid;place-items:center;padding:var(--s2) var(--s2)}
 /* V13/V10: Rad passt sich immer ganz in den freien Raum ein (nie abgeschnitten, nie über dem Satz); Abstand zum Satz */
 .kst{margin-bottom:var(--s6)}
-.kst .wheel{position:absolute;top:var(--s2);left:var(--s2);width:calc(100% - 2 * var(--s2));height:calc(100% - var(--s2));max-width:none}
-@media(min-width:768px){.kst{margin-bottom:0;grid-row:1/-1;grid-column:1}.head{grid-row:1;position:relative;z-index:2;pointer-events:none}.panel{grid-row:2;grid-column:2}.head>*{pointer-events:auto}.kst .wheel{left:0;width:100%;top:var(--s2);height:calc(100% - var(--s2))}}/* V15/V12: Blüte nutzt auch die Höhe neben dem Kreuz */
+@media(min-width:768px){.kst{margin-bottom:0;grid-row:1/-1;grid-column:1}.head{grid-row:1;position:relative;z-index:2;pointer-events:none}.panel{grid-row:2;grid-column:2}.head>*{pointer-events:auto}}
 .kact{display:flex;gap:var(--s2);min-height:var(--pill)}
 .kact:not(:has(> :not([hidden]))){display:none}/* V16/V13: leere Knopfzeile nimmt keinen Platz weg */
 .pl{height:var(--pill);padding:0 var(--s5);border:var(--stroke) solid var(--ink);border-radius:var(--r-pill);background:transparent;color:var(--ink);font-size:var(--fs-pill);font-weight:var(--fw-display);cursor:pointer}
 .pl:active{background:var(--ink);color:var(--bg)}
 .ktx{margin:0;min-height:var(--ktx-h,3.4em);/* V16/V13: so hoch wie der längste Satz bei dieser Breite – nicht pauschal 200 px */font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:1.12}
-.bar{display:flex;align-items:center;width:100%;height:56px;border:0;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);padding:0 var(--s6);font-size:var(--fs-ui);font-weight:var(--fw-display);text-align:left;cursor:pointer}
-.bar::after{content:"→";margin-left:auto;font-size:var(--fs-m)}
+.bar{display:flex;align-items:center;width:100%;height:56px;border:0;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);padding:0 var(--s6);font-size:var(--fs-ui);cursor:pointer}
+.bar::after{content:"→";margin-left:auto;font-size:var(--fs-m);font-weight:var(--fw-ui)}
 .bar.weg{visibility:hidden}
-.wheel .bl{transition:opacity .25s}
-.wheel .bl.dim{opacity:.22}
-
-
 /* ---------- Gerüst V5 ----------
    oben rechts Hell/Dunkel (Sonne/Mond) · unten EINE Zeile: Kalender · Netzwerk · Profil (runde Icons) und rechts „Archivieren“.
    In einem Bereich bleibt nur dessen Icon stehen – gefüllt, an seinem Platz; die anderen verschwinden (Platz bleibt, nichts rutscht).
@@ -107,42 +106,50 @@ button{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:none!i
 .bar::after{content:"";flex:none;width:28px;height:20px;margin-left:auto;background:currentColor;-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat;font-size:0}
 .bar:disabled{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 var(--stroke) var(--ink);cursor:default}/* ausgegraut = Kontur */
 @media (hover:hover){
- .rb:not(.weg),.ringb,.mode button{transition:transform var(--hover-dur) ease-out,background .2s,color .2s}
- .rb:not(.weg):hover,.ringb:hover,.mode button:hover{transform:scale(var(--hover-scale))}
- .bar::after{display:inline-block;transition:transform var(--hover-dur) ease-out}
+ .bar::after{display:inline-block;transition:transform var(--hover-dur) var(--hover-ease)}
  .bar:not(:disabled):hover::after{transform:translateX(var(--hover-push))}
 }
-
 /* V12: einheitliche Linien – alle Konturen und Striche = --stroke, auch in skalierten Zeichnungen (Rad, Regler, Icons) */
-.ringb svg path,.ic svg path,.wheel .bl path,.dial .tk,.dial .nd{stroke-width:var(--stroke);vector-effect:non-scaling-stroke}
+.ringb svg path,.ic svg path,.dial .tk,.dial .nd{stroke-width:var(--stroke);vector-effect:non-scaling-stroke}
 .bar::after,.go::after,.slide::after{content:"";flex:none;width:28px;height:20px;background:currentColor;-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat;font-size:0}
-
 /* Hover (theme_V10): Bedienelemente treten leicht hervor – nur mit Maus/Trackpad, nicht auf dem Handy */
 @media (hover:hover){
- .tab,.pl,.pill,.ringb,.mode button,.ic,.big{transition:transform var(--hover-dur) ease-out,background .2s,color .2s,opacity .2s}
+ .tab,.pl,.pill,.ringb,.mode button,.ic,.big{transition:transform var(--hover-dur) var(--hover-ease),background .2s,color .2s,opacity .2s}
  .tab:hover,.pl:hover,.pill:hover,.ringb:hover,.mode button:hover,.ic:hover,.big:not(:disabled):hover{transform:scale(var(--hover-scale))}
  /* V11: große Felder (Farbfeld, Plus-Feld, Leisten) hovern nicht – nur ihr Griff: Schiebeknopf, Pfeil, Trenngriff */
- .bar::after,.go::after{display:inline-block;transition:transform var(--hover-dur) ease-out}
+ .bar::after,.go::after{display:inline-block;transition:transform var(--hover-dur) var(--hover-ease)}
  .bar:hover::after,.go:hover::after{transform:translateX(var(--hover-push))}
- .sk{transition:transform .35s cubic-bezier(.2,.8,.2,1),scale var(--hover-dur) ease-out}
+ .sk{transition:transform .35s cubic-bezier(.2,.8,.2,1),scale var(--hover-dur) var(--hover-ease)}
  .sk:not(:disabled):hover{scale:var(--hover-scale-handle)}
- .gr::before{transition:height var(--hover-dur) ease-out,width var(--hover-dur) ease-out}
+ .gr::before{transition:height var(--hover-dur) var(--hover-ease),width var(--hover-dur) var(--hover-ease)}
  .gr:hover::before{height:52%;width:4px}
- .dial .kn,.dial .km,.wave .kn,.wave .km{transform-box:fill-box;transform-origin:center;transition:transform var(--hover-dur) ease-out}
+ .dial .kn,.dial .km,.wave .kn,.wave .km{transform-box:fill-box;transform-origin:center;transition:transform var(--hover-dur) var(--hover-ease)}
  .dial:hover .kn,.dial:hover .km,.wave:hover .kn,.wave:hover .km{transform:scale(var(--hover-knob))}
- .pad .pdk{transition:transform var(--hover-dur) ease-out}
+ .pad .pdk{transition:transform var(--hover-dur) var(--hover-ease)}
  .pad:hover .pdk{transform:scale(var(--hover-knob))}
- .wheel .bl[role=button]{transform-box:fill-box;transform-origin:center;transition:transform var(--hover-dur) ease-out,opacity .25s}
- .wheel .bl[role=button]:hover{transform:scale(var(--hover-scale))}
 }
-.mode{display:none!important}/* nur auf dem Start */
+
+/* V21: Pillen-Kette */
+.kette{position:relative;display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,3cqh,var(--s6));width:100%;max-width:520px;height:100%;container-type:size}
+.kst{place-items:stretch center}
+.glied{position:relative;z-index:1;align-self:flex-start;width:max-content;flex:none;height:min(56px,calc((100cqh - 60px) / 6));padding:0 var(--s6);border:var(--stroke) solid var(--ink);border-radius:var(--r-pill);background:var(--f,var(--bg));color:var(--t,var(--ink));
+ font:inherit;font-size:clamp(20px,6.4vw,26px);font-weight:var(--fw-text);letter-spacing:var(--tr-l);cursor:pointer;white-space:nowrap;transition:transform var(--hover-dur) var(--hover-ease),opacity .25s ease}
+.glied.dim{opacity:.35}
+.glied.an{box-shadow:0 0 0 var(--stroke) var(--ink)}
+.glied:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.glied.neu{animation:einbl .6s ease both}
+@keyframes einbl{from{opacity:0}}
+@media (hover:hover){.glied:not([tabindex="-1"]):hover{transform:scale(var(--hover-scale-bar))}}
+.glied[tabindex="-1"]{cursor:default}
+.hals{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.hals path{fill:none;stroke:var(--ink);stroke-width:var(--stroke);stroke-linecap:round}
 </style>
 </head>
 <body>
 <main class="app">
  <h1 class="vh">Schlüsselbund</h1>
  <header class="head"><a class="ringb" href="../Profil/profil.html?blatt=einstellungen" aria-label="Zurück zu den Einstellungen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><div class="mode" role="group" aria-label="Darstellung"><button data-m="light" aria-pressed="true" aria-label="Hell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg></button><button data-m="dark" aria-pressed="false" aria-label="Dunkel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"/></svg></button></div></header>
- <div class="stage kst" id="stage"><svg class="wheel" id="wheel" viewBox="-310 -277 620 554" role="group" aria-label="Schlüsselbund"></svg></div>
+ <div class="stage kst" id="stage"><div class="kette" id="wheel" role="group" aria-label="Schlüsselbund"></div></div>
  <section class="panel">
   <div class="kact"></div>
   <p class="ktx" id="kTx" aria-live="polite"></p>
@@ -151,7 +158,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:none!i
 </main>
 <script>
 {
-const VERSION='schluesselbund_V20';
+const VERSION='schluesselbund_V24';
 const EMO=[{k:'freude',n:'Freude'},{k:'trauer',n:'Trauer'},{k:'wut',n:'Wut'},{k:'angst',n:'Angst'},{k:'ekel',n:'Ekel'},{k:'ueberraschung',n:'Überraschung'}];
 const EN=Object.fromEntries(EMO.map(e=>[e.k,e.n]));
 const $=id=>document.getElementById(id);
@@ -166,41 +173,25 @@ function plan(){let p=lj('schluessel_plan',null);
 function planLog(typ,emotion){const p=plan(),e={typ,emotion,zeit:new Date().toISOString(),nach:null,quelle:VERSION};p.ereignisse.push(e);sj('schluessel_plan',p);SP.senden('plan_ereignis',Object.assign({reihenfolge:p.reihenfolge},e))}
 const keys=()=>lj('schluessel',[]);
 function letzter(k){return keys().filter(r=>r.emotion===k).sort((a,b)=>a.gespeichert<b.gespeichert?1:-1)[0]}
-/* Blütenrad (V10): sechs Blätter, um 30° gedreht; Name entlang des Blatts, nie kopfüber.
-   Gefüllte Blätter: Farben des letzten Schlüssels innen → außen nach Anteil; Schrift schwarz oder weiß nach Helligkeit.
-   Blatt lang, innen spitz, außen rund. Schrift immer 30 px am Bildschirm (--fs-l).
-   Text wird nach seiner Tinte (tatsächlich sichtbare Buchstaben) mittig gesetzt – nicht nach der Schriftlinie –,
-   damit er in jedem Browser optisch in der Blattmitte sitzt. „Überraschung“ wird nur getrennt, wenn es nicht passt. */
-/* V11/V8: Blatt deutlich breiter (füllt den 60°-Ausschnitt fast ganz, rechnerisch geprüft) und lang – mehr Luft um den Namen.
-   Namen brechen nie um: passt der längste Name („Überraschung“) nicht in 30 px, wird die Schrift für alle Blätter gleich kleiner. */
-/* V12/V9: Blatt viel länger (300 statt 215) und im Verhältnis schlanker → Blüte statt Kleeblatt */
-const PETAL='M0,-4 C22,-50 64,-135 64,-206 C64,-262 38,-300 0,-300 C-38,-300 -64,-262 -64,-206 C-64,-135 -22,-50 0,-4Z';
-/* V15/V12: Zeichenfläche eng um die Blüte (vorher quadratisch mit leerem Rand oben/unten) → Blüte bei gleichem Platz größer, Form unverändert.
-   Name muss mit Luft passen (höchstens 62 % der Blattlänge); sonst – nur auf kleinen Bildschirmen – wird die Schrift kleiner, statt das Blatt zu füllen. */
-const VB=620,R_IN=44,R_OUT=288,R_MID=176,LUFT=300*.62,LUFT_KLEIN=300*.74;/* kleine Bildschirme (Rad < 500 px): etwas weniger Luft, damit die Schrift lesbar groß bleibt *//* Schriftbereich im Blatt; R_MID = Flächenschwerpunkt (berechnet) */
 function lum(hex){const n=parseInt(hex.slice(1),16),c=[n>>16&255,n>>8&255,n&255].map(v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
-let _cv=null;
-function tinte(t,f){_cv=_cv||document.createElement('canvas').getContext('2d');const cs=getComputedStyle(document.documentElement);
- _cv.font=`${(cs.getPropertyValue('--fw-display')||'500').trim()} ${f}px ${cs.getPropertyValue('--font')}`;try{_cv.letterSpacing=(parseFloat(cs.getPropertyValue('--tr-l'))||0)*f+'px'}catch(e){}
- const m=_cv.measureText(t);return{l:m.actualBoundingBoxLeft,r:m.actualBoundingBoxRight,a:m.actualBoundingBoxAscent,d:m.actualBoundingBoxDescent,w:m.actualBoundingBoxLeft+m.actualBoundingBoxRight}}
-function layout(svg){const W=svg.getBoundingClientRect().width;if(!W)return;
- const px=parseFloat(getComputedStyle(svg).getPropertyValue('--fs-l'))||30,f0=px*VB/W,lang=Math.max(...EMO.map(e=>tinte(e.n,f0).w)),f=Math.min(f0,f0*(W<500?LUFT_KLEIN:LUFT)/lang);
- svg.querySelectorAll('.lbw').forEach(g=>{const k=g.dataset.k,a=+g.dataset.a,t=g.querySelector('text');
-  const lines=[EN[k]];
-  const M=lines.map(z=>tinte(z,f)),wmax=Math.max(...M.map(m=>m.w)),c=Math.min(Math.max(R_MID,R_IN+wmax/2),R_OUT-wmax/2),r=a*Math.PI/180,rot=a<180?a-90:a+90;
-  g.setAttribute('transform',`translate(${(Math.sin(r)*c).toFixed(2)} ${(-Math.cos(r)*c).toFixed(2)}) rotate(${rot})`);
-  t.style.fontSize=f.toFixed(2)+'px';
-  const A=lines.length>1?Math.max(...M.map(m=>m.a)):M[0].a,D=lines.length>1?Math.max(...M.map(m=>m.d)):M[0].d,lh=f*.98;
-  t.innerHTML=lines.map((z,j)=>{const m=M[j];return `<tspan x="${((m.l-m.r)/2).toFixed(2)}" y="${((A-D)/2+(j-(lines.length-1)/2)*lh).toFixed(2)}">${z}</tspan>`}).join('')})}
-function drawWheel(svg,neu,tap,sel){let df='',b='';
- EMO.forEach((e,i)=>{const l=letzter(e.k),a=i*60+30;let fill='none',ink='var(--ink)';
-  if(l){const f=l.endzustand.farben,w=l.endzustand.anteile,sum=w.reduce((s,v)=>s+v,0)||1;let c=0,st='',L=0;
-   f.forEach((col,j)=>{const m=(c+w[j]/2)/sum;c+=w[j];L+=lum(col)*w[j]/sum;st+=`<stop offset="${(m*100).toFixed(1)}%" stop-color="${col}"/>`});
-   df+=`<linearGradient id="${svg.id}g${i}" x1="0" y1="1" x2="0" y2="0">${st}</linearGradient>`;fill=`url(#${svg.id}g${i})`;ink=L>.18?'#0b0b0c':'#ffffff'}
-  b+=`<g class="bl${e.k===neu?' neu':''}${sel&&e.k!==sel?' dim':''}" data-k="${e.k}"${tap?` role="button" tabindex="0" aria-label="${e.n}"`:''}><path d="${PETAL}" fill="${fill}" transform="rotate(${a})"/><g class="lbw" data-k="${e.k}" data-a="${a}"><text fill="${ink}"></text></g></g>`});
- svg.innerHTML=`<defs>${df}</defs>${b}`;layout(svg);
- if(!svg._ro){svg._ro=new ResizeObserver(()=>layout(svg));svg._ro.observe(svg);if(document.fonts)document.fonts.ready.then(()=>layout(svg))}
- if(tap)svg.querySelectorAll('.bl').forEach(g=>{g.addEventListener('click',()=>tap(g.dataset.k));g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();tap(g.dataset.k)}})})}
+/* V21: Kette – versetzt wie handgelegt, Verbindung jeweils mittig im Überlapp */
+const OFF=[.7,.15,.45,.9,.3,.6];
+function haelse(el){const s=el.querySelector('.hals');if(!s)return;const W=el.clientWidth,G=[...el.querySelectorAll('.glied')];if(!W||!G.length)return;
+ /* V24: Lage versetzt, aber jede Pille überlappt die vorige um mindestens 56 px → alle Verbindungen gerade */
+ const MIN=56;let pl=null,pr=null;
+ G.forEach((g,i)=>{const w=g.offsetWidth;let l=OFF[i]*(W-w);if(pl!=null){l=Math.max(l,pl-w+MIN);l=Math.min(l,pr-MIN)}l=Math.max(0,Math.min(W-w,l));g.style.marginLeft=l.toFixed(1)+'px';pl=l;pr=l+w});
+ const b=G.map(x=>({l:x.offsetLeft,r:x.offsetLeft+x.offsetWidth,t:x.offsetTop,u:x.offsetTop+x.offsetHeight}));
+ let d='';for(let i=0;i<b.length-1;i++){const a=b[i],c=b[i+1],x=((Math.max(a.l,c.l)+Math.min(a.r,c.r))/2).toFixed(1);d+=`M${x} ${a.u}V${c.t}`}
+ s.setAttribute('viewBox',`0 0 ${el.offsetWidth} ${el.offsetHeight}`);s.innerHTML=`<path d="${d}"/>`}
+function drawWheel(el,neu,tap,sel){
+ el.innerHTML='<svg class="hals" aria-hidden="true"></svg>'+EMO.map((e,i)=>{const l=letzter(e.k);let st='';
+  if(l){const f=l.endzustand.farben,w=l.endzustand.anteile,sum=w.reduce((s,v)=>s+v,0)||1;let c=0,L=0;const stops=[];
+   f.forEach((col,j)=>{const m=(c+w[j]/2)/sum;c+=w[j];L+=lum(col)*w[j]/sum;stops.push(`${col} ${(m*100).toFixed(1)}%`)});
+   st=`--f:${stops.length>1?'linear-gradient(90deg,'+stops.join(',')+')':f[0]};--t:${L>.18?'#0b0b0c':'#ffffff'};`}
+  return `<button type="button" class="bl glied${e.k===neu?' neu':''}${sel&&e.k!==sel?' dim':''}${sel===e.k?' an':''}" data-k="${e.k}" style="${st}" aria-pressed="${sel===e.k}"${tap?'':' tabindex="-1"'}>${e.n}</button>`}).join('');
+ haelse(el);
+ if(!el._ro){el._ro=new ResizeObserver(()=>haelse(el));el._ro.observe(el);if(document.fonts)document.fonts.ready.then(()=>haelse(el))}
+ if(tap)el.querySelectorAll('.bl').forEach(g=>g.addEventListener('click',ev=>{ev.stopPropagation();tap(g.dataset.k)}))}
 /* Satz zum Schlüssel – du-Form; der Ekel → ihm/ihn, sonst feminin */
 /* V16/V13: Platz für den Satz = Höhe des längsten der sechs Sätze bei aktueller Breite → Blüte springt nicht, bekommt aber allen übrigen Platz */
 function satzPlatz(){const p=$('kTx');if(!p||!p.clientWidth)return;const m=p.cloneNode();m.removeAttribute('id');m.style.cssText=`position:absolute;visibility:hidden;width:${p.clientWidth}px;min-height:0`;p.parentNode.appendChild(m);let h=0;EMO.forEach(e=>{m.textContent=satz(e.k);h=Math.max(h,m.offsetHeight)});m.remove();document.documentElement.style.setProperty('--ktx-h',h+'px')}
@@ -228,5 +219,7 @@ drawWheel($('wheel'),null,wahl,null);
  try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{try{localStorage.removeItem('modus')}catch(e){}delete R.dataset.theme;mark();dispatchEvent(new Event('modus'))})}catch(e){}
  mark()})();
 </script>
+<script src="../Tour/tour.js"></script>
+<script>/* V24: Erklärung beim ersten Öffnen */addEventListener('load',()=>setTimeout(()=>{if(window.Tour)Tour.station('schluessel_info',{ziel:'#wheel',anBoden:true,knopf:'Verstanden',immer:true,zu:false,text:'Hier formst du die sechs Grundgefühle so, wie sie sich für dich anfühlen. Sie werden zu deinen Schlüsseln: Mit ihnen verstehst du deine archivierten Emotionen besser.'})},500));</script>
 </body>
 </html>

@@ -1,3 +1,6 @@
+/* Emotion_Bild V7: Raster zeichnet auf Wunsch nur sichtbare Flächen ({nurSichtbar:true}), pausiert im Hintergrund und kann die Auflösung begrenzen ({dpr}). */
+/* Emotion_Bild V6: auch das Raster (viele kleine Flächen) kann in der Gegenfarbe zeichnen ({gegen:true}) – für die Archivmappen im Profil. */
+/* Emotion_Bild V5: Option {gegen:true} – zeichnet für eine Karte in der Gegenfarbe der Seite (schwarz im Hellen, weiß im Dunkeln). */
 /* Emotion_Bild V4: senkrechte Formachse = Ebenen (wie Schlüssel V68) statt Verästelung. */
 /* Emotion_Bild V3: Auflösung höchstens 1,5-fach (weich gezeichnet, sieht gleich aus, spart gut die Hälfte Rechenzeit).
    Emotion_Bild V2 – zeigt archivierte Emotionen bewegt, genau wie beim Formen (gleicher Shader wie Schlüssel V38).
@@ -241,22 +244,32 @@ function Zeichner(cv){
  return {gl,groesse,zeichne,weg(){const e=gl.getExtension('WEBGL_lose_context');if(e)e.loseContext()}}}
 
 /* eine Emotion, eigene Fläche */
-window.EmotionBild=function(cv,r){const Z=Zeichner(cv);if(!Z)return {stop(){}};const S=zustand(r);let raf=0,aus=false;
+/* V5: EmotionBild(cv, eintrag, {gegen:true}) – für Karten in der Gegenfarbe der Seite (hell: schwarze Karte, dunkel: weiße Karte). Grund = Schriftfarbe der Seite. */
+function gegenTheme(){const cs=getComputedStyle(document.documentElement),bg=rgb(cs.getPropertyValue('--ink').trim())||[.92,.92,.9],ne=rgb(cs.getPropertyValue('--form-neutral').trim())||[.35,.35,.376];
+ return {bg,neutral:ne,lt:(.2126*bg[0]+.7152*bg[1]+.0722*bg[2])>.5?1:0}}
+window.EmotionBild=function(cv,r,o){o=o||{};const Z=Zeichner(cv);if(!Z)return {stop(){}};const S=zustand(r);let raf=0,aus=false,GT=o.gegen?gegenTheme():null;
+ const neuT=()=>{if(o.gegen)GT=gegenTheme()};addEventListener('modus',neuT);
  const gr=()=>{const dpr=Math.min(devicePixelRatio||1,1.5),b=cv.getBoundingClientRect();Z.groesse(b.width*dpr,b.height*dpr)};gr();const ro=new ResizeObserver(gr);ro.observe(cv);
- (function frame(){if(aus)return;Z.zeichne(S);if(!still())raf=requestAnimationFrame(frame)})();
- return {stop(){aus=true;cancelAnimationFrame(raf);ro.disconnect();Z.weg()}}};
+ (function frame(){if(aus)return;if(GT){const alt=TH;TH=GT;Z.zeichne(S);TH=alt}else Z.zeichne(S);if(!still())raf=requestAnimationFrame(frame)})();
+ return {stop(){aus=true;cancelAnimationFrame(raf);ro.disconnect();removeEventListener('modus',neuT);Z.weg()}}};
 
 /* viele kleine Flächen (Kalender-Raster): ein Zeichner, reihum */
 window.EmotionBild.raster=function(liste,o){o=o||{};const AUS=o.ausschnitt||.62,PRO=o.proBild||3,WECHSEL=o.wechsel||6000;
  const cv=document.createElement('canvas'),Z=Zeichner(cv);if(!Z||!liste.length)return {stop(){}};
- const F=liste.map(({ziel,eintraege})=>({ziel,ctx:ziel.getContext('2d'),S:eintraege.map(zustand),i:0}));let raf=0,aus=false,k=0,t0=performance.now();
- function frame(){if(aus)return;const dpr=Math.min(devicePixelRatio||1,1.5);
-  const n=Math.min(F.length,PRO),ws=Math.floor((performance.now()-t0)/WECHSEL);
-  for(let m=0;m<n;m++){const f=F[k++%F.length],b=f.ziel.getBoundingClientRect();if(b.width<2)continue;
+ let GT=o.gegen?gegenTheme():null;const neuT=()=>{if(o.gegen)GT=gegenTheme()};addEventListener('modus',neuT);/* V6: Raster auch in Gegenfarbe (Karten) */
+ const F=liste.map(({ziel,eintraege})=>({ziel,ctx:ziel.getContext('2d'),S:eintraege.map(zustand),i:0,sicht:true,fertig:false}));let raf=0,aus=false,k=0,t0=performance.now();
+ /* V7: nur sichtbare Flächen zeichnen (alle anderen einmal, dann Pause) und Auflösung begrenzen – hält die Seite flüssig */
+ let io=null;if(o.nurSichtbar&&'IntersectionObserver' in window){io=new IntersectionObserver(es=>es.forEach(e=>{const f=F.find(x=>x.ziel===e.target);if(f)f.sicht=e.isIntersecting}),{rootMargin:'40px'});F.forEach(f=>io.observe(f.ziel))}
+ const DPR=o.dpr||1.5;
+ function frame(){if(aus)return;const dpr=Math.min(devicePixelRatio||1,DPR);
+  if(document.hidden){raf=requestAnimationFrame(frame);return}
+  const Q=F.filter(f=>f.sicht||!f.fertig);if(!Q.length){raf=requestAnimationFrame(frame);return}
+  const n=Math.min(Q.length,PRO),ws=Math.floor((performance.now()-t0)/WECHSEL);
+  for(let m=0;m<n;m++){const f=Q[k++%Q.length],b=f.ziel.getBoundingClientRect();f.fertig=true;if(b.width<2)continue;
    const w=Math.round(b.width*dpr),h=Math.round(b.height*dpr);if(f.ziel.width!==w||f.ziel.height!==h){f.ziel.width=w;f.ziel.height=h}
-   const G=Math.round(Math.max(w,h)/AUS);Z.groesse(G,G);f.i=ws%f.S.length;Z.zeichne(f.S[f.i]);
+   const G=Math.round(Math.max(w,h)/AUS);Z.groesse(G,G);f.i=ws%f.S.length;if(GT){const alt=TH;TH=GT;Z.zeichne(f.S[f.i]);TH=alt}else Z.zeichne(f.S[f.i]);
    const sw=G*AUS*w/Math.max(w,h),sh=G*AUS*h/Math.max(w,h);f.ctx.clearRect(0,0,w,h);f.ctx.drawImage(cv,(G-sw)/2,(G-sh)/2,sw,sh,0,0,w,h)}
-  if(!still()||k<F.length)raf=requestAnimationFrame(frame)}
+  if(!still()||F.some(f=>!f.fertig))raf=requestAnimationFrame(frame)}
  raf=requestAnimationFrame(frame);
- return {stop(){aus=true;cancelAnimationFrame(raf);Z.weg()}}};
+ return {stop(){aus=true;cancelAnimationFrame(raf);removeEventListener('modus',neuT);if(io)io.disconnect();Z.weg()}}};
 })();
