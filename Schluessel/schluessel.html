@@ -93,10 +93,6 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .ic.ok{top:var(--s2);right:var(--s2);background:var(--ink);color:var(--bg)}
 .ic.ok:disabled{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 var(--stroke) var(--ink);cursor:default}
 .ic.rm{bottom:var(--s2);left:var(--s2)}
-.puls{display:flex;align-items:center;gap:var(--s6);height:100%}
-.bpm{display:grid;gap:var(--s2)}
-.bpm b{font-size:var(--fs-xl);font-weight:var(--fw-display);letter-spacing:var(--tr-display);line-height:var(--lh-display)}
-.bpm span,.bpm small{font-size:var(--fs-s);color:var(--ink-soft);font-weight:var(--fw-ui)}
 .slide{position:relative;height:56px;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);display:flex;align-items:center;padding:0 var(--s6) 0 72px;user-select:none;-webkit-user-select:none;transition:opacity .2s}
 .slide:has(#sv:disabled){background:transparent;color:var(--ink);box-shadow:inset 0 0 0 var(--stroke) var(--ink)}
 .slbl{flex:1;font-size:var(--fs-ui);font-weight:var(--fw-display);pointer-events:none}
@@ -169,7 +165,15 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .herz .hk.schlag,.herz .welle{animation:none}
 .herz .welle{display:none}
 }
-.fertig.an{animation:aufz .28s ease-out}
+.fertig.an>.in{animation:aufz .28s ease-out}
+/* V122: Ablegen */
+#ovBild .ekarte{position:relative;z-index:1}
+#ovBild .kasten{position:fixed;left:50%;bottom:calc(var(--s8) + env(safe-area-inset-bottom));z-index:2;width:min(58vw,240px);height:104px;margin-left:calc(min(58vw,240px) / -2);border:var(--stroke) solid var(--ink);border-radius:var(--r-m,20px);background:var(--bg);opacity:0;transform:translateY(32px);pointer-events:none}
+#ovBild.ablegen .kasten{transition:opacity .3s ease,transform .5s cubic-bezier(.2,.9,.3,1);opacity:1;transform:none}
+#ovBild .kasten::after{content:'';position:absolute;left:calc(var(--stroke) * -1 - 2px);right:calc(var(--stroke) * -1 - 2px);top:calc(100% + var(--stroke));height:100vh;background:var(--bg)}/* darunter verschwindet der Rest der Karte */
+#ovBild.ablegen .brow,#ovBild.ablegen .dank{transition:opacity .2s ease;opacity:0;pointer-events:none}
+#ovBild .abgelegt{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top) + 56px + var(--s2));max-width:640px;margin:0 auto;padding:0 var(--margin);font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l);opacity:0;pointer-events:none}
+#ovBild.ablegen .abgelegt{transition:opacity .4s ease .75s;opacity:1}/* V121: nur der Inhalt blendet ein, der Hintergrund deckt sofort – sonst schienen die Reiter (Farbe, Form …) kurz durch */
 @keyframes aufz{from{opacity:0}}
 .fertig form{flex:1;display:flex;flex-direction:column;gap:var(--s4);margin-top:var(--s6);animation:dEin .5s cubic-bezier(.2,.7,.2,1) .25s both}
 .fertig .feld{width:100%;height:56px;padding:0 calc(var(--s6) + var(--s1));border:0;border-radius:var(--r-pill);background:transparent;box-shadow:inset 0 0 0 var(--stroke) var(--ink);color:var(--ink);outline:0;font:inherit;font-size:var(--fs-ui);letter-spacing:var(--tr-text)}
@@ -186,7 +190,6 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .ringb:focus-visible{outline:2px solid var(--ink);outline-offset:-4px;border-radius:var(--r-s)}
 .ringb:focus:not(:focus-visible){outline:none}
 .nm.key{font-size:var(--fs-l);font-weight:var(--fw-display);letter-spacing:var(--tr-l);line-height:1;color:var(--ink)}
-.lbl{display:block;font-size:var(--fs-s);color:var(--ink-soft);margin-bottom:var(--s2);font-weight:var(--fw-ui)}
 @keyframes auf{from{opacity:0}}
 .wave{height:100%;touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none}
 .wave svg{display:block;width:100%;height:100%;overflow:visible}
@@ -210,7 +213,6 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .ktx{margin:0;min-height:var(--ktx-h,3.4em);font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:1.12}
 .bar{display:flex;align-items:center;width:100%;height:56px;border:0;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);padding:0 var(--s6);font-size:var(--fs-ui);font-weight:var(--fw-display);text-align:left;cursor:pointer}
 .bar::after{content:"→";margin-left:auto;font-size:var(--fs-m);font-weight:var(--fw-ui)}
-.bar.weg{visibility:hidden}
 .ringb svg path,.ic svg path,.dial .tk,.dial .nd{stroke-width:var(--stroke);vector-effect:non-scaling-stroke}
 .bar::after,.go::after,.slide::after{content:"";flex:none;width:28px;height:20px;background:currentColor;-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat;font-size:0}
 @media (hover:hover){
@@ -509,6 +511,8 @@ body:has(#ovName.unten:not([hidden])) .app>.head,body:has(#ovName.unten:not([hid
    <button type="button" class="mk" id="bMk" aria-label="Gedanken zeigen" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 4h13A2.5 2.5 0 0 1 21 6.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 3.5V17h-1A2.5 2.5 0 0 1 3 14.5v-8A2.5 2.5 0 0 1 5.5 4z"/><circle class="pk" cx="8" cy="10.5" r="1.1"/><circle class="pk" cx="12" cy="10.5" r="1.1"/><circle class="pk" cx="16" cy="10.5" r="1.1"/></svg></button>
   </div>
   <p class="dank" id="bDank" hidden></p>
+  <p class="abgelegt" id="bAb" aria-live="polite"></p><a id="bKal" href="../Kalender/kalender.html?neu=1" hidden></a>
+  <div class="kasten" id="bKasten" aria-hidden="true"></div>
   <div class="brow"><button type="button" class="zb" id="bZur" hidden>Zurück</button><button class="bar" id="bWeiter">Weiter</button></div>
  </div>
 </div>
@@ -665,12 +669,9 @@ function makeWave(){
 makeDial(SL.find(s=>s.k==='kontur'));makeWave();makePad();
 /* ---------- Pillen-Leiste: frei zwischen den Ansichten wechseln (wird mitgeschrieben) ---------- */
 /* Angepasster Einstieg: ab 3 archivierten Emotionen öffnet die Ansicht, mit der die Person meistens anfängt */
-const _ad=(()=>{try{const a=JSON.parse(localStorage.getItem('emotionen')||'[]');if(a.length<3)return null;const c={};
- a.forEach(r=>{const e=(r.verlauf||[]).find(e=>/^farbe_(waehlen|hinzugefuegt)$|^regler$|^herzschlag$/.test(e.typ));if(!e)return;
-  const k=e.typ==='regler'?(e.regler==='bewegung'?'bew':e.regler==='verzweigung'?'form':e.regler):e.typ==='herzschlag'?'puls':'farbe';c[k]=(c[k]||0)+1});
- let best=null,n=0;for(const k of ['farbe','form','kontur','bew'])if((c[k]||0)>n){best=k;n=c[k]}return best}catch(e){return null}})();
+
 const _SW=window.ERSTE?null:lj('start_ansicht',null),START_ANSICHT=['farbe','form','kontur','bew'].includes(_SW)?_SW:'farbe',START_ANGEPASST=!!_SW;/* V75: eigener Startschritt aus der Anleitung; erste Emotion immer Farbe */window.NEUTRAL=START_ANSICHT!=='farbe';let TAB=START_ANSICHT;const tabs=[...document.querySelectorAll('.tab')];
-const SECN={farbe:'Farbe',form:'Form',kontur:'Kontur',bew:'Bewegung',puls:'Puls'};
+
 function setSec(t){}/* V8: kein Titel mehr – die Pille zeigt den Bereich */
 function showTab(t){const was=TAB;TAB=t;setSec(t);tabs.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===t)));
  document.querySelectorAll('.tp').forEach(p=>p.hidden=p.dataset.p!==t);push('ansicht',{ansicht:t==='bew'?'bewegung':t});
@@ -988,10 +989,6 @@ function linien(){/* V88: keine Höhenlinien mehr beim Formfeld – nur EINE seh
    for(let j=0;j+1<pt.length;j+=2){lcx.moveTo(pt[j][0],pt[j][1]);lcx.lineTo(pt[j+1][0],pt[j+1][1])}}}
  lcx.stroke()}
 let tph=0,spk=0,fls=1,jx=0,jy=0,bpm=72,taps=[];let bph=0,brph=0,lastT=0;
-/* V11: Puls ist kein Bereich mehr (später eigener Schritt davor bzw. automatisch gemessen) – fester Platzhalter 72 */
-const bt=document.getElementById('tap'),bv=document.getElementById('bpm');
-if(bt)bt.addEventListener('pointerdown',()=>{const n=performance.now();taps=taps.filter(x=>n-x<4000);taps.push(n);
- if(taps.length>1){const iv=[];for(let i=1;i<taps.length;i++)iv.push(taps[i]-taps[i-1]);bpm=Math.round(Math.min(180,Math.max(40,60000/(iv.reduce((a,b)=>a+b)/iv.length))));bv.textContent=bpm;logT('bpm','herzschlag',()=>({bpm,quelle:'getippt'}))}});
 let BM=1;const sstep=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
 const tpF=document.querySelector('.tp[data-p="farbe"]');
 /* Werte aus der Theme-Datei für den Shader lesen */
@@ -1146,10 +1143,19 @@ function zeigeBild(rec,ok,weiter,vorschau){const d=new Date(rec.gespeichert),V=$
  karteGedanken($('bKarte'),$('bGed'),$('bMk'),rec.gedanken);
  if(!ortVon(rec.kontext&&rec.kontext.ort)&&SP.ortErlaubt())SP.kontext().then(k=>{const o=$('bOrt');if(o&&k)o.textContent=ortVon(k.ort)});
  const geh=w=>{if(BILD){BILD.stop();BILD=null}if(!w)return void(location.href=$('dZu').href);V.hidden=true;w()};
+ /* V122: Ablegen – die Karte gleitet in einen Kasten, „Abgelegt.“, dann öffnet sich der Kalender mit der neuen Karte oben */
+ const ablegen=()=>{const ziel=$('bKal').href;if(matchMedia('(prefers-reduced-motion: reduce)').matches){location.href=ziel;return}
+  const K=$('bKarte'),B=$('bKasten');B.style.transform='none';const r=K.getBoundingClientRect(),b=B.getBoundingClientRect();B.style.transform='';void B.offsetWidth;/* Endlage des Kastens messen */
+  V.classList.add('ablegen');$('bAb').textContent='Abgelegt.';
+  const sk=Math.min(.42,(b.width-24)/r.width),cx=b.left+b.width/2-(r.left+r.width/2),
+   ueber=b.top-sk*r.height/2-10-(r.top+r.height/2),drin=b.top+sk*r.height/2-30-(r.top+r.height/2);
+  K.animate([{transform:'none'},{transform:`translate(${cx}px,${ueber}px) scale(${sk})`,offset:.6},{transform:`translate(${cx}px,${drin}px) scale(${sk})`}],{duration:1150,easing:'cubic-bezier(.55,0,.25,1)',fill:'forwards'});
+  setTimeout(()=>{B.animate([{transform:'none'},{transform:'scale(1.03,.97)'},{transform:'none'}],{duration:320,easing:'ease-out'});if(window.haptik)haptik(14)},1150);
+  setTimeout(()=>{if(BILD){BILD.stop();BILD=null}location.href=ziel},1750)};
  /* V103: Vorschau – Zurück unten links, Speichern unten rechts */
  $('bZur').hidden=!vorschau;$('bZur').onclick=zurueck;$('bWeiter').textContent=vorschau?'Speichern':'Weiter';
  $('bWeiter').onclick=vorschau?()=>{const ok=festhalten(rec);if(ok===null)return;const w=profilDa()?null:()=>profilFragen(null);
-   if(!ok){$('bZur').hidden=true;$('bZeit').append('\u2002Nur in diesem Fenster gespeichert.');$('bWeiter').textContent='Weiter';$('bWeiter').onclick=()=>geh(w);return}geh(w)}:()=>geh(weiter);
+   if(!ok){$('bZur').hidden=true;$('bZeit').append('\u2002Nur in diesem Fenster gespeichert.');$('bWeiter').textContent='Weiter';$('bWeiter').onclick=()=>geh(w);return}if(w)geh(w);else ablegen()}:()=>geh(weiter);
  V.hidden=false;V.classList.add('an');if(window.EmotionBild)BILD=EmotionBild($('bCv'),rec,{gegen:true,gross:bildGross($('bKarte'),$('bCv')),mitte:bildMitte($('bKarte'),$('bCv'))});$('bWeiter').focus()}
 /* V22: Profil nach der ersten Emotion anlegen – Name nötig */
 const profilDa=()=>{const P=lj('profil',{})||{};return !!(P.angelegt||(P.name||'').trim())};/* V71: Name optional */
@@ -1170,7 +1176,7 @@ function pruefe(){const s=SCHR[SI],a=+$('dAlter').value;
  if(s==='geschlecht'&&$('dGe').getAttribute('aria-checked')==='true')GESCHLECHT=($('dGt').value||'').trim()||null;
  $('dFertig').disabled=!(s==='nutzer'?/^[a-z0-9._]{3,20}$/.test($('dNick').value):s==='alter'?(Number.isInteger(a)&&a>=8&&a<=120):s==='geschlecht'?!!GESCHLECHT:true)}
 $('dNick').addEventListener('input',()=>{$('dNick').value=$('dNick').value.toLowerCase().replace(/[^a-z0-9._]/g,'');pruefe()});
-let ALT_T=0;$('dAlter').addEventListener('input',()=>{$('dAlter').value=$('dAlter').value.replace(/\D/g,'');pruefe();
+$('dAlter').addEventListener('input',()=>{$('dAlter').value=$('dAlter').value.replace(/\D/g,'');pruefe();
  });/* V80: weiter nur mit Enter oder „Weiter“ */
 $('dG').querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{GESCHLECHT=b.dataset.g==='eigene'?(($('dGt').value||'').trim()||null):b.dataset.g;$('dGt').hidden=b.dataset.g!=='eigene';if(b.dataset.g==='eigene')$('dGt').focus();$('dG').querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-checked',String(x===b)));if(window.haptik)haptik(8);pruefe()}));
 $('dBild').addEventListener('change',()=>{const f=$('dBild').files[0];if(!f)return;bildKlein(f,u=>{PBILD=u;$('dVor').style.backgroundImage=`url("${u}")`;$('dVor').hidden=false;$('dBildL').textContent='Anderes Bild'})});
@@ -1181,9 +1187,7 @@ $('dMehr').addEventListener('submit',e=>{e.preventDefault();if($('dFertig').disa
  SP.senden('profil',{alter:P.alter,geschlecht:P.geschlecht,sichtbarkeit:P.sichtbarkeit||null,name_angegeben:!!(P.name||'').trim()});/* pseudonym, ohne Name, Nutzername und Bild */
  $('dZu').hidden=false;if(NACH_PROFIL){$('ovDone').hidden=true;NACH_PROFIL()}else location.href=$('dZu').href});
 /* Export: Emotionen, Schlüssel und Schlüssel-Plan zusammen */
-function exportieren(){const a=laden(),k=keys();if(LAST&&LAST.typ!=='schluessel'&&!a.some(r=>r.id===LAST.id))a.push(LAST);if(LAST&&LAST.typ==='schluessel'&&!k.some(r=>r.id===LAST.id))k.push(LAST);
- const b=new Blob([JSON.stringify({emotionen:a,schluessel:k,schluessel_plan:lj('schluessel_plan',null)},null,2)],{type:'application/json'}),u=URL.createObjectURL(b),l=document.createElement('a');
- l.href=u;l.download='emotionen-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(!$('ovDone').hidden||!$('ovBild').hidden))location.href=$('dZu').href});
 /* ---------- Schlüssel anbieten, formen, Schlüsselbund ---------- */
 let OFFER=null;

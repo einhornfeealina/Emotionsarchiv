@@ -6,10 +6,11 @@
 <style>html{background:#e9e9e4}@media (prefers-color-scheme:dark){html{background:#0b0b0c}}</style>
 <script>try{const m=localStorage.getItem('modus');if(m==='dark'||m==='light')document.documentElement.style.background=m==='dark'?'#0b0b0c':'#e9e9e4'}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Emotionen – Index</title>
+<title>archive of emotions – Übersicht</title>
+<meta name="robots" content="noindex">
 <!-- Automatisch erzeugt (GitHub_Upload) – nicht von Hand bearbeiten -->
 <script>
-const NEU={"haptik": "Haptik/haptik.js", "tour": "Tour/tour.js", "emotion_bild": "Emotion_Bild/emotion_bild.js", "start": "Start/start.html", "schluessel": "Schluessel/schluessel.html", "kalender": "Kalender/kalender.html", "profil": "Profil/profil.html", "schluesselbund": "Schluesselbund/schluesselbund.html", "netzwerk": "Netzwerk/netzwerk.html", "emotion-darstellung": "Darstellung_Regler/emotion-darstellung.html", "theme": "Theme/theme.css", "speicher": "Speicher/speicher.js", "forschung": "Forschung/forschung.html", "statistik": "Statistik/statistik.js", "navigation": "Navigation/navigation.js", "konto": "Konto/konto.js", "uebersicht": "Start/start.html"};
+const NEU={"haptik": "Haptik/haptik.js", "tour": "Tour/tour.js", "emotion_bild": "Emotion_Bild/emotion_bild.js", "start": "Start/start.html", "schluessel": "Schluessel/schluessel.html", "kalender": "Kalender/kalender.html", "profil": "Profil/profil.html", "schluesselbund": "Schluesselbund/schluesselbund.html", "netzwerk": "Netzwerk/netzwerk.html", "theme": "Theme/theme.css", "speicher": "Speicher/speicher.js", "forschung": "Forschung/forschung.html", "statistik": "Statistik/statistik.js", "navigation": "Navigation/navigation.js", "konto": "Konto/konto.js", "uebersicht": "Start/start.html"};
 (function(){const q=new URLSearchParams(location.search),z=q.get('zu');if(z&&NEU[z]){q.delete('zu');const r=q.toString();location.replace(NEU[z]+(r?'?'+r:''))}else if(!q.has('liste'))location.replace("Start/start.html"+location.search+location.hash)})();
 try{const m=localStorage.getItem('modus');if(m==='dark'||m==='light')document.documentElement.dataset.theme=m}catch(e){}
 </script>
@@ -21,8 +22,10 @@ main{max-width:640px;margin:0 auto;padding:calc(var(--s8) + env(safe-area-inset-
 h1{margin:0 0 var(--s8) -.04em;font-size:min(var(--fs-xl),15vw);font-weight:var(--fw-display);letter-spacing:var(--tr-display);line-height:var(--lh-display)}
 .go{display:flex;align-items:center;height:56px;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);padding:0 var(--s6);font-size:var(--fs-ui);font-weight:var(--fw-display);text-decoration:none;margin-bottom:var(--s8)}
 .go::after{content:"";flex:none;width:28px;height:20px;margin-left:auto;background:currentColor;-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat}
-ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-li a{display:grid;grid-template-columns:1fr auto;column-gap:var(--s4);padding:var(--s4) 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+h2{margin:0 0 var(--s2);font-size:var(--fs-l);font-weight:var(--fw-display);line-height:var(--lh-l);letter-spacing:var(--tr-l)}
+ul{list-style:none;margin:0 0 var(--s8);padding:0}
+li a{display:grid;grid-template-columns:1fr auto;column-gap:var(--s4);padding:var(--s3) 0;color:var(--ink);text-decoration:none}
+@media (hover:hover){li a b{transition:opacity var(--hover-dur) var(--hover-ease)}li a:hover b{text-decoration:underline;text-underline-offset:.18em}}
 li b{font-weight:var(--fw-display);font-size:var(--fs-ui)}
 li span{grid-column:1;font-size:var(--fs-s);color:var(--ink-soft)}
 li i{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;font-size:var(--fs-s);color:var(--ink-soft)}
@@ -30,26 +33,26 @@ li i{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;font-size:va
 </head>
 <body>
 <main>
-<h1>Emotionen</h1>
+<h1>archive of emotions</h1>
 <a class="go" href="Start/start.html">App öffnen</a>
+<h2>Forschung</h2>
 <ul>
-<li><a href="Start/start.html"><b>Start</b><span>was man beim Öffnen sieht, Einwilligung</span><i>V107</i></a></li>
-<li><a href="Schluessel/schluessel.html"><b>Archivieren</b><span>Emotion formen und archivieren, Schlüssel</span><i>V120</i></a></li>
-<li><a href="Kalender/kalender.html"><b>Kalender</b><span>archivierte Emotionen nach Tagen</span><i>V96</i></a></li>
-<li><a href="Netzwerk/netzwerk.html"><b>Netzwerk</b><span>vernetzen, Konto, Emotionen der Verbundenen</span><i>V65</i></a></li>
-<li><a href="Speicher/speicher.js"><b>Speicher</b><span>Einwilligung, Datenbank, Ort und Wetter</span><i>V6</i></a></li>
-<li><a href="Forschung/forschung.html"><b>Forschung</b><span>Übersicht der Daten fürs Team (mit Anmeldung)</span><i>V9</i></a></li>
-<li><a href="Navigation/navigation.js"><b>Navigation</b><span>untere Leiste: Hover ruhig beim Seitenwechsel</span><i>V2</i></a></li>
-<li><a href="Statistik/statistik.js"><b>Statistik</b><span>Dein Archiv – Kacheln im Profil, wachsen mit der Nutzung</span><i>V25</i></a></li>
-<li><a href="Haptik/haptik.js"><b>Haptik</b><span>Vibration bei Berührungen</span><i>V1</i></a></li>
-<li><a href="Tour/tour.js"><b>Tour</b><span>Erklär-Fenster beim ersten Durchlauf</span><i>V20</i></a></li>
-<li><a href="Emotion_Bild/emotion_bild.js"><b>Emotion-Bild</b><span>archivierte Emotion bewegt zeigen (Kalender)</span><i>V10</i></a></li>
-<li><a href="Profil/profil.html"><b>Profil</b><span>Einstellungen</span><i>V93</i></a></li>
-<li><a href="Schluesselbund/schluesselbund.html"><b>Schlüsselbund</b><span>Blüte, Blätter neu formen – über Profil</span><i>V32</i></a></li>
-<li><a href="Darstellung_Regler/emotion-darstellung.html"><b>Darstellung</b><span>Labor für Regler und Look</span><i>V25</i></a></li>
-<li><a href="Theme/theme.css"><b>Theme</b><span>alle Gestaltungswerte</span><i>V43</i></a></li>
-<li><a href="Konto/konto.js"><b>konto</b><span></span><i>V3</i></a></li>
+<li><a href="Forschung/forschung.html"><b>Forschung</b><span>Übersicht der Daten fürs Team (mit Anmeldung)</span><i>V10</i></a></li>
 </ul>
+<h2>Projektlog</h2>
+<ul>
+<li><a href="Projektlog/projektlog.html#knapp"><b>Projektlog knapp</b><span>das Wichtigste in Kürze</span><i>V2</i></a></li>
+<li><a href="Projektlog/projektlog.html#ausfuehrlich"><b>Projektlog ausführlich</b><span>jeder Schritt mit Gründen und Tests</span><i>V208</i></a></li>
+</ul>
+<h2>App</h2>
+<ul>
+<li><a href="Schluessel/schluessel.html"><b>Archivieren</b><span>Emotion formen und archivieren, Schlüssel</span><i>V123</i></a></li>
+<li><a href="Kalender/kalender.html"><b>Kalender</b><span>archivierte Emotionen nach Tagen</span><i>V99</i></a></li>
+<li><a href="Netzwerk/netzwerk.html"><b>Netzwerk</b><span>vernetzen, Konto, Emotionen der Verbundenen</span><i>V69</i></a></li>
+<li><a href="Profil/profil.html"><b>Profil</b><span>Einstellungen</span><i>V97</i></a></li>
+<li><a href="Schluesselbund/schluesselbund.html"><b>Schlüsselbund</b><span>Blüte, Blätter neu formen – über Profil</span><i>V33</i></a></li>
+</ul>
+
 </main>
 </body>
 </html>

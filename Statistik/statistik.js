@@ -1,3 +1,4 @@
+/* Statistik V26: beim Freischalten blendete die Rückseite (Satz) kurz mit ein und lag über der Vorderseite – sie bleibt jetzt verborgen. */
 /* Statistik V25: Wochenrückblick mit Jahreszahl (16.12. – 23.12.2026). */
 /* Statistik V24: Mappen: Umdrehen-Pfeil statt Info-i oben rechts. */
 /* Statistik V23: Mappen schalten langsamer frei (1, 3, 6, 10, 15, 20, 26, 33, 40, 50, 60, 75, 90 Emotionen statt bis 30). Wochenrückblick: der Hinweis beim Antippen hat seinen Platz von Anfang an – nichts springt. */
@@ -191,7 +192,7 @@ if(!document.getElementById('statCss')){const st=$e('style');st.id='statCss';st.
 .stat .k.geht-auf .ent .sl .bg{animation:bgAuf .8s cubic-bezier(.3,1.6,.5,1) forwards}
 .stat .k.geht-auf .ent .sl{animation:slHuepf .8s ease-out .1s}
 .stat .k.geht-auf .ent{animation:entWeg .9s ease-in 1.3s forwards}
-.stat .k.geht-auf>:not(.ent):not(.mp){animation:entDa 1s cubic-bezier(.2,.9,.3,1) 1.5s forwards}
+.stat .k.geht-auf>:not(.ent):not(.mp):not(.rs){animation:entDa 1s cubic-bezier(.2,.9,.3,1) 1.5s forwards}
 @keyframes bgAuf{0%{transform:none}45%{transform:translateY(-3.5px)}100%{transform:translateY(-3.5px) rotate(38deg)}}
 @keyframes slHuepf{0%,100%{transform:none}40%{transform:scale(1.12)}}
 @keyframes entWeg{to{opacity:0;transform:scale(1.04)}}
@@ -274,7 +275,7 @@ const melde=(a,d)=>{try{if(window.SP&&SP.melde)SP.melde(a,d)}catch(_){}};
 const einmal=k=>{try{const s=JSON.parse(sessionStorage.getItem('stat_ev')||'{}');if(s[k])return false;s[k]=1;sessionStorage.setItem('stat_ev',JSON.stringify(s));return true}catch(_){return true}};
 window.Statistik=function(el){const E=lade(),N=E.length,F=felder(E);let gesehen=0,hat=false;try{const v=localStorage.getItem('stat_frei');hat=v!==null;gesehen=+v||0}catch(_){}
  if(NEU===null){NEU=new Set();let z=0;F.forEach(f=>{if(f.frei){z++;if(z>gesehen&&(hat||z>1))NEU.add(f.t)}});NEU.forEach(t=>melde('karte_frei',{karte:t}))}
- el.innerHTML='';el.classList.add('stat');const ges=F.length;let frei=0,offen=null;
+ el.innerHTML='';el.classList.add('stat');let frei=0,offen=null;
  const zu=()=>{if(!offen)return;const o=offen;offen=null;o.classList.add('geht');setTimeout(()=>{o.remove();if(GB){GB.stop();GB=null}},260)};
  let GB=null,RA=null;
  const auf=(f,i,von)=>{if(window.haptik)haptik(6);melde('karte_geoeffnet',{karte:f.t});const g=$e('div','stat stat-gross');g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');g.setAttribute('aria-label',f.t);

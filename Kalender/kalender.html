@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../Theme/theme.css">
 <script src="../Emotion_Bild/emotion_bild.js"></script>
 <script src="../Navigation/navigation.js"></script>
+<script src="../Konto/konto.js"></script>
 <script>try{const m=localStorage.getItem('modus');if(m==='dark'||m==='light')document.documentElement.dataset.theme=m}catch(e){}document.documentElement.classList.add('laedt');addEventListener('load',()=>requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove('laedt'))))</script>
 <style>
 *{box-sizing:border-box;min-width:0}
@@ -245,6 +246,11 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .it button:focus-visible .rk path{stroke-width:calc(var(--stroke) * 5)}
 .liste.karton .it button>.dt,.app.hoch .it.karton button>.dt{font-size:var(--fs-m);font-weight:var(--fw-ui);letter-spacing:var(--tr-text);line-height:var(--lh-l)}
 .it .blatt canvas,.gross .karte canvas{mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect;-webkit-mask-composite:source-in}
+/* V97: Landen nach dem Ablegen – nur Bewegung, keine Transparenz (sonst schiene der Stapel durch) */
+#liste .it>button.landet{animation:landen .75s cubic-bezier(.2,.9,.3,1) .1s both}
+@keyframes landen{from{transform:translateY(-64px)}}
+/* weiche Kante unten: die Liste läuft über 32 px aus, statt hart abgeschnitten zu werden (gleich in Kalender, Feed und Profil) */
+.liste{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 32px),transparent)}
 </style>
 <style>
 .it button:focus-visible .rk path{stroke-width:calc(var(--stroke) * 2)!important}
@@ -430,7 +436,7 @@ const APP=document.querySelector('.app');
 /* V55: Liste aufgezogen = Archivkasten offen: ein Blatt steht offen und zeigt die Emotion als Karte, die anderen liegen als Reiter darunter. Reiter antippen → dieses Blatt öffnen; offenes Blatt antippen → große Karte. */
 let BLATT=null;
 /* V60: Liste aufgezogen = alle Ordner stehen offen, jeder zeigt seine Emotion; gezeichnet wird nur, was gerade zu sehen ist. Scrollen statt Antippen. */
-const BIO=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{const li=e.target;if(e.isIntersecting){if(!li._b&&li._r&&window.EmotionBild){const alt=li.querySelector('.blatt canvas');if(!alt)return;const cv=alt.cloneNode(false);alt.replaceWith(cv);li._b=EmotionBild(cv,li._r,{gegen:true})}}else if(li._b){li._b.stop();li._b=null}}),{root:document.getElementById('liste'),rootMargin:'40% 0px'}):null;
+
 /* V62: Archivkarton flüssig – die Liste scrollt ganz normal und rastet über gleich große unsichtbare Stufen ein (kein Springen).
    Die Ordner selbst liegen fest übereinander; beim Scrollen gleitet der obere weich auf und der davor zu – nur über Verschiebung, ohne dass sich das Layout ändert. */
 /* V65: Ruhiger Karton – die Ordner liegen auf einer festen Bühne (sticky), nur unsichtbare Stufen scrollen.
@@ -549,5 +555,11 @@ J=H.getFullYear();M=H.getMonth();monat(0);
 function KA(w,o,T,R,tl,tw){/* nur die obere Kante (trennt gestapelte Mappen), ohne die Seiten */const x0=o,y0=o,x1=w-o;return `M${x0} ${y0+tl}Q${x0} ${y0} ${x0+tl} ${y0}L${tw-4} ${y0}Q${tw} ${y0} ${tw+4} ${y0+3}L${tw+T-3} ${T-3}Q${tw+T} ${T} ${tw+T+4} ${T}L${x1-R} ${T}Q${x1} ${T} ${x1} ${T+R}`}
  const set=K=>{if(!K)return;const sv=K.querySelector('.mpk'),cv=K.querySelector('canvas');if(!sv||!cv)return;const w=K.offsetWidth,h=K.offsetHeight;if(!w||!h)return;const o=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--stroke'))||2)/2,tw=Math.round(.44*w);sv.setAttribute('viewBox',`0 0 ${w} ${h}`);sv.children[0].setAttribute('d',MP(w,h,o,16,22,10,tw,22));{const I=8,k=sv.children[1];k.setAttribute('d',MP(w-2*I,h-2*I,o,16,14,4,tw-1.41*I,14));k.setAttribute('transform',`translate(${I} ${I})`)}};/* Innenkontur */
  const ro=new ResizeObserver(es=>es.forEach(e=>set(e.target.closest(SEL))));document.querySelectorAll(SEL).forEach(K=>{ro.observe(K);K.querySelectorAll('h2,.zt').forEach(x=>ro.observe(x));new MutationObserver(()=>set(K)).observe(K,{childList:true,subtree:true,characterData:true})})})();</script>
+<script>/* V97: nach dem Ablegen (?neu) rutscht die neue Karte oben in den Stapel */
+(function(){const q=new URLSearchParams(location.search);if(!q.has('neu'))return;q.delete('neu');try{history.replaceState(history.state,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}catch(_){}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const los=()=>{const b=document.querySelector('#liste .it>button');if(!b)return;b.classList.add('landet');b.addEventListener('animationend',()=>b.classList.remove('landet'),{once:true});if(window.haptik)setTimeout(()=>haptik(8),520)};
+ if(document.readyState==='complete')requestAnimationFrame(los);else addEventListener('load',()=>requestAnimationFrame(los),{once:true})})();</script>
+<script>/* V97: nach dem Ablegen landet man hier statt im Start – darum gleicht auch der Kalender neue Emotionen still ab (nur wenn vernetzt) */setTimeout(()=>{try{const P=JSON.parse(localStorage.getItem('profil')||'{}');if(window.Netz&&Netz.an()&&(P.sichtbarkeit==='vernetzt'||localStorage.getItem('netz_stand')))Netz.abgleich()}catch(_){}},1500);</script>
 </body>
 </html>

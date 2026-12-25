@@ -44,7 +44,6 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .mode button svg{width:16px;height:16px}
 .mode button svg path{fill:none;stroke:currentColor;stroke-width:var(--stroke);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .mode button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.unten{flex:none;padding:var(--s4) 0 calc(var(--s5) + env(safe-area-inset-bottom));background:var(--bg)}
 .reihe{position:relative;display:flex;align-items:center;gap:var(--s2)}
 .reihe::before{content:"";position:absolute;left:var(--s6);right:var(--s6);top:50%;height:var(--stroke);margin-top:calc(var(--stroke) / -2);background:var(--ink)}
 .reihe.zu::before{left:calc(var(--s6) + var(--i,0) * (var(--pill) + var(--s2)))}
@@ -62,14 +61,12 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .bar:not(:disabled):hover::after{transform:translateX(var(--hover-push))}
 }
 .ringb svg path{stroke-width:var(--stroke);vector-effect:non-scaling-stroke}
-.bar::after,.slide::after{content:"";flex:none;width:28px;height:20px;background:currentColor;-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat;font-size:0}
+.bar::after{content:"";flex:none;width:28px;height:20px;background:currentColor;-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat;font-size:0}
 @media (hover:hover){
 .tab,.pl,.pill,.ringb,.mode button{transition:transform var(--hover-dur) var(--hover-ease),background .2s,color .2s,opacity .2s}
 .tab:hover,.pl:hover,.pill:hover,.ringb:hover,.mode button:hover{transform:scale(var(--hover-scale))}
 .bar::after{display:inline-block;transition:transform var(--hover-dur) var(--hover-ease)}
 .bar:hover::after{transform:translateX(var(--hover-push))}
-.sk{transition:transform .35s cubic-bezier(.2,.8,.2,1),scale var(--hover-dur) var(--hover-ease)}
-.sk:not(:disabled):hover{scale:var(--hover-scale-handle)}
 }
 .kette{position:relative;display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,3cqh,var(--s6));width:100%;max-width:520px;height:100%;container-type:size}
 .kst{place-items:stretch center}

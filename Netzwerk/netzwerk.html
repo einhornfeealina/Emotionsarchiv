@@ -70,10 +70,9 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 }
 .ein{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s4);width:100%;min-height:56px;padding:var(--s2) 0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l);text-align:left;cursor:pointer;transform-origin:left center}
 .ein span{font-size:var(--fs-m);letter-spacing:var(--tr-text);font-weight:var(--fw-ui)}
-.ein:focus-visible,.pill:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ein:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media (hover:hover){
-.pill,.ein{transition:transform var(--hover-dur) var(--hover-ease)}
-.pill:hover{transform:scale(var(--hover-scale))}
+.ein{transition:transform var(--hover-dur) var(--hover-ease)}
 .ein:hover{transform:scale(var(--hover-scale))}
 }
 .inhalt>[hidden]{display:none!important}
@@ -94,7 +93,6 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .gruppe{display:grid;gap:var(--s3)}
 .gruppe[hidden]{display:none}
 .gruppe>h2{margin:0;font-size:var(--fs-m);font-weight:var(--fw-display);letter-spacing:var(--tr-text);line-height:var(--lh-text)}
-.post{display:grid;gap:var(--s3)}
 .wer{display:flex;align-items:center;gap:var(--s3);width:max-content;max-width:100%;padding:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:var(--fs-ui);font-weight:var(--fw-display);cursor:pointer;text-align:left}
 .av{flex:none;width:36px;height:36px;border-radius:50%;background:var(--ink) center/cover no-repeat;color:var(--bg);display:grid;place-items:center;font-size:var(--fs-m);font-weight:var(--fw-display);text-transform:lowercase}
 .av.gross{width:96px;height:96px;font-size:var(--fs-l)}
@@ -253,11 +251,23 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .fk .blatt canvas{mask-composite:intersect;-webkit-mask-composite:source-in}
 .fk .nu{padding:28px 28px 0!important}
 .fk .fuss{padding:var(--s3) 28px calc(28px + 16px)!important}
+/* V67: stilles Zeichen – Pille unten rechts; bei der eigenen Karte stehen dort die Bilder der Menschen, die bei dir waren */
+.fk .bd{position:absolute;z-index:3;right:20px;bottom:28px;height:36px;padding:0 var(--s4);border:0;border-radius:var(--r-pill);background:transparent;box-shadow:inset 0 0 0 var(--stroke) var(--bg);color:var(--bg);font:var(--fw-ui) var(--fs-m)/1 var(--font);letter-spacing:var(--tr-text);cursor:pointer}
+.fk .bd[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+.fk .bd:focus-visible{outline:2px solid var(--bg);outline-offset:3px}
+@media (hover:hover){.fk .bd{transition:transform var(--hover-dur) var(--hover-ease)}.fk .bd:hover{transform:scale(var(--hover-scale))}}
+.fk .bdl{position:absolute;z-index:3;right:20px;bottom:28px;height:36px;margin:0;display:flex;align-items:center;gap:var(--s2);color:var(--bg);font:var(--fw-ui) var(--fs-m)/1 var(--font);letter-spacing:var(--tr-text)}
+.fk .bdl .avs{display:flex}
+.fk .bdl .av{width:24px;height:24px;margin-left:-6px;background-color:var(--bg);color:var(--ink);font-size:12px;box-shadow:0 0 0 2px var(--ink)}
+.fk .bdl .av:first-child{margin-left:0}
+.fk .fuss .zt{padding-right:7.5rem}
 .fk .blatt{overflow:visible!important;z-index:1}
 .fk .nu,.fk .fuss{position:relative;z-index:2}
 .fk .fuss::before{content:"";position:absolute;left:12px;right:12px;bottom:12px;z-index:-1;background:linear-gradient(to top,color-mix(in srgb,var(--ink) 70%,transparent) 0,color-mix(in srgb,var(--ink) 62%,transparent) calc(100% - 160px),color-mix(in srgb,var(--ink) 30%,transparent) calc(100% - 80px),transparent 100%);pointer-events:none}
 .fk .fuss::before{opacity:1!important;transition:none!important;top:var(--st,-160px)!important}
 .fk .blatt canvas{-webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent)!important;mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent)!important}
+/* weiche Kante unten: die Liste läuft über 32 px aus, statt hart abgeschnitten zu werden (gleich in Kalender, Feed und Profil) */
+.inhalt:not(.feed),.inhalt.feed #pE{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 32px),transparent)}
 </style>
 <script src="../Speicher/speicher.js"></script>
 <script src="../Emotion_Bild/emotion_bild.js"></script>
@@ -292,12 +302,10 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
     <p id="wH" aria-live="polite"></p>
     <div class="kr"><button type="button" class="kweg" id="wNochmal">Nochmal senden</button><button class="kok" id="wOk">Bestätigt</button></div>
     <button type="button" class="ka" id="wAnders">Andere E-Mail</button></div>
-   <div class="kschritt" id="k6" hidden><p class="kt">Deine E-Mail ist bestätigt.</p><p>Du kannst dieses Fenster schließen und in der App weitermachen – tippe dort auf „Bestätigt“.</p></div>
    <form class="kschritt" id="k7" hidden><p class="kt">Neues Passwort</p>
     <label class="vh" for="nPw">Neues Passwort</label><input class="knick" id="nPw" type="password" autocomplete="new-password" placeholder="Neues Passwort (mind. 8 Zeichen)" minlength="8">
     <p id="nH" aria-live="polite"></p>
     <div class="kr"><button type="button" class="kweg" id="nZur">Abbrechen</button><button class="kok" id="nOk" disabled>Speichern</button></div></form>
-   <div class="kschritt" id="k8" hidden><p class="kt">Dein Passwort ist geändert.</p><p>Du kannst dieses Fenster schließen und dich in der App mit dem neuen Passwort anmelden.</p></div>
   </div>
   <p id="nTx" hidden></p>
   <button class="aus" id="vDoch" style="margin-top:auto" hidden>Doch vernetzen</button>
@@ -338,7 +346,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
   if(anim)[$('nTx'),$('vDoch'),$('netz')].filter(e=>!e.hidden).forEach(blende);
   feedKlasse();if(v==='vernetzt')start()}
  function karte(schritt,hinweis){$('nTx').hidden=$('vDoch').hidden=$('netz').hidden=true;const K=$('vK');K.hidden=false;K.classList.remove('weg');
-  ['k1','k2','k3','k4','k5','k6','k7','k8'].forEach((k,i)=>$(k).hidden=schritt!==i+1);blende($('k'+schritt));
+  ['k1','k2','k3','k4','k5',null,'k7'].forEach((k,i)=>{if(k)$(k).hidden=schritt!==i+1});blende($('k'+schritt));
   if(schritt===2){$('vNick').value=lade().nutzername||'';if(hinweis)fehler('vNickH',hinweis);else{fehler('vNickH','');$('vNickH').textContent='Kleinbuchstaben, Zahlen, Punkt oder Unterstrich.'}pruefe();setTimeout(()=>$('vNick').focus(),80)}
   if(schritt===3){const w=NETZ?Netz.kontoInfo():{};if(w.email&&!$('lMail').value)$('lMail').value=w.email;fehler('lH',hinweis);lpr();setTimeout(()=>($('lMail').value?$('lPw'):$('lMail')).focus(),80)}
   if(schritt===7){$('nPw').value='';fehler('nH',hinweis);npr();setTimeout(()=>$('nPw').focus(),80)}
@@ -394,19 +402,20 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
   const r=NETZ?await Netz.vergessen(m):{ok:false,fehler:'Das Netzwerk ist noch nicht eingerichtet.'};b.disabled=false;
   if(!r.ok){fehler('lH',r.fehler);return}melde('netz_passwort_vergessen',{});
   $('lH').textContent='Falls es zu '+m+' ein Konto gibt, kommt gleich eine E-Mail mit einem Link. Tippe darauf, um ein neues Passwort festzulegen.'});
- let NEUSEITE=false;/* Link in einem anderen Browser als die App geöffnet */
+ const STARTSEITE='../Start/start.html';
+ let NEUSEITE=false;/* Link in einem anderen Browser als die App geöffnet → danach zum Start (V66) */
  const npr=()=>{$('nOk').disabled=$('nPw').value.length<8};$('nPw').addEventListener('input',npr);
- $('nZur').addEventListener('click',()=>{if(NEUSEITE){karte(1);return}const v=lade().sichtbarkeit;if(v)inhalt(false);else karte(3)});
+ $('nZur').addEventListener('click',()=>{if(NEUSEITE){location.replace(STARTSEITE);return}const v=lade().sichtbarkeit;if(v)inhalt(false);else karte(3)});
  $('k7').addEventListener('submit',async e=>{e.preventDefault();if($('nOk').disabled)return;$('nOk').disabled=true;fehler('nH','');$('nH').textContent='Einen Moment …';
-  const r=await Netz.neuesPasswort($('nPw').value,{merken:!NEUSEITE});
+  const r=await Netz.neuesPasswort($('nPw').value);
   if(!r.ok){if(r.abgelaufen){karte(3,r.fehler);return}fehler('nH',r.fehler);npr();return}
   $('nPw').value='';melde('netz_passwort_neu',{});
-  if(r.nurGeaendert){karte(8);return}
+  if(NEUSEITE){location.replace(STARTSEITE);return}
   QUELLE='konto_angemeldet';if(!lade().nutzername){karte(2);return}fertig()});
  /* ---------- Vernetzt: Liste und Menschen ---------- */
  let D=null,ZUL=null,RAS=null,GEST=false;
  try{ZUL=localStorage.getItem('netz_zuletzt')}catch(_){}
- const tag=s=>{const d=new Date(s);return d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'})+' '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})};
+ 
  const av=p=>`<span class="av"${p&&p.bild?` style="background-image:url('${esc(p.bild)}')"`:''} aria-hidden="true">${p&&p.bild?'':esc((p&&p.nutzername||'?')[0])}</span>`;
  const nick=p=>'@'+(p&&p.nutzername||'unbekannt');
  function status(t){const s=$('nStatus');s.hidden=!t;s.textContent=t||''}
@@ -421,13 +430,24 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
  function karteHtml(e,p){return `<div class="ek">${MAPPE}${p?`<button type="button" class="la wer" data-p="${esc(e.user_id)}">${av(p)}<span>${esc(nick(p))}</span></button>`:`<p class="la">${esc(kurz(e.gespeichert))}</p>`}<div class="kopf"><h3>${esc(e.name)}</h3>${p?`<p class="zt">${esc(kurz(e.gespeichert))}</p>`:''}</div><canvas aria-hidden="true"></canvas></div>`}
  function emotionen(){const P=$('pE');const vb=D?D.verbindungen.filter(v=>v.status==='bestaetigt'):[];
   if(!D){P.innerHTML='';return}
-  if(!vb.length){stopFeed();FK=null;P.innerHTML=`<p class="hinweis">Hier erscheinen die Emotionen der Menschen, mit denen du verbunden bist.</p>`;feedKlasse();return}
   const em=D.emotionen.filter(e=>D.profile.has(e.user_id)),grenze=ZUL?Date.parse(ZUL):0;
+  if(!vb.length&&!em.length){stopFeed();FK=null;P.innerHTML=`<p class="hinweis">Hier erscheinen die Emotionen der Menschen, mit denen du verbunden bist.</p>`;feedKlasse();return}
   if(!em.length){stopFeed();FK=null;P.innerHTML=`<p class="hinweis">Noch keine Emotionen.</p>`;feedKlasse();return}
   /* V45: Archivkasten – eine Mappe offen, die anderen klein darunter */
   const alt=P.scrollTop;stopFeed();
-  P.innerHTML=`<div class="buehne"><ol class="fl">${em.map((e,i)=>{const p=D.profile.get(e.user_id);return `<li><div class="fk" data-i="${i}"><svg class="mp" aria-hidden="true"><path/><path class="kp"/><path class="tk"/></svg><button type="button" class="nu" data-p="${esc(e.user_id)}">${av(p)}<span>${esc(nick(p))}</span></button><div class="blatt"><canvas aria-hidden="true"></canvas></div><div class="fuss"><h3>${esc(e.name)}</h3><p class="zt">${esc(kurz(e.gespeichert))}&nbsp;&nbsp;${esc(uhr(e.gespeichert))}</p></div></div></li>`}).join('')}</ol></div>`;
+  P.innerHTML=`<div class="buehne"><ol class="fl">${em.map((e,i)=>{const p=D.profile.get(e.user_id),ich=e.user_id===D.ich;/* V67: die eigene Emotion als „du“, bei den anderen das stille Zeichen */
+   return `<li><div class="fk${ich?' du':''}" data-i="${i}"><svg class="mp" aria-hidden="true"><path/><path class="kp"/><path class="tk"/></svg>${ich?`<span class="nu">${av(p)}<span>du</span></span>`:`<button type="button" class="nu" data-p="${esc(e.user_id)}">${av(p)}<span>${esc(nick(p))}</span></button>`}<div class="blatt"><canvas aria-hidden="true"></canvas></div><div class="fuss"><h3>${esc(e.name)}</h3><p class="zt">${esc(kurz(e.gespeichert))}&nbsp;&nbsp;${esc(uhr(e.gespeichert))}</p></div>${zeichenHtml(e,ich)}</div></li>`}).join('')}</ol></div>`;
   [...P.querySelectorAll('.fk')].forEach((c,i)=>c._e=eintrag(em[i]));feedKlasse();feedMass(alt)}
+ /* ---------- V67: stilles Zeichen „bei dir“ – keine Zahl, kein Ranking; nur die Person selbst sieht, wer bei ihr war ---------- */
+ function zeichenHtml(e,ich){if(!D.reaktionAn)return '';const R=D.reaktionen.filter(r=>r.emotion_id===e.id);
+  if(ich){const W=R.map(r=>D.profile.get(r.von)).filter(Boolean);if(!W.length)return '';
+   return `<p class="bdl" aria-label="bei dir: ${esc(W.map(nick).join(', '))}"><span class="avs" aria-hidden="true">${W.slice(0,3).map(av).join('')}</span><span aria-hidden="true">bei dir</span></p>`}
+  const an=R.some(r=>r.von===D.ich);return `<button type="button" class="bd" data-z="${esc(e.id)}" aria-pressed="${an}">bei dir</button>`}
+ $('pE').addEventListener('click',async ev=>{const b=ev.target.closest('.bd');if(!b||!D)return;ev.stopPropagation();
+  const id=b.dataset.z,an=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(an));if(window.haptik)haptik(an?12:6);
+  D.reaktionen=D.reaktionen.filter(r=>!(r.emotion_id===id&&r.von===D.ich));if(an)D.reaktionen.push({emotion_id:id,von:D.ich});
+  const r=await Netz.zeichen(id,an);if(!r.ok){b.setAttribute('aria-pressed',String(!an));D.reaktionen=D.reaktionen.filter(x=>!(x.emotion_id===id&&x.von===D.ich));if(!an)D.reaktionen.push({emotion_id:id,von:D.ich})}
+  else melde('netz_zeichen',{an})});
  /* ---------- V45: Archivkasten im Feed (wie die Kalenderliste) ---------- */
  let FK=null;const T_=14;
  function feedKlasse(){document.querySelector('.inhalt').classList.toggle('feed',!$('netz').hidden&&!$('pE').hidden&&!!$('pE').querySelector('.fk'))}
@@ -524,7 +544,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
  (async()=>{const l=NETZ?await Netz.ausLink():null;
   if(l&&l.ok&&l.neuesPasswort){try{NEUSEITE=!localStorage.getItem('einwilligung')}catch(_){}karte(7);return}
   if(l&&l.ok){melde('netz_bestaetigt_email',{link:true});let neu=true;try{neu=!localStorage.getItem('einwilligung')}catch(_){}
-   if(neu){karte(6);return}/* anderer Browser als die App */
+   if(neu){location.replace(STARTSEITE);return}/* V66: anderer Browser als die App → angemeldet direkt in die App (Start mit Einrichtung) statt „Fenster schließen“ */
    if(!lade().nutzername){karte(2);return}fertig();return}
   if(l&&!l.ok){karte(3,l.fehler);return}
   const v=lade().sichtbarkeit;

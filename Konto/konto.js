@@ -1,4 +1,8 @@
-/* Konto V3 – Netzwerk-Konto mit E-Mail und Passwort (Supabase).
+/* Konto V4 – eigene Emotionen im Feed, stilles Zeichen „bei dir“.
+   · lesen() liefert jetzt auch die eigenen geteilten Emotionen und das eigene Profil (im Feed als „du“).
+   · lesen().reaktionen: eigene Zeichen und die Zeichen bei den eigenen Emotionen (Tabelle netz_reaktion, SQL V3); reaktionAn=false, solange die Tabelle fehlt.
+   · zeichen(emotionId, an) setzt oder nimmt das eigene Zeichen zurück.
+   Konto V3 – Netzwerk-Konto mit E-Mail und Passwort (Supabase).
    · V3: Passwort vergessen. vergessen(email) schickt einen Link zum Zurücksetzen (verrät nicht, ob es das Konto gibt).
      Kommt man über diesen Link zurück (#…type=recovery), meldet ausLink() {ok, neuesPasswort:true}; die Anmeldung aus dem Link bleibt nur im Arbeitsspeicher,
      bis neuesPasswort(pw) das Passwort gesetzt hat. Erst dann ist man angemeldet (oder, mit {merken:false}, nur das Passwort geändert – für einen fremden Browser).
@@ -67,13 +71,19 @@ function abgleich(){if(!an())return Promise.resolve({ok:false});if(AB)return AB;
 /* ---------- Lesen: Verbindungen, Profile, Emotionen der Verbundenen ---------- */
 async function lesen(){const v=await api('netz_verbindung?select=von,an,status,erstellt,bestaetigt');if(!v.ok)return null;const ich=v.uid;
  const andere=[...new Set((v.d||[]).map(x=>x.von===ich?x.an:x.von))];
- let profile=[],em=[];
- if(andere.length){const ids=andere.map(encodeURIComponent).join(',');
-  const p=await api('netz_profil?select=user_id,nutzername,bild&user_id=in.('+ids+')');profile=p.ok?p.d||[]:[];
-  const e=await api('netz_emotion?select=id,user_id,art,name,gespeichert,erstellt,bild&user_id=neq.'+ich+'&order=gespeichert.desc&limit=300');em=e.ok?e.d||[]:[]}
+ /* V4: das eigene Profil und die eigenen geteilten Emotionen gehören dazu (im Feed als „du“) */
+ const ids=[ich,...andere].map(encodeURIComponent).join(',');
+ const [p,e,r]=await Promise.all([api('netz_profil?select=user_id,nutzername,bild&user_id=in.('+ids+')'),
+  api('netz_emotion?select=id,user_id,art,name,gespeichert,erstellt,bild&order=gespeichert.desc&limit=300'),
+  api('netz_reaktion?select=emotion_id,von,erstellt')]);
+ const profile=p.ok?p.d||[]:[],em=e.ok?e.d||[]:[],reaktionen=r.ok?r.d||[]:[];
  const PM=new Map(profile.map(p=>[p.user_id,p]));
  const verb=(v.d||[]).map(x=>{const o=x.von===ich?x.an:x.von;return {person:o,profil:PM.get(o)||null,status:x.status,ichFrage:x.von===ich,erstellt:x.erstellt,bestaetigt:x.bestaetigt}});
- return {ich,verbindungen:verb,profile:PM,emotionen:em}}
+ return {ich,verbindungen:verb,profile:PM,emotionen:em,reaktionen,reaktionAn:r.ok}}
+/* V4: stilles Zeichen „bei dir“ setzen (an=true) oder zurücknehmen */
+async function zeichen(emotionId,an){const k=await sitzung();if(!k)return {ok:false};
+ if(an){const r=await api('netz_reaktion',{method:'POST',prefer:'return=minimal',body:{emotion_id:emotionId,von:k.uid}});return {ok:r.ok||r.status===409}}
+ const r=await api('netz_reaktion?emotion_id=eq.'+encodeURIComponent(emotionId)+'&von=eq.'+k.uid,{method:'DELETE',prefer:'return=minimal'});return {ok:r.ok}}
 async function suchen(q){q=String(q||'').toLowerCase().replace(/[^a-z0-9._]/g,'');if(q.length<2)return [];
  const r=await api('netz_profil?select=user_id,nutzername,bild&nutzername=ilike.'+encodeURIComponent(q.replace(/[._]/g,c=>'\\'+c))+'*&order=nutzername.asc&limit=12');
  const k=lj('netz_konto',{})||{};return r.ok?(r.d||[]).filter(p=>p.user_id!==k.uid):[]}
@@ -150,5 +160,5 @@ async function verlassen(){const k=await sitzung();
  abmelden();return {ok:true}}
 function abmelden(){['netz_konto','netz_stand','netz_geteilt','netz_wartet','netz_zuletzt'].forEach(k=>{try{localStorage.removeItem(k)}catch(_){}})}
 
-window.Netz={an,sitzung,api,abgleich,lesen,suchen,anfragen,bestaetigen,loesen,kontoInfo,nutzernameFrei,registrieren,nochmalSenden,ausLink,anmelden,vergessen,neuesPasswort,verlassen,abmelden,bildVon,VERSION:'konto_V3'};
+window.Netz={an,sitzung,api,abgleich,lesen,zeichen,suchen,anfragen,bestaetigen,loesen,kontoInfo,nutzernameFrei,registrieren,nochmalSenden,ausLink,anmelden,vergessen,neuesPasswort,verlassen,abmelden,bildVon,VERSION:'konto_V4'};
 })();

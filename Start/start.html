@@ -40,14 +40,9 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 @keyframes da{to{opacity:1}}
 .kx{margin:0;font-size:var(--fs-m);font-weight:var(--fw-ui)}
 .kx:empty{display:none}
-.chips{display:flex}
-.chips:empty{display:none}
 .form{position:fixed;z-index:0;filter:url(#goo);cursor:grab;user-select:none;-webkit-user-select:none}
 .form:active{cursor:grabbing}
 .form i{position:absolute;display:block;background:var(--c);transform:translate(-50%,-50%);transform-origin:0 0}
-.chips{align-items:center;gap:var(--s1);flex-wrap:wrap;min-height:var(--tap);text-decoration:none;position:relative;z-index:2}
-.chip{width:24px;height:24px;border-radius:50%;background:var(--c);filter:url(#flaeche)}
-.chip.key{border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
 .head{flex:none;display:flex;align-items:center;gap:var(--s3);height:56px}
 .ringb{flex:none;width:var(--tap);height:var(--tap);margin-left:calc(var(--s3) * -1);border:0;padding:0;background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;text-decoration:none}
 .ringb svg{width:24px;height:24px}
@@ -91,8 +86,6 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .ov{position:fixed;inset:0;z-index:20;background:var(--bg)}
 .ov .app{max-width:640px}
 .ein{flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:var(--s4);padding:var(--s2) 0 var(--s8)}
-.ov .unten .tabs{width:100%}
-.ov .unten .tab{height:56px;font-size:var(--fs-ui)}
 .lesen{display:grid;gap:var(--s3);justify-items:start}
 .lk{padding:var(--s2) 0;border:0;background:transparent;color:var(--ink);font-size:var(--fs-ui);font-weight:var(--fw-text);letter-spacing:var(--tr-text);text-decoration:none;cursor:pointer;transform-origin:left center}
 .lk:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
@@ -100,10 +93,6 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .neben{display:flex;justify-content:space-between;min-height:var(--tap);padding:0 var(--bar-in-r) 0 var(--bar-in-l)}
 .satz{margin:0;font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l)}
 .schritt{font-size:var(--fs-s);font-weight:var(--fw-ui)}
-.tabs{position:relative;display:flex;gap:var(--s2)}
-.tabs::before{content:"";position:absolute;left:var(--s6);right:var(--s6);top:50%;height:var(--stroke);margin-top:calc(var(--stroke) / -2);background:var(--ink)}
-.tab{position:relative;flex:1;height:var(--pill);border:var(--stroke) solid var(--ink);border-radius:var(--r-pill);background:var(--bg);color:var(--ink);font-size:var(--fs-pill);font-weight:var(--fw-display);cursor:pointer}
-.tab[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .ov .unten .bar{width:100%}
 .ov .unten .lk{font-size:var(--fs-ui);padding:var(--s2) 0}
 .ov .unten .lk:last-child{transform-origin:right center}
@@ -116,8 +105,6 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .ds dt{font-size:var(--fs-m);font-weight:var(--fw-ui)}
 .ds dd{margin:var(--s1) 0 0;font-size:var(--fs-m);font-weight:var(--fw-ui)}
 @media (hover:hover){
-.tab{transition:transform var(--hover-dur) var(--hover-ease),background .2s,color .2s}
-.tab:hover{transform:scale(var(--hover-scale))}
 .lk{transition:transform var(--hover-dur) var(--hover-ease)}
 .lk:hover{transform:scale(var(--hover-scale))}
 }
@@ -130,7 +117,6 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 html.intro .head,html.intro .inhalt,html.intro .unten,html.intro #zeig,html.intro #ovE{opacity:0;pointer-events:none}
 #ovE{transition:opacity .5s ease}
 html.introaus .head,html.introaus #zeig{transition:opacity .7s ease}
-.unten.hoch{animation:ein .6s cubic-bezier(.2,.7,.2,1) .15s both}
 #intro{z-index:15}
 body:has(#ovE:not([hidden])) #intro{opacity:0}
 @media (prefers-reduced-motion:reduce){
@@ -168,7 +154,6 @@ html.erst.intro #intro{visibility:visible;opacity:1;animation:einbl .9s ease .2s
 html.erst.introaus #intro{visibility:visible;opacity:0}
 #intro{font-size:clamp(34px,11vw,var(--fs-xl))}
 html.schrift-wart #intro,html.schrift-wart #vorfrage{visibility:hidden!important}
-.grund{margin:var(--s5) 0 0;max-width:34em;text-wrap:pretty;font-size:var(--fs-m);font-weight:var(--fw-ui);letter-spacing:var(--tr-text);line-height:var(--lh-text)}
 #intro{white-space:nowrap;translate:-50% calc(-50% - 48px)}
 html.frageweg #vorfrage{animation:none}
 html.introaus .head,html.introaus .inhalt,html.introaus .unten,html.introaus #zeig,html.introaus #intro,html.introaus .form{transition:opacity .8s ease}
@@ -216,7 +201,7 @@ window.nameMarke=function(anim){const n=(()=>{try{return (JSON.parse(localStorag
 addEventListener('pagehide',()=>{try{sessionStorage.setItem('app_offen',String(Date.now()))}catch(_){}});
 (function(){const I=document.getElementById('intro'),H=document.documentElement;let zeig=true;
  try{const q=new URLSearchParams(location.search);const t=(performance.getEntriesByType('navigation')[0]||{}).type;
-  const intern=document.referrer&&new URL(document.referrer).origin===location.origin;
+  
   /* V72: zurück von einem Menüpunkt = Start wurde vor kurzem verlassen (Zeitstempel beim Verlassen) */
   let zurueck=false;try{const w=+sessionStorage.getItem('app_offen')||0;zurueck=!!w&&Date.now()-w<30*60*1000;sessionStorage.setItem('app_offen',String(Date.now()))}catch(_){}
   zeig=q.has('intro')||(!zurueck&&t!=='back_forward')}catch(e){}
@@ -224,10 +209,7 @@ addEventListener('pagehide',()=>{try{sessionStorage.setItem('app_offen',String(D
   if(!(e&&e.ja))sessionStorage.setItem('erste_sitzung','1');FR=!!(e&&e.ja)&&window.ANL===4&&n>0&&!sessionStorage.getItem('erste_sitzung')}catch(_){}/* V92: Frage erst ab dem zweiten Öffnen */
  if(zeig&&FR)H.classList.add('mitfrage');
  if(!zeig){H.classList.remove('schrift-wart');/* V94: beim Zurückkommen nicht auf die Schrift warten – sonst fehlt die Wortmarke im ersten Bild und springt nach der Blende hinein */addEventListener('DOMContentLoaded',()=>nameMarke(false));return}H.classList.add('intro');
- const mitte=()=>{const bs=[...document.querySelectorAll('#form i')].map(e=>e.getBoundingClientRect()).filter(r=>r.width);
-  let r;if(bs.length){const l=Math.min(...bs.map(b=>b.left)),t=Math.min(...bs.map(b=>b.top)),rr=Math.max(...bs.map(b=>b.right)),bb=Math.max(...bs.map(b=>b.bottom));r={x:(l+rr)/2,y:(t+bb)/2}}
-  else{const f=document.getElementById('form').getBoundingClientRect();r={x:f.left+f.width/2,y:f.top+f.height/2}}
-  if(r.y)I.style.top=r.y+'px';if(r.x)I.style.left=r.x+'px'};
+ 
  let zu=false;const weg=()=>{if(zu)return;zu=true;
   const rest=()=>{H.classList.add('introaus');H.classList.remove('intro','frageweg','phase-f');
    setTimeout(()=>{if(typeof zeig==='function')zeig(true)},500);/* Pfeil zeichnet sich, wenn die Seite steht */
@@ -269,7 +251,7 @@ addEventListener('pagehide',()=>{try{sessionStorage.setItem('app_offen',String(D
   <p class="aT" id="aT">Dein Schlüssel</p>
   <p class="aTx" id="aTx"></p>
   <div class="arow"><a class="bar" id="aGo">Formen</a></div>
- </section><svg width="0" height="0" style="position:absolute"><filter id="flaeche" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.13" numOctaves="2" seed="5" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/><feMerge result="m"><feMergeNode in="SourceGraphic"/><feMergeNode in="d"/></feMerge><feComposite in="m" in2="SourceAlpha" operator="in"/></filter><filter id="goo" x="-6%" y="-6%" width="112%" height="112%"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/><feColorMatrix in="b" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 20 -8" result="maske"/><feGaussianBlur id="weich" in="SourceGraphic" stdDeviation="1.2" result="weich"/><feColorMatrix in="weich" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 80 0" result="farbe"/><feTurbulence id="rausch" type="fractalNoise" baseFrequency="0.013" numOctaves="1" seed="7" result="rausch"/><feDisplacementMap id="fluss" in="farbe" in2="rausch" scale="14" xChannelSelector="R" yChannelSelector="G" result="fliesst"/><feMerge result="alle"><feMergeNode in="farbe"/><feMergeNode in="fliesst"/></feMerge><feComposite in="alle" in2="maske" operator="in"/></filter></svg>
+ </section><svg width="0" height="0" style="position:absolute"><filter id="goo" x="-6%" y="-6%" width="112%" height="112%"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/><feColorMatrix in="b" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 20 -8" result="maske"/><feGaussianBlur id="weich" in="SourceGraphic" stdDeviation="1.2" result="weich"/><feColorMatrix in="weich" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 80 0" result="farbe"/><feTurbulence id="rausch" type="fractalNoise" baseFrequency="0.013" numOctaves="1" seed="7" result="rausch"/><feDisplacementMap id="fluss" in="farbe" in2="rausch" scale="14" xChannelSelector="R" yChannelSelector="G" result="fliesst"/><feMerge result="alle"><feMergeNode in="farbe"/><feMergeNode in="fliesst"/></feMerge><feComposite in="alle" in2="maske" operator="in"/></filter></svg>
  <div class="unten"><nav class="reihe" aria-label="Bereiche"><a class="rb" data-a="3" href="../Kalender/kalender.html" aria-label="Kalender"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5h13a2.5 2.5 0 0 1 2.5 2.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-11A2.5 2.5 0 0 1 5.5 5zM3 10h18M8 3v4M16 3v4"/></svg></a><a class="rb" data-a="2" href="../Netzwerk/netzwerk.html" aria-label="Netzwerk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11.5a3.3 3.3 0 1 0 0-6.6 3.3 3.3 0 0 0 0 6.6zM2.8 20c.5-3.3 3-5.4 6.2-5.4s5.7 2.1 6.2 5.4M15.6 4.9a3.3 3.3 0 0 1 0 6.6M17.4 14.8c2.1.6 3.5 2.5 3.8 5.2"/></svg></a><a class="rb" data-a="1" href="../Profil/profil.html" aria-label="Profil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c.6-3.7 3.6-6 7.5-6s6.9 2.3 7.5 6"/></svg></a><a class="bar" id="arch" href="../Schluessel/schluessel.html">Archivieren</a></nav></div>
 </main>
 <div class="ov" id="ovE" hidden role="dialog" aria-modal="true" aria-labelledby="eS">
@@ -317,23 +299,14 @@ const VERSION='start_V91';
 const $=id=>document.getElementById(id);
 const lj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 const tagKey=d=>{const x=new Date(d);return x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate()};
-/* heute archiviert: Farbpunkte (Schlüssel als Blattform) */
-function heute(){const t=tagKey(new Date());
- const alle=[...lj('emotionen',[]).map(r=>({r,key:false}))].filter(x=>x.r&&x.r.endzustand&&tagKey(x.r.gespeichert)===t).sort((a,b)=>a.r.gespeichert<b.r.gespeichert?-1:1);
- const grad=r=>{const f=r.endzustand.farben,w=r.endzustand.anteile,s=w.reduce((a,b)=>a+b,0)||1;let c=0;
-  return f.length<2?(f[0]||'var(--form-neutral)'):'linear-gradient(135deg,'+f.map((x,i)=>{const a=c/s;c+=w[i];return x+' '+(a?a*100+4:0).toFixed(1)+'% '+(c/s*100-(c<s?4:0)).toFixed(1)+'%'}).join(',')+')'};/* Flächen mit kurzer weicher Naht */
- if($('chips'))$('chips').innerHTML=alle.map(({r,key})=>`<span class="chip${key?' key':''}" style="--c:${grad(r)}"></span>`).join('')}
-heute();
+
 /* Ort und Wetter – nur zeigen, wenn wirklich erfasst */
-function kxZeigen(){$('kx').textContent='';return;/* V96: Ort · Wetter unter der Frage entfällt (unnötige Info) */const p=$('kx'),k=SP.einwilligung()&&SP.ortErlaubt()?SP.aktuell():null;
- if(!k||k.ort.status!=='ok'){p.textContent='';return}
- const w=k.wetter&&k.wetter.status==='ok'?`${Math.round(k.wetter.temperatur)} °C, ${k.wetter.text||''}`.replace(/, $/,''):'';
- p.textContent=[k.ort.name,w].filter(Boolean).join(' · ')}
+function kxZeigen(){$('kx').textContent=''}/* V96: Ort · Wetter unter der Frage entfällt */
 addEventListener('kontext',kxZeigen);if(SP.ortErlaubt())SP.kontext();kxZeigen();
 /* Startfrage: Tageszeit + ob heute schon etwas festgehalten ist; mit Namen aus dem Profil */
 function frage(){const h=new Date().getHours(),n=(lj('profil',{}).name||'').trim(),tk=tagKey(new Date());
  const heute=[...lj('emotionen',[]),...lj('schluessel',[])].filter(r=>r&&r.gespeichert&&tagKey(r.gespeichert)===tk).map(r=>+new Date(r.gespeichert));
- const letzt=heute.length?Math.max(...heute):0,mitN=s=>n?s.replace(/\?$/,', '+n+'?'):s;let f;
+ const mitN=s=>n?s.replace(/\?$/,', '+n+'?'):s;let f;
   /* V42: mehrere Fragen je Tageszeit; welche, entscheidet der Tag (bleibt bis morgen gleich) */
  const Q=h>=5&&h<11?['Mit welchem Gefühl bist du aufgewacht?','Wie fühlt sich der Morgen an?','Wie fühlst du dich heute Morgen?','Wie startest du in den Tag?']
   :h>=11&&h<17?['Was ist gerade in dir los?','Was fühlst du gerade?','Wie fühlst du dich gerade?','Wie geht es dir gerade?']
@@ -395,10 +368,9 @@ frage();
 (function(){try{if(localStorage.getItem('anleitung_schalter')||window.ANL!==4||!localStorage.getItem('anleitung_lief'))return;localStorage.setItem('anleitung_schalter','1');document.querySelector('.mode').classList.add('neu')}catch(_){}})();
 if(window.ANL<4)try{localStorage.setItem('anleitung_lief','1')}catch(_){}
 /* V53: Tour – kleine Fenster erklären, was man wo und warum macht */
-const WILLKOMMEN={text:'Hier hältst du fest, wie du dich fühlst – nicht in Worten, sondern in Farbe, Form, Kontur und Bewegung. Mit der Zeit entsteht daraus dein eigenes Bild.',knopf:'Weiter'};
+
 function startTour(){if(!window.Tour||startTour.lief||window.ANL>=4)return;const frei=()=>$('ovE').hidden&&(window.FREI_SEIT?Date.now()-FREI_SEIT>1800:true)&&!document.documentElement.classList.contains('intro');startTour.lief=true;const a=window.ANL;
- const formR=()=>{const bs=[...document.querySelectorAll('#form i')].map(e=>e.getBoundingClientRect()).filter(r=>r.width);if(!bs.length)return null;
-  const l=Math.min(...bs.map(b=>b.left)),t=Math.min(...bs.map(b=>b.top)),r=Math.max(...bs.map(b=>b.right)),b=Math.max(...bs.map(b=>b.bottom));return{left:l,top:t,width:r-l,height:b-t}};
+ 
  setTimeout(()=>{
   const WIEDER=localStorage.getItem('tour_wieder')==='1';
   if(a===0||(WIEDER&&!Tour.gesehen('archivieren'))){

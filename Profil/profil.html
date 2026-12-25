@@ -73,8 +73,6 @@ button,input{font:inherit;color:inherit;letter-spacing:inherit}
 .wahl .pill[aria-checked=true]{background:var(--ink);color:var(--bg)}
 .wahl .eig{flex-basis:100%}
 .wahl .eig[hidden]{display:none}
-.wahl .lk{flex-basis:100%;padding:var(--s2) 0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:var(--fs-pill);text-align:left;cursor:pointer}
-.wahl .lk[aria-checked=true]{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:var(--stroke)}
 .feld{width:100%;height:56px;padding:0 calc(var(--s6) + var(--s1));border:0;border-radius:var(--r-pill);background:transparent;box-shadow:inset 0 0 0 var(--stroke) var(--ink);color:var(--ink);outline:0;font:inherit;font-size:var(--fs-ui);letter-spacing:var(--tr-text)}
 .feld::placeholder{color:var(--ink);opacity:1}
 .feld:focus-visible{box-shadow:inset 0 0 0 var(--stroke) var(--ink)}
@@ -202,6 +200,8 @@ input.feld:focus-visible{box-shadow:none;border-bottom-width:2px}
 .ausTx{margin:0 0 var(--s4);font-size:var(--fs-m);font-weight:var(--fw-ui);line-height:var(--lh-text)}
 #bAusH:empty{display:none}
 #nKontoW{max-width:58vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* weiche Kante unten: die Liste läuft über 32 px aus, statt hart abgeschnitten zu werden (gleich in Kalender, Feed und Profil) */
+.inhalt{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 32px),transparent)}
 </style>
 </head>
 <body>
