@@ -352,6 +352,17 @@ body:has(#ovName.unten:not([hidden])) .app>.head,body:has(#ovName.unten:not([hid
 #ovName .nkarte h2{color:var(--ink)}
 #ovName .nkarte input[type=text],#ovName .nkarte textarea.ug{color:var(--ink);border-bottom-color:var(--ink);caret-color:var(--ink)}
 #ovName .nkarte textarea.ug::placeholder{color:var(--ink)}
+/* V124: Benennen-Karte in Gegenfarbe (schwarz) – deckt, nichts blitzt mehr durch */
+#ovName .nkarte{background:var(--ink)!important;color:var(--bg);box-shadow:none!important}
+#ovName .nkarte h2{color:var(--bg)!important}
+#ovName .nkarte input[type=text],#ovName .nkarte textarea.ug{color:var(--bg)!important;border-bottom-color:var(--bg)!important;caret-color:var(--bg)!important}
+#ovName .nkarte input[type=text]::placeholder,#ovName .nkarte textarea.ug::placeholder{color:var(--bg)!important}
+#ovName .nkarte input[type=text]:focus-visible,#ovName .nkarte textarea.ug:focus-visible{outline:none}
+#ovName .nkarte .priv{margin:calc(var(--s2) * -1) 0 0;color:var(--bg);font-size:var(--fs-m);font-weight:var(--fw-ui);line-height:var(--lh-text)}
+#ovName .nkarte .priv[hidden]{display:none}
+/* V124: „selbst beschreiben“ – Eingabezeile in der schwarzen Profilkarte sichtbar (vorher schwarz auf schwarz) */
+.fertig.kartig .karte .wahl .eig{color:var(--bg);border-bottom-color:var(--bg);caret-color:var(--bg)}
+.fertig.kartig .karte .wahl .eig::placeholder{color:var(--bg)}
 #ovName.unten .nkarte{max-height:calc(100% - var(--pt,50%) - var(--pill) - var(--s5) - var(--unten))}
 :root{--unten:calc(var(--s5) + env(safe-area-inset-bottom))}
 .herz .hin,.fertig .in{padding-bottom:var(--unten)}
@@ -475,7 +486,8 @@ body:has(#ovName.unten:not([hidden])) .app>.head,body:has(#ovName.unten:not([hid
   <div class="nkarte">
    <h2 id="nTitle">Wie heißt diese Emotion?</h2>
    <input type="text" id="nIn" enterkeyhint="next" maxlength="80" autocomplete="off" aria-label="Name der Emotion">
-   <textarea id="nGed" class="ug" rows="1" maxlength="2000" placeholder="Deine Gedanken" aria-label="Deine Gedanken (freiwillig)"></textarea>
+   <textarea id="nGed" class="ug" rows="1" maxlength="2000" placeholder="Deine Gedanken" aria-label="Deine Gedanken (freiwillig)" aria-describedby="nPriv"></textarea>
+   <p class="priv" id="nPriv">Deine Gedanken bleiben immer privat. Sie bleiben nur auf diesem Gerät.</p>
   </div>
   <button class="bar" id="nOk" disabled>Weiter</button>
  </form>
@@ -493,7 +505,7 @@ body:has(#ovName.unten:not([hidden])) .app>.head,body:has(#ovName.unten:not([hid
   <form id="dMehr" hidden>
    <div class="schritt" data-s="nutzer" hidden><label class="vh" for="dNick">Nutzername</label><input class="feld" id="dNick" enterkeyhint="next" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20"></div>
    <div class="schritt" data-s="alter" hidden><label class="vh" for="dAlter">Alter</label><input class="feld" id="dAlter" enterkeyhint="next" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off"></div>
-   <div class="schritt wahl" data-s="geschlecht" id="dG" role="radiogroup" aria-label="Geschlecht" hidden><button type="button" class="pl" role="radio" aria-checked="false" data-g="weiblich">weiblich</button><button type="button" class="pl" role="radio" aria-checked="false" data-g="männlich">männlich</button><button type="button" class="pl" role="radio" aria-checked="false" data-g="nicht-binär">nicht-binär</button><button type="button" class="pl" role="radio" aria-checked="false" data-g="divers">divers</button><button type="button" class="pl" role="radio" aria-checked="false" data-g="genderfluid">genderfluid</button><button type="button" class="pl" role="radio" aria-checked="false" data-g="agender">agender</button><button type="button" class="pl" role="radio" aria-checked="false" data-g="eigene" id="dGe">selbst beschreiben</button><label class="vh" for="dGt">Geschlecht selbst beschreiben</label><input class="eig" id="dGt" maxlength="40" enterkeyhint="next" hidden><button type="button" class="lk" role="radio" aria-checked="false" data-g="keine Angabe">keine Angabe</button></div>
+   <div class="schritt wahl" data-s="geschlecht" id="dG" role="radiogroup" aria-label="Geschlecht" hidden><button type="button" class="pl" role="radio" aria-checked="false" data-g="weiblich">weiblich</button><button type="button" class="pl" role="radio" aria-checked="false" data-g="männlich">männlich</button><button type="button" class="pl" role="radio" aria-checked="false" data-g="nicht-binär">nicht-binär</button><button type="button" class="pl" role="radio" aria-checked="false" data-g="divers">divers</button><button type="button" class="pl" role="radio" aria-checked="false" data-g="genderfluid">genderfluid</button><button type="button" class="pl" role="radio" aria-checked="false" data-g="agender">agender</button><button type="button" class="pl" role="radio" aria-checked="false" data-g="eigene" id="dGe">selbst beschreiben</button><label class="vh" for="dGt">Geschlecht selbst beschreiben</label><input class="eig" id="dGt" maxlength="40" enterkeyhint="next" placeholder="Geschlecht" hidden><button type="button" class="lk" role="radio" aria-checked="false" data-g="keine Angabe">keine Angabe</button></div>
    <div class="schritt bildw" data-s="bild" hidden><span class="vorschau" id="dVor" hidden></span><label class="pl" for="dBild" id="dBildL">Bild wählen</label><input type="file" id="dBild" accept="image/*" class="vh"></div>
    <button class="bar" id="dFertig" disabled>Weiter</button>
   </form>
@@ -1062,7 +1074,7 @@ function karteGedanken(k,p,mk,t){k.classList.remove('um','dreht');p.textContent=
   k.animate([{transform:'perspective(1200px) rotateY(0deg)'},{transform:'perspective(1200px) rotateY(90deg)'}],{duration:160,easing:'ease-in'}).onfinish=()=>{um();k.animate([{transform:'perspective(1200px) rotateY(-90deg)'},{transform:'perspective(1200px) rotateY(0deg)'}],{duration:240,easing:'cubic-bezier(.2,.9,.3,1)'})}};
  k.onclick=dreh;mk.onclick=e=>{e.stopPropagation();dreh()}}
 function nStop(){if(NBILD){NBILD.stop();NBILD=null}}
-function askName(behalten){/* V95: Benennen unter der Emotion – sie bleibt oben sichtbar, die Karte liegt dort, wo vorher Farbe, Form … eingestellt wurden */ovN.classList.toggle('unten',VARIANTE!=='vorher');ovN.style.setProperty('--pt',Math.round($('panel').getBoundingClientRect().top)+'px');ovN.hidden=false;if(!behalten){nIn.value='';$('nGed').value=''}$('nGed').hidden=VARIANTE==='vorher';nOk.disabled=!nIn.value.trim();
+function askName(behalten){/* V95: Benennen unter der Emotion – sie bleibt oben sichtbar, die Karte liegt dort, wo vorher Farbe, Form … eingestellt wurden */ovN.classList.toggle('unten',VARIANTE!=='vorher');ovN.style.setProperty('--pt',Math.round($('panel').getBoundingClientRect().top)+'px');ovN.hidden=false;if(!behalten){nIn.value='';$('nGed').value=''}$('nGed').hidden=$('nPriv').hidden=VARIANTE==='vorher';nOk.disabled=!nIn.value.trim();
 const g=$('nGed');g.style.height='';if(behalten&&g.value)g.style.height=g.scrollHeight+'px';
  if(VARIANTE==='vorher'){$('nTitle').textContent='Wie heißt die Emotion, die du formen möchtest?';nBack.hidden=false;nBack.setAttribute('aria-label','Zum Start');nBack.innerHTML=$('toOv').innerHTML;nOk.textContent='Los geht’s'}/* V120: auch hier ein Weg zurück zum Start */
  else{$('nTitle').textContent='Wie heißt diese Emotion?';nBack.hidden=false;nOk.textContent='Weiter'}/* V103: gespeichert wird erst in der Vorschau */
@@ -1144,18 +1156,18 @@ function zeigeBild(rec,ok,weiter,vorschau){const d=new Date(rec.gespeichert),V=$
  if(!ortVon(rec.kontext&&rec.kontext.ort)&&SP.ortErlaubt())SP.kontext().then(k=>{const o=$('bOrt');if(o&&k)o.textContent=ortVon(k.ort)});
  const geh=w=>{if(BILD){BILD.stop();BILD=null}if(!w)return void(location.href=$('dZu').href);V.hidden=true;w()};
  /* V122: Ablegen – die Karte gleitet in einen Kasten, „Abgelegt.“, dann öffnet sich der Kalender mit der neuen Karte oben */
- const ablegen=()=>{const ziel=$('bKal').href;if(matchMedia('(prefers-reduced-motion: reduce)').matches){location.href=ziel;return}
+ const ablegen=danach=>{const ziel=$('bKal').href,weiter=()=>{if(BILD){BILD.stop();BILD=null}if(danach){V.hidden=true;V.classList.remove('ablegen');$('bKarte').getAnimations().forEach(a=>a.cancel());danach()}else location.href=ziel};/* V124: auch beim ersten Mal */if(matchMedia('(prefers-reduced-motion: reduce)').matches){weiter();return}
   const K=$('bKarte'),B=$('bKasten');B.style.transform='none';const r=K.getBoundingClientRect(),b=B.getBoundingClientRect();B.style.transform='';void B.offsetWidth;/* Endlage des Kastens messen */
   V.classList.add('ablegen');$('bAb').textContent='Abgelegt.';
   const sk=Math.min(.42,(b.width-24)/r.width),cx=b.left+b.width/2-(r.left+r.width/2),
    ueber=b.top-sk*r.height/2-10-(r.top+r.height/2),drin=b.top+sk*r.height/2-30-(r.top+r.height/2);
   K.animate([{transform:'none'},{transform:`translate(${cx}px,${ueber}px) scale(${sk})`,offset:.6},{transform:`translate(${cx}px,${drin}px) scale(${sk})`}],{duration:1150,easing:'cubic-bezier(.55,0,.25,1)',fill:'forwards'});
   setTimeout(()=>{B.animate([{transform:'none'},{transform:'scale(1.03,.97)'},{transform:'none'}],{duration:320,easing:'ease-out'});if(window.haptik)haptik(14)},1150);
-  setTimeout(()=>{if(BILD){BILD.stop();BILD=null}location.href=ziel},1750)};
+  setTimeout(weiter,1750)};
  /* V103: Vorschau – Zurück unten links, Speichern unten rechts */
  $('bZur').hidden=!vorschau;$('bZur').onclick=zurueck;$('bWeiter').textContent=vorschau?'Speichern':'Weiter';
- $('bWeiter').onclick=vorschau?()=>{const ok=festhalten(rec);if(ok===null)return;const w=profilDa()?null:()=>profilFragen(null);
-   if(!ok){$('bZur').hidden=true;$('bZeit').append('\u2002Nur in diesem Fenster gespeichert.');$('bWeiter').textContent='Weiter';$('bWeiter').onclick=()=>geh(w);return}if(w)geh(w);else ablegen()}:()=>geh(weiter);
+ $('bWeiter').onclick=vorschau?()=>{const ok=festhalten(rec);if(ok===null)return;const w=profilDa()?null:()=>profilFragen(()=>{location.href=$('bKal').href});/* V124: nach den Profilfragen in den Kalender */
+   if(!ok){$('bZur').hidden=true;$('bZeit').append('\u2002Nur in diesem Fenster gespeichert.');$('bWeiter').textContent='Weiter';$('bWeiter').onclick=()=>geh(w);return}ablegen(w)}:()=>geh(weiter);
  V.hidden=false;V.classList.add('an');if(window.EmotionBild)BILD=EmotionBild($('bCv'),rec,{gegen:true,gross:bildGross($('bKarte'),$('bCv')),mitte:bildMitte($('bKarte'),$('bCv'))});$('bWeiter').focus()}
 /* V22: Profil nach der ersten Emotion anlegen – Name nötig */
 const profilDa=()=>{const P=lj('profil',{})||{};return !!(P.angelegt||(P.name||'').trim())};/* V71: Name optional */

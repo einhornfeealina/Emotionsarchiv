@@ -1,4 +1,5 @@
-/* Konto V4 – eigene Emotionen im Feed, stilles Zeichen „bei dir“.
+/* Konto V5 – ohne eigenes Foto wird das Formbild (wie im Profil) als Profilbild geteilt.
+   Konto V4 – eigene Emotionen im Feed, stilles Zeichen „bei dir“.
    · lesen() liefert jetzt auch die eigenen geteilten Emotionen und das eigene Profil (im Feed als „du“).
    · lesen().reaktionen: eigene Zeichen und die Zeichen bei den eigenen Emotionen (Tabelle netz_reaktion, SQL V3); reaktionAn=false, solange die Tabelle fehlt.
    · zeichen(emotionId, an) setzt oder nimmt das eigene Zeichen zurück.
@@ -40,7 +41,8 @@ async function api(pfad,o){o=o||{};const k=await sitzung();if(!k)return {ok:fals
 
 /* ---------- Profilbild klein (96 px) für die Datenbank ---------- */
 function klein(url){return new Promise(res=>{if(!url||!/^data:image\//.test(url))return res(null);const im=new Image();im.onload=()=>{const N=96,c=document.createElement('canvas');c.width=c.height=N;
- const s=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,N,N);res(c.toDataURL('image/jpeg',.8))};im.onerror=()=>res(null);im.src=url})}
+ const s=Math.min(im.width,im.height),g=c.getContext('2d');/* V6: immer JPEG – die Datenbank nimmt nur JPEG an; durchsichtige Formbilder bekommen den Seitengrund */
+ g.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()||'#e9e9e4';g.fillRect(0,0,N,N);g.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,N,N);res(c.toDataURL('image/jpeg',.85))};im.onerror=()=>res(null);im.src=url})}
 
 /* ---------- Was geteilt wird: nur das Bild der Emotion (ohne Herzschlag, Ort, Wetter, Gedanken) ---------- */
 function bildVon(r){const z=r.endzustand||{};return {endzustand:{farben:z.farben||[],anteile:z.anteile||null,ohne_farbe:!!z.ohne_farbe,regler:z.regler||{},beruehrt:z.beruehrt||{},licht:z.licht},seed:r.seed||null,darstellung:{leuchten:(r.darstellung&&r.darstellung.leuchten)||null}}}
@@ -55,7 +57,7 @@ function abgleich(){if(!an())return Promise.resolve({ok:false});if(AB)return AB;
   if(P.sichtbarkeit!=='vernetzt')return {ok:true,aus:true};
   const k=await sitzung();if(!k)return {ok:false,grund:lj('netz_konto',null)?'netz':'konto'};
   if(!P.nutzername)return {ok:false,grund:'nutzername'};
-  const bild=await klein(P.bild),sig=P.nutzername+'|'+(bild?bild.length+':'+bild.slice(-24):'');
+  const fb=lj('form_bild',null),bild=await klein(P.bild||(fb?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(fb):null)),sig=P.nutzername+'|'+(bild?bild.length+':'+bild.slice(-24):'');
   if(!st.profil||st.sig!==sig){
    const r=await api('netz_profil?on_conflict=user_id',{method:'POST',prefer:'resolution=merge-duplicates,return=minimal',body:{user_id:k.uid,nutzername:P.nutzername,bild,aktualisiert:new Date().toISOString()}});
    if(r.status===409)return {ok:false,grund:'vergeben'};if(!r.ok)return {ok:false,grund:'netz'};
@@ -149,7 +151,7 @@ async function neuesPasswort(passwort,o){o=o||{};if(!WIEDER)return {ok:false,feh
 /* nach dem Anmelden: gibt es schon ein Profil (anderes Gerät)? dann Nutzername und Bild übernehmen */
 async function nachAnmeldung(){const k=lj('netz_konto',{})||{};sj('netz_stand',{});sj('netz_geteilt',[]);
  const p=await api('netz_profil?select=nutzername,bild&user_id=eq.'+k.uid);const d=p.ok&&p.d&&p.d[0];const P=profil();
- if(d){P.nutzername=d.nutzername;if(d.bild&&!P.bild)P.bild=d.bild;
+ if(d){P.nutzername=d.nutzername;if(d.bild&&!P.bild&&!lj('form_bild',null))P.bild=d.bild;/* V5: ein geteiltes Formbild nicht als festes Foto übernehmen */
   /* was schon in der Datenbank liegt, nicht noch einmal schicken */const e=await api('netz_emotion?select=id&user_id=eq.'+k.uid);if(e.ok)sj('netz_geteilt',(e.d||[]).map(x=>x.id))}
  else if(!P.nutzername&&k.nutzername)P.nutzername=k.nutzername;/* beim Anlegen gewählt */
  P.sichtbarkeit='vernetzt';P.vernetzt_seit=P.vernetzt_seit||new Date().toISOString();sj('profil',P);
@@ -160,5 +162,5 @@ async function verlassen(){const k=await sitzung();
  abmelden();return {ok:true}}
 function abmelden(){['netz_konto','netz_stand','netz_geteilt','netz_wartet','netz_zuletzt'].forEach(k=>{try{localStorage.removeItem(k)}catch(_){}})}
 
-window.Netz={an,sitzung,api,abgleich,lesen,zeichen,suchen,anfragen,bestaetigen,loesen,kontoInfo,nutzernameFrei,registrieren,nochmalSenden,ausLink,anmelden,vergessen,neuesPasswort,verlassen,abmelden,bildVon,VERSION:'konto_V4'};
+window.Netz={an,sitzung,api,abgleich,lesen,zeichen,suchen,anfragen,bestaetigen,loesen,kontoInfo,nutzernameFrei,registrieren,nochmalSenden,ausLink,anmelden,vergessen,neuesPasswort,verlassen,abmelden,bildVon,VERSION:'konto_V6'};
 })();

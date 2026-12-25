@@ -198,7 +198,7 @@ input.feld:focus-visible{box-shadow:none;border-bottom-width:2px}
 .seg button{padding:0 var(--s3)}
 }
 .ausTx{margin:0 0 var(--s4);font-size:var(--fs-m);font-weight:var(--fw-ui);line-height:var(--lh-text)}
-#bAusH:empty{display:none}
+#bAusH:empty,#bWegH:empty{display:none}
 #nKontoW{max-width:58vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* weiche Kante unten: die Liste läuft über 32 px aus, statt hart abgeschnitten zu werden (gleich in Kalender, Feed und Profil) */
 .inhalt{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 32px),transparent)}
@@ -246,6 +246,9 @@ input.feld:focus-visible{box-shadow:none;border-bottom-width:2px}
    <li><button class="ein" id="nKonto"><b>Netzwerk-Konto</b><span class="wert" id="nKontoW"></span></button></li>
    <li><button class="ein" id="nAus"><b>Nicht mehr vernetzen</b></button></li>
   </ul>
+  <ul class="ls gr">
+   <li><button class="ein" id="kWeg"><b>Konto löschen</b></button></li>
+  </ul>
  </div>
 </div>
 <div class="blatt" id="bAus" hidden role="dialog" aria-modal="true" aria-labelledby="bAusT">
@@ -255,6 +258,16 @@ input.feld:focus-visible{box-shadow:none;border-bottom-width:2px}
   <p class="ausTx">Dein Konto mit E-Mail-Adresse, dein Profil, deine Verbindungen und die geteilten Emotionen werden aus dem Netzwerk gelöscht. Dein Archiv auf diesem Handy bleibt.</p>
   <p class="ausTx" id="bAusH" aria-live="polite"></p>
   <button class="kp" id="bAusOk">Löschen</button>
+ </div>
+</div>
+<div class="blatt" id="bWeg" hidden role="dialog" aria-modal="true" aria-labelledby="bWegT">
+ <div class="in">
+  <header class="head"><button class="ringb" id="bWegZu" aria-label="Zurück zu den Einstellungen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></header>
+  <h2 id="bWegT">Möchtest du dein Konto wirklich löschen?</h2>
+  <p class="ausTx">Dein Profil, deine archivierten Emotionen, Schlüssel und Gedanken auf diesem Gerät werden gelöscht. Bist du vernetzt, auch dein Netzwerk-Konto mit E-Mail-Adresse, deine Verbindungen und die geteilten Emotionen.</p>
+  <p class="ausTx">Was mit deiner Einwilligung schon an die Forschung gegangen ist, bleibt pseudonym erhalten. Das Löschen lässt sich nicht rückgängig machen.</p>
+  <p class="ausTx" id="bWegH" aria-live="polite"></p>
+  <button class="kp" id="bWegOk">Endgültig löschen</button>
  </div>
 </div>
 <div class="blatt" id="bP" hidden role="dialog" aria-modal="true" aria-labelledby="bPT">
@@ -269,7 +282,7 @@ input.feld:focus-visible{box-shadow:none;border-bottom-width:2px}
    <label class="flab" for="eAlter">Alter</label><input class="feld" id="eAlter" enterkeyhint="done" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off">
    </div>
    <div class="gk">
-   <p class="flab" aria-hidden="true">Geschlecht</p><div class="wahl" id="eG" role="radiogroup" aria-label="Geschlecht"><button type="button" class="pill" role="radio" aria-checked="false" data-g="weiblich">weiblich</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="männlich">männlich</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="nicht-binär">nicht-binär</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="divers">divers</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="genderfluid">genderfluid</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="agender">agender</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="eigene" id="eGe">selbst beschreiben</button><label class="vh" for="eGt">Geschlecht selbst beschreiben</label><input class="feld eig" id="eGt" maxlength="40" enterkeyhint="done" hidden><button type="button" class="pill" role="radio" aria-checked="false" data-g="keine Angabe">keine Angabe</button></div>
+   <p class="flab" aria-hidden="true">Geschlecht</p><div class="wahl" id="eG" role="radiogroup" aria-label="Geschlecht"><button type="button" class="pill" role="radio" aria-checked="false" data-g="weiblich">weiblich</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="männlich">männlich</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="nicht-binär">nicht-binär</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="divers">divers</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="genderfluid">genderfluid</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="agender">agender</button><button type="button" class="pill" role="radio" aria-checked="false" data-g="eigene" id="eGe">selbst beschreiben</button><label class="vh" for="eGt">Geschlecht selbst beschreiben</label><input class="feld eig" id="eGt" maxlength="40" enterkeyhint="done" placeholder="Geschlecht" aria-label="Geschlecht selbst beschreiben" hidden><button type="button" class="pill" role="radio" aria-checked="false" data-g="keine Angabe">keine Angabe</button></div>
    </div>
    <div class="gk bildw"><label class="pill" for="eBild" id="eBildL">Profilbild wählen</label><input type="file" id="eBild" accept="image/*" class="vh"><button class="pill" id="eBildX" hidden>Bild entfernen</button></div>
   </div>
@@ -292,7 +305,7 @@ input.feld:focus-visible{box-shadow:none;border-bottom-width:2px}
  <div><dt>Rechtsgrundlage</dt><dd>Deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Herzschlag und Angaben zu Gefühlen können Gesundheitsdaten und damit besonders schützenswert sein; auch dafür gilt deine ausdrückliche Einwilligung (Art. 9 Abs. 2 lit. a DSGVO), ebenso für die Übermittlung nach Australien (Art. 49 Abs. 1 lit. a DSGVO). Es gibt keine automatisierten Entscheidungen über dich.</dd></div>
  <div><dt>Wie lange</dt><dd>In der Forschungsdatenbank und im Netzwerk bis zum 31. August 2027. Danach werden die Daten gelöscht oder so zusammengefasst, dass niemand mehr zugeordnet werden kann. Ändert sich das, wirst du in der App vorher noch einmal gefragt. Auf deinem Handy bleiben die Daten, bis du sie löschst.</dd></div>
  <div><dt>Deine Kennung</dt><dd><span id="kenn">–</span></dd><button class="kp" type="button" id="kennK">Kennung kopieren</button></div>
- <div><dt>Freiwillig und widerrufbar</dt><dd>Mitmachen ist freiwillig. Du kannst deine Einwilligung jederzeit widerrufen – per E-Mail an alina.schroeder@hm.edu, mit deiner Kennung (im Profil unter Datenschutz). Ebenso kannst du verlangen, dass deine Daten in der Forschungsdatenbank gelöscht werden. Was bis zum Widerruf geschah, bleibt rechtmäßig. Was auf deinem Handy liegt, löschst du, indem du die Website-Daten im Browser löschst.</dd></div>
+ <div><dt>Freiwillig und widerrufbar</dt><dd>Mitmachen ist freiwillig. Du kannst deine Einwilligung jederzeit widerrufen – per E-Mail an alina.schroeder@hm.edu, mit deiner Kennung (im Profil unter Datenschutz). Ebenso kannst du verlangen, dass deine Daten in der Forschungsdatenbank gelöscht werden. Was bis zum Widerruf geschah, bleibt rechtmäßig. Was auf deinem Handy liegt, löschst du im Profil mit „Konto löschen“; dabei wird auch ein Netzwerk-Konto gelöscht. Was schon an die Forschung gegangen ist, bleibt pseudonym erhalten, außer du verlangst die Löschung.</dd></div>
  <div><dt>Deine Rechte</dt><dd>Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Widerspruch und Datenübertragbarkeit – eine Kopie deiner Daten bekommst du jederzeit im Profil unter „Daten exportieren“. Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Bayerischen Landesamt für Datenschutzaufsicht (BayLDA).</dd></div>
 </dl>
  </div>
@@ -364,6 +377,16 @@ if(new URLSearchParams(location.search).get('blatt')==='einstellungen')$('bE').h
 function netzZeigen(){const v=P.sichtbarkeit==='vernetzt'||lj('profil',{}).sichtbarkeit==='vernetzt',k=window.Netz?Netz.kontoInfo():{};$('gNetz').hidden=!v;$('nKontoW').textContent=k.email||'';$('nKontoW').hidden=!k.email}
 netzZeigen();
 $('nKonto').addEventListener('click',()=>{location.href='../Netzwerk/netzwerk.html'});
+/* V99: Konto löschen – Netzwerk-Konto (falls vorhanden) und alles auf diesem Gerät; Forschungsdaten bleiben */
+$('kWeg').addEventListener('click',()=>{$('bWegH').textContent='';$('bWegOk').disabled=false;auf('bWeg')});
+$('bWegZu').addEventListener('click',()=>{$('bWeg').hidden=true;$('kWeg').focus()});
+$('bWegOk').addEventListener('click',async()=>{const b=$('bWegOk');b.disabled=true;$('bWegH').textContent='Einen Moment …';
+ if(window.Netz&&Netz.an()&&localStorage.getItem('netz_konto')){const r=await Netz.verlassen();
+  if(!r.ok){b.disabled=false;$('bWegH').textContent='Gerade keine Verbindung zum Netzwerk. Versuch es später noch einmal.';return}}
+ /* was noch in der Warteschlange für die Forschung liegt, vorher abschicken (höchstens 4 Sekunden) */
+ if(window.SP){for(let i=0;i<16;i++){let q=[];try{q=JSON.parse(localStorage.getItem('warteschlange')||'[]')}catch(_){}if(!q.length||!navigator.onLine)break;SP.nachschicken();await new Promise(r=>setTimeout(r,250))}}
+ try{localStorage.clear();sessionStorage.clear()}catch(_){}
+ $('bWegH').textContent='Dein Konto ist gelöscht.';setTimeout(()=>location.replace('../Start/start.html'),1200)});
 $('nAus').addEventListener('click',()=>{$('bAusH').textContent='';$('bAusOk').disabled=false;auf('bAus')});
 $('bAusZu').addEventListener('click',()=>{$('bAus').hidden=true;$('nAus').focus()});
 $('bAusOk').addEventListener('click',async()=>{const b=$('bAusOk');b.disabled=true;$('bAusH').textContent='Einen Moment …';
