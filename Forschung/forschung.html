@@ -125,12 +125,39 @@ th[data-k]{cursor:pointer}
 .raster{grid-template-columns:1fr}
 input.such{width:100%}
 }
+
+/* V12: Umschalter Auswertung | Fragen und die Fragen-Verwaltung (aus Fragen V1, eine Anmeldung für beides) */
+.um{display:flex;gap:var(--s2);align-self:center;margin-left:var(--s5)}
+.um[hidden],#fragen [hidden],#fragen[hidden]{display:none!important}
+@media (max-width:600px){.kopf{flex-wrap:wrap}.um{order:3;flex-basis:100%;margin:var(--s4) 0 0}}
+#fragen{max-width:760px}
+#fragen p{margin:0}
+#fragen .feld{width:100%;height:56px;border:0;border-bottom:var(--stroke) solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:var(--fs-l);padding:0;border-radius:0;box-sizing:border-box}
+#fragen .feld.klein{height:48px;font-size:var(--fs-m)}
+#fragen textarea.feld{height:auto;min-height:56px;padding:var(--s3) 0;resize:vertical;line-height:var(--lh-l)}
+#fragen .feld::placeholder{color:var(--ink);opacity:1}
+#fragen input[type=time].feld,#fragen input[type=date].feld,#fragen input[type=datetime-local].feld{font-size:var(--fs-m);height:48px;max-width:280px}
+#fragen .reihe{display:flex;gap:var(--s2);flex-wrap:wrap;align-items:center}
+#fragen .meld:empty{display:none}
+#fragen .liste{display:grid;gap:var(--s3);margin-top:var(--s5)}
+#fragen .fr{display:grid;gap:var(--s3);padding:var(--s5);border-radius:var(--r-m,20px);box-shadow:inset 0 0 0 var(--stroke) var(--ink)}
+#fragen .fr .art{font-weight:var(--fw-display)}
+#fragen .fr .tx{font-size:var(--fs-m);line-height:var(--lh-l);overflow-wrap:anywhere}
+#fragen .fr .info{display:grid;gap:2px}
+#fragen .leer{margin-top:var(--s5)}
+#fragen .form{display:grid;gap:var(--s6);margin-top:var(--s5)}
+#fragen .form section{display:grid;gap:var(--s3)}
+#fragen .opt{display:flex;gap:var(--s2);align-items:center}
+#fragen .opt .feld{flex:1}
+#fragen .x{width:44px;padding:0;justify-content:center}
+#fragen .unten{display:flex;gap:var(--s2);flex-wrap:wrap;justify-content:flex-end;margin-top:var(--s3)}
 </style>
 </head>
 <body>
 <main class="seite">
  <header class="kopf">
   <p class="wm">archive of<br>emotions</p>
+  <nav class="um" id="um" hidden aria-label="Bereich"><button class="pl" data-s="auswertung" aria-pressed="true">Auswertung</button><button class="pl" data-s="fragen" aria-pressed="false">Fragen</button></nav>
   <div class="rechts" id="werk" hidden><button class="pl" id="aus">Abmelden</button></div>
  </header>
  <form class="login" id="login">
@@ -182,11 +209,84 @@ input.such{width:100%}
     <button class="pl" role="tab" data-r="teilnehmende" aria-selected="false">Personen</button>
     <button class="pl" role="tab" data-r="schluessel" aria-selected="false">Schlüssel</button>
     <button class="pl" role="tab" data-r="netz" aria-selected="false">Vernetzung &amp; Anreize</button>
+    <button class="pl" role="tab" data-r="fragen" aria-selected="false">Antworten</button>
     <button class="pl" role="tab" data-r="herunterladen" aria-selected="false">Herunterladen</button>
    </nav>
    <section id="bereich"></section>
   </div>
  </div>
+<div id="fragen" hidden>
+ <div id="q_liste_w">
+  <h1>Fragen und Erinnerungen</h1>
+  <p>Fällige Fragen erscheinen beim Öffnen der App, Uhrzeiten gelten in der Zeitzone der Person. Die Antworten stehen in der Auswertung unter „Antworten“.</p>
+  <div class="reihe" style="margin-top:var(--s5)"><button class="pl voll" id="q_neu">Neue Frage</button></div>
+  <p class="meld" id="q_lMeld" role="status"></p>
+  <div class="liste" id="q_liste"></div>
+  <p class="leer" id="q_leer" hidden>Noch keine Fragen.</p>
+ </div>
+
+ <form class="form" id="q_form" hidden novalidate>
+  <h1 id="q_fTit" style="margin-bottom:0">Neue Frage</h1>
+  <section>
+   <h3 id="q_artL">Art</h3>
+   <div class="reihe" role="radiogroup" aria-labelledby="q_artL" id="q_art">
+    <button type="button" class="pl" data-v="erinnerung" aria-pressed="false">Erinnerung</button>
+    <button type="button" class="pl" data-v="frage" aria-pressed="false">Frage</button>
+   </div>
+   <p id="q_artH"></p>
+  </section>
+  <section>
+   <label class="vh" for="q_tx">Text</label>
+   <textarea class="feld" id="q_tx" rows="2" maxlength="300" placeholder="Text"></textarea>
+  </section>
+  <section id="q_sAntw" hidden>
+   <h3 id="q_antL">Antwortarten</h3>
+   <div class="reihe" role="group" aria-labelledby="q_antL" id="q_antw">
+    <button type="button" class="pl" data-v="text" aria-pressed="false">Freier Text</button>
+    <button type="button" class="pl" data-v="skala" aria-pressed="false">Skala</button>
+    <button type="button" class="pl" data-v="auswahl" aria-pressed="false">Auswahl</button>
+    <button type="button" class="pl" data-v="emotion" aria-pressed="false">Emotion formen</button>
+   </div>
+   <p id="q_skH" hidden>Skala: ein Regler ohne beschriftete Enden, Start in der Mitte.</p>
+   <div id="q_sAusw" hidden style="display:grid;gap:var(--s3)">
+    <h3 style="margin:var(--s3) 0 0">Antworten zur Auswahl</h3>
+    <div id="q_opts" style="display:grid;gap:var(--s2)"></div>
+    <div class="reihe"><button type="button" class="pl" id="q_optNeu">Antwort hinzufügen</button><button type="button" class="pl" id="q_mehrf" aria-pressed="false">Mehrere wählbar</button></div>
+   </div>
+   <div id="q_sEmo" hidden style="display:grid;gap:var(--s2)">
+    <h3 style="margin:var(--s3) 0 0">Name der Emotion</h3>
+    <label class="vh" for="q_emoN">Name der Emotion</label>
+    <input class="feld klein" id="q_emoN" maxlength="80" placeholder="Name">
+    <p>Der Name ist vorgegeben, das Feld für eigene Gedanken gibt es immer. Gedanken bleiben auf dem Gerät.</p>
+   </div>
+  </section>
+  <section>
+   <h3 id="q_zpL">Wann</h3>
+   <div class="reihe" role="radiogroup" aria-labelledby="q_zpL" id="q_zp">
+    <button type="button" class="pl" data-v="einmal" aria-pressed="false">Einmal</button>
+    <button type="button" class="pl" data-v="taeglich" aria-pressed="false">Täglich</button>
+    <button type="button" class="pl" data-v="tage" aria-pressed="false">An Wochentagen</button>
+   </div>
+   <div id="q_zEin" class="reihe" hidden>
+    <button type="button" class="pl" id="q_sofort" aria-pressed="true">Ab sofort</button>
+    <button type="button" class="pl" id="q_amB" aria-pressed="false">Ab Zeitpunkt</button>
+    <label class="vh" for="q_am">Zeitpunkt</label><input class="feld" type="datetime-local" id="q_am" hidden>
+   </div>
+   <div id="q_zTage" class="reihe" hidden role="group" aria-label="Wochentage"></div>
+   <div id="q_zUhr" hidden><label class="vh" for="q_uhr">Uhrzeit</label><input class="feld" type="time" id="q_uhr" value="09:00"></div>
+   <div style="display:grid;gap:var(--s2);margin-top:var(--s2)">
+    <label for="q_bis">Bis einschließlich (frei lassen = ohne Ende)</label>
+    <input class="feld" type="date" id="q_bis">
+   </div>
+  </section>
+  <section>
+   <div class="reihe"><button type="button" class="pl" id="q_aktiv" aria-pressed="true">Aktiv</button></div>
+  </section>
+  <p class="meld" id="q_fMeld" role="status"></p>
+  <div class="unten"><button type="button" class="pl" id="q_abbr">Abbrechen</button><button class="pl voll" id="q_speich">Speichern</button></div>
+ </form>
+ <p id="q_bsp" hidden>Im Beispiel gibt es keine Fragen. Melde dich mit deinem Forschungskonto an, um Fragen anzulegen.</p>
+</div>
 </main>
 <dialog id="detail" aria-label="Eintrag"><div class="det" id="det"></div></dialog>
 <script src="../Emotion_Bild/emotion_bild.js"></script>
@@ -227,7 +327,7 @@ async function holen(t){/* Zugang prüfen: ohne Eintrag in „forscher“ liefer
  if(!f.length){sessionStorage.removeItem('forschung_token');throw new Error('Dieses Konto hat noch keinen Zugang zur Auswertung. Er wird in Supabase in der Tabelle „forscher“ freigeschaltet.')}
  zeige(await ladenDB(t),'db')}
 $('bsp').addEventListener('click',()=>zeige(beispiel(),'bsp'));
-$('aus').addEventListener('click',()=>{sessionStorage.removeItem('forschung_token');ROH=[];D=null;$('inhalt').hidden=true;$('werk').hidden=true;$('login').hidden=false;$('meld').textContent=''});
+$('aus').addEventListener('click',()=>{sessionStorage.removeItem('forschung_token');if(window.fragenZurueck)fragenZurueck();ROH=[];D=null;$('inhalt').hidden=true;$('werk').hidden=true;$('login').hidden=false;$('meld').textContent=''});
 /* ---------- Hilfen ---------- */
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const kurz=id=>String(id||'').replace(/^l-/,'').slice(0,8);
@@ -288,7 +388,7 @@ $('fMehr').addEventListener('click',()=>{const zu=$('filter').classList.toggle('
 $('filter').classList.add('zu');
 document.querySelectorAll('.reiter [role=tab]').forEach(b=>b.addEventListener('click',()=>{BEREICH=b.dataset.r;document.querySelectorAll('.reiter [role=tab]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));male()}));
 /* ---------- Zeigen ---------- */
-function zeige(roh,art){ROH=(roh||[]).filter(e=>e&&typeof e==='object');QUELLE=art;$('login').hidden=true;$('inhalt').hidden=false;$('werk').hidden=false;
+function zeige(roh,art){ROH=(roh||[]).filter(e=>e&&typeof e==='object');QUELLE=art;$('login').hidden=true;$('inhalt').hidden=false;$('werk').hidden=false;$('um').hidden=false;if(window.fragenBereich)fragenBereich('auswertung');
  $('aus').textContent=art==='bsp'?'Beispiel beenden':'Abmelden';
  $('quelle').innerHTML=art==='bsp'?'<p>Beispiel: Alle Daten auf dieser Seite sind erfunden. So sieht die Auswertung aus, sobald die Studie läuft.</p>'
   :`<p>Verbunden mit der Datenbank · Stand ${new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} Uhr</p><button class="pl" id="neu">Neu laden</button>`;
@@ -303,8 +403,9 @@ function zeige(roh,art){ROH=(roh||[]).filter(e=>e&&typeof e==='object');QUELLE=a
  male()}
 function male(){if(!D)return;const F=filtern(D.E),n=D.E.length;$('treffer').textContent=F.length===n?`Gezeigt: alle ${n} Emotionen`:`Gezeigt: ${F.length} von ${n} Emotionen`;
  if(RASTER){RASTER.stop();RASTER=null}
- const B=$('bereich');B.innerHTML=({ueberblick,emotionen,schluessel,teilnehmende,netz,herunterladen})[BEREICH](F);
- if(BEREICH==='herunterladen'){$('dlE').onclick=exportE;$('dlV').onclick=exportV;$('dlJ').onclick=exportJ;const lw=$('lWeg');if(lw)lw.onclick=loeschDialog}
+ const B=$('bereich');B.innerHTML=({ueberblick,emotionen,schluessel,teilnehmende,netz,fragen,herunterladen})[BEREICH](F);
+ if(BEREICH==='fragen'&&$('dlF'))$('dlF').onclick=exportF;
+  if(BEREICH==='herunterladen'){$('dlE').onclick=exportE;$('dlV').onclick=exportV;$('dlJ').onclick=exportJ;const lw=$('lWeg');if(lw)lw.onclick=loeschDialog}
  if(BEREICH==='teilnehmende'){B.querySelectorAll('tr[data-p]').forEach(tr=>{tr.tabIndex=0;const go=()=>personDialog(tr.dataset.p);tr.addEventListener('click',go);tr.addEventListener('keydown',e=>{if(e.key==='Enter')go()})});
   const such=()=>{const q=$('pSuch').value.trim().toLowerCase();if(!q)return;const ts=[...new Set(ROH.map(e=>String(e.teilnehmer)))].filter(t=>t.toLowerCase().startsWith(q));
    $('pMeld').textContent=ts.length===1?'':ts.length?`${ts.length} Personen beginnen so – bitte mehr Zeichen eingeben.`:'Keine Person mit dieser Kennung.';if(ts.length===1)personDialog(ts[0])};
@@ -422,6 +523,27 @@ function vorNach(akt,tage,F){const now=Date.now(),erst={};ROH.forEach(e=>{if(e.t
  for(const t in erst){if(!ts.has(t))continue;const T=erst[t],xs=D.E.filter(e=>e.t===t).map(e=>Date.parse(e.zeit)),W=tage*864e5,nt=Math.min(W,now-T);if(nt<864e5)continue;
   vor.push(xs.filter(z=>z>=T-W&&z<T).length/tage);nach.push(xs.filter(z=>z>=T&&z<T+nt).length/(nt/864e5))}
  return{n:vor.length,vor:mittel(vor),nach:mittel(nach)}}
+
+/* ---------- V11: Antworten auf Fragen (Baustein Fragen) ---------- */
+function antwortenF(){return ROH.filter(e=>e.typ==='frage_antwort'&&e.daten&&e.daten.frage_id)}
+function fragen(){const A=antwortenF(),EV=ROH.filter(e=>e.typ==='app_ereignis'&&e.daten&&e.daten.frage_id);
+ const ids=[...new Set(A.map(e=>e.daten.frage_id).concat(EV.map(e=>e.daten.frage_id)))];
+ let h=`<h2>Antworten auf Fragen</h2><p class="erkl">Fragen und Erinnerungen legst du oben unter „Fragen“ an. Hier stehen die Antworten. Gedanken zu einer Emotion sind nie dabei, sie bleiben auf dem Gerät.</p>`;
+ if(!ids.length)return h+'<p>Noch keine Antworten.</p>';
+ h+=`<div class="dl"><div><h3>Tabelle der Antworten</h3><p>Eine Zeile pro Antwort.</p><button class="pl voll" id="dlF">CSV herunterladen</button></div></div>`;
+ for(const id of ids){const a=A.filter(e=>e.daten.frage_id===id),ev=EV.filter(e=>e.daten.frage_id===id),z=k=>ev.filter(e=>e.daten.aktion===k);
+  const txt=(a.concat(ev).find(e=>e.daten.frage_text)||{daten:{}}).daten.frage_text||'Frage ohne Text';
+  const sk=a.map(e=>e.daten.skala).filter(v=>typeof v==='number'),aus={};a.forEach(e=>(e.daten.auswahl||[]).forEach(o=>aus[o]=(aus[o]||0)+1));
+  const tx=a.filter(e=>e.daten.text),emo=a.filter(e=>e.daten.emotion_id);
+  h+=`<h2>${esc(txt)}</h2><div class="zahlen">${[[z('frage_gezeigt').length,'mal gezeigt'],[z('frage_spaeter').length,'mal „Nicht jetzt“'],[z('erinnerung_geoeffnet').length,'mal zum Archivieren geöffnet'],[a.filter(e=>!e.daten.emotion_id).length,'Antworten'],[emo.length,'Emotionen als Antwort'],[new Set(a.map(e=>e.teilnehmer)).size,'Personen']].filter(x=>x[0]).map(([n,l])=>`<div class="zahl"><b>${n}</b>${l}</div>`).join('')}</div>`;
+  if(sk.length)h+=`<p>Skala (0 bis 1): Mittel ${f2(sk.reduce((s,v)=>s+v,0)/sk.length)}, von ${f2(Math.min(...sk))} bis ${f2(Math.max(...sk))}, ${sk.length} Werte.</p>`;
+  if(Object.keys(aus).length)h+=`<div class="raster"><div>${balken(Object.entries(aus).sort((x,y)=>y[1]-x[1]),a.filter(e=>e.daten.auswahl).length)}</div></div>`;
+  if(tx.length)h+=`<div class="tab-w"><table><thead><tr><th>Person</th><th>Wann</th><th>Antwort</th></tr></thead><tbody>${tx.map(e=>`<tr><td>${esc(kurz(e.teilnehmer))}</td><td>${dz(e.erstellt)}</td><td>${esc(e.daten.text)}</td></tr>`).join('')}</tbody></table></div>`;
+  if(emo.length)h+=`<p>Emotionen als Antwort („${esc(emo[0].daten.emotion_name||'')}“) stehen mit allen Werten bei den Emotionen.</p>`}
+ return h}
+function exportF(){const k=['person','erstellt','frage_id','termin','frage','text','skala','auswahl','emotion_id','emotion_name'];
+ const z=antwortenF().map(e=>[kurz(e.teilnehmer),e.erstellt,e.daten.frage_id,e.daten.termin,e.daten.frage_text,e.daten.text,e.daten.skala,(e.daten.auswahl||[]).join(' | '),e.daten.emotion_id,e.daten.emotion_name]);
+ datei('antworten_fragen_'+stempel()+'.csv','text/csv;charset=utf-8','\ufeff'+k.join(';')+'\n'+z.map(r=>r.map(csvW).join(';')).join('\n'))}
 function netz(F){const P=pstat(F),ts=P.map(p=>p.t),g=f=>P.filter(f);
  const vn=t=>D.sicht[t]||'offen',anz={vernetzt:0,privat:0,offen:0};ts.forEach(t=>anz[vn(t)]++);
  const einl=ROH.filter(e=>e.typ==='einladung'&&ts.includes(e.teilnehmer)),einlP=new Set(einl.map(e=>e.teilnehmer)),gek=ts.filter(t=>D.von[t]&&D.wer[D.von[t]]);
@@ -536,6 +658,113 @@ function beispiel(){let s=42;const r=()=>(s=(s*16807)%2147483647)/2147483647,w=a
  return out}
 /* schon angemeldet? */
 (async()=>{const t=token();if(t&&DB.url){try{await holen(t)}catch(e){sessionStorage.removeItem('forschung_token')}}})();
+</script>
+<script>
+/* V12: Fragen und Erinnerungen – in der Forschungsseite, gleiche Anmeldung (Forschungskonto) */
+(function(){
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TAGE=['Mo','Di','Mi','Do','Fr','Sa','So'];
+const basis=()=>DB.url.replace(/\/$/,'');
+async function api(pfad,o={}){const t=token();if(!t){$('aus').click();throw new Error('Bitte neu anmelden.')}
+ const r=await fetch(basis()+'/rest/v1/'+pfad,{method:o.method||'GET',headers:Object.assign({apikey:DB.key,Authorization:'Bearer '+t.access,'Content-Type':'application/json'},o.prefer?{Prefer:o.prefer}:{}),body:o.body?JSON.stringify(o.body):undefined});
+ const d=r.status===204?null:await r.json().catch(()=>null);if(!r.ok)throw new Error((d&&(d.message||d.hint))||'Fehler '+r.status);return d}
+/* ---------- Liste ---------- */
+let F=[];
+function wann(z){z=z||{};let s;
+ if(z.typ==='taeglich')s='Täglich um '+(z.uhr||'09:00');
+ else if(z.typ==='tage')s=(z.tage||[]).map(t=>TAGE[t-1]).join(', ')+' um '+(z.uhr||'09:00');
+ else s=z.am?'Einmal ab '+new Date(z.am).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'}):'Einmal, ab sofort';
+ if(z.bis)s+=', bis '+new Date(z.bis+'T00:00').toLocaleDateString('de-DE');return s}
+function antw(a){a=a||{};const t=[];if(a.text)t.push('Freier Text');if(a.skala)t.push('Skala');if(a.auswahl)t.push('Auswahl: '+(a.auswahl.optionen||[]).join(' · ')+(a.auswahl.mehrfach?' (mehrere)':''));if(a.emotion)t.push('Emotion „'+a.emotion.name+'“');return t.join(', ')}
+async function laden(){$('q_lMeld').textContent='';
+ try{F=await api('fragen?select=*&order=erstellt.desc')||[]}catch(e){$('q_lMeld').textContent=e.message;F=[]}
+ zeigen()}
+function zeigen(){$('q_leer').hidden=!!F.length;
+ $('q_liste').innerHTML=F.map(f=>`<div class="fr${f.aktiv?'':' pausiert'}" data-id="${esc(f.id)}">
+  <p class="art">${f.art==='erinnerung'?'Erinnerung':'Frage'}${f.aktiv?'':' · pausiert'}</p>
+  <p class="tx">${esc(f.text)}</p>
+  <div class="info"><p>${esc(wann(f.zeitplan))}</p>${f.art==='frage'?`<p>${esc(antw(f.antworten))}</p>`:'<p>öffnet das Archivieren</p>'}</div>
+  <div class="reihe"><button type="button" class="pl" data-a="an">${f.aktiv?'Pausieren':'Aktivieren'}</button><button type="button" class="pl" data-a="bearb">Bearbeiten</button><button type="button" class="pl" data-a="weg">Löschen</button></div></div>`).join('')}
+$('q_liste').addEventListener('click',async e=>{const b=e.target.closest('button[data-a]');if(!b)return;const id=b.closest('.fr').dataset.id,f=F.find(x=>x.id===id);if(!f)return;
+ if(b.dataset.a==='bearb')return oeffnen(f);
+ if(b.dataset.a==='weg'&&!b.dataset.sicher){b.dataset.sicher='1';b.textContent='Wirklich löschen?';return}
+ b.disabled=true;
+ try{if(b.dataset.a==='an')await api('fragen?id=eq.'+id,{method:'PATCH',body:{aktiv:!f.aktiv,geaendert:new Date().toISOString()},prefer:'return=minimal'});
+  else await api('fragen?id=eq.'+id,{method:'DELETE',prefer:'return=minimal'});await laden()}
+ catch(err){$('q_lMeld').textContent=err.message;b.disabled=false}});
+
+/* ---------- Bearbeiten ---------- */
+let ED=null;
+const wahl=(gr,v)=>$('q_'+gr).querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));
+const gewaehlt=gr=>{const b=$('q_'+gr).querySelector('[aria-pressed=true]');return b?b.dataset.v:null};
+const an=id=>$('q_'+id).getAttribute('aria-pressed')==='true';
+const setze=(id,v)=>$('q_'+id).setAttribute('aria-pressed',String(!!v));
+$('q_zTage').innerHTML=TAGE.map((t,i)=>`<button type="button" class="pl" data-t="${i+1}" aria-pressed="false">${t}</button>`).join('');
+function optZeile(v){const d=document.createElement('div');d.className='opt';d.innerHTML=`<input class="feld klein" maxlength="60" placeholder="Antwort" aria-label="Antwort zur Auswahl"><button type="button" class="pl x" aria-label="Antwort entfernen">×</button>`;d.querySelector('input').value=v||'';$('q_opts').append(d);return d}
+$('q_opts').addEventListener('click',e=>{if(e.target.closest('.x'))e.target.closest('.opt').remove()});
+$('q_optNeu').addEventListener('click',()=>optZeile('').querySelector('input').focus());
+function sichtbar(){const art=gewaehlt('art'),zp=gewaehlt('zp');
+ $('q_sAntw').hidden=art!=='frage';
+ $('q_artH').textContent=art==='erinnerung'?'Beim Antippen öffnet sich das Archivieren, der Text steht dabei oben.':art==='frage'?'Wähle eine oder mehrere Antwortarten.':'';
+ const a=v=>$('q_antw').querySelector(`[data-v=${v}]`).getAttribute('aria-pressed')==='true';
+ $('q_skH').hidden=!a('skala');$('q_sAusw').hidden=!a('auswahl');$('q_sEmo').hidden=!a('emotion');
+ if(a('auswahl')&&!$('q_opts').children.length){optZeile('');optZeile('')}
+ $('q_zEin').hidden=zp!=='einmal';$('q_zTage').hidden=zp!=='tage';$('q_zUhr').hidden=!(zp==='taeglich'||zp==='tage');$('q_am').hidden=!an('amB')}
+$('q_art').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){wahl('art',b.dataset.v);sichtbar()}});
+$('q_zp').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){wahl('zp',b.dataset.v);sichtbar()}});
+$('q_antw').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));sichtbar()}});
+$('q_zTage').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'))});
+$('q_sofort').addEventListener('click',()=>{setze('sofort',1);setze('amB',0);sichtbar()});
+$('q_amB').addEventListener('click',()=>{setze('sofort',0);setze('amB',1);sichtbar();$('q_am').focus()});
+$('q_mehrf').addEventListener('click',()=>setze('mehrf',!an('mehrf')));
+$('q_aktiv').addEventListener('click',()=>{setze('aktiv',!an('aktiv'));$('q_aktiv').textContent=an('aktiv')?'Aktiv':'Pausiert'});
+const lokal=iso=>{const d=new Date(iso),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`};
+function oeffnen(f){ED=f||null;f=f||{art:null,text:'',antworten:{},zeitplan:{typ:'einmal'},aktiv:true};
+ $('q_fTit').textContent=ED?'Frage bearbeiten':'Neue Frage';$('q_fMeld').textContent='';
+ wahl('art',f.art);$('q_tx').value=f.text||'';
+ const a=f.antworten||{};$('q_antw').querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',String(!!a[b.dataset.v])));
+ $('q_opts').innerHTML='';((a.auswahl&&a.auswahl.optionen)||[]).forEach(optZeile);setze('mehrf',a.auswahl&&a.auswahl.mehrfach);
+ $('q_emoN').value=(a.emotion&&a.emotion.name)||'';
+ const z=f.zeitplan||{};wahl('zp',z.typ||'einmal');setze('sofort',!z.am);setze('amB',!!z.am);$('q_am').value=z.am?lokal(z.am):'';
+ $('q_uhr').value=z.uhr||'09:00';$('q_zTage').querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',String((z.tage||[]).includes(+b.dataset.t))));
+ $('q_bis').value=z.bis||'';setze('aktiv',f.aktiv!==false);$('q_aktiv').textContent=f.aktiv!==false?'Aktiv':'Pausiert';
+ $('q_liste_w').hidden=true;$('q_form').hidden=false;sichtbar();scrollTo(0,0)}
+$('q_neu').addEventListener('click',()=>oeffnen(null));
+$('q_abbr').addEventListener('click',()=>{$('q_form').hidden=true});
+function lesen(){const art=gewaehlt('art'),text=$('q_tx').value.trim(),zp=gewaehlt('zp');
+ if(!art)throw new Error('Bitte wähle Erinnerung oder Frage.');
+ if(!text)throw new Error('Bitte gib einen Text ein.');
+ const antworten={};
+ if(art==='frage'){const a=v=>$('q_antw').querySelector(`[data-v=${v}]`).getAttribute('aria-pressed')==='true';
+  if(a('text'))antworten.text=true;if(a('skala'))antworten.skala=true;
+  if(a('auswahl')){const o=[...$('q_opts').querySelectorAll('input')].map(i=>i.value.trim()).filter(Boolean);if(o.length<2)throw new Error('Bitte gib mindestens zwei Antworten zur Auswahl ein.');antworten.auswahl={optionen:o,mehrfach:an('mehrf')}}
+  if(a('emotion')){const n=$('q_emoN').value.trim();if(!n)throw new Error('Bitte gib den Namen der Emotion ein.');antworten.emotion={name:n}}
+  if(!Object.keys(antworten).length)throw new Error('Bitte wähle mindestens eine Antwortart.')}
+ const zeitplan={typ:zp||'einmal'};
+ if(zeitplan.typ==='einmal'&&an('amB')){if(!$('q_am').value)throw new Error('Bitte gib den Zeitpunkt ein.');zeitplan.am=new Date($('q_am').value).toISOString()}
+ if(zeitplan.typ!=='einmal'){if(!$('q_uhr').value)throw new Error('Bitte gib die Uhrzeit ein.');zeitplan.uhr=$('q_uhr').value}
+ if(zeitplan.typ==='tage'){zeitplan.tage=[...$('q_zTage').querySelectorAll('[aria-pressed=true]')].map(b=>+b.dataset.t);if(!zeitplan.tage.length)throw new Error('Bitte wähle mindestens einen Wochentag.')}
+ if($('q_bis').value)zeitplan.bis=$('q_bis').value;
+ return {art,text,antworten,zeitplan,aktiv:an('aktiv'),geaendert:new Date().toISOString()}}
+$('q_form').addEventListener('submit',async e=>{e.preventDefault();$('q_fMeld').textContent='';let d;
+ try{d=lesen()}catch(err){$('q_fMeld').textContent=err.message;return}
+ $('q_speich').disabled=true;
+ try{if(ED)await api('fragen?id=eq.'+ED.id,{method:'PATCH',body:d,prefer:'return=minimal'});else await api('fragen',{method:'POST',body:d,prefer:'return=minimal'});
+  $('q_form').hidden=true;$('q_liste_w').hidden=false;await laden()}
+ catch(err){$('q_fMeld').textContent=err.message}finally{$('q_speich').disabled=false}});
+
+
+/* Umschalten Auswertung | Fragen */
+let GELADEN=false;
+function bereich(b){$('um').querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.s===b)));
+ const bsp=typeof QUELLE!=='undefined'&&QUELLE==='bsp';
+ $('inhalt').hidden=b!=='auswertung';$('fragen').hidden=b!=='fragen';
+ $('q_bsp').hidden=!(b==='fragen'&&bsp);$('q_liste_w').hidden=b!=='fragen'||bsp;if(b!=='fragen')$('q_form').hidden=true;
+ if(b==='fragen'&&!bsp&&!GELADEN){GELADEN=true;laden()}scrollTo(0,0)}
+$('um').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)bereich(b.dataset.s)});
+$('q_abbr').addEventListener('click',()=>{$('q_liste_w').hidden=false});
+window.fragenBereich=bereich;window.fragenZurueck=()=>{GELADEN=false;$('um').hidden=true;$('fragen').hidden=true;bereich('auswertung');$('inhalt').hidden=true};
+})();
 </script>
 </body>
 </html>

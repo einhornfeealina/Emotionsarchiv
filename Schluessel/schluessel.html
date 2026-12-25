@@ -27,6 +27,10 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .app{display:flex;flex-direction:column;height:100vh;height:100svh;max-width:1400px;margin:0 auto;padding:env(safe-area-inset-top) var(--margin) 0}
 .stage{position:relative;flex:1 1 auto;min-height:30svh;margin:0 calc(-1 * var(--margin))}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* V125: Frage aus dem Baustein Fragen oben über der Emotion */
+.stage .frq{position:absolute;left:var(--margin);right:var(--margin);top:var(--s2);z-index:2;margin:0;color:var(--ink);font-size:var(--fs-m);font-weight:var(--fw-text);line-height:var(--lh-l);letter-spacing:var(--tr-text);pointer-events:none;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.stage .frq[hidden]{display:none}
+#ovName .nkarte input[type=text][hidden]{display:none}
 .head{flex:none;display:flex;align-items:center;gap:var(--s3);height:56px}
 .nm{font-size:var(--fs-s);color:var(--ink-soft);font-weight:var(--fw-ui)}
 .mode{margin-left:auto;display:flex;padding:3px;border:var(--stroke) solid var(--ink);border-radius:var(--r-pill)}
@@ -453,6 +457,7 @@ body:has(#ovName.unten:not([hidden])) .app>.head,body:has(#ovName.unten:not([hid
  <div class="stage" id="stage">
   <canvas id="cv" aria-label="Live-Darstellung der Emotion"></canvas>
   <canvas id="lin" aria-hidden="true"></canvas>
+  <p class="frq" id="frq" hidden></p>
  </div>
  <section class="panel" id="panel">
   <div class="nav">
@@ -597,7 +602,9 @@ if(DEMO){cols=DEMO.f.slice();wts=DEMO.w.slice();Object.assign(S,DEMO.s);S.ver=0;
 const VORHER=KEY&&ANLASS==='freiwillig'?letzter(KEY)||null:null;
 if(VORHER){const z=VORHER.endzustand;cols=z.farben.slice();wts=z.anteile.slice();S.form=z.regler.form;S.ver=z.regler.verzweigung;S.kontur=z.regler.kontur;S.bew=z.regler.bewegung;if(Array.isArray(VORHER.seed))seed=VORHER.seed.slice()}
 /* ---------- Mitschreiben (Entstehungsweg) ---------- */
-const VARIANTE=new URLSearchParams(location.search).get('variante')==='vorher'?'vorher':'nachher';
+/* V125: Frage oder Erinnerung aus dem Baustein Fragen (vom Start mitgegeben) */
+const FRAGE=(()=>{if(!new URLSearchParams(location.search).has('frage'))return null;try{return JSON.parse(sessionStorage.getItem('frage_offen')||'null')}catch(_){return null}})();
+const VARIANTE=new URLSearchParams(location.search).get('variante')==='vorher'&&!(FRAGE&&FRAGE.name)?'vorher':'nachher';/* V125: mit vorgegebenem Namen wird erst danach benannt (Gedanken-Feld) */
 const T0=performance.now(),BEGONNEN=new Date().toISOString(),LOG=[],lastLog={},pend={};
 const rnd=x=>Math.round(x*1000)/1000;
 const PASSIV=new Set(['hinweis','ansicht','modus','name','benennen_abgebrochen','speichern_gedrueckt','farbwahl_abgebrochen','schluesselbund']);let ANY=false,ON=0;
@@ -1078,6 +1085,7 @@ function askName(behalten){/* V95: Benennen unter der Emotion – sie bleibt obe
 const g=$('nGed');g.style.height='';if(behalten&&g.value)g.style.height=g.scrollHeight+'px';
  if(VARIANTE==='vorher'){$('nTitle').textContent='Wie heißt die Emotion, die du formen möchtest?';nBack.hidden=false;nBack.setAttribute('aria-label','Zum Start');nBack.innerHTML=$('toOv').innerHTML;nOk.textContent='Los geht’s'}/* V120: auch hier ein Weg zurück zum Start */
  else{$('nTitle').textContent='Wie heißt diese Emotion?';nBack.hidden=false;nOk.textContent='Weiter'}/* V103: gespeichert wird erst in der Vorschau */
+ /* V125: Name vorgegeben (Frage) – nur das Gedanken-Feld */nIn.hidden=false;if(FRAGE&&FRAGE.name){$('nTitle').textContent=FRAGE.name;nIn.value=FRAGE.name;nIn.hidden=true;nOk.disabled=false;$('nGed').focus();setTimeout(()=>$('nGed').focus(),50);return}
  nIn.focus();setTimeout(()=>nIn.focus(),50)}/* V41: sofort – so öffnet auch das Handy die Tastatur */
 /* V103: jeder Schritt (Benennen, Vorschau) ist ein Eintrag im Verlauf – Zurück-Knopf und Zurück-Geste gehen nur einen Schritt zurück */
 let FEST=false;
@@ -1136,6 +1144,7 @@ function save(){if(!$('ovBild').hidden)return;/* V103: zeigt erst die Vorschau �
   begonnen:BEGONNEN,gespeichert:new Date().toISOString(),dauer_ms:Math.round(now-T0),
   seed,start_ansicht:window.START_GEWAEHLT||START_ANSICHT,start_angepasst:!!window.START_GEWAEHLT||START_ANGEPASST,darstellung:{leuchten:LEUCHTEN==='alt'?'alt':'nach_kontur',modus:MODUS,modus_quelle:MODUS_Q},startzustand:START_Z,endzustand:zustand(),verlauf:LOG.slice()};
  if(GEDANKEN)rec.gedanken=GEDANKEN;
+ if(FRAGE)rec.frage={id:FRAGE.id,termin:FRAGE.termin,art:FRAGE.art};/* V125 */
  schritt_('bild');zeigeBild(rec,true,null,true)}
 function festhalten(rec){if(performance.now()-ZULETZT_GESP<3000)return null;ZULETZT_GESP=performance.now();
  rec.gespeichert=new Date().toISOString();rec.dauer_ms=Math.round(performance.now()-T0);rec.verlauf=LOG.slice();
@@ -1143,7 +1152,7 @@ function festhalten(rec){if(performance.now()-ZULETZT_GESP<3000)return null;ZULE
  try{const a=laden();a.push(rec);localStorage.setItem('emotionen',JSON.stringify(a))}catch(e){ok=false}
  if(GEDANKEN)rec.gedanken=GEDANKEN;
  {const {gedanken,...ohne}=rec;SP.senden('emotion',ohne)}/* V47: Gedanken bleiben auf dem Handy */
- SP.nachtragen('emotionen',rec.id);/* V17: an die Forschungsdatenbank; Ort/Wetter ggf. nachtragen */
+ SP.nachtragen('emotionen',rec.id);if(FRAGE){if(FRAGE.name)SP.senden('frage_antwort',{frage_id:FRAGE.id,termin:FRAGE.termin,frage_text:FRAGE.text,emotion_id:rec.id,emotion_name:FRAGE.name});try{sessionStorage.removeItem('frage_offen')}catch(_){}}/* V125: Antwort mit Emotion *//* V17: an die Forschungsdatenbank; Ort/Wetter ggf. nachtragen */
  const E=laden().length>1?faellig():null;if(E)sj('schluessel_angebot',{emotion:E,nach:rec.id,zeit:new Date().toISOString()});/* V41: kommt ein paar Sekunden später auf dem Start */
  FEST=true;return ok}
 /* V40: die gerade archivierte Emotion groß und bewegt */
@@ -1298,6 +1307,7 @@ if(KEY){nmShow.textContent=EN[KEY];nmShow.classList.add('key');document.title=EN
  arm(IDLE)})();
 window._emotion={zustand,LOG,VARIANTE,seed,plan,keys,faellig};
 if(VARIANTE==='vorher')askName();
+if(FRAGE&&FRAGE.text){const q=$('frq');q.textContent=FRAGE.text;q.hidden=false}/* V125 */
 }
 </script>
 <script>
