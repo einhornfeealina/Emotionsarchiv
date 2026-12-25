@@ -17,7 +17,7 @@
    ============================================================ */
 (function(){
 const DB={url:'https://azvdnnfaxyvilvdylsmu.supabase.co',key:'sb_publishable_B7yfMt2VggPcVRtKMBFXeg_gIobvJLp',tabelle:'eintraege',start:'2026-12-23T20:15:00+01:00'};  /* ← hier später eintragen (öffentlicher anon-Schlüssel); start = Studienbeginn, z. B. '2027-01-15T00:00:00+01:00' */
-const EINWILLIGUNG_VERSION='E2';/* V7: E2 – Antworten auf Fragen der App (Baustein Fragen) sind neu im Datenschutz; alle werden einmal neu gefragt */
+const EINWILLIGUNG_VERSION='E3';/* V8: E3 – Gedanken zu einer Emotion, die als Antwort auf eine Frage geformt wird, gehen mit der Antwort an die Forschung *//* V7: E2 – Antworten auf Fragen der App (Baustein Fragen) sind neu im Datenschutz; alle werden einmal neu gefragt */
 const KONTEXT_MAX_MS=30*60e3;                         /* Ort/Wetter höchstens 30 min wiederverwenden */
 const RUNDEN=100;                                     /* 2 Nachkommastellen ≈ 1 km */
 
@@ -119,7 +119,7 @@ function nachtragen(speicherKey,id){if(!ortErlaubt()||(K&&K.ort.status!=='laeuft
   r.kontext.ort=k.ort;r.kontext.wetter=k.wetter;sj(speicherKey,a);senden('nachtrag_kontext',{id,ort:k.ort,wetter:k.wetter},id)})}
 function aktuell(){return K}
 
-window.SP={einwilligung,einwilligen,ortErlaubt,teilnehmer,einladecode,melde,senden,nachschicken,offen,kontext,schnappschuss,nachtragen,aktuell,WMO,platz,FEHLER,DB:{url:DB.url,key:DB.key}/* V7: für den Baustein Fragen (öffentliche Adresse und öffentlicher Schlüssel) */,VERSION:'speicher_V7'};
+window.SP={einwilligung,einwilligen,ortErlaubt,teilnehmer,einladecode,melde,senden,nachschicken,offen,kontext,schnappschuss,nachtragen,aktuell,WMO,platz,FEHLER,DB:{url:DB.url,key:DB.key}/* V7: für den Baustein Fragen (öffentliche Adresse und öffentlicher Schlüssel) */,VERSION:'speicher_V8'};
 if(einwilligung())herkunft();
 if(einwilligung()&&ortErlaubt())kontext();
 /* V2: Wurde eine Seite verlassen, bevor Ort und Wetter da waren, blieb der Eintrag ohne Ort. Jetzt wird beim nächsten Öffnen

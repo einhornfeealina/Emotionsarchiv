@@ -202,6 +202,20 @@ input.feld:focus-visible{box-shadow:none;border-bottom-width:2px}
 #nKontoW{max-width:58vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* weiche Kante unten: die Liste läuft über 32 px aus, statt hart abgeschnitten zu werden (gleich in Kalender, Feed und Profil) */
 .inhalt{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 32px),transparent)}
+/* V101: Beantwortete Fragen – Antworten auf Fragen der Forschung; Emotionen dazu stehen nur hier, nicht im Kalender und nicht im Netzwerk */
+.frl{display:flex;flex-direction:column;gap:var(--s5)}
+.frl .fre{display:grid;gap:var(--s1);width:100%;padding:0;border:0;background:transparent;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.frl .fre b{font-size:var(--fs-m);font-weight:var(--fw-display);line-height:var(--lh-text)}
+.frl .fre span{font-size:var(--fs-ui);font-weight:var(--fw-ui)}
+.frl .fre:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+#faIn{display:grid;gap:var(--s5)}
+#faIn .fz{margin:0;font-size:var(--fs-ui);font-weight:var(--fw-ui);white-space:pre-line}
+#faIn .fa{margin:0;font-size:var(--fs-m);line-height:var(--lh-text);white-space:pre-wrap;overflow-wrap:anywhere}
+#faIn .fk{position:relative;width:100%;aspect-ratio:3/4;max-height:62vh;border-radius:var(--r-m,20px);background:var(--ink);color:var(--bg);overflow:hidden}
+#faIn .fk canvas{position:absolute;inset:0;width:100%;height:100%}
+#faIn .fk .fkn{position:absolute;left:var(--s4);top:var(--s4);right:var(--s4);margin:0;font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l)}
+#faIn .fg{margin:0;padding:var(--s4);border-radius:var(--r-m,20px);box-shadow:inset 0 0 0 var(--stroke) var(--ink);font-size:var(--fs-m);line-height:var(--lh-text);white-space:pre-wrap;overflow-wrap:anywhere}
+@media (hover:hover){.frl .fre{transition:transform var(--hover-dur) var(--hover-ease)}.frl .fre:hover{transform:scale(var(--hover-scale))}}
 </style>
 </head>
 <body>
@@ -232,6 +246,7 @@ input.feld:focus-visible{box-shadow:none;border-bottom-width:2px}
   <ul class="ls gr">
    <li><button class="ein" id="pBe"><b>Profil bearbeiten</b></button></li>
    <li><a class="ein" href="../Schluesselbund/schluesselbund.html"><b>Schlüssel</b></a></li>
+   <li id="liFr" hidden><button class="ein" id="frAuf"><b>Beantwortete Fragen</b></button></li>
   </ul>
   <ul class="ls gr">
    <li class="sw"><span class="swl" id="begL">Beginnen mit</span><div class="seg" id="beg" role="radiogroup" aria-labelledby="begL"><button type="button" role="radio" data-v="farbe">Farbe</button><button type="button" role="radio" data-v="form">Form</button><button type="button" role="radio" data-v="kontur">Kontur</button><button type="button" role="radio" data-v="bew">Bewegung</button></div></li>
@@ -249,6 +264,20 @@ input.feld:focus-visible{box-shadow:none;border-bottom-width:2px}
   <ul class="ls gr">
    <li><button class="ein" id="kWeg"><b>Konto löschen</b></button></li>
   </ul>
+ </div>
+</div>
+<div class="blatt" id="bFr" hidden role="dialog" aria-modal="true" aria-labelledby="bFrT">
+ <div class="in">
+  <header class="head"><button class="ringb" id="bFrZu" aria-label="Zurück zu den Einstellungen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></header>
+  <h2 id="bFrT">Beantwortete Fragen</h2>
+  <ul class="ls frl" id="frL"></ul>
+ </div>
+</div>
+<div class="blatt" id="bFa" hidden role="dialog" aria-modal="true" aria-labelledby="bFaT">
+ <div class="in">
+  <header class="head"><button class="ringb" id="bFaZu" aria-label="Zurück zu den beantworteten Fragen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></header>
+  <h2 id="bFaT"></h2>
+  <div id="faIn"></div>
  </div>
 </div>
 <div class="blatt" id="bAus" hidden role="dialog" aria-modal="true" aria-labelledby="bAusT">
@@ -296,8 +325,8 @@ input.feld:focus-visible{box-shadow:none;border-bottom-width:2px}
  <div><dt>Worum es geht</dt><dd>Diese App ist Teil eines Forschungsprojekts. Untersucht wird, wie Menschen Gefühle mit Farbe, Form, Kontur und Bewegung darstellen und wie sich das über die Zeit verändert. Außerdem, ob das Vernetzen mit anderen und die freischaltbaren Teile der App (Mappen im Archiv, Wochenrückblick) damit zusammenhängen, wie oft archiviert wird.<br><br>Es gibt zwei Varianten der App, die zufällig verteilt werden: In der einen benennst du eine Emotion vor dem Formen, in der anderen danach. Welche Variante du hast, wird mitgespeichert.</dd></div>
  <div><dt>Wer verantwortlich ist</dt><dd>Alina Schröder. Kontakt für Fragen, Widerruf, Auskunft und Löschung: alina.schroeder@hm.edu</dd></div>
  <div><dt>Wer mitmachen kann</dt><dd>Alle ab 16 Jahren. Mit dem Einverständnis bestätigst du, dass du mindestens 16 bist. Im Profil lässt sich nur ein Alter ab 16 eintragen.</dd></div>
- <div><dt>Was an die Forschung geht</dt><dd><b>Deine Emotionen und Schlüssel:</b> Farben und ihre Anteile, Form, Ebenen, Kontur, Bewegung und Licht, der Name, den du der Emotion gibst, und der Weg dahin – welche Farben, Regler und Ansichten du wann benutzt, welche Hinweise du siehst und wie lange das Formen dauert. Bei Schlüsseln außerdem, welches Grundgefühl es ist, wann er fällig war und ob du ihn später überarbeitest.<br><br><b>Dein Herzschlag</b>, wenn du ihn tippst: Schläge pro Minute und wie oft du getippt hast.<br><br><b>Zeit:</b> Datum, Uhrzeit und Zeitzone jeder Emotion, Wartezeiten zwischen Emotionen.<br><br><b>Angaben zu dir</b>, wenn du sie machst: Alter und Geschlecht.<br><br><b>Antworten auf Fragen</b>, die dir die App ab und zu stellt, wenn du antwortest: dein Text, der Wert auf der Skala oder die gewählte Antwort, die Frage selbst und ob du sie gesehen oder auf später verschoben hast. Formst du als Antwort eine Emotion, wird sie wie deine anderen Emotionen gespeichert. Antworten sind freiwillig.<br><br><b>Wie du die App nutzt:</b> welche Schritte der Anleitung und der Einführung du ansiehst oder überspringst, womit du beim Archivieren beginnen möchtest, ob du hell oder dunkel nutzt, ob du während der 5-Minuten-Pause archivieren wolltest, wann du Ort und Wetter ein- oder ausschaltest, wie du Archiv und Wochenrückblick nutzt (wann etwas freigeschaltet, geöffnet, angetippt oder geteilt wird).<br><br><b>Vernetzung:</b> ob du dich vernetzen möchtest, ob du andere einlädst und ob jemand über deine Einladung dazukommt – über einen zufälligen Einladecode, nicht über deinen Namen. Außerdem, wie du das Netzwerk nutzt: wie viele Verbindungen und Anfragen du hast, wann du suchst, anfragst, bestätigst, ablehnst oder eine Verbindung löst und wie oft du das Netzwerk und Profile ansiehst – ohne Namen und ohne, mit wem.<br><br><b>Technisch:</b> deine zufällige Kennung, die Version der App und wann ein Eintrag angekommen ist.</dd></div>
- <div><dt>Was auf deinem Handy bleibt</dt><dd>Dein Name und deine Gedanken zu einer Emotion. Sie werden nicht verschickt. Nutzername und Profilbild bleiben ebenfalls auf dem Handy, solange du dich nicht vernetzt.<br><br>Alles wird zuerst auf deinem Handy gespeichert, im Speicher des Browsers. Es gibt keine Cookies, keine Werbung, keine Analyse-Dienste und kein Tracking.</dd></div>
+ <div><dt>Was an die Forschung geht</dt><dd><b>Deine Emotionen und Schlüssel:</b> Farben und ihre Anteile, Form, Ebenen, Kontur, Bewegung und Licht, der Name, den du der Emotion gibst, und der Weg dahin – welche Farben, Regler und Ansichten du wann benutzt, welche Hinweise du siehst und wie lange das Formen dauert. Bei Schlüsseln außerdem, welches Grundgefühl es ist, wann er fällig war und ob du ihn später überarbeitest.<br><br><b>Dein Herzschlag</b>, wenn du ihn tippst: Schläge pro Minute und wie oft du getippt hast.<br><br><b>Zeit:</b> Datum, Uhrzeit und Zeitzone jeder Emotion, Wartezeiten zwischen Emotionen.<br><br><b>Angaben zu dir</b>, wenn du sie machst: Alter und Geschlecht.<br><br><b>Antworten auf Fragen</b>, die dir die App ab und zu stellt, wenn du antwortest: dein Text, der Wert auf der Skala oder die gewählte Antwort, die Frage selbst und ob du sie gesehen oder auf später verschoben hast. Formst du als Antwort eine Emotion, geht sie zusammen mit deinen Gedanken dazu als Antwort an die Forschung. Sie erscheint nicht in deinem Kalender und nicht im Netzwerk, sondern im Profil unter „Beantwortete Fragen“. Antworten sind freiwillig.<br><br><b>Wie du die App nutzt:</b> welche Schritte der Anleitung und der Einführung du ansiehst oder überspringst, womit du beim Archivieren beginnen möchtest, ob du hell oder dunkel nutzt, ob du während der 5-Minuten-Pause archivieren wolltest, wann du Ort und Wetter ein- oder ausschaltest, wie du Archiv und Wochenrückblick nutzt (wann etwas freigeschaltet, geöffnet, angetippt oder geteilt wird).<br><br><b>Vernetzung:</b> ob du dich vernetzen möchtest, ob du andere einlädst und ob jemand über deine Einladung dazukommt – über einen zufälligen Einladecode, nicht über deinen Namen. Außerdem, wie du das Netzwerk nutzt: wie viele Verbindungen und Anfragen du hast, wann du suchst, anfragst, bestätigst, ablehnst oder eine Verbindung löst und wie oft du das Netzwerk und Profile ansiehst – ohne Namen und ohne, mit wem.<br><br><b>Technisch:</b> deine zufällige Kennung, die Version der App und wann ein Eintrag angekommen ist.</dd></div>
+ <div><dt>Was auf deinem Handy bleibt</dt><dd>Dein Name und deine Gedanken zu einer Emotion. Sie werden nicht verschickt – außer bei einer Emotion, die du als Antwort auf eine Frage formst: Dort gehen deine Gedanken als Teil der Antwort mit. Nutzername und Profilbild bleiben ebenfalls auf dem Handy, solange du dich nicht vernetzt.<br><br>Alles wird zuerst auf deinem Handy gespeichert, im Speicher des Browsers. Es gibt keine Cookies, keine Werbung, keine Analyse-Dienste und kein Tracking.</dd></div>
  <div><dt>Wenn du dich vernetzt</dt><dd>Nur wenn du im Netzwerk „Ja“ sagst. Dann legst du ein Konto im Netzwerk an, mit E-Mail-Adresse und Passwort; die E-Mail bestätigst du über einen Link. Die E-Mail dient nur der Anmeldung und dem Bestätigen, niemand im Netzwerk sieht sie. Das Netzwerk liegt ebenfalls bei Supabase in Irland (EU), getrennt von den Forschungsdaten und ohne deine Kennung. Dort liegen: dein Nutzername, ein verkleinertes Profilbild, die Emotionen und Schlüssel, die du ab dem Vernetzen archivierst (Name, Datum, Uhrzeit und das Bild aus Farben, Form, Kontur und Bewegung), und mit wem du verbunden bist.<br><br>Nutzername und Profilbild sehen alle, die vernetzt sind, damit man sich finden kann. Deine Emotionen sehen nur Menschen, mit denen du verbunden bist – also deren Anfrage du bestätigt hast oder die deine bestätigt haben. Ort, Wetter, Herzschlag, Gedanken, Alter und Geschlecht kommen nicht ins Netzwerk.<br><br>Das Passwort wird nur verschlüsselt gespeichert. Mit „Nicht mehr vernetzen“ (Profil → Einstellungen) löschst du dein Konto mit E-Mail-Adresse, Profil, Verbindungen und geteilten Emotionen aus dem Netzwerk. Technisch kann die Verantwortliche das Netzwerk einsehen; ausgewertet wird nur, wie es genutzt wird (siehe oben).</dd></div>
  <div><dt>Ort und Wetter</dt><dd>Nur wenn du es erlaubst. Dein Ort wird auf etwa 1 km gerundet. An die Forschung gehen der gerundete Ort, der Ortsname und das Wetter dort (Temperatur, gefühlte Temperatur, Bewölkung, Wind, Niederschlag, Wetterlage). Dafür wird der gerundete Ort an Open-Meteo (Wetter, Schweiz) und BigDataCloud (Ortsname, Australien) geschickt; diese Dienste sehen dabei technisch deine IP-Adresse. Du kannst Ort und Wetter im Profil jederzeit ausschalten.</dd></div>
  <div><dt>Wo die Daten liegen</dt><dd>Unter deiner zufälligen Kennung, die nur auf diesem Handy entsteht – ohne Namen, ohne Konto (pseudonym). Verschlüsselt übertragen (HTTPS) in eine Forschungsdatenbank bei Supabase mit Servern in Irland (EU). Die App selbst kann dort nur Einträge hinzufügen, nicht lesen.<br><br>Beim Aufruf der App verarbeiten technisch nötige Daten wie deine IP-Adresse: GitHub Pages (GitHub, USA), wo die App liegt. Die Schrift liegt mit in der App, es wird nichts von Google geladen. Supabase und GitHub sind US-Unternehmen; Übermittlungen in die USA sind über das EU-US Data Privacy Framework bzw. Standardvertragsklauseln abgesichert. Für die Übermittlung nach Australien (BigDataCloud) gibt es keinen solchen Beschluss; sie geschieht nur mit deiner Einwilligung zu Ort und Wetter.</dd></div>
@@ -410,5 +439,25 @@ $('bAusOk').addEventListener('click',async()=>{const b=$('bAusOk');b.disabled=tr
  a.addEventListener('click',()=>zeig(true));b.addEventListener('click',()=>zeig(false));
  [a,b].forEach(x=>x.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const wo=x===b;zeig(wo);(wo?a:b).focus()/* V76: Reihenfolge Archiv | Woche – Pfeile wechseln einfach zur anderen Seite */}}));
  try{if(sessionStorage.getItem('profil_ansicht')==='woche'){w.hidden=false;st.hidden=true;a.setAttribute('aria-selected','true');b.setAttribute('aria-selected','false')}}catch(_){}}</script>
+<script>/* V101: Beantwortete Fragen */(function(){const $=id=>document.getElementById(id);
+ const liste=()=>{try{return (JSON.parse(localStorage.getItem('frage_antworten')||'[]')||[]).filter(a=>a&&a.frage_text)}catch(_){return []}};
+ const zeit=iso=>{const d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'})+', '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})};
+ const kurz=a=>[a.text,a.auswahl&&a.auswahl.join(', '),a.skala!=null?'Skala: '+Math.round(a.skala*100)+' %':'',a.emotion?(a.emotion.name||'Emotion'):''].filter(Boolean).join(' · ');
+ $('liFr').hidden=!liste().length;
+ const p=(k,t)=>{const e=document.createElement('p');e.className=k;e.textContent=t;return e};
+ let BILD=null;const stopp=()=>{if(BILD&&BILD.stop)BILD.stop();BILD=null};
+ const zeigeListe=()=>{const L=$('frL');L.innerHTML='';liste().slice().reverse().forEach(a=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.className='fre';
+   b.append(Object.assign(document.createElement('b'),{textContent:a.frage_text}),Object.assign(document.createElement('span'),{textContent:zeit(a.beantwortet)+(kurz(a)?'\n':'')}));
+   const k=kurz(a);if(k)b.append(Object.assign(document.createElement('span'),{textContent:k}));b.addEventListener('click',()=>zeigeEine(a));li.append(b);L.append(li)})};
+ const zeigeEine=a=>{const I=$('faIn');I.innerHTML='';$('bFaT').textContent=a.frage_text;I.append(p('fz',zeit(a.beantwortet)));
+   if(a.text)I.append(p('fa',a.text));if(a.auswahl&&a.auswahl.length)I.append(p('fa',a.auswahl.join(', ')));if(a.skala!=null)I.append(p('fa','Skala: '+Math.round(a.skala*100)+' %'));
+   if(a.emotion){const k=document.createElement('div');k.className='fk';const cv=document.createElement('canvas');k.append(cv,p('fkn',a.emotion.name||''));I.append(k);
+    if(a.emotion.gedanken)I.append(p('fg',a.emotion.gedanken));
+    requestAnimationFrame(()=>{try{stopp();BILD=window.EmotionBild?EmotionBild(cv,a.emotion,{gegen:true}):null}catch(_){}})}
+   const B=$('bFa');B.hidden=false;B.tabIndex=-1;B.focus({preventScroll:true})};
+ $('frAuf').addEventListener('click',()=>{zeigeListe();const B=$('bFr');B.hidden=false;B.tabIndex=-1;B.focus({preventScroll:true})});
+ $('bFrZu').addEventListener('click',()=>{$('bFr').hidden=true;$('frAuf').focus()});
+ $('bFaZu').addEventListener('click',()=>{stopp();$('bFa').hidden=true});
+})()</script>
 </body>
 </html>

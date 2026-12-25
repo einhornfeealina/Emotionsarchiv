@@ -150,6 +150,23 @@ input.such{width:100%}
 #fragen .opt{display:flex;gap:var(--s2);align-items:center}
 #fragen .opt .feld{flex:1}
 #fragen .x{width:44px;padding:0;justify-content:center}
+#fragen .wahlerkl{display:grid;gap:var(--s3);margin:var(--s2) 0 0}
+#fragen .wahlerkl dt{font-weight:var(--fw-display)}
+#fragen .wahlerkl dd{margin:0}
+#fragen .fr{cursor:pointer}
+#fragen .fr .zahl1{font-weight:var(--fw-display)}
+#fragen .vorschau{padding:var(--s5) var(--s4) 0;border-radius:var(--r-m,20px);background:var(--ink);overflow:hidden}
+#fragen .vk{display:grid;gap:var(--s4);padding:var(--s4) var(--s4) var(--s6);border-radius:24px 24px 0 0;background:var(--bg);color:var(--ink)}
+#fragen .vk .vx{width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 var(--stroke) var(--ink)}
+#fragen .vk .vt{font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l);overflow-wrap:anywhere}
+#fragen .vk .vl{height:40px;border-bottom:var(--stroke) solid var(--ink)}
+#fragen .vk .vs{position:relative;height:var(--stroke);margin:14px 0;background:var(--ink)}
+#fragen .vk .vs::after{content:"";position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px;border-radius:50%;background:var(--ink)}
+#fragen .vk .vb{justify-self:end;height:var(--pill,44px);padding:0 var(--s5);display:inline-flex;align-items:center;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);font-weight:var(--fw-display)}
+#fragen .vk .vh2{font-size:var(--fs-ui)}
+#q_detIn{display:grid;gap:var(--s4)}
+#q_detIn h2{margin:var(--s6) 0 0}
+#q_detIn .galerie{margin-top:var(--s3)}
 #fragen .unten{display:flex;gap:var(--s2);flex-wrap:wrap;justify-content:flex-end;margin-top:var(--s3)}
 </style>
 </head>
@@ -157,7 +174,7 @@ input.such{width:100%}
 <main class="seite">
  <header class="kopf">
   <p class="wm">archive of<br>emotions</p>
-  <nav class="um" id="um" hidden aria-label="Bereich"><button class="pl" data-s="auswertung" aria-pressed="true">Auswertung</button><button class="pl" data-s="fragen" aria-pressed="false">Fragen</button></nav>
+  <nav class="um" id="um" hidden aria-label="Bereich"><button class="pl" data-s="auswertung" aria-pressed="true">Forschung</button><button class="pl" data-s="fragen" aria-pressed="false">Fragen</button></nav>
   <div class="rechts" id="werk" hidden><button class="pl" id="aus">Abmelden</button></div>
  </header>
  <form class="login" id="login">
@@ -209,7 +226,6 @@ input.such{width:100%}
     <button class="pl" role="tab" data-r="teilnehmende" aria-selected="false">Personen</button>
     <button class="pl" role="tab" data-r="schluessel" aria-selected="false">Schlüssel</button>
     <button class="pl" role="tab" data-r="netz" aria-selected="false">Vernetzung &amp; Anreize</button>
-    <button class="pl" role="tab" data-r="fragen" aria-selected="false">Antworten</button>
     <button class="pl" role="tab" data-r="herunterladen" aria-selected="false">Herunterladen</button>
    </nav>
    <section id="bereich"></section>
@@ -218,29 +234,39 @@ input.such{width:100%}
 <div id="fragen" hidden>
  <div id="q_liste_w">
   <h1>Fragen und Erinnerungen</h1>
-  <p>Fällige Fragen erscheinen beim Öffnen der App, Uhrzeiten gelten in der Zeitzone der Person. Die Antworten stehen in der Auswertung unter „Antworten“.</p>
+  <p>Fällige Fragen erscheinen beim Öffnen der App als Karte, Uhrzeiten gelten in der Zeitzone der Person. Tippe eine Frage an, um ihre Antworten zu sehen.</p>
   <div class="reihe" style="margin-top:var(--s5)"><button class="pl voll" id="q_neu">Neue Frage</button></div>
   <p class="meld" id="q_lMeld" role="status"></p>
   <div class="liste" id="q_liste"></div>
   <p class="leer" id="q_leer" hidden>Noch keine Fragen.</p>
  </div>
 
+ <div id="q_det" hidden>
+  <div class="reihe" style="margin-top:var(--s5)"><button type="button" class="pl" id="q_detZu">Alle Fragen</button></div>
+  <p class="art" id="q_detArt" style="margin-top:var(--s6)"></p>
+  <h1 id="q_detT" style="margin-top:var(--s2)"></h1>
+  <p id="q_detW"></p>
+  <div id="q_detIn"></div>
+ </div>
+
  <form class="form" id="q_form" hidden novalidate>
   <h1 id="q_fTit" style="margin-bottom:0">Neue Frage</h1>
   <section>
-   <h3 id="q_artL">Art</h3>
+   <h3 id="q_artL">1 · Was soll erscheinen?</h3>
    <div class="reihe" role="radiogroup" aria-labelledby="q_artL" id="q_art">
     <button type="button" class="pl" data-v="erinnerung" aria-pressed="false">Erinnerung</button>
     <button type="button" class="pl" data-v="frage" aria-pressed="false">Frage</button>
    </div>
-   <p id="q_artH"></p>
+   <dl class="wahlerkl"><div><dt>Erinnerung</dt><dd>Ein Satz wie „Wie fühlst du dich gerade?“. Antippen öffnet das Archivieren, die Emotion landet ganz normal im Kalender.</dd></div><div><dt>Frage</dt><dd>Wird direkt beantwortet. Die Antworten kommen nur hier an, nicht in den Kalender der Person.</dd></div></dl>
+   <p id="q_artH" hidden></p>
   </section>
   <section>
+   <h3>2 · Text</h3>
    <label class="vh" for="q_tx">Text</label>
    <textarea class="feld" id="q_tx" rows="2" maxlength="300" placeholder="Text"></textarea>
   </section>
   <section id="q_sAntw" hidden>
-   <h3 id="q_antL">Antwortarten</h3>
+   <h3 id="q_antL">3 · Wie wird geantwortet?</h3><p>Eine oder mehrere, sie stehen dann untereinander auf der Karte.</p>
    <div class="reihe" role="group" aria-labelledby="q_antL" id="q_antw">
     <button type="button" class="pl" data-v="text" aria-pressed="false">Freier Text</button>
     <button type="button" class="pl" data-v="skala" aria-pressed="false">Skala</button>
@@ -257,11 +283,11 @@ input.such{width:100%}
     <h3 style="margin:var(--s3) 0 0">Name der Emotion</h3>
     <label class="vh" for="q_emoN">Name der Emotion</label>
     <input class="feld klein" id="q_emoN" maxlength="80" placeholder="Name">
-    <p>Der Name ist vorgegeben, das Feld für eigene Gedanken gibt es immer. Gedanken bleiben auf dem Gerät.</p>
+    <p>Die Person formt eine Emotion mit diesem Namen und kann Gedanken dazu schreiben. Emotion und Gedanken kommen als Antwort hier an.</p>
    </div>
   </section>
   <section>
-   <h3 id="q_zpL">Wann</h3>
+   <h3 id="q_zpL"><span id="q_zpN">4</span> · Wann?</h3>
    <div class="reihe" role="radiogroup" aria-labelledby="q_zpL" id="q_zp">
     <button type="button" class="pl" data-v="einmal" aria-pressed="false">Einmal</button>
     <button type="button" class="pl" data-v="taeglich" aria-pressed="false">Täglich</button>
@@ -281,6 +307,11 @@ input.such{width:100%}
   </section>
   <section>
    <div class="reihe"><button type="button" class="pl" id="q_aktiv" aria-pressed="true">Aktiv</button></div>
+  </section>
+  <section>
+   <h3>So sieht es in der App aus</h3>
+   <div class="vorschau" aria-hidden="true"><div class="vk" id="q_vk"></div></div>
+   <p id="q_vH"></p>
   </section>
   <p class="meld" id="q_fMeld" role="status"></p>
   <div class="unten"><button type="button" class="pl" id="q_abbr">Abbrechen</button><button class="pl voll" id="q_speich">Speichern</button></div>
@@ -682,16 +713,47 @@ async function laden(){$('q_lMeld').textContent='';
 function zeigen(){$('q_leer').hidden=!!F.length;
  $('q_liste').innerHTML=F.map(f=>`<div class="fr${f.aktiv?'':' pausiert'}" data-id="${esc(f.id)}">
   <p class="art">${f.art==='erinnerung'?'Erinnerung':'Frage'}${f.aktiv?'':' · pausiert'}</p>
-  <p class="tx">${esc(f.text)}</p>
+  <p class="tx">${esc(f.text)}</p>${(()=>{const n=zahlF(f.id);return n?`<p class="zahl1">${n} ${n===1?'Antwort':'Antworten'}</p>`:''})()}
   <div class="info"><p>${esc(wann(f.zeitplan))}</p>${f.art==='frage'?`<p>${esc(antw(f.antworten))}</p>`:'<p>öffnet das Archivieren</p>'}</div>
   <div class="reihe"><button type="button" class="pl" data-a="an">${f.aktiv?'Pausieren':'Aktivieren'}</button><button type="button" class="pl" data-a="bearb">Bearbeiten</button><button type="button" class="pl" data-a="weg">Löschen</button></div></div>`).join('')}
-$('q_liste').addEventListener('click',async e=>{const b=e.target.closest('button[data-a]');if(!b)return;const id=b.closest('.fr').dataset.id,f=F.find(x=>x.id===id);if(!f)return;
+$('q_liste').addEventListener('click',async e=>{const b=e.target.closest('button[data-a]');if(!b){const k=e.target.closest('.fr');if(k)detailF(F.find(x=>x.id===k.dataset.id));return}const id=b.closest('.fr').dataset.id,f=F.find(x=>x.id===id);if(!f)return;
  if(b.dataset.a==='bearb')return oeffnen(f);
  if(b.dataset.a==='weg'&&!b.dataset.sicher){b.dataset.sicher='1';b.textContent='Wirklich löschen?';return}
  b.disabled=true;
  try{if(b.dataset.a==='an')await api('fragen?id=eq.'+id,{method:'PATCH',body:{aktiv:!f.aktiv,geaendert:new Date().toISOString()},prefer:'return=minimal'});
   else await api('fragen?id=eq.'+id,{method:'DELETE',prefer:'return=minimal'});await laden()}
  catch(err){$('q_lMeld').textContent=err.message;b.disabled=false}});
+
+/* ---------- V13: Antworten einer Frage (Texte, Skala, Auswahl, Emotionen wie in der Forschung) ---------- */
+const alle=()=>typeof ROH!=='undefined'?ROH:[];
+const antwortenZu=id=>alle().filter(e=>e.typ==='frage_antwort'&&e.daten&&e.daten.frage_id===id);
+const zahlF=id=>new Set(antwortenZu(id).map(e=>e.teilnehmer+'|'+e.daten.termin)).size;
+let BILDER=null;const bilderStopp=()=>{if(BILDER){BILDER.stop();BILDER=null}};
+function detailF(f){if(!f)return;bilderStopp();const A=antwortenZu(f.id),EV=alle().filter(e=>e.typ==='app_ereignis'&&e.daten&&e.daten.frage_id===f.id),z=k=>EV.filter(e=>e.daten.aktion===k).length;
+ $('q_detArt').textContent=f.art==='erinnerung'?'Erinnerung':'Frage';$('q_detT').textContent=f.text;$('q_detW').textContent=wann(f.zeitplan)+(f.art==='frage'?' · '+antw(f.antworten):'');
+ const T=A.filter(e=>e.daten.text),S=A.map(e=>e.daten.skala).filter(v=>typeof v==='number'),aus={};A.forEach(e=>(e.daten.auswahl||[]).forEach(o=>aus[o]=(aus[o]||0)+1));
+ /* Emotionen als Antwort: aufbereitet wie in der Forschung, damit Bild und Detail gleich sind */
+ const pseudo=A.filter(e=>e.daten.emotion).map(e=>Object.assign({},e,{typ:'emotion',daten:Object.assign({},e.daten.emotion,{name:e.daten.emotion.name||e.daten.emotion_name})}));
+ const E=pseudo.length?aufbereiten(alle().filter(e=>e.typ==='profil'||e.typ==='einwilligung'||e.typ==='einstellung').concat(pseudo)).E:[];
+ const n=new Set(A.map(e=>e.teilnehmer)).size;
+ let h=`<div class="zahlen">${[[z('frage_gezeigt'),'mal gezeigt'],[z('frage_spaeter'),'mal „Nicht jetzt“'],[z('erinnerung_geoeffnet'),'mal zum Archivieren geöffnet'],[zahlF(f.id),'Antworten'],[n,n===1?'Person':'Personen']].filter(x=>x[0]).map(([v,l])=>`<div class="zahl"><b>${v}</b>${l}</div>`).join('')}</div>`;
+ if(f.art==='erinnerung')h+=`<p>Emotionen, die über eine Erinnerung archiviert werden, stehen ganz normal in der Forschung unter „Alle Emotionen“.</p>`;
+ if(!A.length&&f.art==='frage')h+='<p>Noch keine Antworten.</p>';
+ if(E.length)h+=`<h2>Emotionen</h2><p>Tippe auf eine, um sie groß und mit allen Werten zu sehen.</p><div class="galerie">${E.map(e=>`<button type="button" data-eid="${esc(e.id)}" aria-label="${esc(e.name||'Emotion')}, ${dz(e.zeit)}"><canvas data-eid="${esc(e.id)}" aria-hidden="true"></canvas><p>${esc(kurz(e.t))}</p><p>${dz(e.zeit)}</p></button>`).join('')}</div>`;
+ const G=E.filter(e=>e.roh&&e.roh.gedanken);
+ if(G.length)h+=`<h2>Gedanken zur Emotion</h2><div class="tab-w"><table><thead><tr><th>Person</th><th>Wann</th><th>Gedanken</th></tr></thead><tbody>${G.map(e=>`<tr><td>${esc(kurz(e.t))}</td><td>${dz(e.zeit)}</td><td>${esc(e.roh.gedanken)}</td></tr>`).join('')}</tbody></table></div>`;
+ if(T.length)h+=`<h2>Freier Text</h2><div class="tab-w"><table><thead><tr><th>Person</th><th>Wann</th><th>Antwort</th></tr></thead><tbody>${T.map(e=>`<tr><td>${esc(kurz(e.teilnehmer))}</td><td>${dz(e.erstellt)}</td><td>${esc(e.daten.text)}</td></tr>`).join('')}</tbody></table></div>`;
+ if(S.length)h+=`<h2>Skala</h2><p>Mittel ${f2(mittel(S))}, von ${f2(Math.min(...S))} bis ${f2(Math.max(...S))}, ${S.length} Werte (0 bis 1).</p>${hist(S,'0','1')}`;
+ if(Object.keys(aus).length)h+=`<h2>Auswahl</h2>${balken(Object.entries(aus).sort((x,y)=>y[1]-x[1]),A.filter(e=>e.daten.auswahl).length)}`;
+ if(A.length)h+=`<div class="reihe" style="margin-top:var(--s6)"><button type="button" class="pl voll" id="q_csv">Antworten als CSV herunterladen</button></div>`;
+ $('q_detIn').innerHTML=h;
+ const c=$('q_csv');if(c)c.onclick=()=>{const k=['person','erstellt','termin','frage','text','skala','auswahl','emotion_name','gedanken'];
+  const zz=A.map(e=>[kurz(e.teilnehmer),e.erstellt,e.daten.termin,e.daten.frage_text,e.daten.text,e.daten.skala,(e.daten.auswahl||[]).join(' | '),e.daten.emotion_name,e.daten.gedanken||(e.daten.emotion&&e.daten.emotion.gedanken)]);
+  datei('antworten_'+stempel()+'.csv','text/csv;charset=utf-8','﻿'+k.join(';')+'\n'+zz.map(r=>r.map(csvW).join(';')).join('\n'))};
+ $('q_detIn').querySelectorAll('button[data-eid]').forEach(b=>b.addEventListener('click',()=>detail(E.find(e=>e.id===b.dataset.eid))));
+ const cs=[...$('q_detIn').querySelectorAll('.galerie canvas')];if(cs.length&&window.EmotionBild){const M=new Map(E.map(e=>[e.id,e]));BILDER=EmotionBild.raster(cs.map(c=>({ziel:c,eintraege:[M.get(c.dataset.eid).roh]})),{nurSichtbar:true,proBild:4})}
+ $('q_liste_w').hidden=true;$('q_det').hidden=false;scrollTo(0,0)}
+$('q_detZu').addEventListener('click',()=>{bilderStopp();$('q_det').hidden=true;$('q_liste_w').hidden=false;zeigen()});
 
 /* ---------- Bearbeiten ---------- */
 let ED=null;
@@ -709,7 +771,15 @@ function sichtbar(){const art=gewaehlt('art'),zp=gewaehlt('zp');
  const a=v=>$('q_antw').querySelector(`[data-v=${v}]`).getAttribute('aria-pressed')==='true';
  $('q_skH').hidden=!a('skala');$('q_sAusw').hidden=!a('auswahl');$('q_sEmo').hidden=!a('emotion');
  if(a('auswahl')&&!$('q_opts').children.length){optZeile('');optZeile('')}
+ $('q_zpN').textContent=art==='frage'?'4':'3';vorschau();
  $('q_zEin').hidden=zp!=='einmal';$('q_zTage').hidden=zp!=='tage';$('q_zUhr').hidden=!(zp==='taeglich'||zp==='tage');$('q_am').hidden=!an('amB')}
+function vorschau(){const art=gewaehlt('art'),a=v=>$('q_antw').querySelector(`[data-v=${v}]`).getAttribute('aria-pressed')==='true',fr=art==='frage';
+ const op=[...$('q_opts').querySelectorAll('input')].map(i=>i.value.trim()).filter(Boolean);
+ $('q_vk').innerHTML=`<div class="vx"></div><div class="vt">${esc($('q_tx').value.trim()||'Text')}</div>`+(fr&&a('text')?'<div class="vl"></div>':'')+(fr&&a('skala')?'<div class="vs"></div>':'')
+  +(fr&&a('auswahl')?`<div class="reihe">${(op.length?op:['Antwort','Antwort']).map(o=>`<span class="pl">${esc(o)}</span>`).join('')}</div>`:'')
+  +`<span class="vb">${!fr?'Archivieren':a('emotion')?'Formen':'Senden'}</span>`;
+ $('q_vH').textContent=!art?'':!fr?'„Archivieren“ öffnet das normale Archivieren, der Text steht dort oben. Mit dem X verschiebt die Person es auf das nächste Öffnen.':(a('emotion')?`„Formen“ öffnet das Archivieren mit dem festen Namen „${$('q_emoN').value.trim()||'Name'}“ und dem Feld für Gedanken. `:'')+'Mit dem X verschiebt die Person die Frage auf das nächste Öffnen.'}
+['q_tx','q_emoN'].forEach(id=>$(id).addEventListener('input',vorschau));$('q_opts').addEventListener('input',vorschau);
 $('q_art').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){wahl('art',b.dataset.v);sichtbar()}});
 $('q_zp').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){wahl('zp',b.dataset.v);sichtbar()}});
 $('q_antw').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));sichtbar()}});
@@ -728,7 +798,7 @@ function oeffnen(f){ED=f||null;f=f||{art:null,text:'',antworten:{},zeitplan:{typ
  const z=f.zeitplan||{};wahl('zp',z.typ||'einmal');setze('sofort',!z.am);setze('amB',!!z.am);$('q_am').value=z.am?lokal(z.am):'';
  $('q_uhr').value=z.uhr||'09:00';$('q_zTage').querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',String((z.tage||[]).includes(+b.dataset.t))));
  $('q_bis').value=z.bis||'';setze('aktiv',f.aktiv!==false);$('q_aktiv').textContent=f.aktiv!==false?'Aktiv':'Pausiert';
- $('q_liste_w').hidden=true;$('q_form').hidden=false;sichtbar();scrollTo(0,0)}
+ $('q_liste_w').hidden=true;$('q_det').hidden=true;$('q_form').hidden=false;sichtbar();scrollTo(0,0)}
 $('q_neu').addEventListener('click',()=>oeffnen(null));
 $('q_abbr').addEventListener('click',()=>{$('q_form').hidden=true});
 function lesen(){const art=gewaehlt('art'),text=$('q_tx').value.trim(),zp=gewaehlt('zp');
@@ -754,12 +824,12 @@ $('q_form').addEventListener('submit',async e=>{e.preventDefault();$('q_fMeld').
  catch(err){$('q_fMeld').textContent=err.message}finally{$('q_speich').disabled=false}});
 
 
-/* Umschalten Auswertung | Fragen */
+/* Umschalten Forschung | Fragen (intern heißt die Forschung „auswertung“) */
 let GELADEN=false;
 function bereich(b){$('um').querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.s===b)));
  const bsp=typeof QUELLE!=='undefined'&&QUELLE==='bsp';
  $('inhalt').hidden=b!=='auswertung';$('fragen').hidden=b!=='fragen';
- $('q_bsp').hidden=!(b==='fragen'&&bsp);$('q_liste_w').hidden=b!=='fragen'||bsp;if(b!=='fragen')$('q_form').hidden=true;
+ $('q_bsp').hidden=!(b==='fragen'&&bsp);$('q_liste_w').hidden=b!=='fragen'||bsp;if(b!=='fragen'){$('q_form').hidden=true;$('q_det').hidden=true;bilderStopp()}
  if(b==='fragen'&&!bsp&&!GELADEN){GELADEN=true;laden()}scrollTo(0,0)}
 $('um').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)bereich(b.dataset.s)});
 $('q_abbr').addEventListener('click',()=>{$('q_liste_w').hidden=false});

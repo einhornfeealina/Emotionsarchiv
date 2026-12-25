@@ -1,4 +1,5 @@
 /* ============================================================
+   Fragen in der App (V2: Aussehen wie das Schlüssel-Angebot; Antworten bleiben auch auf dem Gerät für Profil → Beantwortete Fragen)
    Fragen in der App (V1)
    Holt beim Öffnen des Starts die aktiven Fragen aus der Datenbank (Tabelle „fragen“, angelegt auf der Fragen-Seite)
    und zeigt die fällige als Karte in Gegenfarbe.
@@ -30,47 +31,45 @@ function faellige(fr,jetzt){const st=lj('fragen_stand',{})||{};let sp=[];try{sp=
   .sort((a,b)=>a.t-b.t)}
 const erledigt=(f,t)=>{const st=lj('fragen_stand',{})||{};st[f.id]=t.toISOString();sj('fragen_stand',st)};
 
-/* ---------- Aussehen: Karte in Gegenfarbe, oben bündig ---------- */
+/* ---------- Aussehen: wie das Schlüssel-Angebot (Blatt von unten, X oben links, Knopf unten rechts) ---------- */
+/* nutzt die Klassen des Starts: .angebot .ahead .ringb .aT .arow .bar – hier nur die Antwortfelder */
 const CSS=`
-.fq-ov{position:fixed;inset:0;z-index:60;display:flex;justify-content:center;align-items:flex-start;padding:calc(env(safe-area-inset-top) + var(--s8,48px)) var(--margin) var(--s6);background:var(--overlay,rgba(0,0,0,.35));overflow-y:auto;animation:fqEin .45s cubic-bezier(.2,.7,.2,1) both}
-.fq-k{width:100%;max-width:560px;display:grid;gap:var(--s5);padding:var(--s5);border-radius:var(--r-m,20px);background:var(--ink);color:var(--bg);box-sizing:border-box}
-.fq-t{margin:0;font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l);overflow-wrap:anywhere}
-.fq-tx{width:100%;min-height:48px;max-height:30vh;padding:var(--s3) 0 var(--s2);border:0;border-bottom:var(--stroke) solid var(--bg);border-radius:0;background:transparent;color:var(--bg);caret-color:var(--bg);font:var(--fw-ui) var(--fs-m)/var(--lh-text) var(--font);resize:none;outline:0;box-sizing:border-box}
-.fq-tx::placeholder{color:var(--bg);opacity:1}
+.angebot.fq{z-index:31}
+.fq-tx{width:100%;min-height:48px;max-height:30vh;padding:var(--s3) 0 var(--s2);border:0;border-bottom:var(--stroke) solid var(--ink);border-radius:0;background:transparent;color:var(--ink);caret-color:var(--ink);font:var(--fw-ui) var(--fs-m)/var(--lh-text) var(--font);resize:none;outline:0;box-sizing:border-box}
+.fq-tx::placeholder{color:var(--ink);opacity:1}
 .fq-tx:focus-visible{border-bottom-width:2px}
 .fq-sk{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:pointer}
-.fq-sk::-webkit-slider-runnable-track{height:var(--stroke);background:var(--bg);border-radius:2px}
-.fq-sk::-moz-range-track{height:var(--stroke);background:var(--bg);border-radius:2px}
-.fq-sk::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:calc(var(--stroke) / 2 - 14px);border-radius:50%;background:var(--bg);border:0}
-.fq-sk::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--bg);border:0}
-.fq-sk:focus-visible{outline:2px solid var(--bg);outline-offset:4px}
+.fq-sk::-webkit-slider-runnable-track{height:var(--stroke);background:var(--ink);border-radius:2px}
+.fq-sk::-moz-range-track{height:var(--stroke);background:var(--ink);border-radius:2px}
+.fq-sk::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:calc(var(--stroke) / 2 - 14px);border-radius:50%;background:var(--ink);border:0}
+.fq-sk::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--ink);border:0}
+.fq-sk:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .fq-pls{display:flex;flex-wrap:wrap;gap:var(--s2)}
-.fq-pl{height:var(--pill,44px);padding:0 var(--s4);border:0;border-radius:var(--r-pill);box-shadow:inset 0 0 0 var(--stroke) var(--bg);background:transparent;color:var(--bg);font:inherit;font-size:var(--fs-pill,var(--fs-ui));font-weight:var(--fw-display);cursor:pointer}
-.fq-pl[aria-pressed=true]{background:var(--bg);color:var(--ink)}
-.fq-r{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin-top:var(--s2)}
-.fq-lk{padding:var(--s2) 0;border:0;background:transparent;color:var(--bg);font:inherit;font-size:var(--fs-ui);font-weight:var(--fw-display);cursor:pointer}
-.fq-ok{height:var(--pill,44px);padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--bg);color:var(--ink);font:inherit;font-size:var(--fs-ui);font-weight:var(--fw-display);cursor:pointer}
-.fq-ok:disabled{background:transparent;color:var(--bg);box-shadow:inset 0 0 0 var(--stroke) var(--bg);cursor:default}
-.fq-pl:focus-visible,.fq-ok:focus-visible,.fq-lk:focus-visible{outline:2px solid var(--bg);outline-offset:3px}
-.fq-ov.geht{animation:fqAus .3s ease both}
-@keyframes fqEin{from{opacity:0;transform:translateY(12px)}}
-@keyframes fqAus{to{opacity:0}}
-@media (hover:hover){.fq-pl,.fq-ok:not(:disabled),.fq-lk{transition:transform var(--hover-dur) var(--hover-ease)}.fq-pl:hover,.fq-ok:not(:disabled):hover,.fq-lk:hover{transform:scale(var(--hover-scale))}}
-@media (prefers-reduced-motion:reduce){.fq-ov,.fq-ov.geht{animation:none}}`;
+.fq-pl{height:var(--pill,44px);padding:0 var(--s4);border:0;border-radius:var(--r-pill);box-shadow:inset 0 0 0 var(--stroke) var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:var(--fs-pill,var(--fs-ui));font-weight:var(--fw-display);cursor:pointer}
+.fq-pl[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.fq-pl:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.angebot.fq.geht{animation:fqAus .3s ease both}
+@keyframes fqAus{to{opacity:0;transform:translateY(24px)}}
+@media (hover:hover){.fq-pl{transition:transform var(--hover-dur) var(--hover-ease)}.fq-pl:hover{transform:scale(var(--hover-scale))}}
+@media (prefers-reduced-motion:reduce){.angebot.fq.geht{animation:none}}`;
+const X='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
 
 function zu(ov){ov.classList.add('geht');setTimeout(()=>ov.remove(),300)}
 function archivieren(f,t,name){try{sessionStorage.setItem('frage_offen',JSON.stringify({id:f.id,termin:t.toISOString(),text:f.text,art:f.art,name:name||null}))}catch(_){}
  const z=window.FRAGEN_ZIEL||'../index.html?zu=schluessel';location.href=z+(z.includes('?')?'&':'?')+'frage=1'}
+/* beantwortete Fragen bleiben auch auf dem Gerät (Profil → Beantwortete Fragen) */
+function merke(d){const a=lj('frage_antworten',[])||[];a.push(Object.assign({id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())),beantwortet:new Date().toISOString()},d));sj('frage_antworten',a)}
 
 function zeige(x){const {f,t}=x,a=f.antworten||{},fr=f.art==='frage';
  if(!document.getElementById('fqCss')){const s=document.createElement('style');s.id='fqCss';s.textContent=CSS;document.head.append(s)}
- const ov=document.createElement('div');ov.className='fq-ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','fqT');
+ const ov=document.createElement('section');ov.className='angebot fq';ov.setAttribute('role','dialog');ov.setAttribute('aria-labelledby','fqT');
  const op=(a.auswahl&&a.auswahl.optionen)||[];
- ov.innerHTML=`<div class="fq-k"><p class="fq-t" id="fqT">${esc(f.text)}</p>
+ ov.innerHTML=`<header class="ahead"><button type="button" class="ringb fq-zu" aria-label="Nicht jetzt">${X}</button></header>
+  <p class="aT" id="fqT">${esc(f.text)}</p>
   ${fr&&a.text?'<textarea class="fq-tx" rows="2" maxlength="2000" placeholder="Deine Antwort" aria-label="Deine Antwort"></textarea>':''}
   ${fr&&a.skala?'<input class="fq-sk" type="range" min="0" max="1000" value="500" aria-label="Skala">':''}
   ${fr&&op.length?`<div class="fq-pls" role="group" aria-label="Antworten">${op.map(o=>`<button type="button" class="fq-pl" aria-pressed="false">${esc(o)}</button>`).join('')}</div>`:''}
-  <div class="fq-r"><button type="button" class="fq-lk">Nicht jetzt</button><button type="button" class="fq-ok">${!fr?'Archivieren':a.emotion?'Weiter':'Senden'}</button></div></div>`;
+  <div class="arow"><button type="button" class="bar fq-ok">${!fr?'Archivieren':a.emotion?'Formen':'Senden'}</button></div>`;
  document.body.append(ov);
  const ok=ov.querySelector('.fq-ok'),tx=ov.querySelector('.fq-tx'),sk=ov.querySelector('.fq-sk');let bewegt=false;
  const wahl=()=>[...ov.querySelectorAll('.fq-pl[aria-pressed=true]')].map(b=>b.textContent);
@@ -82,9 +81,11 @@ function zeige(x){const {f,t}=x,a=f.antworten||{},fr=f.art==='frage';
   b.setAttribute('aria-pressed',String(an));if(window.haptik)haptik(8);pruefe()}));
  pruefe();
  SP.melde('frage_gezeigt',{frage_id:f.id,termin:t.toISOString(),art:f.art,frage_text:f.text});
- ov.querySelector('.fq-lk').addEventListener('click',()=>{let sp=[];try{sp=JSON.parse(sessionStorage.getItem('fragen_spaeter')||'[]')}catch(_){}
+ const spaeter=()=>{let sp=[];try{sp=JSON.parse(sessionStorage.getItem('fragen_spaeter')||'[]')}catch(_){}
   sp.push(f.id+'|'+t.toISOString());try{sessionStorage.setItem('fragen_spaeter',JSON.stringify(sp))}catch(_){}
-  SP.melde('frage_spaeter',{frage_id:f.id,termin:t.toISOString(),art:f.art,frage_text:f.text});zu(ov)});
+  SP.melde('frage_spaeter',{frage_id:f.id,termin:t.toISOString(),art:f.art,frage_text:f.text});zu(ov)};
+ ov.querySelector('.fq-zu').addEventListener('click',spaeter);
+ const esc_=e=>{if(e.key==='Escape'&&document.body.contains(ov)){removeEventListener('keydown',esc_);spaeter()}};addEventListener('keydown',esc_);
  ok.addEventListener('click',()=>{if(ok.disabled)return;ok.disabled=true;erledigt(f,t);
   if(!fr){SP.melde('erinnerung_geoeffnet',{frage_id:f.id,termin:t.toISOString(),frage_text:f.text});return archivieren(f,t,null)}
   const d={frage_id:f.id,termin:t.toISOString(),frage_text:f.text,antwortarten:Object.keys(a),emotion_folgt:!!a.emotion};
@@ -92,13 +93,14 @@ function zeige(x){const {f,t}=x,a=f.antworten||{},fr=f.art==='frage';
   if(sk&&bewegt)d.skala=Math.round(+sk.value)/1000;
   if(op.length&&wahl().length)d.auswahl=wahl();
   if(d.text||d.skala!=null||d.auswahl)SP.senden('frage_antwort',d);
+  merke({frage_id:d.frage_id,termin:d.termin,frage_text:d.frage_text,text:d.text,skala:d.skala,auswahl:d.auswahl,emotion_folgt:d.emotion_folgt});
   if(a.emotion)return archivieren(f,t,a.emotion.name);
-  ov.querySelector('.fq-k').innerHTML='<p class="fq-t">Danke.</p>';setTimeout(()=>zu(ov),1100)});
+  ov.querySelector('.fq-ok').closest('.arow').remove();ov.querySelectorAll('.fq-tx,.fq-sk,.fq-pls').forEach(e=>e.remove());ov.querySelector('.aT').textContent='Danke.';setTimeout(()=>zu(ov),1200)});
  setTimeout(()=>{(tx||ok).focus({preventScroll:true})},450)}
 
 /* ---------- Start: warten, bis nichts anderes offen ist ---------- */
 function frei(){const H=document.documentElement;if(H.classList.contains('intro')||H.classList.contains('introaus'))return false;
- if(document.querySelector('.fq-ov'))return false;
+ if(document.querySelector('.angebot.fq'))return false;
  return ![...document.querySelectorAll('[role=dialog],[role=alertdialog],.tour')].some(e=>{if(e.hidden||e.closest('[hidden]'))return false;const s=getComputedStyle(e);if(s.display==='none'||s.visibility==='hidden'||+s.opacity===0)return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0})}
 async function los(){
  if(!window.SP||!SP.DB||!SP.DB.url||!SP.einwilligung())return;
@@ -109,5 +111,5 @@ async function los(){
  const f=faellige(fr||[],new Date());if(!f.length)return;
  let n=0;const warte=()=>{if(frei())return setTimeout(()=>{if(frei())zeige(f[0]);else warte()},700);if(++n<90)setTimeout(warte,1000)};warte()}
 if(document.readyState==='complete')setTimeout(los,600);else addEventListener('load',()=>setTimeout(los,600),{once:true});
-window.Fragen={termin,faellige,VERSION:'fragen_app_V1'};
+window.Fragen={termin,faellige,VERSION:'fragen_app_V2'};
 })();

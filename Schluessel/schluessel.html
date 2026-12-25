@@ -1085,7 +1085,7 @@ function askName(behalten){/* V95: Benennen unter der Emotion – sie bleibt obe
 const g=$('nGed');g.style.height='';if(behalten&&g.value)g.style.height=g.scrollHeight+'px';
  if(VARIANTE==='vorher'){$('nTitle').textContent='Wie heißt die Emotion, die du formen möchtest?';nBack.hidden=false;nBack.setAttribute('aria-label','Zum Start');nBack.innerHTML=$('toOv').innerHTML;nOk.textContent='Los geht’s'}/* V120: auch hier ein Weg zurück zum Start */
  else{$('nTitle').textContent='Wie heißt diese Emotion?';nBack.hidden=false;nOk.textContent='Weiter'}/* V103: gespeichert wird erst in der Vorschau */
- /* V125: Name vorgegeben (Frage) – nur das Gedanken-Feld */nIn.hidden=false;if(FRAGE&&FRAGE.name){$('nTitle').textContent=FRAGE.name;nIn.value=FRAGE.name;nIn.hidden=true;nOk.disabled=false;$('nGed').focus();setTimeout(()=>$('nGed').focus(),50);return}
+ /* V125: Name vorgegeben (Frage) – nur das Gedanken-Feld */nIn.hidden=false;$('nPriv').textContent=FRAGE&&FRAGE.name?'Deine Gedanken gehen als Teil deiner Antwort an die Forschung.':'Deine Gedanken bleiben immer privat. Sie bleiben nur auf diesem Gerät.';if(FRAGE&&FRAGE.name){$('nTitle').textContent=FRAGE.name;nIn.value=FRAGE.name;nIn.hidden=true;nOk.disabled=false;$('nGed').focus();setTimeout(()=>$('nGed').focus(),50);return}
  nIn.focus();setTimeout(()=>nIn.focus(),50)}/* V41: sofort – so öffnet auch das Handy die Tastatur */
 /* V103: jeder Schritt (Benennen, Vorschau) ist ein Eintrag im Verlauf – Zurück-Knopf und Zurück-Geste gehen nur einen Schritt zurück */
 let FEST=false;
@@ -1147,12 +1147,18 @@ function save(){if(!$('ovBild').hidden)return;/* V103: zeigt erst die Vorschau �
  if(FRAGE)rec.frage={id:FRAGE.id,termin:FRAGE.termin,art:FRAGE.art};/* V125 */
  schritt_('bild');zeigeBild(rec,true,null,true)}
 function festhalten(rec){if(performance.now()-ZULETZT_GESP<3000)return null;ZULETZT_GESP=performance.now();
+ /* V126: Emotion als Antwort auf eine Frage – nicht ins Archiv (Kalender, Profil, Netzwerk), sondern zu den beantworteten Fragen; Gedanken gehen mit der Antwort an die Forschung */
+ if(FRAGE&&FRAGE.name){rec.gespeichert=new Date().toISOString();rec.dauer_ms=Math.round(performance.now()-T0);rec.verlauf=LOG.slice();rec.typ='frage_emotion';if(GEDANKEN)rec.gedanken=GEDANKEN;else delete rec.gedanken;LAST=rec;let ok=true;
+  try{const a=JSON.parse(localStorage.getItem('frage_antworten')||'[]')||[];const e=a.slice().reverse().find(x=>x.frage_id===FRAGE.id&&x.termin===FRAGE.termin&&!x.emotion);
+   if(e)e.emotion=rec;else a.push({id:uid(),frage_id:FRAGE.id,termin:FRAGE.termin,frage_text:FRAGE.text,beantwortet:rec.gespeichert,emotion:rec});localStorage.setItem('frage_antworten',JSON.stringify(a))}catch(_){ok=false}
+  SP.senden('frage_antwort',{frage_id:FRAGE.id,termin:FRAGE.termin,frage_text:FRAGE.text,emotion_name:FRAGE.name,emotion:rec,gedanken:GEDANKEN||null});
+  try{sessionStorage.removeItem('frage_offen')}catch(_){}FEST=true;return ok}
  rec.gespeichert=new Date().toISOString();rec.dauer_ms=Math.round(performance.now()-T0);rec.verlauf=LOG.slice();
  LAST=rec;let ok=true;if(GEDANKEN)rec.gedanken=GEDANKEN;else delete rec.gedanken;/* V50: vor dem Speichern */
  try{const a=laden();a.push(rec);localStorage.setItem('emotionen',JSON.stringify(a))}catch(e){ok=false}
  if(GEDANKEN)rec.gedanken=GEDANKEN;
  {const {gedanken,...ohne}=rec;SP.senden('emotion',ohne)}/* V47: Gedanken bleiben auf dem Handy */
- SP.nachtragen('emotionen',rec.id);if(FRAGE){if(FRAGE.name)SP.senden('frage_antwort',{frage_id:FRAGE.id,termin:FRAGE.termin,frage_text:FRAGE.text,emotion_id:rec.id,emotion_name:FRAGE.name});try{sessionStorage.removeItem('frage_offen')}catch(_){}}/* V125: Antwort mit Emotion *//* V17: an die Forschungsdatenbank; Ort/Wetter ggf. nachtragen */
+ SP.nachtragen('emotionen',rec.id);if(FRAGE){try{sessionStorage.removeItem('frage_offen')}catch(_){}}/* V125/V126: Erinnerung – normale Emotion mit Bezug zur Frage *//* V17: an die Forschungsdatenbank; Ort/Wetter ggf. nachtragen */
  const E=laden().length>1?faellig():null;if(E)sj('schluessel_angebot',{emotion:E,nach:rec.id,zeit:new Date().toISOString()});/* V41: kommt ein paar Sekunden später auf dem Start */
  FEST=true;return ok}
 /* V40: die gerade archivierte Emotion groß und bewegt */
@@ -1175,7 +1181,8 @@ function zeigeBild(rec,ok,weiter,vorschau){const d=new Date(rec.gespeichert),V=$
   setTimeout(weiter,1750)};
  /* V103: Vorschau – Zurück unten links, Speichern unten rechts */
  $('bZur').hidden=!vorschau;$('bZur').onclick=zurueck;$('bWeiter').textContent=vorschau?'Speichern':'Weiter';
- $('bWeiter').onclick=vorschau?()=>{const ok=festhalten(rec);if(ok===null)return;const w=profilDa()?null:()=>profilFragen(()=>{location.href=$('bKal').href});/* V124: nach den Profilfragen in den Kalender */
+ $('bWeiter').onclick=vorschau?()=>{const ok=festhalten(rec);if(ok===null)return;
+    if(FRAGE&&FRAGE.name){const t=$('bDank');t.textContent='Danke für deine Antwort.';t.hidden=false;$('bZur').hidden=true;$('bWeiter').textContent='Fertig';$('bWeiter').onclick=()=>{if(BILD){BILD.stop();BILD=null}location.href=$('dZu').href};return}/* V126: wie beim Schlüssel */const w=profilDa()?null:()=>profilFragen(()=>{location.href=$('bKal').href});/* V124: nach den Profilfragen in den Kalender */
    if(!ok){$('bZur').hidden=true;$('bZeit').append('\u2002Nur in diesem Fenster gespeichert.');$('bWeiter').textContent='Weiter';$('bWeiter').onclick=()=>geh(w);return}ablegen(w)}:()=>geh(weiter);
  V.hidden=false;V.classList.add('an');if(window.EmotionBild)BILD=EmotionBild($('bCv'),rec,{gegen:true,gross:bildGross($('bKarte'),$('bCv')),mitte:bildMitte($('bKarte'),$('bCv'))});$('bWeiter').focus()}
 /* V22: Profil nach der ersten Emotion anlegen – Name nötig */
@@ -1324,6 +1331,7 @@ function warten(bis,dann){const S=document.getElementById('sperre'),z=document.g
  const t=()=>{const r=Math.max(0,bis-Date.now()),m=Math.floor(r/6e4),sek=Math.ceil(r%6e4/1e3)%60;z.textContent=(sek===0&&r>0?m+1:m)+':'+String(sek).padStart(2,'0');
   if(r<=0){clearInterval(iv);S.hidden=true;dann()}};const iv=setInterval(t,1000);t()}
 (function(){const H=document.getElementById('herz');if(!H||new URLSearchParams(location.search).get('schluessel'))return;
+  /* V126: eine Emotion als Antwort auf eine Frage ist keine Momentemotion – kein Herzschlag, keine Pause */try{if(new URLSearchParams(location.search).has('frage')&&(JSON.parse(sessionStorage.getItem('frage_offen')||'{}')||{}).name)return}catch(_){}
   {const bis=sperreBis();if(bis)warten(bis,()=>{H.hidden=false});else H.hidden=false}
  if(window.ERSTE&&window.Tour)setTimeout(()=>Tour.station('herz',{ziel:'#hK',aktion:true,text:'Tippe im Takt deines Herzschlags auf die Fläche. Spürst du ihn gerade nicht, tippe auf „Weiter“.'}),500);const T=[],t0=performance.now(),fl=document.getElementById('hFl'),k=document.getElementById('hK'),z=document.getElementById('hZ'),ok=document.getElementById('hOk');let erg=null;
  const mittel=a=>a.reduce((x,y)=>x+y,0)/a.length;
