@@ -1,3 +1,6 @@
+/* Statistik V25: Wochenrückblick mit Jahreszahl (16.12. – 23.12.2026). */
+/* Statistik V24: Mappen: Umdrehen-Pfeil statt Info-i oben rechts. */
+/* Statistik V23: Mappen schalten langsamer frei (1, 3, 6, 10, 15, 20, 26, 33, 40, 50, 60, 75, 90 Emotionen statt bis 30). Wochenrückblick: der Hinweis beim Antippen hat seinen Platz von Anfang an – nichts springt. */
 /* Statistik V22: meldet für die Forschung, wann Mappen freigeschaltet, geöffnet oder gesperrt angetippt werden und wann der Wochenrückblick angesehen, angetippt, freigeschaltet oder geteilt wird (SP.melde, nur mit Einwilligung). */
 /* Statistik V21: alles etwas ruhiger – Mappen erscheinen langsamer, das Schloss öffnet langsamer, mehrere neue Mappen gehen nacheinander auf. */
 /* Statistik V20: Werte nachgerechnet – Farbe nach Anteil, Helligkeit wahrgenommen (L*) und nach Mehrheit, Tag-Satz „archivierst du am häufigsten“. Wochenrückblick: sieben Tage in Folge, Stand „k von 7 Tagen in Folge“ unter den Pillen, Antippen sagt, wie viele Tage noch fehlen. */
@@ -47,29 +50,29 @@ const rg=(r,k)=>{const g=r.endzustand.regler||{},b=r.endzustand.beruehrt;return 
 function felder(E){const N=E.length,F=[];
  F.push({ab:1,t:'Archiviert',w:`${N}`,satz:`${N} ${N===1?'Emotion hast':'Emotionen hast'} du archiviert.`,xs:()=>E});
  const fm=famAnteil(E);
- if(fm)F.push({ab:2,t:'Farbe',w:fm[0],satz:`${fm[0]} wählst du am häufigsten.`,xs:()=>[{endzustand:{farben:fm[1].map(x=>x.c),anteile:fm[1].map(()=>1)}}]});
- else F.push({ab:2,t:'Farbe',braucht:false});
+ if(fm)F.push({ab:3,t:'Farbe',w:fm[0],satz:`${fm[0]} wählst du am häufigsten.`,xs:()=>[{endzustand:{farben:fm[1].map(x=>x.c),anteile:fm[1].map(()=>1)}}]});
+ else F.push({ab:3,t:'Farbe',braucht:false});
  const fo=mittel(E,r=>rg(r,'form'));const fw=fo==null?null:fo<.2?'Rund':fo<.45?'Weich':fo<.7?'Kantig':'Spitz';
- F.push({ab:3,t:'Form',braucht:fo!=null,w:fw,satz:fw&&`Deine Emotionen sind meist ${fw.toLowerCase()}.`,xs:()=>E,form:fo});
- const zm=meiste(E,zeit);F.push({ab:4,t:'Zeit',w:zm&&zm[0],satz:zm&&`${zm[0]} archivierst du am häufigsten.`,xs:()=>zm[1]});
+ F.push({ab:6,t:'Form',braucht:fo!=null,w:fw,satz:fw&&`Deine Emotionen sind meist ${fw.toLowerCase()}.`,xs:()=>E,form:fo});
+ const zm=meiste(E,zeit);F.push({ab:10,t:'Zeit',w:zm&&zm[0],satz:zm&&`${zm[0]} archivierst du am häufigsten.`,xs:()=>zm[1]});
  const ko=mittel(E,r=>rg(r,'kontur'));const kw=ko==null?null:ko<.4?'Weich':ko<.7?'Klar':'Scharf';
- F.push({ab:5,t:'Kontur',braucht:ko!=null,w:kw,satz:kw&&`Die Ränder deiner Emotionen sind meist ${kw.toLowerCase()}.`,xs:()=>E});
+ F.push({ab:15,t:'Kontur',braucht:ko!=null,w:kw,satz:kw&&`Die Ränder deiner Emotionen sind meist ${kw.toLowerCase()}.`,xs:()=>E});
  const hz=E.map(r=>r.endzustand.herzschlag).filter(h=>h&&h.quelle==='getippt'&&h.bpm);const bpm=hz.length?Math.round(hz.reduce((a,h)=>a+h.bpm,0)/hz.length):null;
- F.push({ab:6,t:'Herzschlag',braucht:hz.length>=2,ohne:'Tippe beim Archivieren deinen Herzschlag mit, dann sammelst du diese Karte.',w:bpm&&`${bpm}`,satz:bpm&&`Im Schnitt schlägt dein Herz ${bpm}-mal pro Minute, wenn du archivierst.`,xs:()=>E.filter(r=>{const h=r.endzustand.herzschlag;return h&&h.quelle==='getippt'})});
+ F.push({ab:20,t:'Herzschlag',braucht:hz.length>=2,ohne:'Tippe beim Archivieren deinen Herzschlag mit, dann sammelst du diese Karte.',w:bpm&&`${bpm}`,satz:bpm&&`Im Schnitt schlägt dein Herz ${bpm}-mal pro Minute, wenn du archivierst.`,xs:()=>E.filter(r=>{const h=r.endzustand.herzschlag;return h&&h.quelle==='getippt'})});
  const bw=mittel(E,r=>rg(r,'bewegung'));const bww=bw==null?null:bw<.38?'Ruhig':bw>.62?'Bewegt':'Wechselnd';
- F.push({ab:8,t:'Bewegung',braucht:bw!=null,w:bww,satz:bww&&`Deine Emotionen sind meist ${bww==='Wechselnd'?'mal ruhig, mal bewegt':bww.toLowerCase()}.`,xs:()=>E});
+ F.push({ab:26,t:'Bewegung',braucht:bw!=null,w:bww,satz:bww&&`Deine Emotionen sind meist ${bww==='Wechselnd'?'mal ruhig, mal bewegt':bww.toLowerCase()}.`,xs:()=>E});
  /* V20: wahrgenommene Helligkeit (L*, Gelb hell, Blau dunkel) je Farbe nach Anteil; „Hell“/„Dunkel“ erst ab 60 % */
  let hS=0,hA=0;E.forEach(r=>{const z=r.endzustand;if(z.ohne_farbe)return;const a=anteile(z);z.farben.forEach((c,i)=>{hA+=a[i];if(lstern(c)>=55)hS+=a[i]})});const hl=hA?hS/hA:null;const hw=hl==null?null:hl>=.6?'Hell':hl<=.4?'Dunkel':'Gemischt';
- F.push({ab:10,t:'Helligkeit',braucht:hl!=null,w:hw,satz:hw&&(hw==='Gemischt'?'Du wählst helle und dunkle Farben etwa gleich oft.':`Deine Farben sind meist ${hw.toLowerCase()}.`),xs:()=>E});
+ F.push({ab:33,t:'Helligkeit',braucht:hl!=null,w:hw,satz:hw&&(hw==='Gemischt'?'Du wählst helle und dunkle Farben etwa gleich oft.':`Deine Farben sind meist ${hw.toLowerCase()}.`),xs:()=>E});
  const tage=[...new Set(E.map(r=>tag(r.gespeichert)))].sort((a,b)=>a-b);let serie=tage.length?1:0,s=1;for(let i=1;i<tage.length;i++){s=Math.round((tage[i]-tage[i-1])/864e5)===1?s+1:1;serie=Math.max(serie,s)}
- F.push({ab:12,t:'Serie',w:`${serie} ${serie===1?'Tag':'Tage'}`,satz:`${serie} ${serie===1?'Tag':'Tage'} am Stück – deine längste Serie.`,xs:()=>E.slice(-6)});
- const tm=meiste(E,r=>WT[new Date(r.gespeichert).getDay()]);F.push({ab:15,t:'Tag',w:tm&&tm[0],satz:tm&&`Am ${tm[0]} archivierst du am häufigsten.`,xs:()=>tm[1]});
+ F.push({ab:40,t:'Serie',w:`${serie} ${serie===1?'Tag':'Tage'}`,satz:`${serie} ${serie===1?'Tag':'Tage'} am Stück – deine längste Serie.`,xs:()=>E.slice(-6)});
+ const tm=meiste(E,r=>WT[new Date(r.gespeichert).getDay()]);F.push({ab:50,t:'Tag',w:tm&&tm[0],satz:tm&&`Am ${tm[0]} archivierst du am häufigsten.`,xs:()=>tm[1]});
  const mw=E.filter(r=>r.kontext&&r.kontext.wetter&&r.kontext.wetter.status==='ok'&&r.kontext.wetter.text);const wm=meiste(mw,r=>r.kontext.wetter.text);
- F.push({ab:20,braucht:mw.length>=3,ohne:'Schalte im Profil Ort und Wetter ein, dann sammelst du auch diese Karte.',t:'Wetter',w:wm&&wm[0],satz:wm&&`Bei „${wm[0]}“ archivierst du am häufigsten.`,xs:()=>wm[1]});
+ F.push({ab:60,braucht:mw.length>=3,ohne:'Schalte im Profil Ort und Wetter ein, dann sammelst du auch diese Karte.',t:'Wetter',w:wm&&wm[0],satz:wm&&`Bei „${wm[0]}“ archivierst du am häufigsten.`,xs:()=>wm[1]});
  const dabei=N?Math.floor((tag(Date.now())-tag(E[0].gespeichert))/864e5)+1:0;
- F.push({ab:25,t:'Dabei',mitte:()=>E[0],w:`${dabei} ${dabei===1?'Tag':'Tage'}`,satz:`Seit ${dabei} ${dabei===1?'Tag':'Tagen'} sammelst du deine Emotionen.`,xs:()=>E.slice(0,6)});
+ F.push({ab:75,t:'Dabei',mitte:()=>E[0],w:`${dabei} ${dabei===1?'Tag':'Tage'}`,satz:`Seit ${dabei} ${dabei===1?'Tag':'Tagen'} sammelst du deine Emotionen.`,xs:()=>E.slice(0,6)});
  const pm=new Map();E.forEach(r=>{const d=new Date(r.gespeichert),k=d.getFullYear()*12+d.getMonth();(pm.get(k)||pm.set(k,[]).get(k)).push(r)});
- F.push({ab:30,t:'Monate',w:`${pm.size}`,monate:[...pm.entries()].sort((a,b)=>a[0]-b[0]).slice(-6),satz:'Deine Farben, Monat für Monat.'});
+ F.push({ab:90,t:'Monate',w:`${pm.size}`,monate:[...pm.entries()].sort((a,b)=>a[0]-b[0]).slice(-6),satz:'Deine Farben, Monat für Monat.'});
  /* V14: Rückseite – ein Satz, der zum Weitermachen einlädt */
  const nx=F.find(f=>f.ab>N),k=nx?nx.ab-N:0;
  /* V18: keine Zusatzsätze mehr */
@@ -220,9 +223,12 @@ if(!document.getElementById('statCss')){const st=$e('style');st.id='statCss';st.
 @keyframes wHeute{from{background:transparent}to{background:var(--ink)}}
 .woche .zu{cursor:pointer}
 .woche .zu .stand{margin:0;font-size:var(--fs-ui);font-weight:var(--fw-ui);color:var(--ink)}
-.woche .zu .unten{min-height:calc(2 * var(--lh-text,1.35) * 1em);margin:0;font-size:var(--fs-ui);font-weight:var(--fw-ui);color:var(--ink);text-wrap:pretty}
+.woche .zu .unten{visibility:hidden;opacity:0;transition:opacity .3s ease;margin:0;font-size:var(--fs-ui);font-weight:var(--fw-ui);color:var(--ink);text-wrap:pretty}
+.woche .zu .unten.an{visibility:visible;opacity:1}
 .woche .zu:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){.stat .k,.stat .k.neu,.stat-gross,.stat-gross.geht{animation:none}}`;document.head.append(st)}
+@media (prefers-reduced-motion:reduce){.stat .k,.stat .k.neu,.stat-gross,.stat-gross.geht{animation:none}}
+/* V24: Umdrehen-Pfeil – auf der Rückseite gespiegelt statt gefüllt */
+.stat .k.um .mk svg path{stroke:currentColor}.stat .mk svg{transition:transform .3s var(--hover-ease)}.stat .k.um .mk svg{transform:scaleX(-1)}`;document.head.append(st)}
 
 /* V11: Archivmappe – Lasche oben links (wie die Reiter im Kalender), dahinter schauen Blätter heraus; in der Mitte die Durchschnittsemotion der Kategorie (echtes Emotionsbild) */
 function schnitt(xs){xs=(xs||[]).filter(Boolean);const cs=farben(xs.length?xs:[{endzustand:{farben:['#8a8a85'],anteile:[1]}}]);
@@ -233,7 +239,8 @@ function schnitt(xs){xs=(xs||[]).filter(Boolean);const cs=farben(xs.length?xs:[{
   herzschlag:{bpm:hz.length?hz.reduce((a,h)=>a+h.bpm,0)/hz.length:72}}}}
 const MAPPE=(zu)=>`<svg class="mp" viewBox="0 0 150 200" aria-hidden="true">${zu?'':'<rect class="b2" x="78" y="2" width="64" height="34" rx="3"/><rect class="b1" x="86" y="9" width="50" height="30" rx="3"/>'}<path class="kp" d="M0 10L10 0H58L70 24H136Q150 24 150 38V186Q150 200 136 200H14Q0 200 0 186Z"/></svg>`;
 /* V12: Vorderseite = Bild + Wert, Rückseite = der Satz dazu. Der Marker oben rechts dreht die Mappe um. */
-const MARKER='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg>';
+/* V24: statt Info-i ein Umdrehen-Pfeil (zwei Bogenpfeile) */
+const MARKER='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 11a7.5 7.5 0 0 1 13-4.2L19.5 9M19.5 4.5V9H15M19.5 13a7.5 7.5 0 0 1-13 4.2L4.5 15M4.5 19.5V15H9"/></svg>';
 /* V18: Jede Mappe zeigt nur, worum es geht – Farbe nur bei Farbe, Helligkeit und Monate; sonst ist die Form einfarbig in der Gegenfarbe der Mappe */
 const BUNT={Archiviert:1,Farbe:1,Helligkeit:1};/* V19: die erste Mappe ist die ganze Durchschnittsemotion – mit Farbe */
 function einfarbig(e){const c=(getComputedStyle(document.documentElement).getPropertyValue('--bg')||'#e9e9e4').trim();const z=JSON.parse(JSON.stringify(e||{endzustand:{}}));z.endzustand=z.endzustand||{};z.endzustand.farben=[c];z.endzustand.anteile=[1];z.endzustand.ohne_farbe=false;return z}
@@ -291,7 +298,7 @@ window.Statistik=function(el){const E=lade(),N=E.length,F=felder(E);let gesehen=
  /* lange Werte passen sich der Karte an */
  function passen(r){(r||el).querySelectorAll('.kw').forEach(w=>{w.style.fontSize='';const k=w.parentElement,pw=k.clientWidth-parseFloat(getComputedStyle(k).paddingLeft)*2;if(w.scrollWidth>pw){const fs=parseFloat(getComputedStyle(w).fontSize);w.style.fontSize=Math.max(12,fs*pw/w.scrollWidth-.3).toFixed(1)+'px'}})}
  const pa=()=>passen();requestAnimationFrame(pa);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(pa);addEventListener('resize',pa);
- try{localStorage.setItem('stat_frei',String(Math.max(gesehen,frei)))}catch(_){}
+ try{localStorage.setItem('stat_frei',String(frei))/* V23: nach den neuen Stufen kann es weniger freie geben */}catch(_){}
  RA=zeichnen(el);
  return {stop(){zu();if(RA)RA.stop();removeEventListener('keydown',esc_);removeEventListener('resize',pa)}}};
 window.Statistik.familie=familie;
@@ -306,11 +313,13 @@ window.Statistik.woche=function(el){const E=lade(),T=[...new Set(E.map(r=>tag(r.
   let gest=0;try{gest=+localStorage.getItem('woche_tage')||0}catch(_){}
   const n=7-S,hHeute=T.length&&T[T.length-1]===heute;
   z.innerHTML=`<h3>Wochenrückblick</h3><div class="mitte">${SCHLOSS}<span class="sieben">${Array.from({length:7},(_,i)=>`<i class="${i<S?'voll':''}${i<S&&i>=gest&&gest>0?' heute':''}"></i>`).join('')}</span><p class="stand">${S} von 7 Tagen in Folge</p></div><p class="unten" aria-live="polite"></p>`;
+  /* V23: Satz steht von Anfang an (unsichtbar) – beim Antippen springt nichts */
+  const SATZ=S===0?'Archiviere an sieben Tagen in Folge, dann öffnet sich dein Rückblick.':`Noch ${n} ${n===1?'Tag':'Tage'} in Folge archivieren, dann öffnet sich dein Rückblick.${hHeute?'':' Heute zählt mit.'}`;z.querySelector('.unten').textContent=SATZ;
   try{localStorage.setItem('woche_tage',String(S))}catch(_){}
   /* V20: Antippen erklärt, was noch fehlt */
   z.setAttribute('role','button');z.tabIndex=0;
   const sag=()=>{if(window.haptik)haptik(6);melde('woche_gesperrt_getippt',{tage:S});const u=z.querySelector('.unten');
-   u.textContent=S===0?'Archiviere an sieben Tagen in Folge, dann öffnet sich dein Rückblick.':`Noch ${n} ${n===1?'Tag':'Tage'} in Folge archivieren, dann öffnet sich dein Rückblick.${hHeute?'':' Heute zählt mit.'}`;
+   u.classList.add('an');
    const l=z.querySelector('.sl');if(l&&l.animate)l.animate([{transform:'rotate(0)'},{transform:'rotate(-12deg)'},{transform:'rotate(10deg)'},{transform:'rotate(-6deg)'},{transform:'rotate(0)'}],{duration:420,easing:'ease-out'})};
   z.addEventListener('click',sag);z.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sag()}});
   el.append(z);return {stop(){}}}
@@ -322,9 +331,9 @@ window.Statistik.woche=function(el){const E=lade(),T=[...new Set(E.map(r=>tag(r.
  const fm=famAnteil(W);
  const aktiv=tage.filter(t=>W.some(r=>tag(r.gespeichert)===t)).length;
  const hz=W.map(r=>r.endzustand.herzschlag).filter(h=>h&&h.quelle==='getippt'&&h.bpm),bpm=hz.length?Math.round(hz.reduce((a,h)=>a+h.bpm,0)/hz.length):null;
- const von=new Date(tage[0]),bis=new Date(ende),dd=d=>d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'});
+ const von=new Date(tage[0]),bis=new Date(ende),dd=(d,j)=>d.toLocaleDateString('de-DE',j?{day:'2-digit',month:'2-digit',year:'numeric'}:{day:'2-digit',month:'2-digit'});
  const k=$e('div','wk');
- k.innerHTML=`<div><h3>Deine Woche</h3><p class="wd">${dd(von)} – ${dd(bis)}</p></div>
+ k.innerHTML=`<div><h3>Deine Woche</h3><p class="wd">${dd(von,von.getFullYear()!==bis.getFullYear())} – ${dd(bis,true)}</p></div>
   <div class="tage">${tage.map(t=>{const xs=W.filter(r=>tag(r.gespeichert)===t),f=fv(xs);return `<span class="tg"><span class="fl${f?'':' leer'}"${f?` style="--f:${esc(f)}"`:''}></span>${WTK[new Date(t).getDay()]}</span>`}).join('')}</div>
   <div class="zl"><p>${W.length} ${W.length===1?'Emotion':'Emotionen'}</p><p>an ${aktiv} von 7 Tagen</p>${fm?`<p>meist ${esc(fm[0])}</p>`:''}${bpm?`<p>Herz ${bpm} pro Minute</p>`:''}</div>
   <button type="button" class="teil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>Teilen</button>`;

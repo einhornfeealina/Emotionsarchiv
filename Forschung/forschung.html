@@ -1,18 +1,11 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script>try{const m=localStorage.getItem('modus');if(m==='dark'||m==='light')document.documentElement.dataset.theme=m}catch(e){}document.documentElement.classList.add('laedt');addEventListener('load',()=>requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove('laedt'))))</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>archive of emotions – Auswertung</title>
-<!-- Forschung V8: Datenbank eingetragen (Supabase, öffentlicher Schlüssel). -->
-<!-- Forschung V7: Altersfilter beginnt bei 16 (Mindestalter). -->
-<!-- Forschung V6: einzelne Person – Zeile unter „Personen“ antippen oder Kennung suchen: Überblick nur dieser Person, ihre Daten herunterladen (Auskunft), ihre Daten löschen (Administratorpasswort + Kennung eintippen). Kennung 8 Zeichen wie im Profil. Namenssuche findet auch Kennungen. -->
-<!-- Forschung V5: Emotionen bewegt wie in der App (Bilder-Ansicht und groß in der Detailansicht, Emotion_Bild V7); alle Filter sichtbar in drei Gruppen Wann / Wer / Was (auf dem Handy aufklappbar), neu „Vernetzung“; Bereich „Vernetzung & Anreize“ (vernetzt / für sich, Einladungen, Verbindungen, Vergleich der Gruppen, Wochenrückblick und Mappen, vorher/nachher); Personen mit Vernetzung und Verbindungen; „Alle Daten löschen“ mit Administratorpasswort und Bestätigungswort. -->
-<!-- Forschung V4: einfacher – nur Anmelden oder Beispiel ansehen; klarer Hinweis, woher die Daten kommen; „Noch keine Daten“, solange die Datenbank leer ist; Zeitraum als Auswahl (Heute, 7 Tage, 30 Tage, eigener); jede Grafik mit einem Satz Erklärung als Frage; Herunterladen als eigener Bereich mit Erklärung je Datei; Zahlen mit Komma. -->
-<!-- Forschung V3: Auswertung neu – Filterleiste (Zeitraum, Art, Teilnehmende, Grundgefühl, Farbfamilie, Tageszeit, Wochentag, Geschlecht, Alter, Herzschlag, Ort/Wetter, Suche), Bereiche Überblick / Emotionen / Schlüssel / Teilnehmende / Datenqualität, sortierbare Tabelle mit Detailansicht, Export der gefilterten Daten (CSV mit Semikolon für Excel, JSON). Regler, die nicht berührt wurden, zählen als „nicht eingestellt“ statt als Wert. Quellen: Datenbank (Anmeldung), Daten dieses Browsers, Datei (JSON-Export), Beispieldaten zum Ausprobieren. -->
-<!-- Forschung V2: Hover auf allen Pillen. -->
-<!-- Forschung V1: Übersicht für das Forschungsteam. Anmeldung mit Supabase-Konto (nur Konten in der Tabelle „forscher“ dürfen lesen). -->
 <link rel="stylesheet" href="../Theme/theme.css">
 <style>
 *{box-sizing:border-box}
@@ -29,13 +22,11 @@ h1{margin:var(--s7,28px) 0 var(--s4);font-size:var(--fs-l);font-weight:var(--fw-
 h2{margin:56px 0 var(--s4);font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l)}
 h3{margin:0 0 var(--s3);font-size:var(--fs-ui);font-weight:var(--fw-display)}
 p{margin:0}
-/* Anmeldung */
 .login{max-width:460px;margin-top:56px;display:grid;gap:var(--s4)}
 .login input{width:100%;height:56px;border:0;border-bottom:var(--stroke) solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:var(--fs-l);padding:0;border-radius:0}
 .login input::placeholder{color:var(--ink);opacity:1}
 .login .reihe{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s3)}
 .meld{min-height:1.4em}
-/* Filter */
 .filter{margin-top:var(--s5);padding-bottom:var(--s4);border-bottom:var(--stroke) solid var(--ink)}
 .gruppen{display:grid;gap:var(--s3)}
 .gr{display:grid;grid-template-columns:72px 1fr;gap:var(--s3);align-items:start}
@@ -49,12 +40,9 @@ input.pl.an{background:var(--ink);color:var(--bg)}
 input[type=date].pl{width:170px}
 input.such{width:200px}
 input.such::placeholder{color:var(--ink);opacity:1}
-/* Bereiche */
 .reiter{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s5)}
-/* Kennzahlen */
 .zahlen{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:var(--s5) var(--s4);margin-top:var(--s6)}
 .zahl b{display:block;font-size:var(--fs-l);font-weight:var(--fw-display);line-height:1.1}
-/* Diagramme */
 .raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:48px var(--s7,28px)}
 .bal{display:grid;gap:6px}
 .bal .z{display:grid;grid-template-columns:minmax(90px,30%) 1fr auto;gap:var(--s3);align-items:center}
@@ -70,30 +58,30 @@ input.such::placeholder{color:var(--ink);opacity:1}
 .zeitl .t i{display:block;border-radius:3px 3px 0 0}
 .zeitl-ax{display:flex;justify-content:space-between;margin-top:6px}
 .hinweis{margin-top:var(--s3)}
-/* Tabelle */
 .tab-w{overflow-x:auto;margin-top:var(--s4)}
 table{border-collapse:collapse;width:100%}
 th,td{text-align:left;padding:10px var(--s4) 10px 0;border-bottom:var(--stroke) solid var(--ink);white-space:nowrap;vertical-align:middle}
-th{font-weight:var(--fw-display);cursor:pointer;user-select:none}
-th[aria-sort=ascending]::after{content:" ↑"}th[aria-sort=descending]::after{content:" ↓"}
+th{font-weight:var(--fw-display);user-select:none}
+th[aria-sort=ascending]::after{content:" ↑"}
+th[aria-sort=descending]::after{content:" ↓"}
 table.klick tbody tr{cursor:pointer}
-@media (hover:hover){table.klick tbody tr:hover td{background:color-mix(in srgb,var(--ink) 8%,transparent)}}
+@media (hover:hover){
+table.klick tbody tr:hover td{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+}
 td .fl{display:block;width:64px;height:26px;border-radius:6px}
 td.n{max-width:260px;overflow:hidden;text-overflow:ellipsis}
 .num{font-variant-numeric:tabular-nums}
-/* Schlüssel */
 .schl{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:var(--s6) var(--s4)}
 .schl .fl{height:36px;border-radius:8px;margin-bottom:6px}
-/* Detail */
 dialog{border:0;padding:0;max-width:min(760px,94vw);width:100%;background:var(--bg);color:var(--ink);border-radius:var(--r-m);box-shadow:0 0 0 var(--stroke) var(--ink)}
 dialog::backdrop{background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(6px)}
 .det{padding:var(--s6);display:grid;gap:var(--s4)}
 .det .fl{height:90px;border-radius:var(--r-s)}
 .det dl{display:grid;grid-template-columns:max-content 1fr;gap:6px var(--s5);margin:0}
-.det dt{font-weight:var(--fw-display)}.det dd{margin:0;overflow-wrap:anywhere}
+.det dt{font-weight:var(--fw-display)}
+.det dd{margin:0;overflow-wrap:anywhere}
 .det pre{margin:0;max-height:320px;overflow:auto;font-size:14px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;padding:var(--s4);border-radius:var(--r-s);box-shadow:inset 0 0 0 var(--stroke) var(--ink)}
 .det .zu{justify-self:end}
-/* Datenqualität */
 .qual{display:grid;gap:var(--s3);max-width:900px}
 .qual .z{display:grid;grid-template-columns:1fr auto;gap:var(--s4);padding:var(--s3) 0;border-bottom:var(--stroke) solid var(--ink)}
 .leer{margin-top:var(--s4)}
@@ -107,8 +95,14 @@ dialog::backdrop{background:color-mix(in srgb,var(--bg) 70%,transparent);backdro
 .leerseite{max-width:640px;margin-top:56px;display:grid;gap:var(--s4)}
 .filter .fuss{display:flex;gap:var(--s3);align-items:center;flex-wrap:wrap;margin-top:var(--s2)}
 #eigen{display:contents}
-@media (max-width:700px){.ftog{display:inline-flex;margin-bottom:var(--s3)}.filter.zu .gruppen{display:none}.gr{grid-template-columns:1fr;gap:var(--s2)}.gr h3{line-height:1.3}}
-th{cursor:default}th[data-k]{cursor:pointer}
+@media (max-width:700px){
+.ftog{display:inline-flex;margin-bottom:var(--s3)}
+.filter.zu .gruppen{display:none}
+.gr{grid-template-columns:1fr;gap:var(--s2)}
+.gr h3{line-height:1.3}
+}
+th{cursor:default}
+th[data-k]{cursor:pointer}
 .ansicht{display:flex;gap:var(--s2);margin:0 0 var(--s5)}
 .galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--s5) var(--s4)}
 .galerie button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:6px;min-width:0}
@@ -123,8 +117,14 @@ th{cursor:default}th[data-k]{cursor:pointer}
 .vgl+.vgl{margin-top:48px}
 [hidden]{display:none!important}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (hover:hover){.pl{transition:transform var(--hover-dur) ease-out}.pl:hover{transform:scale(var(--hover-scale))}}
-@media (max-width:700px){.raster{grid-template-columns:1fr}input.such{width:100%}}
+@media (hover:hover){
+.pl{transition:transform var(--hover-dur) ease-out}
+.pl:hover{transform:scale(var(--hover-scale))}
+}
+@media (max-width:700px){
+.raster{grid-template-columns:1fr}
+input.such{width:100%}
+}
 </style>
 </head>
 <body>
@@ -133,7 +133,6 @@ th{cursor:default}th[data-k]{cursor:pointer}
   <p class="wm">archive of<br>emotions</p>
   <div class="rechts" id="werk" hidden><button class="pl" id="aus">Abmelden</button></div>
  </header>
-
  <form class="login" id="login">
   <h1>Auswertung</h1>
   <p>Nur für das Forschungsteam. Melde dich mit deinem Forschungskonto an.</p>
@@ -142,16 +141,13 @@ th{cursor:default}th[data-k]{cursor:pointer}
   <div class="reihe"><button class="pl voll" id="los">Anmelden</button><button type="button" class="pl" id="bsp">Beispiel ansehen</button></div>
   <p class="meld" id="meld" role="status"></p>
  </form>
-
  <div id="inhalt" hidden>
   <div class="hinw" id="quelle"></div>
-
   <div class="leerseite" id="leer" hidden>
    <h1 style="margin:0">Noch keine Daten</h1>
    <p>Sobald die Studie gestartet ist und jemand eine Emotion archiviert, erscheint sie hier.</p>
    <p>Testdaten von vor dem Studienstart werden nicht übertragen.</p>
   </div>
-
   <div id="mitdaten">
    <div class="filter zu" id="filter" role="search" aria-label="Filter">
     <button type="button" class="pl ftog" id="fMehr" aria-expanded="false" aria-controls="mehr">Filter</button>
@@ -180,7 +176,6 @@ th{cursor:default}th[data-k]{cursor:pointer}
     </div>
     <div class="fuss"><p id="treffer" aria-live="polite"></p><button type="button" class="pl" id="fWeg" hidden>Filter zurücksetzen</button></div>
    </div>
-
    <nav class="reiter" role="tablist" aria-label="Bereiche">
     <button class="pl" role="tab" data-r="ueberblick" aria-selected="true">Überblick</button>
     <button class="pl" role="tab" data-r="emotionen" aria-selected="false">Alle Emotionen</button>
@@ -193,9 +188,7 @@ th{cursor:default}th[data-k]{cursor:pointer}
   </div>
  </div>
 </main>
-
 <dialog id="detail" aria-label="Eintrag"><div class="det" id="det"></div></dialog>
-
 <script src="../Emotion_Bild/emotion_bild.js"></script>
 <script>
 /* ============================================================
@@ -204,7 +197,6 @@ th{cursor:default}th[data-k]{cursor:pointer}
    ============================================================ */
 const DB={url:'https://azvdnnfaxyvilvdylsmu.supabase.co',key:'sb_publishable_B7yfMt2VggPcVRtKMBFXeg_gIobvJLp',tabelle:'eintraege'};
 const VERSION='forschung_V8';
-
 const $=id=>document.getElementById(id);
 const EN={freude:'Freude',trauer:'Trauer',wut:'Wut',angst:'Angst',ekel:'Ekel',ueberraschung:'Überraschung'};
 const TZ=[['Nachts',0,5],['Morgens',5,11],['Mittags',11,14],['Nachmittags',14,18],['Abends',18,24]];
@@ -213,7 +205,6 @@ const FAM=['Rot','Orange','Gelb','Grün','Türkis','Blau','Violett','Pink','Wei�
 const FAMC={Rot:'#e5383b',Orange:'#ff8c42',Gelb:'#ffd23f',Grün:'#5cc36a',Türkis:'#2ec4b6',Blau:'#3b5bff',Violett:'#8f4dff',Pink:'#ff4fd8',Weiß:'#f4f4f0',Grau:'#9a9a94',Schwarz:'#1a1a1a'};
 let ROH=[],QUELLE='',D=null,BEREICH='ueberblick',SORT={k:'zeit',r:-1},MEHR=100,ANS='bilder',RASTER=null,GROSS=null;
 const VN={vernetzt:'Vernetzt',privat:'Für sich',offen:'Nicht entschieden'};
-
 /* ---------- Anmeldung (Supabase Auth, ohne Bibliothek) ---------- */
 const basis=()=>DB.url.replace(/\/$/,'');
 function token(){try{const t=JSON.parse(sessionStorage.getItem('forschung_token'));return t&&t.bis>Date.now()?t:null}catch(e){return null}}
@@ -237,7 +228,6 @@ async function holen(t){/* Zugang prüfen: ohne Eintrag in „forscher“ liefer
  zeige(await ladenDB(t),'db')}
 $('bsp').addEventListener('click',()=>zeige(beispiel(),'bsp'));
 $('aus').addEventListener('click',()=>{sessionStorage.removeItem('forschung_token');ROH=[];D=null;$('inhalt').hidden=true;$('werk').hidden=true;$('login').hidden=false;$('meld').textContent=''});
-
 /* ---------- Hilfen ---------- */
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const kurz=id=>String(id||'').replace(/^l-/,'').slice(0,8);
@@ -255,7 +245,6 @@ function verlauf(f,a){f=(f||[]).filter(Boolean);if(!f.length)return'transparent'
  const ok=a&&a.length===f.length,s=ok?a.reduce((x,y)=>x+(+y||0),0)||1:f.length;let p=0;const st=[];
  f.forEach((c,i)=>{const w=(ok?(+a[i]||0):1)/s*100;st.push(c+' '+(p+w*.2).toFixed(1)+'%',c+' '+(p+w*.8).toFixed(1)+'%');p+=w});return'linear-gradient(90deg,'+st.join(',')+')'}
 const tz=d=>{const h=new Date(d).getHours();return (TZ.find(z=>h>=z[1]&&h<z[2])||TZ[0])[0]};
-
 /* ---------- Aufbereiten: ein Datensatz je Emotion (eigene + Schlüssel) ---------- */
 function aufbereiten(roh){
  const nach={};roh.filter(e=>e.typ==='nachtrag_kontext').forEach(e=>{nach[e.bezug]=e.daten||{}});
@@ -283,7 +272,6 @@ function aufbereiten(roh){
  const wer={};for(const t in code)if(code[t])wer[code[t]]=t;const verb={},eingeladen={};
  for(const t in von){const u=von[t]&&wer[von[t]];if(u&&u!==t){verb[t]=(verb[t]||0)+1;verb[u]=(verb[u]||0)+1;eingeladen[u]=(eingeladen[u]||0)+1}}
  return{E,profil,einw,sicht,code,von,wer,verb,eingeladen}}
-
 /* ---------- Filter ---------- */
 const FI=['fZr','fVon','fBis','fN','fArt','fT','fQ','fG','fF','fZ','fW','fS','fA','fH','fO','fV'];
 function filtern(E){const v=Object.fromEntries(FI.map(k=>[k,$(k).value.trim()]));const q=v.fQ.toLowerCase();
@@ -299,7 +287,6 @@ $('fWeg').addEventListener('click',()=>{FI.forEach(k=>$(k).value='');MEHR=100;ma
 $('fMehr').addEventListener('click',()=>{const zu=$('filter').classList.toggle('zu');$('fMehr').setAttribute('aria-expanded',String(!zu))});
 $('filter').classList.add('zu');
 document.querySelectorAll('.reiter [role=tab]').forEach(b=>b.addEventListener('click',()=>{BEREICH=b.dataset.r;document.querySelectorAll('.reiter [role=tab]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));male()}));
-
 /* ---------- Zeigen ---------- */
 function zeige(roh,art){ROH=(roh||[]).filter(e=>e&&typeof e==='object');QUELLE=art;$('login').hidden=true;$('inhalt').hidden=false;$('werk').hidden=false;
  $('aus').textContent=art==='bsp'?'Beispiel beenden':'Abmelden';
@@ -314,7 +301,6 @@ function zeige(roh,art){ROH=(roh||[]).filter(e=>e&&typeof e==='object');QUELLE=a
  optionen($('fS'),[...new Set(E.map(e=>e.geschlecht).filter(Boolean))],'Jedes Geschlecht');
  const ts=E.map(e=>e.tag).filter(Boolean).sort();if(ts.length){$('fVon').min=$('fBis').min=ts[0];$('fVon').max=$('fBis').max=ts[ts.length-1]}
  male()}
-
 function male(){if(!D)return;const F=filtern(D.E),n=D.E.length;$('treffer').textContent=F.length===n?`Gezeigt: alle ${n} Emotionen`:`Gezeigt: ${F.length} von ${n} Emotionen`;
  if(RASTER){RASTER.stop();RASTER=null}
  const B=$('bereich');B.innerHTML=({ueberblick,emotionen,schluessel,teilnehmende,netz,herunterladen})[BEREICH](F);
@@ -329,7 +315,6 @@ function male(){if(!D)return;const F=filtern(D.E),n=D.E.length;$('treffer').text
   const m=B.querySelector('#mehrZ');if(m)m.addEventListener('click',()=>{MEHR+=200;male()});
   const cs=[...B.querySelectorAll('.galerie canvas')];if(cs.length&&window.EmotionBild){const M=new Map(F.map(e=>[e.id,e]));
    RASTER=EmotionBild.raster(cs.map(c=>({ziel:c,eintraege:[M.get(c.dataset.id).roh]})),{nurSichtbar:true,proBild:4})}}}
-
 /* Balken (waagerecht) */
 function balken(paare,ges,{farbe}={}){const mx=Math.max(1,...paare.map(p=>p[1]));if(!paare.length)return'<p>Keine Daten.</p>';
  return`<div class="bal">${paare.map(([l,v])=>`<div class="z"><span>${esc(l)}</span><span class="b"><i style="width:${(v/mx*100).toFixed(1)}%${farbe&&FAMC[l]?`;background:${FAMC[l]}`:''}"></i></span><span class="w">${farbe?pz(v,ges):Math.round(v)+(ges?` · ${pz(v,ges)}`:'')}</span></div>`).join('')}</div>`}
@@ -339,7 +324,6 @@ function hist(werte,links,rechts){const h=Array(10).fill(0);werte.forEach(v=>{h[
 const mittel=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
 const median=a=>{if(!a.length)return null;const s=a.slice().sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
 const zaehl=(E,f)=>{const m=new Map();E.forEach(e=>{const k=f(e);if(k==null)return;m.set(k,(m.get(k)||0)+1)});return m};
-
 const abschnitt=(t,erkl,inhalt)=>`<h2>${t}</h2><p class="erkl">${erkl}</p>${inhalt}`;
 const zw=n=>`${n} ${n===1?'Emotion':'Emotionen'}`;
 function ueberblick(F){const ts=new Set(F.map(e=>e.t)),eig=F.filter(e=>e.art==='eigen'),sc=F.filter(e=>e.art==='schluessel');
@@ -370,7 +354,6 @@ function ueberblick(F){const ts=new Set(F.map(e=>e.t)),eig=F.filter(e=>e.art==='
   <div><h3>Temperatur</h3>${mw.length?hist(mw.map(e=>Math.max(0,Math.min(.9999,(e.wetter.temperatur+10)/50))),'−10 °C','40 °C'):'<p>Keine Daten.</p>'}</div>
   <div><h3>Orte</h3>${balken([...zaehl(mo,e=>e.ort.name||'unbekannt')].sort((a,b)=>b[1]-a[1]).slice(0,10),mo.length)}</div></div>`);
  return h}
-
 const SP=[['fl',''],['zeit','Zeit'],['art','Art'],['name','Name'],['t','Person'],['haupt','Hauptfarbe'],['form','Form'],['kontur','Kontur'],['bewegung','Bewegung'],['bpm','Herz'],['ort','Ort'],['wetter','Wetter'],['dauer','Dauer']];
 function emotionen(F){const k=SORT.k,r=SORT.r,wert=e=>k==='ort'?(e.ort&&e.ort.name)||'':k==='wetter'?(e.wetter&&e.wetter.temperatur):e[k];
  const S=F.slice().sort((a,b)=>{const x=wert(a),y=wert(b);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (x<y?-1:x>y?1:0)*r});
@@ -381,7 +364,6 @@ function emotionen(F){const k=SORT.k,r=SORT.r,wert=e=>k==='ort'?(e.ort&&e.ort.na
  const weiter=`${S.length>MEHR?`<p style="margin-top:var(--s5)"><button class="pl" id="mehrZ">Weitere ${Math.min(200,S.length-MEHR)} zeigen (${S.length-MEHR} übrig)</button></p>`:''}${S.length?'':'<p class="leer">Keine Emotionen für diesen Filter.</p>'}`;
  if(ANS==='bilder')return`<h2>Alle Emotionen</h2><p class="erkl">Jede Emotion bewegt sich so, wie sie in der App archiviert wurde. Tippe auf eine, um sie groß und mit allen Werten zu sehen.</p>${umsch}<div class="galerie">${S.slice(0,MEHR).map(e=>`<button type="button" data-id="${esc(e.id)}" aria-label="${esc(e.name||'Emotion')}, ${dz(e.zeit)}"><canvas data-id="${esc(e.id)}" aria-hidden="true"></canvas><p>${esc(e.name)||'–'}</p><p>${dz(e.zeit)}</p></button>`).join('')}</div>${weiter}`;
  return`<h2>Alle Emotionen</h2><p class="erkl">Tippe auf eine Spaltenüberschrift, um danach zu sortieren, und auf eine Zeile, um alle Werte dieser Emotion zu sehen.</p>${umsch}<div class="tab-w"><table class="klick"><thead><tr>${SP.map(([k,l])=>k==='fl'?'<th scope="col"><span class="vh">Farben</span></th>':`<th scope="col" data-k="${k}"${SORT.k===k?` aria-sort="${r>0?'ascending':'descending'}"`:''}>${l}</th>`).join('')}</tr></thead><tbody>${zeilen}</tbody></table></div>${weiter}`}
-
 function detail(e){if(!e)return;const d=e.roh||{},v=Array.isArray(d.verlauf)?d.verlauf:[];const ty={};v.forEach(x=>{ty[x.typ]=(ty[x.typ]||0)+1});
  const zeile=(a,b)=>b==null||b===''?'':`<dt>${a}</dt><dd>${b}</dd>`;
  $('det').innerHTML=`<canvas class="gb" id="detCv" aria-hidden="true"></canvas>
@@ -399,13 +381,11 @@ function detail(e){if(!e)return;const d=e.roh||{},v=Array.isArray(d.verlauf)?d.v
  $('detZu').addEventListener('click',()=>$('detail').close());$('detail').showModal();$('detail').scrollTop=0;$('detZu').focus({preventScroll:true});if(window.EmotionBild)GROSS=EmotionBild($('detCv'),e.roh)}
 $('detail').addEventListener('close',()=>{if(GROSS){GROSS.stop();GROSS=null}});
 $('detail').addEventListener('click',e=>{if(e.target===$('detail'))$('detail').close()});
-
 function schluessel(F){const S=F.filter(e=>e.art==='schluessel');
  const karten=Object.keys(EN).map(k=>{const xs=S.filter(s=>s.gg===k),letzte={};xs.forEach(s=>{letzte[s.t]=s});const L=Object.values(letzte);
   const fw={};L.forEach(e=>{for(const f in e.fams)fw[f]=(fw[f]||0)+e.fams[f]});const top=Object.entries(fw).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]).join(', ');
   return`<div><h3>${EN[k]} · ${L.length} Personen</h3>${L.map(s=>`<div class="fl" title="${kurz(s.t)}" style="background:${verlauf(s.farben,s.anteile)}"></div>`).join('')}<p>${top?'meist '+esc(top):'–'}</p><p>Form Ø ${f2(mittel(L.map(e=>e.form).filter(x=>x!=null)))} · Bewegung Ø ${f2(mittel(L.map(e=>e.bewegung).filter(x=>x!=null)))}</p></div>`}).join('');
  return`<h2>Schlüssel</h2><p class="erkl">Die sechs Grundgefühle, wie jede Person sie gestaltet hat (jeweils der neueste Stand). Insgesamt ${S.length} Schlüssel, ${S.filter(e=>e.bearbeitet).length} davon später überarbeitet.</p><div class="schl">${karten}</div>`}
-
 function teilnehmende(F){const ts=[...new Set(F.map(e=>e.t))];
  const z=ts.map(t=>{const xs=F.filter(e=>e.t===t),p=D.profil[t]||{},ew=D.einw[t]||{},tage=new Set(xs.map(e=>e.tag)),an=xs.map(e=>e.zeit).sort();
   let serie=0,s=0,prev=null;[...tage].sort().forEach(k=>{const d=new Date(k+'T12:00');s=prev&&Math.round((d-prev)/864e5)===1?s+1:1;serie=Math.max(serie,s);prev=d});
@@ -413,7 +393,6 @@ function teilnehmende(F){const ts=[...new Set(F.map(e=>e.t))];
    <td class="num">${tage.size}</td><td class="num">${serie}</td><td class="num">${pz(xs.filter(e=>e.bpm).length,xs.length)}</td><td>${ew.ort_wetter===true?'ja':ew.ort_wetter===false?'nein':'–'}</td><td class="num">${dz(an[0])}</td><td class="num">${dz(an[an.length-1])}</td></tr>`});
  return`<h2>Personen</h2><p class="erkl">Jede Person hat eine zufällige Kennung – keinen Namen. Teilnehmende finden ihre Kennung im Profil unter Datenschutz. Tippe auf eine Zeile, um die Daten dieser Person anzusehen, herunterzuladen oder zu löschen. „Längste Serie“ = meiste Tage am Stück mit mindestens einer Emotion.</p>
  <div class="ansicht"><input class="pl such" id="pSuch" type="search" placeholder="Kennung" aria-label="Kennung suchen" autocomplete="off" spellcheck="false"><button class="pl" id="pLos">Person öffnen</button></div><p class="meld" id="pMeld" role="status"></p><div class="tab-w"><table class="klick"><thead><tr><th>Kennung</th><th>Alter</th><th>Geschlecht</th><th>Vernetzung</th><th>Verbindungen</th><th>Emotionen</th><th>Schlüssel</th><th>aktive Tage</th><th>längste Serie</th><th>mit Herz</th><th>Ort erlaubt</th><th>erste</th><th>letzte</th></tr></thead><tbody>${z.join('')}</tbody></table></div>${ts.length?'':'<p class="leer">Keine Teilnehmenden für diesen Filter.</p>'}`}
-
 function herunterladen(F){const n=F.length,ev=zaehl(ROH,e=>e.typ),ids=new Map();ROH.forEach(e=>{if(e.typ==='emotion'||e.typ==='schluessel'){const k=(e.daten&&e.daten.id)||e.id;ids.set(k,(ids.get(k)||0)+1)}});
  const dop=[...ids.values()].filter(x=>x>1).length,spaet=F.filter(e=>e.empfangen&&new Date(e.empfangen)-new Date(e.zeit)>864e5).length,uhr=F.filter(e=>e.empfangen&&new Date(e.zeit)-new Date(e.empfangen)>6e5).length;
  const Z=[['Emotionen ohne Ort (abgelehnt, aus oder Fehler)',F.filter(e=>!e.ort).length,n],['… davon Ort noch „läuft“ (nie nachgetragen)',F.filter(e=>e.ortS==='laeuft').length,n],['ohne getippten Herzschlag',F.filter(e=>e.bpm==null&&e.art==='eigen').length,F.filter(e=>e.art==='eigen').length],
@@ -429,7 +408,6 @@ function herunterladen(F){const n=F.length,ev=zaehl(ROH,e=>e.typ),ids=new Map();
   <p class="hinweis">„sperre“ = jemand wollte innerhalb der 5-Minuten-Pause archivieren. „nachtrag_kontext“ = Ort/Wetter kamen nach dem Speichern. „app_ereignis“ = Mappen und Wochenrückblick.</p>
   <h2>Alle Daten löschen</h2><p class="erkl">Löscht alle Einträge in der Datenbank endgültig, z. B. nach einem Testlauf. Dafür braucht es das Administratorpasswort.</p>
   ${QUELLE==='db'?'<button class="pl" id="lWeg">Alle Daten löschen …</button>':'<p>Im Beispiel nicht möglich.</p>'}`}
-
 /* ---------- V5: Vernetzung & Anreize ---------- */
 function pstat(F){const M={};F.forEach(e=>{(M[e.t]=M[e.t]||[]).push(e)});
  return Object.entries(M).map(([t,xs])=>{const tage=[...new Set(xs.map(e=>e.tag))].sort();let serie=0,s=0,prev=null;
@@ -464,7 +442,6 @@ function netz(F){const P=pstat(F),ts=P.map(p=>p.t),g=f=>P.filter(f);
  <div class="tab-w"><table><thead><tr><th>Freischaltung</th><th>Personen</th><th>vorher pro Tag Ø</th><th>nachher pro Tag Ø</th></tr></thead><tbody>
  <tr><td>Wochenrückblick</td><td class="num">${a.n}</td><td class="num">${f1(a.vor)}</td><td class="num">${f1(a.nach)}</td></tr><tr><td>erste neue Mappe</td><td class="num">${b.n}</td><td class="num">${f1(b.vor)}</td><td class="num">${f1(b.nach)}</td></tr></tbody></table></div>`;
  return h}
-
 /* ---------- V6: eine Person ---------- */
 function personDialog(t){const xs=ROH.filter(e=>e.teilnehmer===t),zs=xs.map(e=>e.erstellt).filter(Boolean).sort(),em=D.E.filter(e=>e.t===t);
  $('det').innerHTML=`<h2 style="margin:0">Person ${esc(kurz(t))}</h2>
@@ -495,7 +472,6 @@ function personLoeschen(t,n){const k=kurz(t);
    $('lPw').value='';$('detail').close();await holen(tk);$('quelle').querySelector('p').textContent=`${+j||0} Einträge von Person ${k} gelöscht`}
   catch(e){$('lMeld').textContent=/passwort|admin/i.test(e.message)?'Das Administratorpasswort stimmt nicht, oder dein Konto darf nicht löschen.':e.message;pr()}};
  $('detail').scrollTop=0;$('lPw').focus()}
-
 /* ---------- V5: Alle Daten löschen (nur Datenbank, mit Administratorpasswort) ---------- */
 function loeschDialog(){const n=new Set(ROH.map(e=>e.teilnehmer)).size;
  $('det').innerHTML=`<h2 style="margin:0">Wirklich alle Daten löschen?</h2>
@@ -515,7 +491,6 @@ function loeschDialog(){const n=new Set(ROH.map(e=>e.teilnehmer)).size;
    $('lPw').value='';$('detail').close();await holen(t);$('quelle').querySelector('p').textContent=`${+j||0} Einträge gelöscht · die Datenbank ist leer`}
   catch(e){$('lMeld').textContent=/passwort|admin/i.test(e.message)?'Das Administratorpasswort stimmt nicht, oder dein Konto darf nicht löschen.':e.message;pr()}};
  $('detail').showModal();$('lPw').focus()}
-
 /* ---------- Export (gefiltert) ---------- */
 function datei(name,typ,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:typ}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 const stempel=()=>new Date().toISOString().slice(0,16).replace(/[:T]/g,'-');
@@ -531,7 +506,6 @@ function exportV(){const F=filtern(D.E),rows=[];
  datei('verlauf_'+stempel()+'.csv','text/csv;charset=utf-8','﻿'+['emotion_id','teilnehmer','art','name','ms_seit_start','schritt','werte'].join(';')+'\n'+rows.join('\n'))}
 function exportJ(){const F=new Set(filtern(D.E).map(e=>e.eid)),ts=new Set(filtern(D.E).map(e=>e.t));
  const roh=ROH.filter(e=>(e.typ==='emotion'||e.typ==='schluessel')?F.has(e.id):ts.has(e.teilnehmer));datei('archive-of-emotions_'+stempel()+'.json','application/json',JSON.stringify(roh,null,1))}
-
 /* ---------- Beispieldaten (erfunden, deterministisch) ---------- */
 function beispiel(){let s=42;const r=()=>(s=(s*16807)%2147483647)/2147483647,w=a=>a[Math.floor(r()*a.length)];const out=[],uid=()=>'b'+Math.floor(r()*1e12).toString(36)+out.length;
  const PAL=['#e5383b','#ff8c42','#ffd23f','#5cc36a','#2ec4b6','#3b5bff','#8f4dff','#ff4fd8','#f4f4f0','#1a1a1a'],ORTE=['Augsburg','München','Berlin','Leipzig'],WET=['klar','teils bewölkt','bedeckt','leichter Regen','Nebel'];
@@ -560,7 +534,6 @@ function beispiel(){let s=42;const r=()=>(s=(s*16807)%2147483647)/2147483647,w=a
     verlauf:Array.from({length:5+Math.floor(r()*40)},(_,j)=>({t:j*900,typ:w(['farbe','regler','ansicht','modus'])}))};
    out.push({id:uid(),teilnehmer:t,typ:key?'schluessel':'emotion',bezug:id,erstellt:zt.toISOString(),empfangen:new Date(+zt+2e3).toISOString(),daten})}}}
  return out}
-
 /* schon angemeldet? */
 (async()=>{const t=token();if(t&&DB.url){try{await holen(t)}catch(e){sessionStorage.removeItem('forschung_token')}}})();
 </script>

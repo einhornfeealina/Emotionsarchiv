@@ -4,96 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kalender</title>
-<!-- Kalender V67: Monatsraster ohne leere sechste Woche; auf kurzen Handyhöhen größere Zeilen (mind. 38 px), damit es nicht gequetscht wirkt. -->
-<!-- Kalender V66: Datum und Uhrzeit auf der großen Karte ohne Trennpunkt und ohne „Schlüssel“. -->
-<!-- Kalender V65: Karton neu – Ordner auf fester Bühne, nächster Ordner folgt dem Finger 1:1, oberer klappt zu; kein Mitscrollen + Verschieben gleichzeitig (kein Zittern). -->
-<!-- Kalender V64: Nach dem Schließen der großen Karte bleibt die Liste beim zuletzt angesehenen Ordner (auch nach Blättern mit den Pfeilen). -->
-<!-- Kalender V63: klare Kante unter dem Griff statt weichem Verlauf; große Karte nicht mehr oben abgeschnitten. -->
-<!-- Kalender V62: Archivkarton flüssig – normales Scrollen mit gleichmäßigen Einraststufen, Ordner gleiten nur per Verschiebung auf und zu (kein Layout-Springen, kein Nachziehen per Skript). -->
-<!-- Kalender V61: Liste wie ein Archivkarton – alle Ordner schmal, nur der oben stehende klappt beim Scrollen auf und zeigt seine Emotion; Titel und Datum groß. -->
-<!-- Kalender V60: Liste aufgezogen → alle Ordner offen (Bild nur zeichnen, wenn sichtbar), man scrollt sich durch, Titel groß, gleicher Abstand. Große Karte hat die Ordnerform aus der Liste. Gedanken-Symbol (Denkblase) statt „i“. -->
-<!-- Kalender V59: Ordner in Gegenfarbe (gefüllt, helle Kontur und Schrift im hellen Modus). Liste rastet beim Scrollen Ordner für Ordner ein. -->
-<!-- Kalender V58: Reiter einfarbig (Grundfarbe) mit Kontur in Strichstärke statt Farbverläufen. Gedanken auf der Rückseite der großen Karte – Karte oder Marker antippen dreht sie um. -->
-<!-- Kalender V57: Emotionskarte neu – Titel oben links, Datum · Uhrzeit in einer Zeile, Gedanken als zwei Zeilen auf der Karte („…“ klappt auf), keine innere Linie. Reiter mit runden Ecken (shape()), kein angeschnittener Fokusring, Liste läuft oben weich unter den Griff. -->
-<!-- Kalender V56: Schrift: keine dünne/kleine Textschrift mehr – alle Texte unter Titelgröße im Schnitt der Bedienelemente (580), 13 px → 17 px (Theme V41). -->
-<!-- Kalender V55: Karten in der Gegenfarbe der Seite (hell schwarz, dunkel weiß – gleiche Töne wie Schrift und Grund). Liste aufgezogen: ein Blatt steht offen und zeigt die Emotion; Reiter antippen öffnet das Blatt. Satz „Hier sammelt sich alles …“ entfällt. -->
-<!-- Kalender V54: Liste als Register – jede Emotion ein Farbreiter (Name links, Datum rechts), gestaffelt wie Trennblätter in einem Archivkasten. Ausgewählter Tag: Reiter höher. -->
-<!-- Kalender V53: Große Ansicht als Sammelkarte (dunkle Karte mit feinem Innenrahmen, Datum und Uhrzeit als Kartenzeichen, Name groß unten). „Emotion löschen“ entfällt. -->
-<!-- Kalender V52: Theme V39 (weiche Blende beim Seitenwechsel). -->
-<!-- Kalender V51: Tage und Listenpunkte mit weich ineinanderlaufenden Farben (wie die Farbform auf dem Start) statt harter Nähte. -->
-<!-- Kalender V50: Hell/Dunkel-Schalter wieder sichtbar. Theme V38 + Navigation V2 (Übergang ohne Abdeckstreifen). -->
-<!-- Kalender V49: Theme V37 auch lokal (Hover der unteren Leiste). -->
-<!-- Kalender V48: Raster passt immer in den Bildschirm – Tageshöhe begrenzt durch Breite UND Höhe; die untere Leiste sitzt auf jeder Fenstergröße exakt wie auf den anderen Seiten (vorher bei großen Fenstern 71 px tiefer). -->
-<!-- Kalender V47: Tag antippen scrollt die Liste weich zum Tag (Monat bleibt stehen, nichts wird neu aufgebaut). Laptop: Mausrad über der Liste klappt den Monat weg/zurück, Griff ziehen oder klicken. Übergänge weicher (Monat, Auswahl, Emotion öffnen/schließen). Navigation V1. -->
-<!-- Kalender V46: Eine lange Liste mit allem, was du archiviert hast – nach Tagen, das Neueste oben. Ein Tag im Kalender springt zu seiner Stelle; nach oben wischen zeigt die ganze Liste. -->
-<!-- Kalender V45: Liste nie leer – hat heute noch keinen Eintrag, ist der letzte Tag mit Einträgen im Monat ausgewählt. Monat ohne Einträge: kurzer Satz. -->
-<!-- Kalender V44: Monat größer (bis 36 px) und mehr Luft zum Raster. -->
-<!-- Kalender V43: Hover mit der weichen Kurve aus Theme V34. -->
-<!-- Kalender V42: klarere Rangfolge – Tage mit Emotionen kräftig und farbig, leere Tage leicht, kommende Tage gleich wie leere. Heute mit Rahmen statt Strich. Wochentage klein und leicht, mehr Luft zum Monat. -->
-<!-- Kalender V41: aufgeräumt – Hover für Menü, Kreuz und Hell/Dunkel kommt aus dem Theme (V33). -->
-<!-- Kalender V40: Bilder mit Emotion_Bild V4 (Ebenen). Liste: passen nicht alle Einträge des Tages unter den Monat, klappt die Liste nach oben, sodass alle sichtbar sind (auch die erste Emotion). -->
-<!-- Kalender V39: Hell/Dunkel-Schalter nur auf dem Start. -->
-<!-- Kalender V38: Hover auf „Emotion löschen“. -->
-<!-- Kalender V37: Kreuz oben links führt zum Start (vorher nur über den gefüllten Kalender-Knopf – nicht zu finden). Schlüssel stehen nicht mehr im Kalender, nur eigene Emotionen. In der großen Ansicht unten „Emotion löschen“ (zweimal tippen: „Wirklich löschen?“); gelöscht wird auf dem Handy, an die Forschung geht ein Löschwunsch. -->
-<!-- Kalender V36: Große Ansicht zeigt unter Name und Zeit die eigenen Gedanken zur Emotion, falls notiert. -->
-<!-- Kalender V35: Große Ansicht fokussiert beim Öffnen nicht mehr das Kreuz (kein aufblitzender Kreis); Fokusrahmen an Kreuz/Pfeilen nie rund. -->
-<!-- Kalender V34: Liste der Emotionen eines Tags fährt hoch, sobald man in ihr nach oben wischt (Monat klappt weg) – so ist sie ganz zu sehen; oben in der Liste nach unten ziehen oder den Griff antippen bringt den Monat zurück. Kreuz wieder ohne Kreis. -->
-<!-- Kalender V33: Kreuz der großen Ansicht im Kreis (wie überall). -->
-<!-- Kalender V32: Emotion_Bild V3 (weniger Rechenlast in der großen Ansicht). -->
-<!-- Kalender V31: Tag antippen wählt ihn (Ring) und zeigt darunter seine Emotionen als Liste – runde Farbfläche (Look der Startform), Name, Uhrzeit. Eintrag antippen → groß. In der großen Ansicht bei mehreren Emotionen eines Tags Pfeile oben rechts (wie beim Monat) zum Blättern; Wischen geht weiter. -->
-<!-- Kalender V30: Fehler behoben – nach Schließen und erneutem Öffnen war die Emotion weg (die Zeichenfläche war nach dem Schließen verbraucht; jetzt bekommt jedes Öffnen eine frische). Wischen gilt auf der ganzen großen Ansicht. Tage im Look der Startform: flache Farbflächen, kurze weiche Nähte, Grenzen leicht organisch (ruhig, ohne Bewegung). -->
-<!-- Kalender V29: Raster wieder ruhige Farbflächen (keine bewegten Emotionen in den Tagen). Farben klar voneinander abgeteilt statt Verlauf, Anteile bleiben sichtbar. Groß ansehen (antippen) zeigt weiter die bewegte Emotion. -->
-<!-- Kalender V28: große Ansicht – Schließen-Kreuz oben links wie überall in der App (gleiche Kopfzeile und gleiches Kreuz wie beim Formen), Name und Zeit darunter. -->
-<!-- Kalender V27: die Emotionen bewegen sich direkt im Raster – jeder Tag mit Einträgen zeigt seine Emotion lebendig (Baustein Emotion_Bild V2, ein Zeichner für alle Tage; mehrere Einträge wechseln sich ab). Die Reihe unter dem Raster entfällt. Tag antippen → Emotion groß auf einfarbigem Grund; mehrere an dem Tag: waagerecht wischen (oder Pfeiltasten). -->
-<!-- Kalender V26: Einträge des Tags zeigen die Emotion bewegt (wie beim Formen, Baustein Emotion_Bild V1) statt Farbfeld + Liste: eine Reihe großer Bilder, Name und Uhrzeit darunter, waagerecht wischbar. Im Raster fließen die Farben der Tage langsam, je bewegter die Emotionen, desto schneller. Antippen → die Emotion groß auf einfarbigem Grund, Name und Zeit oben, Schließen oben rechts (auch Escape). -->
-<!-- Kalender V25: Theme V30 (kein Grau, Kreise unten ab 430 px größer). -->
-<!-- Kalender V24: Theme V29 (Seitenwechsel ohne Aufblitzen, sanftes Überblenden). -->
-<!-- Kalender V23: Theme V28 (Archivieren-Leiste nie gestaucht); unter 320 px schmalere Monatspfeile, damit der Titel frei steht. -->
-<!-- Kalender V22: Raster größer und etwas tiefer (Tage höher, mehr Zeilenabstand, Monat mit mehr Luft), Tageszahlen im kräftigeren Schnitt – passt zum Gewicht der anderen Seiten. Größe bleibt 17 px. -->
-<!-- Kalender V21: Theme V27 (untere Zeile: größere Kreise, gleichmäßig verteilt). -->
-<!-- Kalender V20: Titel bleibt bei jeder Breite 30 px; unter 340 px rücken die Monatspfeile enger zusammen, damit „Dezember 2026“ Platz hat. Theme V26. -->
-<!-- Kalender V19: Theme V25: Archivieren-Leiste unten nur so breit wie nötig, Verbindungslinie füllt den Raum. -->
-<!-- Kalender V18: Zahlen und Einträge jetzt 17 px wie Leisten und Nebenwege (Klein 13 px für Wochentage und Uhrzeit). Theme V24: Text 17 px wie die Bedienschrift; Leisten wachsen beim Hover. -->
-<!-- Kalender V17: Theme V23: Leisten auch unter 370 px Breite mit 40/32 px Innenabstand; eigene Schmal-Regel (12 px, zentriert) entfernt. -->
-<!-- Kalender V16: Theme V22 (Wort 40 px, Pfeil 32 px vom Rand). -->
-<!-- Kalender V15: Theme V21 (Wort 36 px, Pfeil 28 px vom Rand). -->
-<!-- Kalender V14: Monatstitel erbte als Knopf die Systemschrift (wirkte dünner) – jetzt font:inherit, gleich wie alle Titel. Theme V20 (Wort und Pfeil in Leisten 32 px nach innen). -->
-<!-- Kalender V13: Theme V19 (Pfeil in der Archivieren-Leiste wieder mit voller Luft). -->
-<!-- Kalender V12: Theme V18 (Schrift kräftiger, Pfeil mit Luft). -->
-<!-- Kalender V11: Theme V17: Namenspille zurückgenommen, aktiver Bereich wieder als gefülltes Icon. -->
-<!-- Kalender V10: Theme V16: Wort in Leisten ausgewogen; aktiver Bereich unten als Pille mit Namen (Orientierung). -->
-<!-- Kalender V9: Theme V15 (Leisten einheitlich). -->
-<!-- Kalender V8: Schrift nach den vier Rollen (Theme V14) – Monat = Titel wie die Startfrage; Name eines Eintrags als Text statt fett; Tage mit Einträgen nicht mehr fett (die Farbe zeigt es). -->
-<!-- Kalender V7: Theme V13 (Schrift im Hellmodus kräftiger, passend zu den Konturen). -->
-<!-- Kalender V6: wieder aufgeräumt wie V4 und oben bündig – Monat, darunter das Raster, darunter die Einträge des Tags.
-     Monat in der Schriftgröße, die in der App überall das Wichtige trägt (--fs-l: Schlüssel-Satz, Einwilligung, Einstellungen) statt Riesen-Überschrift oder Pille;
-     Pfeile als schlichte Zeichen rechts daneben (wie Kreuz/Zurück). Raster hat immer 6 Wochenzeilen → nichts springt, wenn ein Monat länger ist.
-     Kalender V5: Aufbau wie die Archivieren-Ansicht. Oben (Bühne) die Einträge des gewählten Tags – wie die Emotion auf der Bühne;
-     darunter die Pillenzeile ‹ Dezember 2026 › (wie Farbe·Form·Kontur·Bewegung, gleiche Größe statt Riesen-Überschrift);
-     darunter das Raster am Daumen (wie das Feld); unten die Zeile (Gerüst V5: nur Kalender bleibt, zweiter Tipp schließt).
-     Monat antippen → zurück zu heute. Wischen über das Raster wechselt den Monat.
-     Kalender V1–V4: Farbmosaik, Tagesliste, siehe Projektlog. -->
 <link rel="stylesheet" href="../Theme/theme.css">
 <script src="../Emotion_Bild/emotion_bild.js"></script>
-<script src="../Speicher/speicher.js"></script>
 <script src="../Navigation/navigation.js"></script>
-<script>try{const m=localStorage.getItem('modus');if(m==='dark'||m==='light')document.documentElement.dataset.theme=m}catch(e){}</script>
+<script>try{const m=localStorage.getItem('modus');if(m==='dark'||m==='light')document.documentElement.dataset.theme=m}catch(e){}document.documentElement.classList.add('laedt');addEventListener('load',()=>requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove('laedt'))))</script>
 <style>
-*{box-sizing:border-box;min-width:0}html,body{height:100%}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:var(--fw-ui) var(--fs-m)/var(--lh-text) var(--font);letter-spacing:var(--tr-text);font-variant-numeric:tabular-nums;overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
-button{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:none!important}
+button{font:inherit;color:inherit;letter-spacing:inherit}
+[hidden]{display:none!important}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important}
+}
 .app{display:flex;flex-direction:column;height:100vh;height:100svh;max-width:640px;margin:0 auto;padding:env(safe-area-inset-top) var(--margin) 0}
-/* ---------- Gerüst V5 ----------
-   oben rechts Hell/Dunkel (Sonne/Mond) · unten EINE Zeile: Kalender · Netzwerk · Profil (runde Icons) und rechts „Archivieren“.
-   In einem Bereich bleibt nur dessen Icon stehen – gefüllt, an seinem Platz; die anderen verschwinden (Platz bleibt, nichts rutscht).
-   Nochmal darauf tippen schließt den Bereich (→ Start). Archivieren steht immer an derselben Stelle. */
 .head{flex:none;display:flex;align-items:center;gap:var(--s3);height:56px}
 .ringb{flex:none;width:var(--tap);height:var(--tap);margin-left:calc(var(--s3) * -1);border:0;padding:0;background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;text-decoration:none}
 .ringb svg{width:24px;height:24px}
 .ringb svg path{fill:none;stroke:currentColor;stroke-width:var(--stroke);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.ringb:focus-visible{outline:2px solid var(--ink);outline-offset:-4px;border-radius:var(--r-s)}.ringb:focus:not(:focus-visible){outline:none}
+.ringb:focus-visible{outline:2px solid var(--ink);outline-offset:-4px;border-radius:var(--r-s)}
+.ringb:focus:not(:focus-visible){outline:none}
 .mode{margin-left:auto;display:flex;padding:3px;border:var(--stroke) solid var(--ink);border-radius:var(--r-pill)}
 .mode button{width:36px;height:28px;padding:0;border:0;border-radius:var(--r-pill);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
 .mode button svg{width:16px;height:16px}
@@ -102,7 +33,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:none!i
 .unten{flex:none;padding:var(--s4) 0 calc(var(--s5) + env(safe-area-inset-bottom));background:var(--bg)}
 .reihe{position:relative;display:flex;align-items:center;gap:var(--s2)}
 .reihe::before{content:"";position:absolute;left:var(--s6);right:var(--s6);top:50%;height:var(--stroke);margin-top:calc(var(--stroke) / -2);background:var(--ink)}
-.reihe.zu::before{left:calc(var(--s6) + var(--i,0) * (var(--pill) + var(--s2)))}/* Linie beginnt beim stehengebliebenen Icon */
+.reihe.zu::before{left:calc(var(--s6) + var(--i,0) * (var(--pill) + var(--s2)))}
 .rb{position:relative;flex:none;width:var(--pill);height:var(--pill);border-radius:50%;border:var(--stroke) solid var(--ink);background:var(--bg);color:var(--ink);display:grid;place-items:center;text-decoration:none}
 .rb.weg{visibility:hidden}
 .rb svg{width:22px;height:22px}
@@ -112,91 +43,82 @@ button{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:none!i
 .rb:focus-visible,.bar:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .bar{position:relative;flex:1;display:flex;align-items:center;gap:var(--s2);height:56px;border:0;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);padding:0 var(--s4) 0 var(--s5);font:inherit;font-size:var(--fs-ui);font-weight:var(--fw-display);text-align:left;text-decoration:none;white-space:nowrap;cursor:pointer}
 .bar::after{content:"";flex:none;width:28px;height:20px;margin-left:auto;background:currentColor;-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat;font-size:0}
-.bar:disabled{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 var(--stroke) var(--ink);cursor:default}/* ausgegraut = Kontur */
+.bar:disabled{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 var(--stroke) var(--ink);cursor:default}
 @media (hover:hover){
- .bar::after{display:inline-block;transition:transform var(--hover-dur) var(--hover-ease)}
- .bar:not(:disabled):hover::after{transform:translateX(var(--hover-push))}
+.bar::after{display:inline-block;transition:transform var(--hover-dur) var(--hover-ease)}
+.bar:not(:disabled):hover::after{transform:translateX(var(--hover-push))}
 }
-/* Einträge des gewählten Tags unter dem Raster; scrollt bei vielen, Zeile unten bleibt stehen */
-/* ganz sehen: die Emotion allein auf einfarbigem Grund */
 .gross{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;padding:env(safe-area-inset-top) var(--margin) env(safe-area-inset-bottom);max-width:640px;margin:0 auto}
 .gross h2{margin-top:var(--s5)!important;flex:none;margin:0;font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l);overflow-wrap:anywhere}
-.gross .zeit{display:block;font-size:var(--fs-m);letter-spacing:var(--tr-text);line-height:var(--lh-text);margin-top:var(--s1);font-weight:var(--fw-ui)}
 .gross canvas{flex:1;min-height:0;width:100%;display:block;touch-action:pan-y}
-.gross .zahl{white-space:nowrap}
 .gross:focus{outline:none}
-.gross .karte{--auf:var(--bg);position:relative;flex:none;align-self:center;width:min(100%,calc((100svh - 56px - 3 * var(--s5) - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .75));aspect-ratio:3/4;min-height:0;display:flex;flex-direction:column;margin:var(--s2) 0 var(--s5);padding:calc(var(--s4) + 4px);border-radius:24px;background:var(--ink);color:var(--auf)}/* V55: hell schwarz, dunkel weiß – exakt Schrift- und Grundfarbe der Seite */
+.gross .karte{--auf:var(--bg);position:relative;flex:none;align-self:center;width:min(100%,calc((100svh - 56px - 3 * var(--s5) - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .75));aspect-ratio:3/4;min-height:0;display:flex;flex-direction:column;margin:var(--s2) 0 var(--s5);padding:calc(var(--s4) + 4px);border-radius:24px;background:var(--ink);color:var(--auf)}
 .gross .karte::after{content:"";position:absolute;inset:8px;border-radius:17px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--auf) 34%,transparent);pointer-events:none}
-.gross .kob{flex:none;display:flex;justify-content:space-between;gap:var(--s3);font-size:var(--fs-s);font-weight:var(--fw-ui);letter-spacing:.04em;font-variant-numeric:tabular-nums;white-space:pre}
 .gross .karte canvas{flex:1;min-height:0;width:calc(100% + 2 * (var(--s4) + 4px));margin:0 calc(-1 * (var(--s4) + 4px))}
 .gross .karte h2{margin:0!important;color:var(--auf)}
 .gross .ged{margin:0 0 var(--s5)!important}
-
-.gross .loe{flex:none;align-self:flex-start;margin:var(--s2) 0 var(--s4);padding:var(--s2) 0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:var(--fs-ui);cursor:pointer}
-.gross .loe.sicher{font-weight:var(--fw-display);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:var(--stroke)}
 .gross .ged{flex:none;margin:var(--s3) 0 0;max-height:7.5em;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:var(--fs-m);letter-spacing:var(--tr-text);line-height:var(--lh-text);font-weight:var(--fw-ui)}
-.gross.an{animation:aufz .28s ease-out}@keyframes aufz{from{opacity:0}}
-/* Monat: gleiche Größe wie Schlüssel-Satz, Einwilligung und Einstellungen (--fs-l); Pfeile schlicht rechts */
+.gross.an{animation:aufz .28s ease-out}
+@keyframes aufz{from{opacity:0}}
 .mon{flex:none;display:flex;align-items:center;gap:var(--s1);margin:var(--s5) 0 var(--s5)}
-.mp{flex:1;margin:0 0 0 -.02em;padding:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l);text-align:left;cursor:pointer;white-space:nowrap}
+.mp{flex:1;margin:0 0 0 -.02em;padding:0;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l);text-align:left;cursor:pointer;white-space:nowrap}
 .mp:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .mon .ringb{margin:0}
 .mon .ringb:last-child{margin-right:calc(var(--s3) * -1)}
-@media (max-width:339px){.mon{gap:0}.mon .ringb+.ringb{margin-left:calc(var(--s3) * -1)}}
-@media (max-width:319px){.mon .ringb{width:32px}}/* sehr schmal: Monatspfeile schmaler, Titel bleibt 30 px */
-/* Raster am Daumen */
+@media (max-width:339px){
+.mon{gap:0}
+.mon .ringb+.ringb{margin-left:calc(var(--s3) * -1)}
+}
+@media (max-width:319px){
+.mon .ringb{width:32px}
+}
 .grid{flex:none;display:grid;grid-template-columns:repeat(7,1fr);gap:var(--s2) var(--s1);touch-action:pan-y}
-.wd{font-size:var(--fs-s);padding:0 0 var(--s2) var(--s2);font-weight:var(--fw-ui)}
-.d{position:relative;aspect-ratio:1/1.08;border:0;border-radius:var(--r-s);background:var(--f,transparent);color:var(--t,var(--ink));padding:var(--s1) 0 0 var(--s2);text-align:left;align-content:start;display:grid;font-size:var(--fs-m);font-weight:var(--fw-display);cursor:pointer}
+.wd{font-size:var(--fs-s);padding:0 0 var(--s2) var(--s2)}
+.d{position:relative;aspect-ratio:1/1.08;border:0;border-radius:var(--r-s);background:var(--f,transparent);color:var(--t,var(--ink));padding:var(--s1) 0 0 var(--s2);text-align:left;align-content:start;display:grid;font-size:var(--fs-m);cursor:pointer}
 .d.leer{cursor:default}
-/* Tage mit Einträgen: die Emotion selbst, bewegt, hinter der Zahl */
 .d span{position:relative}
-/* Emotionen des gewählten Tags */
-.liste{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 0 var(--s4)}
-.mon,.grid{transition:max-height .38s cubic-bezier(.2,.7,.2,1),opacity .25s,margin .38s}
+.liste{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 0 var(--s4)}
 .app.hoch .mon,.app.hoch .grid{max-height:0!important;opacity:0;margin-top:0;margin-bottom:0;overflow:hidden;pointer-events:none}
-.liste .griff{position:sticky;top:0;z-index:1;display:block;width:100%;height:var(--s6);border:0;padding:0;background:var(--bg);cursor:pointer;touch-action:none}
+.liste .griff{position:sticky;top:0;z-index:1;display:block;width:100%;border:0;padding:0;cursor:pointer;touch-action:none}
 .liste .griff::after{content:"";display:block;width:40px;height:var(--stroke);margin:0 auto;background:var(--ink);border-radius:2px}
-@media (hover:hover){.liste .griff::after{transition:width var(--hover-dur) var(--hover-ease)}.liste .griff:hover::after{width:56px}}
+@media (hover:hover){
+.liste .griff::after{transition:width var(--hover-dur) var(--hover-ease)}
+.liste .griff:hover::after{width:56px}
+}
 .liste .tg{margin:0 0 var(--s4);font-size:var(--fs-m);letter-spacing:var(--tr-text);line-height:var(--lh-text);font-weight:var(--fw-ui)}
-.liste ol{list-style:none;margin:0;padding:0;display:grid;gap:var(--s3)}
-.it button{display:grid;grid-template-columns:44px 1fr;column-gap:var(--s4);align-items:center;width:100%;padding:0;border:0;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
-.it .ball{width:44px;height:44px;border-radius:50%;background:var(--c);filter:url(#flaeche)}
-.it b{display:block;font-size:var(--fs-m);font-weight:var(--fw-ui);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.liste ol{list-style:none;margin:0;padding:0;display:grid}
+.it button{grid-template-columns:44px 1fr;column-gap:var(--s4)}
+.it b{display:block}
 .it small{display:block;font-size:var(--fs-s);font-weight:var(--fw-ui)}
-.it button:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:var(--r-s)}
-.gross .head .pf{margin-left:auto}.gross .head .pf+.ringb{margin-right:calc(var(--s3) * -1)}
+.it button:focus-visible{outline-offset:3px;border-radius:var(--r-s)}
+.gross .head .pf{margin-left:auto}
+.gross .head .pf+.ringb{margin-right:calc(var(--s3) * -1)}
 .d.voll{background:transparent}
 .d.voll::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--f);filter:url(#flaeche)}
-.d.voll:nth-child(3n)::before{filter:url(#flaeche2)}.d.voll:nth-child(3n+1)::before{filter:url(#flaeche3)}
-/* niedrige Bildschirme: Raster etwas flacher, damit mindestens ein Eintrag ganz sichtbar bleibt */
-@media (max-height:700px){.mon{margin:var(--s3) 0}.d{aspect-ratio:1/.9}.liste{padding-top:var(--s4)}}
-.d.heute::after{content:"";position:absolute;left:var(--s2);bottom:var(--s2);width:14px;height:var(--stroke);border-radius:var(--stroke);background:currentColor}
+.d.voll:nth-child(3n)::before{filter:url(#flaeche2)}
+.d.voll:nth-child(3n+1)::before{filter:url(#flaeche3)}
+@media (max-height:700px){
+.d{aspect-ratio:1/.9}
+.liste{padding-top:var(--s4)}
+}
+.d.heute::after{position:absolute;left:var(--s2);bottom:var(--s2);width:14px;height:var(--stroke);border-radius:var(--stroke);background:currentColor}
 .d[aria-pressed=true]{box-shadow:0 0 0 var(--stroke) var(--bg),0 0 0 calc(var(--stroke) * 2) var(--ink)}
 .d:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .d.aus{visibility:hidden}
 @media (hover:hover){
- 
- .d:not(.leer){transition:transform var(--hover-dur) var(--hover-ease)}.d:not(.leer):hover{transform:scale(var(--hover-scale))}
+.d:not(.leer){transition:transform var(--hover-dur) var(--hover-ease)}
+.d:not(.leer):hover{transform:scale(var(--hover-scale))}
 }
-@media (hover:hover){.gross .loe{transition:transform var(--hover-dur) var(--hover-ease);transform-origin:left center}.gross .loe:hover{transform:scale(var(--hover-scale))}}
-
-/* V42: Rangfolge */
 .wd{font-weight:var(--fw-text);padding-bottom:var(--s3)}
 .d{font-weight:var(--fw-text)}
 .d.voll{font-weight:var(--fw-display)}
 .d.heute::after{content:none}
 .d.heute{box-shadow:inset 0 0 0 var(--stroke) var(--ink)}
 .d.heute[aria-pressed=true]{box-shadow:inset 0 0 0 var(--stroke) var(--ink),0 0 0 var(--stroke) var(--bg),0 0 0 calc(var(--stroke) * 2) var(--ink)}
-.mon{margin-bottom:var(--s5)}
-/* V44 */
 .mp{font-size:clamp(30px,8.8vw,36px)}
 .mon{margin-bottom:var(--s7,28px)}
 .tg.leer{margin-top:var(--s4)}
-.liste .tag+.tag{margin-top:var(--s6)}
 .liste .tag .tg{margin:0 0 var(--s3)}
-.liste .tag.sel .tg{font-weight:var(--fw-display)}
-/* V47: weichere Übergänge */
 .mp{min-width:0;overflow:hidden}
 .mon,.grid{transition:max-height .5s var(--hover-ease),opacity .32s ease,margin .5s var(--hover-ease)}
 .d{transition:box-shadow .3s var(--hover-ease)}
@@ -204,87 +126,87 @@ button{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:none!i
 @keyframes aufz{from{opacity:0;transform:translateY(10px)}}
 .gross.geht{animation:abz .26s ease forwards;pointer-events:none}
 @keyframes abz{to{opacity:0}}
-.liste .tag .tg{font-weight:var(--fw-text);transition:font-weight .2s}.liste .tag.sel .tg{font-weight:var(--fw-display)}
-@media (prefers-reduced-motion:reduce){.an,.gross.geht{animation:none}}
-/* V48: Tage nie höher als Platz da ist – Liste behält mindestens ~2 Einträge */
+.liste .tag .tg{font-weight:var(--fw-text);transition:font-weight .2s}
+.liste .tag.sel .tg{font-weight:var(--fw-display)}
+@media (prefers-reduced-motion:reduce){
+.an,.gross.geht{animation:none}
+}
 .app{overflow:hidden}
-.grid{grid-template-rows:auto;grid-auto-rows:min(calc((min(100vw,640px) - 2 * var(--margin) - 6 * var(--s1)) / 7 * .9),calc((100svh - 470px) / 6));grid-auto-rows:max(30px,min(calc((min(100vw,640px) - 2 * var(--margin) - 6 * var(--s1)) / 7 * .9),calc((100svh - 470px) / 6)))}
+.grid{grid-template-rows:auto}
 .grid .d{aspect-ratio:auto;height:auto}
 .liste{min-height:120px}
-/* V54: Liste als Register – jede Emotion ein Farbreiter in ihren Farben, die Reiter liegen gestaffelt übereinander wie in einem Archivkasten */
 .liste ol{gap:0}
 .liste .tag+.tag{margin-top:0}
 .liste .tag .tg{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .liste .tag{position:relative}
-.it{position:relative;z-index:var(--z);margin-top:-14px}
-.liste .tag:first-of-type .it:first-child{margin-top:0}
-.it button{--tab:14px;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);width:100%;height:calc(56px + var(--tab));padding:var(--tab) var(--s4) 0;border:0;border-radius:0 0 4px 4px;background:var(--c);color:var(--t,var(--ink));font:inherit;text-align:left;cursor:pointer;
- clip-path:polygon(0 var(--tab),calc(var(--rx) + 0px) var(--tab),calc(var(--rx) + var(--tab)) 0,calc(var(--rx) + 44%) 0,calc(var(--rx) + 44% + var(--tab)) var(--tab),100% var(--tab),100% 100%,0 100%);
- transition:transform var(--hover-dur) var(--hover-ease)}
+.it{position:relative;z-index:var(--z)}
+.it button{--tab:14px;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);width:100%;height:calc(56px + var(--tab));padding:var(--tab) var(--s4) 0;border:0;font:inherit;text-align:left;cursor:pointer;clip-path:polygon(0 var(--tab),calc(var(--rx) + 0px) var(--tab),calc(var(--rx) + var(--tab)) 0,calc(var(--rx) + 44%) 0,calc(var(--rx) + 44% + var(--tab)) var(--tab),100% var(--tab),100% 100%,0 100%);transition:transform var(--hover-dur) var(--hover-ease)}
 .it b{font-size:var(--fs-m);font-weight:var(--fw-ui);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .it .dt{flex:none;font-size:var(--fs-m);font-weight:var(--fw-ui);font-variant-numeric:tabular-nums}
 .liste .tag.sel .it button{height:calc(68px + var(--tab))}
 .liste .tag.sel .it b{font-weight:var(--fw-display)}
-@media (hover:hover){.it button:hover{transform:translateY(-6px)}}
-.it button:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--t,var(--ink))}
-/* V55: offenes Blatt */
+@media (hover:hover){
+.it button:hover{transform:translateY(-6px)}
+}
+.it button:focus-visible{outline:none}
 .liste .tag .it.offen button{height:auto;flex-wrap:wrap;align-content:flex-start;padding-bottom:var(--s3)}
 .it.offen button>b,.it.offen button>.dt{padding:var(--s3) 0}
 .it .blatt{position:relative;display:block;flex:0 0 100%;aspect-ratio:4/3;max-height:46vh;border-radius:14px;background:var(--ink);overflow:hidden}
 .it .blatt::after{content:"";position:absolute;inset:7px;border-radius:10px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bg) 34%,transparent);pointer-events:none}
 .it .blatt canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-@media (hover:hover){.it.offen button:hover{transform:none}}
-.wd,.d{font-weight:var(--fw-ui)}/* V56 */
-/* V57: Emotionskarte – Titel oben links, Datum · Uhrzeit darunter, Bild in der Mitte, unten zwei Zeilen Gedanken („…“ klappt auf). Keine innere Linie. */
+@media (hover:hover){
+.it.offen button:hover{transform:none}
+}
+.wd,.d{font-weight:var(--fw-ui)}
 .gross .karte::after,.it .blatt::after{content:none}
-.gross .karte h2{order:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.gross .karte .zt{flex:none;margin:var(--s1) 0 0;font-size:var(--fs-m);font-weight:var(--fw-ui);letter-spacing:var(--tr-text);line-height:var(--lh-text);font-variant-numeric:tabular-nums}
-.gross .karte .gw{flex:none;display:flex;align-items:flex-end;gap:var(--s3);min-height:0}
-.gross .karte .gw[hidden]{display:none}
+.gross .karte h2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gross .karte .zt{flex:none;font-variant-numeric:tabular-nums}
 .gross .karte .ged{flex:1;min-width:0;margin:0!important;display:block;max-height:calc(2em * var(--lh-text));overflow:hidden;color:var(--auf)}
-.gross .karte .gw.lang{max-height:48%}
-.gross .karte .gw.lang{align-items:flex-end}.gross .karte .gw.lang .ged{max-height:calc(9em * var(--lh-text));overflow-y:auto;scrollbar-width:none}
 .gross .karte .mehr{flex:none;height:32px;min-width:44px;padding:0 var(--s3);border:0;border-radius:var(--r-pill);background:transparent;box-shadow:inset 0 0 0 var(--stroke) var(--auf);color:var(--auf);font:var(--fw-ui) var(--fs-m)/1 var(--font);cursor:pointer}
 .gross .karte .mehr[hidden]{display:none}
-.gross .karte .gw.lang .mehr{background:var(--auf);color:var(--ink)}
-@media (hover:hover){.gross .karte .mehr{transition:transform var(--hover-dur) var(--hover-ease)}.gross .karte .mehr:hover{transform:scale(var(--hover-scale))}}
-/* V57: Reiter mit runden Ecken (Körper und Lasche), kein angeschnittener Fokusring; Liste läuft oben weich unter den Griff */
+@media (hover:hover){
+.gross .karte .mehr{transition:transform var(--hover-dur) var(--hover-ease)}
+.gross .karte .mehr:hover{transform:scale(var(--hover-scale))}
+}
 .it button{border-radius:0}
 .it button:focus-visible{box-shadow:none;transform:translateY(-6px)}
-.liste .griff{background:var(--bg);height:var(--s6);margin-bottom:0}/* V63: klare Kante statt weichem Verlauf */
+.liste .griff{background:var(--bg);height:var(--s6);margin-bottom:0}
 .liste .tag:first-of-type .it:first-child{margin-top:14px}
-.liste{scrollbar-width:none}.liste::-webkit-scrollbar{display:none}
-/* V58: Gedanken auf der Rückseite der Karte */
+.liste{scrollbar-width:none}
+.liste::-webkit-scrollbar{display:none}
 .gross .karte .rueck{position:absolute;inset:0;padding:calc(var(--s4) + 4px);padding-top:calc(var(--s4) + 52px);overflow-y:auto;scrollbar-width:none;opacity:0;pointer-events:none}
 .gross .karte .rueck .ged{display:block;max-height:none;margin:0!important;color:var(--auf);white-space:pre-wrap;overflow-wrap:anywhere;font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l)}
 .gross .karte.um>h2,.gross .karte.um>.zt,.gross .karte.um>canvas{opacity:0}
 .gross .karte.um .rueck{opacity:1;pointer-events:auto}
-.gross .karte.hatged{cursor:pointer}.gross .karte.hatged>h2{padding-right:44px}
+.gross .karte.hatged{cursor:pointer}
+.gross .karte.hatged>h2{padding-right:44px}
 .gross .karte .mk{position:absolute;z-index:2;right:10px;top:10px;width:48px;height:48px;display:grid;place-items:center;border:0;padding:0;background:transparent;color:var(--auf);cursor:pointer;border-radius:50%}
 .gross .karte .mk[hidden]{display:none}
-.gross .karte .mk svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:var(--stroke);stroke-linecap:round;stroke-linejoin:round}
-.gross .karte.um .mk svg circle{fill:currentColor}.gross .karte.um .mk svg path{stroke:var(--ink)}
-/* V58: Reiter einfarbig wie die Seite, mit Kontur in Strichstärke – passt zum Linien-Look */
-.it button{position:relative;isolation:isolate;background:transparent!important;color:var(--ink)!important}
+.gross .karte .mk svg{width:24px;height:24px;stroke:currentColor;stroke-width:var(--stroke);stroke-linecap:round;stroke-linejoin:round}
+.gross .karte.um .mk svg circle{fill:currentColor}
+.it button{position:relative;isolation:isolate;background:transparent!important}
 .it .rk{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;pointer-events:none}
-.it .rk path{fill:var(--bg);stroke:var(--ink);stroke-width:calc(var(--stroke) * 2);stroke-linejoin:round}
-.it button:focus-visible .rk path{stroke-width:calc(var(--stroke) * 3)}
-/* V59: Reiter in Gegenfarbe – gefüllt, Kontur und Schrift in Seitenfarbe; die Liste rastet beim Scrollen Ordner für Ordner ein */
+.it .rk path{stroke-linejoin:round}
 .it button{color:var(--bg)!important}
 .it .rk path{fill:var(--ink);stroke:var(--bg)}
 .liste{scroll-snap-type:y mandatory;scroll-padding-top:calc(var(--s6) + 12px)}
 .liste .it{scroll-snap-align:start}
-@media (prefers-reduced-motion:reduce){.liste{scroll-snap-type:y proximity}}
-/* V60: offene Ordner – Titel groß, Datum daneben; überall gleicher Abstand; Gedanken-Symbol statt „i“ */
+@media (prefers-reduced-motion:reduce){
+.liste{scroll-snap-type:y proximity}
+}
 .app.hoch .it.offen button>b{font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l)}
 .app.hoch .it.offen button{align-items:baseline}
 .app.hoch .liste .tag.sel .it.offen b{font-weight:var(--fw-text)}
 .gross .karte .mk svg{fill:none}
-.gross .karte .mk svg .pk{fill:currentColor;stroke:none}.gross .karte.um .mk svg path{fill:currentColor;stroke:currentColor}.gross .karte.um .mk svg .pk{fill:var(--ink)}
-@supports (clip-path:shape(from 0 0, line to 1px 1px)){.gross .karte .mk{top:26px}}
-/* V60: große Karte als Ordner – dieselbe Form wie in der Liste */
-@supports (clip-path:shape(from 0 0, line to 1px 1px)){.gross .karte{clip-path:shape(from 0 calc(100% - 22px), line to 0 10px, curve to 10px 0 with 0 0, line to calc(44% - 5px) 0, curve to calc(44% + 4px) 4px with 44% 0, line to calc(44% + 16px - 4px) calc(16px - 3px), curve to calc(44% + 16px + 5px) 16px with calc(44% + 16px) 16px, line to calc(100% - 22px) 16px, curve to 100% calc(16px + 22px) with 100% 16px, line to 100% calc(100% - 22px), curve to calc(100% - 22px) 100% with 100% 100%, line to 22px 100%, curve to 0 calc(100% - 22px) with 0 100%, close);border-radius:0;padding-top:calc(var(--s4) + 4px + 16px)}}
-/* V61: Archivkarton – schmale Ordner, der obere klappt weich auf */
+.gross .karte .mk svg .pk{fill:currentColor;stroke:none}
+.gross .karte.um .mk svg path{fill:currentColor;stroke:currentColor}
+.gross .karte.um .mk svg .pk{fill:var(--ink)}
+@supports (clip-path:shape(from 0 0, line to 1px 1px)){
+.gross .karte .mk{top:26px}
+}
+@supports (clip-path:shape(from 0 0, line to 1px 1px)){
+.gross .karte{clip-path:shape(from 0 calc(100% - 22px), line to 0 10px, curve to 10px 0 with 0 0, line to calc(44% - 5px) 0, curve to calc(44% + 4px) 4px with 44% 0, line to calc(44% + 16px - 4px) calc(16px - 3px), curve to calc(44% + 16px + 5px) 16px with calc(44% + 16px) 16px, line to calc(100% - 22px) 16px, curve to 100% calc(16px + 22px) with 100% 16px, line to 100% calc(100% - 22px), curve to calc(100% - 22px) 100% with 100% 100%, line to 22px 100%, curve to 0 calc(100% - 22px) with 0 100%, close);border-radius:0;padding-top:calc(var(--s4) + 4px + 16px)}
+}
 .app.hoch .liste{scroll-snap-type:none}
 .app.hoch .it.karton button{height:auto!important;flex-wrap:wrap;align-content:flex-start;padding-bottom:0}
 .app.hoch .it.karton button>b,.app.hoch .it.karton button>.dt{padding:var(--s3) 0;font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l)}
@@ -292,30 +214,128 @@ button{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:none!i
 .app.hoch .it.karton .blatt{height:0;max-height:none;aspect-ratio:auto;margin:0;background:transparent;transition:height .38s cubic-bezier(.2,.7,.2,1),margin .38s cubic-bezier(.2,.7,.2,1)}
 .app.hoch .it.karton.offen .blatt{height:var(--bh,240px);margin-bottom:var(--s3)}
 .app.hoch .liste .tag.sel .it b{font-weight:var(--fw-text)}
-@media (prefers-reduced-motion:reduce){.app.hoch .it.karton .blatt{transition:none}}
-/* Datum und Uhrzeit groß, unten auf der Karte */
-.gross .karte h2{order:0}.gross .karte canvas{order:1}
+@media (prefers-reduced-motion:reduce){
+.app.hoch .it.karton .blatt{transition:none}
+}
+.gross .karte h2{order:0}
+.gross .karte canvas{order:1}
 .gross .karte .zt{order:2;margin:0!important;font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l)}
-/* V62: Archivkarton – feste Plätze, nur Verschiebung */
-.app.hoch .liste.karton{position:relative;scroll-snap-type:y mandatory}
+.liste.karton{position:relative;scroll-snap-type:y mandatory}
 .liste.karton .tag,.liste.karton ol{display:contents}
 .liste.karton .it{scroll-snap-align:none;position:absolute;left:0;right:0;margin:0!important;will-change:transform;--kt:14px}
-.liste.karton{isolation:isolate}/* V63: Griff bleibt über den Ordnern, aber unter der großen Karte */
+.liste.karton{isolation:isolate}
 .liste.karton .griff{z-index:1000}
 .liste.karton .kst{scroll-snap-align:start;pointer-events:none}
 .liste.karton .kst.ende{scroll-snap-align:none}
-.app.hoch .liste.karton .it button{height:auto!important;flex-wrap:wrap;align-content:flex-start;padding-bottom:0;align-items:baseline}
-.app.hoch .liste.karton .it button>b,.app.hoch .liste.karton .it button>.dt{padding:var(--s3) 0;font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l)}
+.liste.karton .it button{height:auto!important;flex-wrap:wrap;align-content:flex-start;padding-bottom:0;align-items:baseline}
+.liste.karton .it button>b,.liste.karton .it button>.dt{padding:var(--s3) 0;font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l)}
 .liste.karton .it .blatt{position:relative;display:block;flex:0 0 100%;height:0;aspect-ratio:auto;max-height:none;margin:0;background:transparent;overflow:hidden;transition:none}
-.liste.karton .it .blatt canvas{position:absolute;left:0;right:0;top:0;width:100%;height:var(--bh,240px)}
+.liste.karton .it .blatt canvas{position:absolute;left:0;right:0;top:0;width:100%;height:var(--bh,240px);transform-origin:50% 0}
 .liste.karton .it .blatt::after{content:none}
-/* V65: feste Bühne */
 .liste.karton .buehne{position:sticky;top:var(--gh,24px);z-index:1;overflow:hidden;pointer-events:none}
 .liste.karton .buehne .it{pointer-events:auto;top:0!important;will-change:transform}
 .liste.karton .kst{scroll-snap-stop:always}
-/* V67: Kalender auf kurzen Handyhöhen (Safari mit Leisten) nicht mehr gequetscht – Zeilen mind. 38 px, Liste bekommt den Rest */
 .grid{grid-auto-rows:max(38px,min(calc((min(100vw,640px) - 2 * var(--margin) - 6 * var(--s1)) / 7 * .9),calc((100svh - 400px) / 6)))}
-@media (max-height:700px){.grid{gap:var(--s1)}.mon{margin:var(--s2) 0 var(--s3)}}
+@media (max-height:700px){
+.grid{gap:var(--s1)}
+.mon{margin:var(--s2) 0 var(--s3)}
+}
+.it{margin-top:-18px}
+.it .rk path{stroke-width:calc(var(--stroke) * 4)}
+.it button:focus-visible .rk path{stroke-width:calc(var(--stroke) * 5)}
+.liste.karton .it button>.dt,.app.hoch .it.karton button>.dt{font-size:var(--fs-m);font-weight:var(--fw-ui);letter-spacing:var(--tr-text);line-height:var(--lh-l)}
+.it .blatt canvas,.gross .karte canvas{mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect;-webkit-mask-composite:source-in}
+</style>
+<style>
+.it button:focus-visible .rk path{stroke-width:calc(var(--stroke) * 2)!important}
+.liste.karton .it .blatt canvas{width:calc(100% - 2 * var(--stroke))}
+.it .blatt::after{content:none}
+.gross .karte{isolation:isolate;background:transparent!important;border-radius:0!important;clip-path:none!important}
+.gross .karte .mpk{position:absolute;z-index:-1;overflow:visible;pointer-events:none}
+.gross .karte .mpk path{stroke-width:var(--stroke);stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.gross .karte::after{content:none!important}
+.it button{clip-path:none!important;height:calc(66px + var(--tab) + 18px);padding-bottom:18px!important}
+.liste.karton .it button{padding-bottom:0!important}
+.liste .tag.sel .it button{height:calc(66px + var(--tab) + 18px)}
+.it b,.it .dt,.liste.karton .it button>.dt,.app.hoch .it.karton button>.dt{font-size:var(--fs-l)!important;font-weight:var(--fw-text)!important;letter-spacing:var(--tr-l)!important;line-height:var(--lh-l)!important}
+.liste.karton .it button>b{padding-bottom:0}
+.liste.karton .it button>.dt{padding-top:0}
+.gross .karte .mpk .kp{vector-effect:non-scaling-stroke}
+.gross .karte.um .mpk .kp{opacity:1}
+.gross .karte h2{order:0!important;color:var(--bg)!important}
+.gross .karte .zt{order:1!important;color:var(--bg)!important}
+.gross .karte canvas{order:2!important}
+.it .rk .kp{fill:var(--ink)!important;stroke:var(--ink)!important}
+.it .rk .tk{fill:none!important;stroke:var(--bg)!important;stroke-width:var(--stroke)!important}
+.gross .karte .mpk{inset:0!important;width:100%!important;height:100%!important}
+.gross .karte .mk{top:26px!important}
+.gross .karte .rueck{padding-top:calc(16px + var(--s4) + 48px)!important}
+.liste.karton .it button{row-gap:0!important}
+.liste.karton .it button>b{line-height:var(--lh-l)!important}
+.liste.karton .it button>.dt{line-height:var(--lh-l)!important}
+.it .rk path{fill:var(--ink)!important;stroke:var(--bg)!important;stroke-width:calc(var(--stroke) * 2)!important}
+.it .rk .kp,.it .rk .tk{display:none!important}
+.it button{color:var(--bg)!important}
+.gross .karte{--auf:var(--bg)}
+.gross .karte .mpk path{fill:var(--ink)!important;stroke:var(--ink)!important}
+.gross .karte h2,.gross .karte .zt{color:var(--bg)!important}
+.gross .karte .rueck .ged{color:var(--bg)!important}
+.gross .karte.um .mk{color:var(--bg)!important}
+.gross .karte.um .mk svg .pk{fill:var(--ink)!important}
+.it .dt,.liste.karton .it button>.dt,.app.hoch .it.karton button>.dt{font-size:var(--fs-m)!important;font-weight:var(--fw-ui)!important;letter-spacing:var(--tr-text)!important;line-height:var(--lh-text)!important;white-space:nowrap}
+.it button{align-items:baseline;align-content:flex-start;padding-top:calc(var(--tab) + 16px)}
+.liste.karton .it button{padding-top:calc(var(--tab) + var(--s2))!important;column-gap:var(--s4)!important}
+.liste.karton .it button>b{min-width:0;white-space:normal!important;display:-webkit-box!important;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.gross .karte{display:grid!important;column-gap:var(--s4);align-items:last baseline;padding-top:calc(16px + var(--s2))!important}
+.gross .karte canvas{flex:none}
+.gross .karte h2{margin:0!important;padding:0!important;line-height:var(--lh-l)!important;display:-webkit-box!important;-webkit-box-orient:vertical;overflow:hidden}
+.gross .karte .zt{font-size:var(--fs-m)!important;font-weight:var(--fw-ui)!important;letter-spacing:var(--tr-text)!important;line-height:var(--lh-text)!important;font-variant-numeric:tabular-nums}
+.gross .karte h2{-webkit-line-clamp:3!important}
+.gross .karte{grid-template-columns:minmax(0,1fr)!important;padding-left:var(--s5)!important;padding-right:var(--s5)!important;padding-bottom:var(--s5)!important}
+.gross .karte h2{grid-column:1!important}
+.gross .karte .zt{grid-column:1!important;width:auto!important;text-align:left!important;white-space:nowrap!important;margin-top:var(--s1)!important}
+.gross .karte .mpk .kp{display:inline!important;fill:none!important;stroke:var(--bg)!important;stroke-width:var(--stroke)!important;stroke-linejoin:round}
+.liste.karton .it button{flex-wrap:wrap!important;align-items:flex-start!important;padding-left:var(--s5)!important;padding-right:var(--s5)!important}
+.liste.karton .it button>b{flex:1 1 100%!important;-webkit-line-clamp:3!important}
+.liste.karton .it button>.dt{text-align:left;margin-top:var(--s1)}
+.liste.karton .it .blatt{flex:1 1 100%!important}
+.it button,.liste .tag.sel .it button{height:calc(90px + var(--tab) + 18px)}
+.liste.karton .it button{height:auto}
+.liste:not(.karton) .it button{flex-wrap:wrap!important;align-items:flex-start!important;align-content:flex-start!important;padding-top:calc(var(--tab) + var(--s3))!important;padding-left:var(--s5)!important;padding-right:var(--s5)!important}
+.liste:not(.karton) .it button>b{flex:1 1 100%!important;padding:0!important}
+.liste:not(.karton) .it button>.dt{flex:1 1 100%!important;text-align:left!important;margin-top:var(--s1)!important;padding:0!important}
+.gross .karte{aspect-ratio:2/3!important;margin:auto 0!important}
+.gross .karte::after{display:none}
+.it .rk path.kp{display:inline!important;fill:none!important;stroke:var(--bg)!important;stroke-width:var(--stroke)!important;stroke-linejoin:round}
+.gross .karte .zt,.it .dt,.liste.karton .it button>.dt{white-space:pre-line!important}
+.gross .karte{grid-template-rows:auto minmax(0,1fr) auto!important;padding:28px 28px 28px!important}
+.gross .karte .zt{grid-row:1!important;margin:0!important}
+.gross .karte canvas{margin-top:var(--s3)!important;contain:size;min-height:0!important}
+.gross .karte h2{grid-row:3!important;margin-top:var(--s3)!important}
+.liste .it button,.liste .tag.sel .it button{padding-left:28px!important;padding-right:28px!important}
+.liste:not(.karton) .it button,.liste:not(.karton) .tag.sel .it button{height:calc(66px + var(--tab) + 18px)!important;padding-top:28px!important}
+.liste:not(.karton) .it button>b{display:none!important}
+.liste:not(.karton) .it button>.dt{margin:0!important}
+.liste.karton .it button{padding:28px 28px 0!important}
+.liste.karton .it button>.dt{order:-1!important;flex:1 1 100%!important;margin:0!important;padding:0 0 var(--s3)!important}
+.liste.karton .it .blatt{order:0!important}
+.liste.karton .it button>b{order:1!important;padding:var(--s3) 0 calc(28px + 18px)!important}
+.gross{container-type:inline-size}
+.gross .karte{height:min(150cqw,calc(100svh - 56px - 2 * var(--s6) - env(safe-area-inset-top) - env(safe-area-inset-bottom)))!important;width:min(100cqw,calc((100svh - 56px - 2 * var(--s6) - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 2 / 3))!important}
+.gross .karte canvas{grid-row:1 / -1!important;grid-column:1 / -1!important;margin:-4px -20px -20px!important;width:calc(100% + 40px)!important;height:calc(100% + 24px)!important;align-self:start!important;justify-self:start!important;z-index:0;-webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent)!important;mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent)!important}
+.gross .karte .zt,.gross .karte h2{position:relative;z-index:2}
+.liste.karton .it .blatt{overflow:visible!important;z-index:1}
+.liste.karton .it .blatt canvas{left:10px!important;right:auto!important;-webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent)!important;mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent)!important}
+.liste.karton .it button>.dt,.liste.karton .it button>b{position:relative;z-index:2}
+.gross .karte::before{content:"";grid-row:3;grid-column:1 / -1;align-self:stretch;margin:-160px -20px -20px;z-index:1;background:linear-gradient(to top,color-mix(in srgb,var(--ink) 70%,transparent) 0,color-mix(in srgb,var(--ink) 62%,transparent) calc(100% - 160px),color-mix(in srgb,var(--ink) 30%,transparent) calc(100% - 80px),transparent 100%);pointer-events:none}
+.liste.karton .it button{position:relative}
+.liste.karton .it button::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:min(calc(var(--lzh,110px) + 160px),calc(100% - 24px));z-index:1;background:linear-gradient(to top,color-mix(in srgb,var(--ink) 70%,transparent) 0,color-mix(in srgb,var(--ink) 62%,transparent) calc(100% - 160px),color-mix(in srgb,var(--ink) 30%,transparent) calc(100% - 80px),transparent 100%);pointer-events:none}
+.liste.karton .it button::after{opacity:1!important;transition:none!important}
+.app:not(.hoch) .liste.karton .it button::after{opacity:0!important}
+.grid{grid-auto-rows:max(38px,min(calc((min(100vw,640px) - 2 * var(--margin) - 6 * var(--s1)) / 7 * 1.35),calc((100svh - 430px) / 6)))!important}
+.gross .karte .rueck{padding-left:28px!important;padding-right:28px!important;padding-bottom:28px!important}
+.gross .karte>.zt{margin-top:10px!important}
+.it button:hover{transform:none!important}
 </style>
 </head>
 <body>
@@ -332,7 +352,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}[hidden]{display:none!i
  <div class="unten"><nav class="reihe zu" aria-label="Bereiche" style="--i:0"><a class="rb" href="../Start/start.html" aria-current="page" data-name="Kalender" aria-label="Kalender – antippen schließt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5h13a2.5 2.5 0 0 1 2.5 2.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-11A2.5 2.5 0 0 1 5.5 5zM3 10h18M8 3v4M16 3v4"/></svg></a><span class="rb weg" aria-hidden="true"></span><span class="rb weg" aria-hidden="true"></span><a class="bar" id="arch" href="../Schluessel/schluessel.html">Archivieren</a></nav></div>
 </main>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="flaeche" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="3" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/><feMerge result="m"><feMergeNode in="SourceGraphic"/><feMergeNode in="d"/></feMerge><feComposite in="m" in2="SourceAlpha" operator="in"/></filter><filter id="flaeche2" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="11" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/><feMerge result="m"><feMergeNode in="SourceGraphic"/><feMergeNode in="d"/></feMerge><feComposite in="m" in2="SourceAlpha" operator="in"/></filter><filter id="flaeche3" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="23" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/><feMerge result="m"><feMergeNode in="SourceGraphic"/><feMergeNode in="d"/></feMerge><feComposite in="m" in2="SourceAlpha" operator="in"/></filter></svg>
-<div class="gross" id="voll" role="dialog" aria-modal="true" aria-labelledby="vName" hidden><header class="head"><button class="ringb" id="vZu" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button><button class="ringb pf" id="vVor" aria-label="Vorherige Emotion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="ringb" id="vNach" aria-label="Nächste Emotion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button></header><div class="karte" id="vKarte"><h2 id="vName"></h2><p class="zt" id="vZeit"></p><canvas id="vCv" aria-label="Emotion"></canvas><div class="rueck" id="vRueck" aria-hidden="true"><p class="ged" id="vGed"></p></div><button type="button" class="mk" id="vMk" aria-label="Gedanken zeigen" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 4h13A2.5 2.5 0 0 1 21 6.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 3.5V17h-1A2.5 2.5 0 0 1 3 14.5v-8A2.5 2.5 0 0 1 5.5 4z"/><circle class="pk" cx="8" cy="10.5" r="1.1"/><circle class="pk" cx="12" cy="10.5" r="1.1"/><circle class="pk" cx="16" cy="10.5" r="1.1"/></svg></button></div></div>
+<div class="gross" id="voll" role="dialog" aria-modal="true" aria-labelledby="vName" hidden><header class="head"><button class="ringb" id="vZu" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button><button class="ringb pf" id="vVor" aria-label="Vorherige Emotion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="ringb" id="vNach" aria-label="Nächste Emotion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button></header><div class="karte" id="vKarte"><svg class="mpk" aria-hidden="true"><path/><path class="kp"/></svg><h2 id="vName"></h2><p class="zt" id="vZeit"></p><canvas id="vCv" aria-label="Emotion"></canvas><div class="rueck" id="vRueck" aria-hidden="true"><p class="ged" id="vGed"></p></div><button type="button" class="mk" id="vMk" aria-label="Gedanken zeigen" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 4h13A2.5 2.5 0 0 1 21 6.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 3.5V17h-1A2.5 2.5 0 0 1 3 14.5v-8A2.5 2.5 0 0 1 5.5 4z"/><circle class="pk" cx="8" cy="10.5" r="1.1"/><circle class="pk" cx="12" cy="10.5" r="1.1"/><circle class="pk" cx="16" cy="10.5" r="1.1"/></svg></button></div></div>
 <script>
 {
 const VERSION='kalender_V48';
@@ -340,14 +360,12 @@ const $=id=>document.getElementById(id);
 const lj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const tagKey=d=>{const x=new Date(d);return x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate()};
-
 /* alle Einträge: Emotionen und Schlüssel, nach lokalem Tag gruppiert */
 /* V37: nur eigene Emotionen (Schlüssel gehören in den Schlüsselbund) */
 let ALLE=[],PRO_TAG={};
 function bauen(){ALLE=lj('emotionen',[]).map(r=>({r,key:false})).filter(x=>x.r&&x.r.gespeichert&&x.r.endzustand).sort((a,b)=>a.r.gespeichert<b.r.gespeichert?-1:1);
  PRO_TAG={};ALLE.forEach(x=>(PRO_TAG[tagKey(x.r.gespeichert)]=PRO_TAG[tagKey(x.r.gespeichert)]||[]).push(x))}
 bauen();
-
 function lum(hex){const n=parseInt(hex.slice(1),16),c=[n>>16&255,n>>8&255,n&255].map(v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
 /* Farben + Anteile mehrerer Einträge → ein Verlauf; jeder Eintrag zählt gleich viel */
 function farbteile(xs){const out=[];xs.forEach(({r})=>{const f=r.endzustand.farben,w=r.endzustand.anteile,s=w.reduce((a,b)=>a+b,0)||1;f.forEach((c,i)=>out.push([c,w[i]/s/xs.length]))});return out}
@@ -359,7 +377,6 @@ function verlauf(teile,winkel){if(!teile.length)return 'var(--form-neutral)';con
   return `radial-gradient(circle at ${x.toFixed(0)}% ${y.toFixed(0)}%,${f} 0%,${f} ${Math.round(r*.32)}%,color-mix(in srgb,${f} 0%,transparent) ${r}%)`}).reverse();
  return lagen.join(',')+','+L[0][0]}
 const tinte=teile=>teile.reduce((s,[f,w])=>s+lum(f)*w,0)>.18?'#0b0b0c':'#ffffff';
-
 let J,M,SEL=null;const H=new Date();
 /* V47: Monatsname passt sich an – auch nach dem Laden der Schrift und beim Ändern der Fenstergröße */
 function monatPasst(){const m=$('mName');m.style.fontSize='';const f=parseFloat(getComputedStyle(m).fontSize),r=document.createRange();r.selectNodeContents(m);const tw=r.getBoundingClientRect().width;if(tw>m.clientWidth)m.style.fontSize=Math.max(22,f*m.clientWidth/tw-.5).toFixed(1)+'px'}
@@ -369,8 +386,7 @@ function zeigeMonat(){const erster=new Date(J,M,1),tage=new Date(J,M+1,0).getDat
  let h=['Mo','Di','Mi','Do','Fr','Sa','So'].map(w=>`<div class="wd" aria-hidden="true">${w}</div>`).join('');
  for(let i=0;i<off;i++)h+='<div class="d aus" aria-hidden="true"></div>';
  for(let t=1;t<=tage;t++){const k=J+'-'+(M+1)+'-'+t,xs=PRO_TAG[k]||[],heute=k===tagKey(H),spaet=new Date(J,M,t)>H&&!heute;
-  const lab=new Date(J,M,t).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})+(xs.length?`, ${xs.length} archiviert`:'');
-  
+  const lab=new Date(J,M,t).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+(xs.length?`, ${xs.length} archiviert`:'');
   h+=`<button class="d${xs.length?' voll':' leer'}${heute?' heute':''}${spaet?' spaet':''}" data-k="${k}" aria-label="${esc(lab)}" aria-pressed="${k===SEL}"${xs.length?` style="--f:${verlauf(farbteile(xs),160)};--t:${tinte(farbteile(xs))}"`:''}><span>${t}</span></button>`}
  for(let i=off+tage;i<Math.ceil((off+tage)/7)*7;i++)h+='<div class="d aus" aria-hidden="true"></div>';/* V67: keine leere sechste Woche mehr – der Platz geht an die Liste *//* V6: immer 6 Wochen → gleiche Höhe in jedem Monat */
  $('grid').innerHTML=h;
@@ -378,6 +394,7 @@ function zeigeMonat(){const erster=new Date(J,M,1),tage=new Date(J,M+1,0).getDat
  zeigeTag()}
 function waehle(k){SEL=k;$('grid').querySelectorAll('.d[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));
  const L=$('liste'),t=L.querySelector(`.tag[data-k="${k}"]`);if(!t)return zeigeTag();L.querySelectorAll('.tag.sel').forEach(x=>x.classList.remove('sel'));t.classList.add('sel');
+ if(KM&&L.classList.contains('karton')){const j=KM.A.indexOf(t.querySelector('.it'));if(j>=0)return void L.scrollTo({top:j*KM.D,behavior:'smooth'})}/* V95: im Kartenstapel die erste Karte des Tages nach vorn holen */
  const g=L.querySelector('.griff');L.scrollTo({top:L.scrollTop+t.getBoundingClientRect().top-L.getBoundingClientRect().top-(g?g.offsetHeight:0),behavior:'smooth'})}/* V47: weich hinscrollen */
 function datum(k){return new Date(...k.split('-').map((v,i)=>i===1?v-1:+v))}
 /* V57: Reiterform mit runden Ecken – Körper 12 px, Lasche oben 8 px, weiche Schrägen */
@@ -391,26 +408,23 @@ function reiterForm(rx,letzt){const T='var(--tab)',R='12px',U='12px',q='8px',L=`
  return `shape(${c.join(', ')})`}
 /* V58: dieselbe Form als Linie (wird vom Zuschnitt halbiert → saubere Kontur in Strichstärke) */
 const RK=new ResizeObserver(es=>es.forEach(e=>e.target._rk&&e.target._rk()));
-function reiterPfad(w,h,rx,letzt){const T=14,R=12,U=12,q=8,L=rx*w/100,E=L+.44*w,c=[];
- c.push(`M0 ${h-U}`);
- if(!FORM_OK){c.push(`L0 ${T}`,`L${L} ${T}`,`L${L+T} 0`,`L${E} 0`,`L${E+T} ${T}`,`L${w} ${T}`,`L${w} ${h}`,`L0 ${h}`,'Z');return c.join(' ')}
- if(rx<=0)c.push(`L0 ${q}`,`Q0 0 ${q} 0`);else c.push(`L0 ${T+R}`,`Q0 ${T} ${R} ${T}`,`L${L-4} ${T}`,`Q${L} ${T} ${L+3} ${T-3}`,`L${L+T-5} 2`,`Q${L+T-2} 0 ${L+T+4} 0`);
- c.push(`L${E-4} 0`,`Q${E} 0 ${E+4} 3`,`L${E+T-3} ${T-3}`,`Q${E+T} ${T} ${E+T+4} ${T}`,`L${w-R} ${T}`,`Q${w} ${T} ${w} ${T+R}`,`L${w} ${h-U}`,`Q${w} ${h} ${w-U} ${h}`,`L${U} ${h}`,`Q0 ${h} 0 ${h-U}`,'Z');return c.join(' ')}
+function MP(w,h,o,T,R,tl,tw,rb){/* alte Form: abgerundete Ecke, geschwungener Reiter; um die halbe Strichstärke eingerückt */const x0=o,y0=o,x1=w-o,y1=h-o;return `M${x0} ${y1-rb}L${x0} ${y0+tl}Q${x0} ${y0} ${x0+tl} ${y0}L${tw-4} ${y0}Q${tw} ${y0} ${tw+4} ${y0+3}L${tw+T-3} ${T-3}Q${tw+T} ${T} ${tw+T+4} ${T}L${x1-R} ${T}Q${x1} ${T} ${x1} ${T+R}L${x1} ${y1-rb}Q${x1} ${y1} ${x1-rb} ${y1}L${x0+rb} ${y1}Q${x0} ${y1} ${x0} ${y1-rb}Z`}
+function KA(w,o,T,R,tl,tw){/* nur die obere Kante (trennt gestapelte Mappen), ohne die Seiten */const x0=o,y0=o,x1=w-o;return `M${x0} ${y0+tl}Q${x0} ${y0} ${x0+tl} ${y0}L${tw-4} ${y0}Q${tw} ${y0} ${tw+4} ${y0+3}L${tw+T-3} ${T-3}Q${tw+T} ${T} ${tw+T+4} ${T}L${x1-R} ${T}Q${x1} ${T} ${x1} ${T+R}`}
+function reiterPfad(w,h,rx,letzt,o,rb){return MP(w,h,o||0,14,12,8,Math.round(.44*w),rb==null?12:rb)}
 function zeigeTag(){const L=$('liste'),tage=Object.keys(PRO_TAG).filter(k=>PRO_TAG[k].length).sort((a,b)=>datum(b)-datum(a));
  if(!tage.length){L.innerHTML='';/* V55: kein erklärender Satz */hoch(false);return}
  /* V46: alle Tage untereinander, das Neueste oben */
  REG=0;L.innerHTML='<button class="griff" aria-label="Liste ganz zeigen" aria-expanded="false"></button>'+tage.map(k=>{const xs=PRO_TAG[k].slice().reverse();
-  return `<section class="tag${k===SEL?' sel':''}" data-k="${k}"><p class="tg">${esc(datum(k).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:datum(k).getFullYear()===H.getFullYear()?undefined:'numeric'}))}</p><ol>`+xs.map(({r,key},i)=>{const d=new Date(r.gespeichert),n=REG++;return `<li class="it" style="--z:${n};--rx:${[0,34,16,42,8,26][n%6]}%"><button data-k="${k}" data-i="${i}" aria-label="${esc(titel(r,key)+', '+d.toLocaleDateString('de-DE',{day:'numeric',month:'long'})+', '+meta(r))}" style="--c:${verlauf(farbteile([{r}]),100)};--t:${tinte(farbteile([{r}]))}"><b>${esc(titel(r,key))}</b><span class="dt">${esc(d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'}))}</span></button></li>`}).join('')+'</ol></section>'}).join('');
- L.querySelectorAll('.it button').forEach(b=>b.addEventListener('click',()=>{if(APP.classList.contains('hoch')&&!b.parentElement.classList.contains('offen'))return blatt(b.parentElement,true);oeffne(b.dataset.k,+b.dataset.i)}));
- if(APP.classList.contains('hoch'))blatt(null,false);
+  return `<section class="tag${k===SEL?' sel':''}" data-k="${k}"><p class="tg">${esc(datum(k).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}</p><ol>`+xs.map(({r,key},i)=>{const d=new Date(r.gespeichert),n=REG++;return `<li class="it" style="--z:${n};--rx:0%"><button data-k="${k}" data-i="${i}" aria-label="${esc(titel(r,key)+', '+d.toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'})+', '+meta(r))}" style="--c:${verlauf(farbteile([{r}]),100)};--t:${tinte(farbteile([{r}]))}"><b>${esc(titel(r,key))}</b><span class="dt">${esc(d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}))}\n${esc(d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}))}</span></button></li>`}).join('')+'</ol></section>'}).join('');
+ L.querySelectorAll('.it button').forEach(b=>b.addEventListener('click',()=>{if(L.classList.contains('karton')&&!b.parentElement.classList.contains('offen'))return blatt(b.parentElement,true);oeffne(b.dataset.k,+b.dataset.i)}));
+ blatt(null,false);/* V84: Karton auch unter dem Monat */
  {const A=[...L.querySelectorAll('.it')];A.forEach((li,i)=>{const b=li.querySelector('button'),rx=parseFloat(li.style.getPropertyValue('--rx'))||0,lz=i===A.length-1;if(FORM_OK)b.style.clipPath=reiterForm(rx,lz);
-  const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('class','rk');sv.setAttribute('aria-hidden','true');sv.innerHTML='<path/>';b.prepend(sv);b._rk=()=>{const w=b.offsetWidth,h=b.offsetHeight;if(!w)return;sv.setAttribute('viewBox',`0 0 ${w} ${h}`);sv.firstChild.setAttribute('d',reiterPfad(w,h,rx,lz))};b._rk();RK.observe(b)})}
+  const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('class','rk');sv.setAttribute('aria-hidden','true');sv.innerHTML='<path/><path class="kp"/><path class="tk"/>';b.prepend(sv);b._rk=()=>{const w=b.offsetWidth,h=b.offsetHeight;if(!w)return;const o=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--stroke'))||2)/2,bl=b.querySelector('.blatt'),bh=bl?bl.offsetHeight:0,kt=bl?bl.offsetTop:h,f=Math.max(0,1-bh/30),kH=kt+Math.max(0,h-kt)*f;sv.setAttribute('viewBox',`0 0 ${w} ${h}`);sv.firstChild.setAttribute('d',reiterPfad(w,h,rx,lz,o));{const I=8,k=sv.children[1];const li=b.closest('.it'),wei=li&&li.nextElementSibling?40:0;k.setAttribute('d',MP(w-2*I,h-2*I+wei,o,14,4,3,Math.round(.44*w)-1.41*I,4))/* liegt eine Karte darunter, läuft die Kontur unter ihr weiter */;k.setAttribute('transform',`translate(${I} ${I})`);k.style.opacity=b.closest('.liste.karton')&&!b.parentElement.classList.contains('offen')?Math.min(1,bh/40).toFixed(2):1}/* V82: im Karton-Stapel nur die Kanten *//* V79: Innenkontur */sv.children[2].setAttribute('d',KA(w,o,14,12,8,Math.round(.44*w)))};b._rk();RK.observe(b)})}
  const g=L.querySelector('.griff');g.setAttribute('aria-expanded',String(APP.classList.contains('hoch')));g.addEventListener('click',()=>{if(!L._gezogen)hoch(!APP.classList.contains('hoch'))});
  /* zum gewählten Tag springen – sonst zum ersten Tag, der nicht nach dem gezeigten Monat liegt */
  const ende=new Date(J,M+1,0,23,59),ziel=SEL&&L.querySelector(`.tag[data-k="${SEL}"]`)||[...L.querySelectorAll('.tag')].find(t=>datum(t.dataset.k)<=ende);
  requestAnimationFrame(()=>{L.scrollTop=ziel?L.scrollTop+ziel.getBoundingClientRect().top-L.getBoundingClientRect().top-g.offsetHeight:0;
   if(zeigeTag.getippt){zeigeTag.getippt=false;if(L.scrollHeight>L.clientHeight+4){hoch(true);g.setAttribute('aria-expanded','true')}}})}
-
 /* V34: Liste hoch – Monat klappt weg, Liste nimmt den Platz */
 const APP=document.querySelector('.app');
 /* V55: Liste aufgezogen = Archivkasten offen: ein Blatt steht offen und zeigt die Emotion als Karte, die anderen liegen als Reiter darunter. Reiter antippen → dieses Blatt öffnen; offenes Blatt antippen → große Karte. */
@@ -426,46 +440,47 @@ let KM=null,KB=[],ZURUECK=null;
 function kAlle(){return [...$('liste').querySelectorAll('.it')]}
 function alleZu(){const L=$('liste');KM=null;L.classList.remove('karton');L.style.scrollPaddingTop='';L.querySelectorAll('.kst').forEach(x=>x.remove());
  const bu=L.querySelector('.buehne');if(bu){[...bu.children].forEach(c=>L.insertBefore(c,bu));bu.remove()}L.scrollTop=0;
- kAlle().forEach(li=>{li.classList.remove('offen');li.style.top=li.style.transform='';li._y=li._an=undefined;if(li._b){li._b.stop();li._b=null}const bl=li.querySelector('.blatt');if(bl)bl.remove()})}
+ kAlle().forEach(li=>{li.classList.remove('offen');li.style.top=li.style.transform='';li._y=li._an=li._of=li._v=li._H0=li._mi=undefined;/* V93: gemerkte Maße und Zustände zurücksetzen – sonst kommt die Karte ohne Bild zurück */if(li._b){li._b.stop();li._b=null}const bl=li.querySelector('.blatt');if(bl)bl.remove()})}
+function obenH(){/* V86: Höhe von Monatsname und Raster samt Abständen – so viel mehr Platz hat die Liste hochgezogen */let t=0;[document.querySelector('.mon'),$('grid')].forEach(e=>{if(!e)return;const c=getComputedStyle(e);t+=e.offsetHeight+parseFloat(c.marginTop)+parseFloat(c.marginBottom)});return t}
 function kAufbau(){const L=$('liste'),A=kAlle();if(!A.length)return null;L.classList.add('karton');
  A.forEach(li=>{if(li.querySelector('.blatt'))return;const b=li.querySelector('button'),xs=(PRO_TAG[b.dataset.k]||[]).slice().reverse(),x=xs[+b.dataset.i];li._r=x&&x.r;
   const bl=document.createElement('span');bl.className='blatt';const cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');bl.append(cv);b.append(bl)});
  const g=L.querySelector('.griff'),gh=g?g.offsetHeight:0;
  let bu=L.querySelector('.buehne');if(!bu){bu=document.createElement('div');bu.className='buehne';(g?g.after(bu):L.prepend(bu));L.querySelectorAll(':scope>.tag').forEach(t=>bu.append(t))}
  const sh=L.clientHeight-gh;L.style.setProperty('--gh',gh+'px');bu.style.height=sh+'px';bu.style.marginBottom=(-sh)+'px';
- const hh=KM&&KM.hh?KM.hh:A[0].offsetHeight,step=Math.max(40,hh-14),bh=Math.round(Math.min(L.clientWidth*.75,innerHeight*.46,sh-hh-24)),D=step+bh;
- L.style.setProperty('--bh',bh+'px');L.querySelectorAll('.kst').forEach(x=>x.remove());
+ const top0=parseFloat(getComputedStyle(A[0]).getPropertyValue('--kt'))||0;
+ /* V72: Archivkarton – unten und oben eng gestapelte Ordner, dazwischen einer offen */
+ A.forEach(li=>{const bl=li.querySelector('.blatt');li._hh=li.offsetHeight-(bl?bl.offsetHeight:0)});/* V79: jeder Ordner mit eigener Höhe (Titel kann umbrechen) */const hh=KM&&KM.hh?KM.hh:Math.max(...A.map(li=>li._hh)),nU=Math.min(KSM,A.length-1),yU=sh-nU*KSK-(nU?6:0),bh=Math.round(Math.max(140,yU+18-KSM*KSK-hh-top0)),D=Math.round(Math.max(220,bh*.9)),step=hh-18;
+ L.style.setProperty('--bh',bh+'px');A.forEach(li=>{const bl=li.querySelector('.blatt'),b=li.querySelector('button');if(!bl)return;/* V82: Bildfläche = ganzer offener Ordner innerhalb der Kontur */li._kt=bl.offsetTop;li._OFm=APP.classList.contains('hoch')?Math.max(60,yU+18-top0-KSM*KSK-li._hh):Math.max(40,yU+6-top0-li._kt);{/* V87: feste Karte – Maße der ganz offenen Karte (hochgezogen), unabhängig von Ansicht und Scrollstand */const W=b.offsetWidth-20,shH=sh+obenH()/* V90: Monat + Liste zusammen bleiben beim Auf-/Zuziehen gleich hoch */,nUH=Math.min(KSM,A.length-1),yUH=shH-nUH*KSK-(nUH?6:0),OFt=Math.max(60,yUH+18-top0-KSM*KSK-li._hh),OFx=Math.max(OFt,yUH+18-top0-li._hh),H0t=li._hh+OFt-34;const H0n=Math.round(li._hh+OFx-34);if(li._H0&&Math.abs(H0n-li._H0)<6&&li._mi)return;/* V90: kleine Abweichungen beim Aufziehen ignorieren – Karte bleibt gleich */li._H0=H0n;li._mi=(li._kt+OFt/2-24)/li._H0;li._gr=Math.min(1.1,Math.max(.9,OFt*1.15/W))*Math.min(W,H0t)/Math.min(W,li._H0)}{const t=b.querySelector(':scope>b');if(t)li.style.setProperty('--lzh',t.offsetHeight+'px')}const cv=bl.querySelector('canvas');if(cv){cv.style.width=(b.offsetWidth-20)+'px';cv.style.height=li._H0+'px';cv.style.setProperty('left',Math.round(b.getBoundingClientRect().left-bl.getBoundingClientRect().left+10)+'px','important')/* V86: Bild mittig in der Karte (Innenabstand der Schrift nicht mitrechnen) */}});L.querySelectorAll('.kst').forEach(x=>x.remove());
  const fr=document.createDocumentFragment();A.forEach((_,i)=>{const d=document.createElement('div');d.className='kst';d.style.height=(i<A.length-1?D:sh)+'px';fr.append(d)});L.append(fr);
  {const k0=L.querySelector('.kst');L.style.scrollPaddingTop=(k0?k0.offsetTop:0)+'px'}
- const top0=parseFloat(getComputedStyle(A[0]).getPropertyValue('--kt'))||0;
- KM={step,bh,D,gh,sh,top0,hh,ch:L.clientHeight,n:A.length,A};kMal();return KM}
+ A.forEach(li=>{if(li.querySelector('.blatt'))li.querySelector('.blatt')._h=-1});/* V88: Bild läuft beim Umbau weiter – gleiche Größe in beiden Ansichten */
+ KM={step,bh,D,gh,sh,top0,hh,yU,ch:L.clientHeight,n:A.length,A};kMal();return KM}
 /* p = Position in Ordnern. Ordner k+1 kommt 1:1 mit dem Finger nach oben, Ordner k klappt dabei zu und rutscht langsam unter den Griff. */
-function kMal(){const L=$('liste');if(!KM)return;const {A,bh,step,D,n,top0,sh}=KM;const p=Math.max(0,Math.min(n-1,L.scrollTop/D)),k=Math.min(n-1,Math.floor(p)),t=p-k;
- const H=A.map((_,i)=>Math.round(bh*Math.max(0,1-Math.abs(p-i)))),Y=new Array(n);
- if(k+1<n){Y[k+1]=top0+(step+bh)*(1-t)}else{Y[k]=top0}
- const a=k+1<n?k+1:k;for(let i=a+1;i<n;i++)Y[i]=Y[i-1]+step+H[i-1];for(let i=a-1;i>=0;i--)Y[i]=Y[i+1]-step-H[i];
- for(let i=0;i<n;i++){const li=A[i],y=Math.round(Y[i]),sicht=y<sh+20&&y+step+H[i]>-60;
+const KSK=14,KSM=4;/* V72: sichtbare Kante je gestapeltem Ordner, höchstens so viele je Stapel */
+function bildGross(K,cv){/* Emotion so groß, wie der freie Platz zwischen Datum und Titel erlaubt */const z=K.querySelector('.zt'),t=K.querySelector('h2'),c=cv.getBoundingClientRect();if(!z||!t||c.width<10)return 1;return Math.min(1.1,Math.max(.9,(t.getBoundingClientRect().top-z.getBoundingClientRect().bottom)*1.15/c.width))}
+function bildMitte(K,cv){/* senkrechte Mitte zwischen Datum oben und Titel unten, als Anteil der Bildhöhe */const z=K.querySelector('.zt'),t=K.querySelector('h2'),c=cv.getBoundingClientRect();if(!z||!t||c.height<10)return .46;return Math.max(.3,Math.min(.6,((z.getBoundingClientRect().bottom+t.getBoundingClientRect().top)/2-c.top)/c.height))}
+function kMal(){const L=$('liste');if(!KM)return;const {A,bh,D,n,top0,sh,hh,yU}=KM;const p=Math.max(0,Math.min(n-1,L.scrollTop/D));
+ const yO=top0+KSK*Math.min(KSM,p),HO=APP.classList.contains('hoch'),OF=li=>HO?Math.max(60,yU+18-yO-(li._hh||hh)):Math.max(40,yU+6-yO-(li._kt||0));/* V85: unter dem Monat liegt der Titel hinter dem Stapel *//* V84: unter dem Monat darf die Karte bis auf Datum und Titel schrumpfen */
+ for(let i=0;i<n;i++){const li=A[i],d=i-p;let y,h=0,sicht=true;
+  if(d<=0){y=Math.max(top0,yO+d*KSK);if(d>-1)h=OF(li)*(1+d);sicht=d>-KSM-1.5}
+  else if(d<1){y=yO+d*(yU-yO);h=OF(li)*(1-d)}
+  else{y=yU+Math.min(d-1,KSM-1)*KSK;sicht=d<KSM+1}
+  y=Math.round(y);h=Math.round(h);
   if(li._y!==y){li.style.transform=`translate3d(0,${y}px,0)`;li._y=y}
   if(li._v!==sicht){li.style.visibility=sicht?'':'hidden';li._v=sicht}
-  const bl=li.querySelector('.blatt'),h=H[i];if(bl&&bl._h!==h){bl.style.height=h+'px';bl._h=h}
-  const an=h>4,of=h>bh*.5;if(of!==!!li._of){li._of=of;li.classList.toggle('offen',of)}
-  if(an!==!!li._an){li._an=an;
-   if(an&&li._r&&window.EmotionBild&&!li._b){const alt=bl.querySelector('canvas'),cv=alt.cloneNode(false);alt.replaceWith(cv);li._b=EmotionBild(cv,li._r,{gegen:true})}
+  const bl=li.querySelector('.blatt');if(bl&&(bl._h!==h||bl._of!==OF(li))){bl._of=OF(li);bl.style.height=h+'px';bl._h=h;const cv=bl.querySelector('canvas'),of=OF(li),f0=Math.max(0,Math.min(1,h/of)),sc=Math.max(.02,f0*(li._hh+of-14-20)/(li._H0||bh));if(cv){/* V87: Bild steht fest in der Karte, nur der sichtbare Teil ändert sich */cv.style.transform=`translateY(${-((li._kt||0)-24)}px)`;cv.style.clipPath=`inset(0 0 ${Math.max(0,(li._H0||0)-(li._hh+h-34))}px 0)`;cv.style.visibility=''}li.style.setProperty('--so',Math.pow(Math.max(0,(f0-.6)/.4),2).toFixed(2))}/* V83: Verlauf nur bei (fast) offenem Ordner *//* V82: Bild von oberer bis unterer Kontur */
+  const of=Math.abs(d)<.5;if(of!==!!li._of){li._of=of;li.classList.toggle('offen',of);const bb=li.querySelector('button');if(bb&&bb._rk)bb._rk()}
+  const an=Math.abs(d)<1.6;if(an!==!!li._an){li._an=an;
+   if(an&&li._r&&window.EmotionBild&&!li._b&&bl){const alt=bl.querySelector('canvas'),cv=alt.cloneNode(false);cv.style.transform='none';alt.replaceWith(cv);li._b=EmotionBild(cv,li._r,{gegen:true,gross:li._gr||1,mitte:li._mi});cv.style.transform=alt.style.transform;cv.style.clipPath=alt.style.clipPath;cv.style.visibility=alt.style.visibility/* in voller Größe anlegen – sonst unscharf */}
    if(!an&&li._b){li._b.stop();li._b=null}}}}
-function blatt(li,scroll){const L=$('liste');if(BLATT){BLATT.stop();BLATT=null}
- if(!APP.classList.contains('hoch')){alleZu();return}
+function blatt(li,scroll){const L=$('liste');if(!li&&!scroll&&KM&&KM.A[0].isConnected)li=L.querySelector('.it.offen')||null;/* V84: beim Hoch-/Runterziehen bleibt die vordere Karte dieselbe */if(BLATT){BLATT.stop();BLATT=null}
  if(KM&&!KM.A[0].isConnected)KM=null;if(!KM)kAufbau();if(!KM)return;if(!li&&ZURUECK){const b=L.querySelector(`.it button[data-k="${ZURUECK.k}"][data-i="${ZURUECK.i}"]`);if(b)li=b.parentElement}li=li||L.querySelector(`.tag[data-k="${SEL}"] .it`);const a=li?KM.A.indexOf(li):-1;
  if(a>=0&&(scroll||li)){const t=a*KM.D;L.scrollTo({top:t,behavior:scroll?'smooth':'instant'});if(!scroll){let n=0;const fest=()=>{if(Math.abs(L.scrollTop-t)>1)L.scrollTo({top:t,behavior:'instant'});kMal();if(++n<3)requestAnimationFrame(fest)};requestAnimationFrame(fest)}}kMal()}
 {const L=$('liste');L.addEventListener('scroll',()=>{if(KM)kMal()},{passive:true});
  /* V65: Liste zieht sich beim Aufklappen erst auf – Bühne und Stufen an die echte Höhe anpassen, Ordner bleibt derselbe */
  new ResizeObserver(()=>{if(!KM||!KM.A[0].isConnected||Math.abs(L.clientHeight-KM.ch)<2)return;const a=Math.round(L.scrollTop/KM.D);kAufbau();L.scrollTo({top:a*KM.D,behavior:'instant'});kMal()}).observe(L);
- addEventListener('resize',()=>{if(KM){const a=Math.round(L.scrollTop/KM.D);alleZu();if(APP.classList.contains('hoch')){kAufbau();L.scrollTo({top:a*KM.D,behavior:'instant'})}}})}
-function blattAlt(li,scroll){const L=$('liste');L.querySelectorAll('.it.offen').forEach(x=>x.classList.remove('offen'));if(BLATT){BLATT.stop();BLATT=null}L.querySelectorAll('.it .blatt').forEach(x=>x.remove());
- if(!APP.classList.contains('hoch'))return;
- li=li||L.querySelector(`.tag[data-k="${SEL}"] .it`)||L.querySelector('.it');if(!li)return;const b=li.querySelector('button'),xs=(PRO_TAG[b.dataset.k]||[]).slice().reverse(),x=xs[+b.dataset.i];if(!x)return;
- li.classList.add('offen');const bl=document.createElement('span');bl.className='blatt';const cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');bl.append(cv);b.append(bl);
- if(window.EmotionBild)BLATT=EmotionBild(cv,x.r,{gegen:true});
- if(scroll){const g=L.querySelector('.griff');L.scrollTo({top:L.scrollTop+li.getBoundingClientRect().top-L.getBoundingClientRect().top-(g?g.offsetHeight:0),behavior:'smooth'})}}
+ addEventListener('resize',()=>{if(KM){const a=Math.round(L.scrollTop/KM.D);alleZu();kAufbau();if(KM){L.scrollTo({top:a*KM.D,behavior:'instant'});kMal()}}})}/* V93: Karton in beiden Ansichten sofort wieder aufbauen */
 function hoch(an){if(an===APP.classList.contains('hoch'))return;const els=[document.querySelector('.mon'),$('grid')];
  els.forEach(e=>{e.style.maxHeight=e.scrollHeight+'px'});void APP.offsetWidth;APP.classList.toggle('hoch',an);
  if(!an)setTimeout(()=>{if(!APP.classList.contains('hoch'))els.forEach(e=>e.style.maxHeight='')},450);
@@ -490,10 +505,10 @@ function oeffne(k,i){const xs=(PRO_TAG[k]||[]).slice().reverse();if(!xs.length)r
  /* V53: Sammelkarte – Name groß unten, Datum und Uhrzeit als Kartenzeichen oben; Ort/Wetter in der Vorlese-Beschriftung */
  const dd=new Date(r.gespeichert);$('vName').textContent=titel(r,key);
  /* V57: Titel oben links, darunter Datum und Uhrzeit in einer Zeile */
- $('vZeit').textContent=dd.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'2-digit'})+'\u2002'+dd.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});$('vKarte').setAttribute('aria-label',titel(r,key)+', '+dd.toLocaleDateString('de-DE',{day:'numeric',month:'long'})+', '+meta(r));
+ $('vZeit').textContent=dd.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'})+'\n'+dd.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});/* V81: Datum, darunter Uhrzeit */$('vKarte').setAttribute('aria-label',titel(r,key)+', '+dd.toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'})+', '+meta(r));
  $('vVor').hidden=$('vNach').hidden=xs.length<2;gedanken($('vKarte'),$('vGed'),$('vMk'),r.gedanken);
  if(neu){if(RASTER){RASTER.stop();RASTER=null}V.hidden=false;V.classList.remove('an');void V.offsetWidth;V.classList.add('an')}
- if(GROSS)GROSS.stop();const alt=$('vCv'),cv=alt.cloneNode(false);alt.replaceWith(cv);if(window.EmotionBild)GROSS=EmotionBild(cv,r,{gegen:true});if(neu){V.tabIndex=-1;V.focus({preventScroll:true})}}
+ if(GROSS)GROSS.stop();const alt=$('vCv'),cv=alt.cloneNode(false);alt.replaceWith(cv);if(window.EmotionBild)GROSS=EmotionBild(cv,r,{gegen:true,gross:bildGross($('vKarte'),cv),mitte:bildMitte($('vKarte'),cv)});if(neu){V.tabIndex=-1;V.focus({preventScroll:true})}}
 /* V57: Gedanken auf der Karte – zwei Zeilen, bei mehr Text „…“ zum Aufklappen */
 /* V58: Gedanken auf der Rückseite – Karte oder Marker antippen dreht sie um */
 function gedanken(k,p,mk,t){k.classList.remove('um');p.textContent=t||'';mk.hidden=!t;k.classList.toggle('hatged',!!t);mk.setAttribute('aria-pressed','false');$('vRueck').setAttribute('aria-hidden','true');
@@ -521,8 +536,6 @@ let sx=null,sy=null;$('grid').addEventListener('pointerdown',e=>{sx=e.clientX;sy
 $('grid').addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)monat(dx<0?1:-1)});
 J=H.getFullYear();M=H.getMonth();monat(0);
 }
-
-
 /* Hell/Dunkel – gleiche Regel wie beim Archivieren: folgt dem Handy; eigene Wahl wird gemerkt; Wahl = Handy → wieder automatisch */
 (function(){const R=document.documentElement,sys=()=>{try{return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){return 'light'}};
  const jetzt=()=>getComputedStyle(R).colorScheme.includes('dark')?'dark':'light';
@@ -532,5 +545,9 @@ J=H.getFullYear();M=H.getMonth();monat(0);
  try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{try{localStorage.removeItem('modus')}catch(e){}delete R.dataset.theme;mark();dispatchEvent(new Event('modus'))})}catch(e){}
  mark()})();
 </script>
+<script>/* V76: Form und Kopf der großen Karte in Pixeln zeichnen */(function(){const SEL='.gross .karte';function MP(w,h,o,T,R,tl,tw,rb){/* alte Form: abgerundete Ecke, geschwungener Reiter; um die halbe Strichstärke eingerückt */const x0=o,y0=o,x1=w-o,y1=h-o;return `M${x0} ${y1-rb}L${x0} ${y0+tl}Q${x0} ${y0} ${x0+tl} ${y0}L${tw-4} ${y0}Q${tw} ${y0} ${tw+4} ${y0+3}L${tw+T-3} ${T-3}Q${tw+T} ${T} ${tw+T+4} ${T}L${x1-R} ${T}Q${x1} ${T} ${x1} ${T+R}L${x1} ${y1-rb}Q${x1} ${y1} ${x1-rb} ${y1}L${x0+rb} ${y1}Q${x0} ${y1} ${x0} ${y1-rb}Z`}
+function KA(w,o,T,R,tl,tw){/* nur die obere Kante (trennt gestapelte Mappen), ohne die Seiten */const x0=o,y0=o,x1=w-o;return `M${x0} ${y0+tl}Q${x0} ${y0} ${x0+tl} ${y0}L${tw-4} ${y0}Q${tw} ${y0} ${tw+4} ${y0+3}L${tw+T-3} ${T-3}Q${tw+T} ${T} ${tw+T+4} ${T}L${x1-R} ${T}Q${x1} ${T} ${x1} ${T+R}`}
+ const set=K=>{if(!K)return;const sv=K.querySelector('.mpk'),cv=K.querySelector('canvas');if(!sv||!cv)return;const w=K.offsetWidth,h=K.offsetHeight;if(!w||!h)return;const o=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--stroke'))||2)/2,tw=Math.round(.44*w);sv.setAttribute('viewBox',`0 0 ${w} ${h}`);sv.children[0].setAttribute('d',MP(w,h,o,16,22,10,tw,22));{const I=8,k=sv.children[1];k.setAttribute('d',MP(w-2*I,h-2*I,o,16,14,4,tw-1.41*I,14));k.setAttribute('transform',`translate(${I} ${I})`)}};/* Innenkontur */
+ const ro=new ResizeObserver(es=>es.forEach(e=>set(e.target.closest(SEL))));document.querySelectorAll(SEL).forEach(K=>{ro.observe(K);K.querySelectorAll('h2,.zt').forEach(x=>ro.observe(x));new MutationObserver(()=>set(K)).observe(K,{childList:true,subtree:true,characterData:true})})})();</script>
 </body>
 </html>

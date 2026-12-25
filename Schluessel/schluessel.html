@@ -1,99 +1,10 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script>try{const m=localStorage.getItem('modus');if(m==='dark'||m==='light')document.documentElement.dataset.theme=m}catch(e){}document.documentElement.classList.add('laedt');addEventListener('load',()=>requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove('laedt'))))</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Emotion formen</title>
-<!-- Schlüssel V102: Schutz gegen doppeltes Speichern (Doppeltippen, zweimal Enter) – innerhalb von 3 s zählt nur der erste. -->
-<!-- Schlüssel V101: Kette auf kurzen Handyhöhen repariert – Text mittig und 17 px statt über den Rand, gewählter Schlüssel gefüllt statt die anderen grau. -->
-<!-- Schlüssel V100: Überschrift der Wartefläche neutral – „Kurze Pause“ statt „Lass es kurz wirken.“ -->
-<!-- Schlüssel V99: Karte nach dem Archivieren wieder mittig; Datum und Uhrzeit ohne Trennpunkt. -->
-<!-- Schlüssel V98: Seite nach dem Archivieren neu angeordnet – Dankessatz als Titel oben, Karte darunter bündig links, Datum ohne „Schlüssel ·“ in einer Zeile. -->
-<!-- Schlüssel V97: Vorschaukarte – Datum und Uhrzeit groß, unten auf der Karte. -->
-<!-- Schlüssel V96: Benennen-Feld nur als Kontur wie beim Formen; Speichern/Weiter/Fertig überall an derselben Stelle unten rechts. Vorschaukarte in Ordnerform wie im Kalender, Gedanken-Symbol statt „i“. Herzschlag: Berührung immer zusätzlich ausgewertet. -->
-<!-- Schlüssel V95: Benennen unter der Emotion – die Emotion bleibt oben sichtbar und bewegt sich weiter, die Karte mit Name und Gedanken liegt dort, wo vorher Farbe, Form … eingestellt wurden. Gedanken in der normalen Textschrift (17 px). -->
-<!-- Schlüssel V94: Benennen sieht aus wie „Wie heißt du?“ (eine Karte in Gegenfarbe mit Titel, Feldern und Knopf). Anleitungsfenster unter der Form sitzen höher und decken die Reiter-Konturen ab. Tour V19. -->
-<!-- Schlüssel V93: Herzschlag-Zahl wieder sichtbar – das Quadrat lag als eigene Grafikebene (will-change, Animation) über der Zahl. Zahl liegt jetzt fest obenauf. -->
-<!-- Schlüssel V92: Benennen wieder als eigene Seite (Titel, Name, Gedanken – beide Felder groß mit einer Linie). Danach die Karte: vorne die Emotion, die Gedanken auf der Rückseite (Karte oder Marker antippen dreht sie um). -->
-<!-- Schlüssel V91: Nach dem Archivieren eines Schlüssels kommt dieselbe Karte wie beim normalen Archivieren (Name, „Schlüssel · Datum · Uhrzeit“, Emotion), darunter „Danke. So fühlt sich … für dich an.“ und „Fertig“ → Start. Keine Pillen-Kette mehr an dieser Stelle. -->
-<!-- Schlüssel V90: Benennen direkt auf der Emotionskarte (wie im Kalender): Titel oben links eintippen, darunter Datum · Uhrzeit, die Emotion bewegt in der Mitte, unten zwei Zeilen „Deine Gedanken“. Danach steht dieselbe Karte fertig da (Gedanken mit „…“ zum Aufklappen). Emotion_Bild V6. -->
-<!-- Schlüssel V89: Schrift: keine dünne/kleine Textschrift mehr – alle Texte unter Titelgröße im Schnitt der Bedienelemente (580), 13 px → 17 px (Theme V41). -->
-<!-- Schlüssel V88: Höhenlinien beim Formfeld wieder raus – stattdessen eine sehr feine Umrisslinie, die nur bei klarer Kontur sichtbar wird. Herzschlag: Zahl wird vor Animation und Vibration gesetzt und ist dagegen abgesichert (auf dem iPhone kam sie nicht). -->
-<!-- Schlüssel V87: Formfeld nach oben schieben – zusätzlich feine Linien, die dem Umriss der Form folgen (Höhenlinien); je höher, desto mehr. Rund/spitz übernehmen sie von selbst. -->
-<!-- Schlüssel V86: Herzschlag – beim ersten Tipp erscheint „…“ als Zeichen, dass der Schlag erkannt ist; ab dem zweiten die Zahl. -->
-<!-- Schlüssel V85: Herzschlag – Zahl erscheint schon nach dem zweiten Tippen und wird mit jedem weiteren genauer. -->
-<!-- Schlüssel V84: Erstes Archivieren in jeder Reihenfolge stimmig – graue Form bleibt bis zur ersten Farbe, alle Reiter und Archivieren bleiben sichtbar (auch bei Start „Farbe“), Plus-Erklärung auch beim späteren Wechsel zu „Farbe“, Reiter-Hinweis nur einmal. -->
-<!-- Schlüssel V83: Während der Startfrage (und jeder Anleitungskarte) kein Finger-Hinweis der Regler. Startfrage und Start-Hinweis sitzen unter der Form statt halb darüber. -->
-<!-- Schlüssel V82: Theme V40 – Herzschlag-Hover nur über dem Quadrat, kein Sprung nach jedem Schlag. -->
-<!-- Schlüssel V81: Herzschlag springt beim schnellen Tippen nicht mehr zurück (Wabbeln startet vom aktuellen Stand, Dauer nach Takt). Während der Startfrage steht die graue Form schon da. Hinweis „… – jederzeit in den Einstellungen anpassbar“. -->
-<!-- Schlüssel V80: Herzschlag flüssiger (Wabbeln/Welle per Web Animations, kein Reflow pro Tipp), Zahl schon ab drei Schlägen. Alter: weiter nur mit Enter oder „Weiter“. Hell/Dunkel-Schalter wieder sichtbar. -->
-<!-- Schlüssel V79: Startfrage ohne sichtbare Regler davor (auch nicht vor dem Herzschlag). Bei Form/Kontur/Bewegung: graue Form, Archivieren-Leiste sofort da (archiviert ohne Farbe, ohne_farbe:true), Hinweis „Ab jetzt beginnt jede Emotion mit …“ + Wisch-Hinweis; Namensfrage als ein großer Satz; Reiter-Hinweis kommt dann nicht noch einmal. Theme V37 auch lokal. -->
-<!-- Schlüssel V78: Reiter passen auch bei 300 px. Eingabezeilen ohne Platzhalter, wo die Frage schon darüber steht (Nutzername, Alter, selbst beschreiben). Startfrage, Farbhinweis und Reglerhinweis stehen an derselben Stelle (gleiche Unterkante) – die Augen springen nicht. -->
-<!-- Schlüssel V77: Startfrage jetzt hier in der Anleitung, direkt nach dem Herzschlag („Stell dir eine Emotion vor …“). Wer nicht mit Farbe beginnt, sieht eine graue Form, an der die Regler sofort wirken. -->
-<!-- Schlüssel V76: Kette wie Schlüsselbund V24. Beim ersten Schlüssel-Angebot kurze Erklärung, wozu es Schlüssel gibt. -->
-<!-- Schlüssel V75: Schlüssel-Kette wie Schlüsselbund V23. Startschritt (Farbe/Form/Kontur/Bewegung) aus der Anleitung wird übernommen. Profil-Anlage als Karte im Look der Anleitung. -->
-<!-- Schlüssel V74: Herz zeigt nur die Zahl. Namensfeld ohne Platzhalter. Profil-Anlage nur Name (optional), Alter, Geschlecht – Nutzername kommt beim Vernetzen, Profilbild im Profil. Erklärtext mit mehr Abstand. -->
-<!-- Schlüssel V73: Schlüssel-Ansicht nach dem Formen als Pillen-Kette (wie Schlüsselbund) statt Blütenrad. Aufgeräumt: alte Vernetzen-Auswahl, Rad-Code und -Stile entfernt. Theme V33. -->
-<!-- Schlüssel V72: Herz-Zahl wie der Rest gesetzt (Zahl Titelgröße, Zusatz Textgröße). Hinweis-Punkt sitzt genau auf + / Feld / Bogen (feste Bildschirmlage). Anleitung: Reiter ohne Weiter, „Wische nach rechts“. Tour V15. -->
-<!-- Schlüssel V71: Profil-Anlage beginnt mit der Wahl „Vernetzen“ oder „Für mich behalten“ (gespeichert als profil.sichtbarkeit = vernetzt | privat und an die Forschung gesendet). Name ist optional. Vernetzt: Nutzername, Alter, Geschlecht, Bild; für mich: Alter, Geschlecht. -->
-<!-- Schlüssel V70: Grundbewegung ruhiger (Bewegung startet bei 0,2 statt 0,5). Vorschau mit Emotion_Bild V4 (Ebenen). -->
-<!-- Schlüssel V69: Tour-Text Herzschlag neu formuliert. -->
-<!-- Schlüssel V68: Formfeld senkrecht = Ebenen (statt Verästelung): nach oben teilt sich die Emotion in bis zu drei weiche Schichten um den Kern; waagerecht bleibt rund ↔ spitz. Datenfeld heißt weiter „verzweigung“. Herzschlag: Doppel-Ereignisse (<120 ms) werden ignoriert, Abstände außerhalb 250–2000 ms zählen nicht – kein „200“ mehr am Anfang. Tour V14. -->
-<!-- Schluessel V67: Herzschlag-Fläche immer gefüllt (Zahl invertiert). Bildschirme (Herzschlag, Sperre, Schlüssel) blenden weich ein. Tour-Texte ohne vorangestellten Namen. Tour V13. -->
-<!-- Schlüssel V66: Nur beim allerersten Mal (Tour) erst Farbe, dann Form/Kontur/Bewegung – später ist von Anfang an alles da. Herzschlag – sobald gemessen, ist die Fläche gefüllt (Schriftfarbe) und die Zahl invertiert. -->
-<!-- Schluessel V65: Tour V12; alle Fenster nennen zuerst, worum es geht; Hell/Dunkel-Schalter nur auf dem Start; Tour auch beim Wiederholen (tour_wieder). -->
-<!-- Schlüssel V64: Tour V11 (ruhig, Fenster an der Stelle, Überspringen im Fenster). -->
-<!-- Schlüssel V63: Herzschlag – die gemessenen Schläge pro Minute sind wieder sichtbar (Zahl stand seit der Kontur-Fläche in Hintergrundfarbe). Farbe: nach dem Loslassen wird sie nach 0,25 s gesetzt (vorher 0,8 s). Tour V10. -->
-<!-- Schluessel V62: Tour V9 – Fenster ohne Überschriften. -->
-<!-- Schluessel V61: Tour-Texte sachlicher (weniger „Gefühl“-Ton, klare Handlung + Zweck). -->
-<!-- Schluessel V60: Tour V8 (einheitliche Fenster); „Fertig“-Fenster mit „Verstanden“. -->
-<!-- Schlüssel V59: „Speichern“ beim Benennen als Knopf wie alle anderen (rechts, mit Pfeil). Tour-Texte kürzer und mit dem Warum. -->
-<!-- Schlüssel V58: „Wie heißt diese Emotion?“ als ganze, deckende Seite (nicht mehr durchscheinend): oben bündig, Zurück als Pfeil oben links, „Speichern“ als breite Leiste unten. -->
-<!-- Schlüssel V57: ?anmelden – nur das Profil anlegen (direkt nach dem Datenschutz beim ersten Öffnen), danach zurück zum Start. -->
-<!-- Schluessel V56: Tour V7 (bei Aufgaben bleibt alles bedienbar, Fenster geht mit). -->
-<!-- Schluessel V55: Tour V6 (Fenster direkt an der Stelle, nichts überlappt, kein angeschnittener Ring). -->
-<!-- Schluessel V54: Hover auf „keine Angabe“; Tour V5. -->
-<!-- Schluessel V53: Tour V4 (kein lila Fokusrahmen am „Weiter“). -->
-<!-- Schluessel V52: Tour V3 („Weiter“ rechts). -->
-<!-- Schlüssel V51: Herzschlag-Fläche gibt nichts vor – nur Kontur, keine gefüllte Form. Tour V2: bei Herzschlag, Farbe und Archivieren kein „Los“-Knopf mehr; das Fenster geht, sobald man es tut. -->
-<!-- Schlüssel V50: Tour beim allerersten Formen – Herzschlag, Farbe, Form/Kontur/Bewegung, Archivieren (kleine Fenster, die Stelle bleibt frei). Schlüssel erst nach der ersten eigenen Emotion nach der Anleitung (nicht schon bei der ersten). Fehler behoben: die eigenen Gedanken wurden nicht auf dem Handy gespeichert. -->
-<!-- Schlüssel V49: Farbe wird beim Loslassen von selbst übernommen (kein Häkchen in der Ecke mehr; nochmal antippen korrigiert innerhalb von 0,8 s). Form, Kontur, Bewegung und Archivieren erscheinen erst, wenn eine Farbe da ist – erst fertig machen, dann weiter. Wisch-Leiste ohne Pfeil rechts (man tippte drauf). Herzschlag: Fläche pocht leise, bis man tippt. Geschlecht: mehr Auswahl + selbst beschreiben. -->
-<!-- Schluessel V48: „keine Angabe“ in derselben Schriftgröße und -stärke wie die Pillen. -->
-<!-- Schlüssel V47: Unter dem Namen der Emotion ein freiwilliges Feld „Deine Gedanken“ (wie ein Tagebucheintrag) – bleibt auf dem Handy, geht nicht an die Forschungsdatenbank. Enter im Namen springt ins Gedankenfeld. Geschlecht: „keine Angabe“ als kleiner Textlink statt Pille. Wartezeit: Wurden die letzten zwei Emotionen innerhalb von 5 Minuten archiviert, geht die nächste erst 5 Minuten nach der letzten (Anzeige mit Countdown, danach geht es von selbst weiter; mitgeschrieben). -->
-<!-- Schlüssel V46: Jedes Textfeld bekommt sofort den Fokus (noch in der Berührung → Handy öffnet die Tastatur); Enter/Häkchen auf der Tastatur führt weiter. Alter (Ziffernblock ohne Enter-Taste): geht nach zwei gültigen Ziffern von selbst weiter. -->
-<!-- Schlüssel V45: Zwischenschritt vor dem Schlüssel – Blütenrad mit dem Gefühl hervorgehoben, darunter „Wie fühlt sich Ekel für dich an? …“, dann „Los“ → Formen. Kein schwarzes Aufblitzen mehr: die Formfläche ist von Anfang an unsichtbar und blendet erst mit der ersten Farbe ein. -->
-<!-- Schlüssel V44: Ohne Farbe keine Form – die Fläche bleibt leer, bis die erste Farbe gewählt ist (nichts vorgegeben). Herzschlag: Fläche gerade und kleiner, Wabbeln ruhiger, Wellen bleiben; kein Anleitungssatz mehr. Fokusrahmen am Kreuz nie rund. -->
-<!-- Schlüssel V43: Herzschlag – Anleitung („Tippe im Takt …“) nur beim ersten Mal; Fläche wie die Bausteine vom Start (gerundetes Rechteck), wabbelt bei jedem Tippen und schickt eine Welle; kein „Überspringen“ – „Weiter“ geht immer (ohne genug Tippen: Puls nicht gemessen). Profil nacheinander, je ein Schritt: Name → Nutzername → Alter → Geschlecht → Profilbild (freiwillig). Ohne Erklärsatz zum Bild. Ansicht startet immer bei Farbe (kein angepasster Einstieg mehr). -->
-<!-- Schlüssel V42: Herzschlag-Schritt vor dem Formen (nicht beim Schlüssel): „Spür kurz in dich hinein …“, im Takt tippen; Doppeltippen (ba-dum) wird erkannt und als ein Schlag gezählt; kein Zoomen beim schnellen Tippen. Gemessener Puls treibt das Herz im Bild und wird mitgespeichert (Taps, doppelt ja/nein). Vibration bei Reglern (alle 5 %), beim Tippen und beim Archivieren (Haptik V1). Profil in zwei Schritten: Name → Alter, Geschlecht, Profilbild (freiwillig; ohne Bild zeigt das Profil die Form vom Start). Große Ansicht nach dem Archivieren ohne Kreuz – „Weiter“ führt immer weiter. Kreuze wieder ohne Kreis, auch im Farbwähler. -->
-<!-- Schlüssel V41: Der Schlüssel kommt nicht mehr direkt nach dem Archivieren, sondern ein paar Sekunden später auf dem Start als Fenster (Start V42). Nach dem Archivieren: Emotion groß → beim ersten Mal „Wie heißt du?“ mit Hinweis, dass Archivieren ein Profil braucht → Start. Namensfeld öffnet die Tastatur sofort (Fokus noch in der Wisch-Geste). Ort in der großen Ansicht, sobald er da ist. Kreuz immer im Kreis. Speicher V2. -->
-<!-- Schlüssel V40: Nach dem Archivieren erscheint die Emotion groß und bewegt (wie im Kalender: Kreuz oben links, Name, Datum · Uhrzeit). Steht danach noch etwas an, führt „Weiter“ dorthin – Reihenfolge: Emotion groß → (beim ersten Mal) Wie heißt du? → (beim ersten Schlüssel) Fenster „Dein Schlüssel“ mit dem Grund → Angebot im Blütenrad. Regler-Bild höchstens 1,5-fach aufgelöst und pausiert, solange ein Fenster darüber liegt (weniger Ruckeln). -->
-<!-- Schlüssel V39: keine Bestätigungstexte mehr („… ist archiviert. Danke.“). Nach dem Archivieren geht es direkt zurück zum Start – die gewachsene Form dort ist die Rückmeldung. Nur wenn nicht gespeichert werden konnte, kommt ein Hinweis. Namensfrage nur noch „Wie heißt du?“. -->
-<!-- Schlüssel V38: Zurück/Speichern und „Fertig“ nur so breit wie ihr Wort (wie alle Leisten); Dialog-Titel im Grundschnitt wie alle Titel; Namensfeld ohne graue Fläche – Kontur in Tinte; kein Grau mehr (Theme V30). -->
-<!-- Schlüssel V37: Theme V29 (Seitenwechsel ohne Aufblitzen, sanftes Überblenden). -->
-<!-- Schlüssel V36: Theme V28 (Archivieren-Leiste nie gestaucht). -->
-<!-- Schlüssel V35: Theme V27 (untere Zeile: größere Kreise, gleichmäßig verteilt). -->
-<!-- Schlüssel V34: Theme V26. -->
-<!-- Schlüssel V33: Theme V25: Archivieren-Leiste unten nur so breit wie nötig, Verbindungslinie füllt den Raum. -->
-<!-- Schlüssel V32: Theme V24: Text 17 px wie die Bedienschrift; Leisten wachsen beim Hover. -->
-<!-- Schlüssel V31: Theme V23. -->
-<!-- Schlüssel V30: Theme V22 (Wort 40 px, Pfeil 32 px vom Rand). -->
-<!-- Schlüssel V29: Theme V21 (Wort 36 px, Pfeil 28 px vom Rand). -->
-<!-- Schlüssel V28: Theme V20 (Wort und Pfeil in Leisten 32 px nach innen). -->
-<!-- Schlüssel V27: Theme V19 (Pfeil in der Archivieren-Leiste wieder mit voller Luft). -->
-<!-- Schlüssel V26: Theme V18 (Schrift kräftiger, Pfeil mit Luft). -->
-<!-- Schlüssel V25: Bestätigung und Profil-Anlegen oben bündig; Profil anlegen nur mit Namen, Eingabe als helle Fläche in Leistenform statt Unterstrich (weniger Linien); Fertig unten am Daumen. -->
-<!-- Schlüssel V24: Theme V17: Namenspille zurückgenommen, aktiver Bereich wieder als gefülltes Icon. -->
-<!-- Schlüssel V23: Theme V16; Satz „Bleibt auf deinem Handy. Ändern kannst du es …“ beim Profil-Anlegen entfernt. -->
-<!-- Schlüssel V22: Profil wird nach der ersten archivierten Emotion angelegt – auf dem Bestätigungsbildschirm („… ist archiviert. Wie heißt du?“,
-     Name nötig, Satz freiwillig, Fertig). Danach ggf. das Schlüssel-Angebot, sonst Start. Archivieren braucht nur noch die Einwilligung. Theme V15. -->
-<!-- Schlüssel V21: nach dem Archivieren nur noch eine kurze Bestätigung („… ist archiviert. Danke.“) mit Kreuz oben links → Start;
-     Schrittzahl, „Daten exportieren“ und „Neue Emotion“ entfallen (Export: Profil → Einstellungen). Archivieren erst mit Profil (Name). -->
-<!-- Schlüssel V20: Theme V13 (Schrift im Hellmodus kräftiger, passend zu den Konturen). -->
-<!-- Schlüssel V19: nach freiwilligem Formen (aus dem Schlüsselbund) führt der Weg zurück zum Schlüsselbund statt zum Profil. -->
-<!-- Schlüssel V18: Hell/Dunkel als kleiner Icon-Schalter (Sonne/Mond) – gleich wie auf Start, Kalender, Netzwerk, Profil. -->
-<!-- Schlüssel V17: Datum, ungefährer Ort und Wetter werden automatisch mitarchiviert; jeder Eintrag geht zusätzlich (pseudonym) an die Forschungsdatenbank (Speicher/speicher_V1.js); ohne Einwilligung → Startscreen; Blütenkontur mit runden Ecken; Kreuz führt zum Startscreen. -->
-<!-- Schlüssel V1: aufgebaut auf Darstellung_Regler/emotion-darstellung_V20 (Farbfeld durchgehend) -->
-<!-- Alle Gestaltungswerte kommen aus der Theme-Datei (CI später dort einsetzen) -->
 <link rel="stylesheet" href="../Theme/theme.css">
 <script src="../Speicher/speicher.js"></script>
 <script src="../Emotion_Bild/emotion_bild.js"></script>
@@ -104,48 +15,37 @@
 <script>/* V17: ohne Einwilligung nichts archivieren → erst zum Startscreen (dort die Einwilligung), danach direkt zurück */
 if(!SP.einwilligung())location.replace('../Start/start.html?weiter=archivieren')</script>
 <style>
-/* LOOK (V7): Schweizer Typografie – eine Familie (Inter Tight), wenige Größen mit starkem Kontrast,
-   linksbündig, alle Abstände im 4-px-Raster (theme_V5), keine Versalien, keine Anleitungssätze.
-   Bühne ohne Rahmen: die Emotion blendet vor dem Bildrand weich aus. Hell + Dunkel. */
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:var(--fw-ui) var(--fs-m)/var(--lh-text) var(--font);letter-spacing:var(--tr-text);font-variant-numeric:tabular-nums;overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;transition:background .3s,color .3s}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important}
+}
 button{font:inherit;color:inherit;letter-spacing:inherit}
 [hidden]{display:none!important}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .app{display:flex;flex-direction:column;height:100vh;height:100svh;max-width:1400px;margin:0 auto;padding:env(safe-area-inset-top) var(--margin) 0}
-/* Bühne randlos über die volle Breite */
 .stage{position:relative;flex:1 1 auto;min-height:30svh;margin:0 calc(-1 * var(--margin))}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-/* V9: Kopfzeile über der Bühne – Emotion und Schalter liegen nicht mehr übereinander */
 .head{flex:none;display:flex;align-items:center;gap:var(--s3);height:56px}
 .nm{font-size:var(--fs-s);color:var(--ink-soft);font-weight:var(--fw-ui)}
-.mode{margin-left:auto;display:flex;padding:3px;border:var(--stroke) solid var(--ink);border-radius:var(--r-pill)}
-.mode button{padding:0 var(--s3);border:0;border-radius:var(--r-pill);background:transparent}
-.mode button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-/* V18: Icon-Schalter (Sonne/Mond) statt Wörtern */
 .mode{margin-left:auto;display:flex;padding:3px;border:var(--stroke) solid var(--ink);border-radius:var(--r-pill)}
 .mode button{font-size:var(--fs-s);width:36px;height:28px;padding:0;border:0;border-radius:var(--r-pill);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s;font-weight:var(--fw-ui)}
 .mode button svg{width:16px;height:16px}
 .mode button svg path{fill:none;stroke:currentColor;stroke-width:var(--stroke);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .mode button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .panel{flex:none;display:grid;gap:var(--s6);padding:var(--s4) 0 calc(var(--s5) + env(safe-area-inset-bottom))}
-/* V9: Pillen groß (48 px, 17 px), mit einer geraden Linie in gleicher Strichstärke verbunden; seitlich wischbar */
-/* V11: vier Pillen in einer Reihe, alle sichtbar, füllen die Breite (Referenz NFTYPE: große, dünn umrandete Pillen,
-   gewählte gefüllt). Gerade Verbindungslinie in derselben Strichstärke. */
 .nav{position:relative}
 .tabs{position:relative;display:flex;gap:var(--s2)}
 .tabs::before{content:"";position:absolute;left:var(--s6);right:var(--s6);top:50%;height:var(--stroke);margin-top:calc(var(--stroke) / -2);background:var(--ink)}
 .tab{position:relative;flex:1 1 auto;height:var(--pill);padding:0 var(--s3);border:var(--stroke) solid var(--ink);border-radius:var(--r-pill);background:var(--bg);color:var(--ink);font-size:var(--fs-pill);font-weight:var(--fw-display);cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
 .tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
 .tab:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-/* Abschnittstitel: sehr groß, optisch bündig mit der Kante */
 .tp{height:200px}
-/* Halbkreis-Regler – startet unberührt */
 .dial{display:grid;place-items:center;height:100%;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
 .dial svg{width:100%;max-width:340px;height:auto;max-height:100%;overflow:visible}
-.dial:focus-visible{outline:none}.dial:focus-visible .kn{stroke:var(--ink);stroke-width:6;stroke-opacity:.25}
+.dial:focus-visible{outline:none}
+.dial:focus-visible .kn{stroke:var(--ink);stroke-width:6;stroke-opacity:.25}
 .dial .tk{stroke:var(--track);stroke-width:1.5;stroke-linecap:round}
 .dial .tk.on{stroke:var(--track-on)}
 .dial .nd{stroke:var(--track-on);stroke-width:1.5;stroke-linecap:round}
@@ -153,9 +53,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .dial .km{fill:var(--knob-mark)}
 .dial .hd{font-family:var(--font);font-size:var(--fs-s);fill:var(--ink-soft);font-weight:var(--fw-ui)}
 .dial .off{display:none}
-/* Form: Feld mit Punktraster (waagerecht rund–spitz, senkrecht geschlossen–verästelt) */
-.pad{position:relative;height:100%;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none;border-radius:var(--r-s);
- background-image:radial-gradient(circle,var(--dot) 1.2px,transparent 1.7px);background-size:16px 16px;background-position:6px 6px}
+.pad{position:relative;height:100%;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none;border-radius:var(--r-s);background-image:radial-gradient(circle,var(--dot) 1.2px,transparent 1.7px);background-size:16px 16px;background-position:6px 6px}
 .pad:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .pad .cx{position:absolute;top:0;bottom:0;width:1px;background:var(--ink)}
 .pad .cy{position:absolute;left:0;right:0;height:1px;background:var(--ink)}
@@ -164,7 +62,6 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .pad .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:var(--fs-s);color:var(--ink-soft);pointer-events:none;font-weight:var(--fw-ui)}
 .pad.off .cx,.pad.off .cy,.pad.off .pdk{display:none}
 .pad:not(.off) .ph{display:none}
-/* Farbe: Streifen – Breite = Anteil, links = innen, rechts = außen */
 .bandw{display:grid;height:100%}
 .band{display:flex;gap:var(--s2);min-height:0}
 .strip{position:relative;flex:1;display:flex}
@@ -173,16 +70,18 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .seg:last-of-type{border-radius:0 var(--r-s) var(--r-s) 0}
 .seg:only-of-type{border-radius:var(--r-s)}
 .seg span{position:absolute;left:var(--s2);bottom:var(--s2);font-size:var(--fs-s);line-height:1;font-weight:var(--fw-ui)}
-@container (max-width:30px){.seg span{display:none}}
+@container (max-width:30px){
+.seg span{display:none}
+}
 .seg.lift{z-index:3;transition:none;cursor:grabbing;border-radius:var(--r-s);box-shadow:0 10px 30px rgba(0,0,0,.22)}
 .seg:focus-visible{outline:2px solid var(--ink);outline-offset:3px;z-index:2}
 .gr{position:absolute;top:0;bottom:0;width:32px;margin-left:-16px;z-index:2;touch-action:none;cursor:ew-resize;display:grid;place-items:center}
 .gr::before{content:"";width:3px;height:36%;border-radius:2px;background:var(--bg);box-shadow:0 0 0 1px var(--ink)}
-.gr:focus-visible{outline:none}.gr:focus-visible::before{height:60%}
+.gr:focus-visible{outline:none}
+.gr:focus-visible::before{height:60%}
 .add{flex:none;width:56px;border-radius:var(--r-s);border:var(--stroke) solid var(--ink);background:transparent;font-size:28px;font-weight:var(--fw-text);line-height:1;cursor:pointer}
 .band.none .strip{display:none}
-.band.none .add{flex:1;font-size:var(--fs-xl)}/* V20: durchgehend statt gestrichelt */
-/* Farbwahl: nur das Feld, Kreuz und Häkchen in den Ecken */
+.band.none .add{flex:1;font-size:var(--fs-xl)}
 .pk{position:relative;height:100%}
 .fld{position:absolute;inset:0;border-radius:var(--r-s);overflow:hidden;touch-action:none;cursor:crosshair}
 .fld canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -192,18 +91,14 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .ic.x{top:var(--s2);left:var(--s2)}
 .ic.ok{top:var(--s2);right:var(--s2);background:var(--ink);color:var(--bg)}
-.ic.ok:disabled{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 var(--stroke) var(--ink);cursor:default}/* V16: ausgegraut = Kontur statt Fläche (wie Pillen) */
+.ic.ok:disabled{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 var(--stroke) var(--ink);cursor:default}
 .ic.rm{bottom:var(--s2);left:var(--s2)}
-/* Puls */
 .puls{display:flex;align-items:center;gap:var(--s6);height:100%}
-.beat{flex:none;width:132px;height:132px;border-radius:50%;border:var(--stroke) solid var(--ink);background:transparent;font-size:var(--fs-s);cursor:pointer;transition:transform .08s,background .08s,color .08s;font-weight:var(--fw-ui)}
-.beat:active{transform:scale(.94);background:var(--ink);color:var(--bg)}
 .bpm{display:grid;gap:var(--s2)}
 .bpm b{font-size:var(--fs-xl);font-weight:var(--fw-display);letter-spacing:var(--tr-display);line-height:var(--lh-display)}
 .bpm span,.bpm small{font-size:var(--fs-s);color:var(--ink-soft);font-weight:var(--fw-ui)}
-/* Wischen zum Archivieren */
 .slide{position:relative;height:56px;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);display:flex;align-items:center;padding:0 var(--s6) 0 72px;user-select:none;-webkit-user-select:none;transition:opacity .2s}
-.slide:has(#sv:disabled){background:transparent;color:var(--ink);box-shadow:inset 0 0 0 var(--stroke) var(--ink)}/* V16: ausgegraut = Kontur statt Fläche */
+.slide:has(#sv:disabled){background:transparent;color:var(--ink);box-shadow:inset 0 0 0 var(--stroke) var(--ink)}
 .slbl{flex:1;font-size:var(--fs-ui);font-weight:var(--fw-display);pointer-events:none}
 .slide::after{content:"→";font-size:var(--fs-m);pointer-events:none;font-weight:var(--fw-ui)}
 .sk{position:absolute;left:4px;top:4px;width:48px;height:48px;border-radius:50%;border:0;background:var(--bg);cursor:grab;touch-action:none;display:grid;place-items:center;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
@@ -214,10 +109,6 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .sk:focus-visible{outline:2px solid var(--bg);outline-offset:3px}
 @keyframes nudge{30%{transform:translateX(22px)}60%{transform:translateX(0)}80%{transform:translateX(8px)}}
 .sk.nudge{animation:nudge .6s}
-/* Dialoge – deckend, typografisch */
-.big{height:52px;border-radius:var(--r-pill);border:0;background:var(--accent);color:var(--accent-ink);font-size:var(--fs-m);cursor:pointer;padding:0 var(--s5);font-weight:var(--fw-ui)}
-.big:disabled{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 var(--stroke) var(--ink);cursor:default}/* V16: ausgegraut = Kontur */
-.big.ghost{background:transparent;color:var(--ink);border:var(--stroke) solid var(--ink)}
 .ov{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:var(--margin);background:var(--overlay)}
 .card{width:100%;max-width:400px;display:grid;gap:var(--s6)}
 .card h2{margin:0 0 0 -.03em;font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:1.05}
@@ -228,7 +119,6 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .card textarea::placeholder{color:var(--ink);opacity:1}
 .card textarea:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--ink)}
 .card textarea[hidden]{display:none}
-.row{display:flex;gap:var(--s2);flex-wrap:wrap}.row>*{flex:none;padding:0 var(--s8)}
 @media(min-width:768px){
  .app{display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto 1fr;column-gap:var(--s8);padding:var(--s4) var(--s8) var(--s6);height:100vh}
  .head{grid-column:1/-1}
@@ -236,65 +126,68 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
  .panel{align-content:start;padding:var(--s8) 0 0;overflow-y:auto}
  .tp{height:340px}
 }
-/* V21: Bestätigung nach dem Archivieren – ganzer Bildschirm, Satz unten am Daumen, Kreuz oben links */
 .fertig{position:fixed;inset:0;z-index:40;background:var(--bg)}
 .fertig .in{display:flex;flex-direction:column;height:100%;max-width:640px;margin:0 auto;padding:env(safe-area-inset-top) var(--margin) calc(var(--s8) + env(safe-area-inset-bottom))}
 .fertig .head{display:flex;align-items:center;height:56px}
 .fertig .titel{margin-top:var(--s2);animation:dEin .5s cubic-bezier(.2,.7,.2,1) .1s both}
 @keyframes dEin{from{opacity:0;transform:translateY(12px)}}
-/* V40: Emotion groß nach dem Archivieren; Fenster „Dein Schlüssel“ */
 .fertig h2{flex:none;margin:var(--s6) 0 0;font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l);overflow-wrap:anywhere}
 .fertig h2 .zeit{display:block;font-size:var(--fs-m);letter-spacing:var(--tr-text);line-height:var(--lh-text);margin-top:var(--s1);font-weight:var(--fw-ui)}
 .fertig canvas{flex:1;min-height:0;width:100%;display:block;margin-bottom:var(--s4)}
 .fertig .txt{margin:var(--s4) 0 0;font-size:var(--fs-m);letter-spacing:var(--tr-text);line-height:var(--lh-text);animation:dEin .5s cubic-bezier(.2,.7,.2,1) .2s both;font-weight:var(--fw-ui)}
-.ic.x{background:transparent}.ic.x svg{width:24px;height:24px;stroke-width:var(--stroke)}/* V42: Kreuz ohne Kreis */
+.ic.x{background:transparent}
+.ic.x svg{width:24px;height:24px;stroke-width:var(--stroke)}
 .wahl{display:flex;flex-wrap:wrap;gap:var(--s2)}
-.wahl .lk{flex-basis:100%;margin-top:var(--s2);padding:var(--s2) 0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:var(--fs-pill);font-weight:var(--fw-display);text-align:left;cursor:pointer}.wahl .lk[aria-checked=true]{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:var(--stroke)}.schritt[hidden]{display:none!important}
+.wahl .lk{flex-basis:100%;margin-top:var(--s2);padding:var(--s2) 0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:var(--fs-pill);font-weight:var(--fw-display);text-align:left;cursor:pointer}
+.wahl .lk[aria-checked=true]{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:var(--stroke)}
+.schritt[hidden]{display:none!important}
 .wahl .pl[aria-checked=true],.bildw .pl.an{background:var(--ink);color:var(--bg)}
-.bildw{display:flex;align-items:center;gap:var(--s4)}.bildw .pl{display:inline-flex;align-items:center}
+.bildw{display:flex;align-items:center;gap:var(--s4)}
+.bildw .pl{display:inline-flex;align-items:center}
 .vorschau{width:64px;height:64px;border-radius:50%;background:center/cover no-repeat}
-#dMehr{flex:1;display:flex;flex-direction:column;gap:var(--s4);margin-top:var(--s6)}#dMehr .bar{margin-top:auto;align-self:flex-end}
-/* V42: Herzschlag */
+#dMehr{flex:1;display:flex;flex-direction:column;gap:var(--s4);margin-top:var(--s6)}
+#dMehr .bar{margin-top:auto;align-self:flex-end}
 #cv{opacity:0;transition:opacity .5s ease}
-#lin{pointer-events:none}/* V87: feine Linien über der Form *//* V45: unsichtbar, bis eine Farbe da ist */
+#lin{pointer-events:none}
 .herz .hin{display:flex;flex-direction:column;height:100%;max-width:640px;margin:0 auto;padding:env(safe-area-inset-top) var(--margin) calc(var(--s6) + env(safe-area-inset-bottom))}
 .herz .head{display:flex;align-items:center;height:56px}
 .herz .titel{margin-top:var(--s2)}
 .herz .htx{margin:var(--s3) 0 0;font-size:var(--fs-m);letter-spacing:var(--tr-text);line-height:var(--lh-text);font-weight:var(--fw-ui)}
 .herz .hfl{flex:1;min-height:120px;margin:var(--s5) 0;border:0;padding:0;background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .herz .hk,.herz .welle{grid-area:1/1;width:min(38vw,24vh,170px);aspect-ratio:1;border-radius:32%}
-.herz .hk{background:transparent;box-shadow:inset 0 0 0 var(--stroke) var(--ink)}/* V51: nur Kontur – gibt keine Form/Farbe vor */
 .herz .hk.schlag{animation:wabbel .7s cubic-bezier(.25,.6,.3,1)}
 @keyframes wabbel{0%{scale:1}14%{scale:1.06 .95}38%{scale:.98 1.025}64%{scale:1.008 .996}100%{scale:1}}
-.herz .welle{box-shadow:0 0 0 var(--stroke) var(--form-neutral);pointer-events:none;animation:welle 1.2s cubic-bezier(.2,.7,.2,1) forwards}
+.herz .welle{box-shadow:0 0 0 var(--stroke) var(--form-neutral);pointer-events:none}
 @keyframes welle{from{scale:1;opacity:1}to{scale:1.8;opacity:0}}
-.herz .hz{color:var(--ink);font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:1;text-align:center;pointer-events:none}
-.herz .hz small{display:block;margin-top:var(--s1);font-size:var(--fs-s);letter-spacing:var(--tr-text);font-weight:var(--fw-ui)}
+.herz .hz{font-weight:var(--fw-text);letter-spacing:var(--tr-l);text-align:center;pointer-events:none}
+.herz .hz small{display:block;margin-top:var(--s1)}
 .herz .hrow{display:flex;justify-content:flex-end}
 .herz .lk{padding:var(--s2) 0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:var(--fs-ui);cursor:pointer}
 .herz .bar{flex:none;width:auto;gap:var(--s2);margin-left:auto;padding-left:var(--bar-in-l);padding-right:var(--bar-in-r)}
 .herz .bar:disabled{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 var(--stroke) var(--ink);cursor:default}
-@media (prefers-reduced-motion:reduce){.herz .hk.schlag,.herz .welle{animation:none}.herz .welle{display:none}}
-.fertig.an{animation:aufz .28s ease-out}@keyframes aufz{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+.herz .hk.schlag,.herz .welle{animation:none}
+.herz .welle{display:none}
+}
+.fertig.an{animation:aufz .28s ease-out}
+@keyframes aufz{from{opacity:0}}
 .fertig form{flex:1;display:flex;flex-direction:column;gap:var(--s4);margin-top:var(--s6);animation:dEin .5s cubic-bezier(.2,.7,.2,1) .25s both}
 .fertig .feld{width:100%;height:56px;padding:0 calc(var(--s6) + var(--s1));border:0;border-radius:var(--r-pill);background:transparent;box-shadow:inset 0 0 0 var(--stroke) var(--ink);color:var(--ink);outline:0;font:inherit;font-size:var(--fs-ui);letter-spacing:var(--tr-text)}
 .fertig .feld::placeholder{color:var(--ink);opacity:1}
 .fertig .feld:focus-visible{box-shadow:inset 0 0 0 var(--stroke) var(--ink)}
-.fertig .bar{margin-top:auto;align-self:flex-end;flex:none;width:auto;gap:var(--s2);padding-left:var(--bar-in-l);padding-right:var(--bar-in-r)}/* V38: nur so breit wie Wort + Pfeil, rechts wie Archivieren */
+.fertig .bar{margin-top:auto;align-self:flex-end;flex:none;width:auto;gap:var(--s2);padding-left:var(--bar-in-l);padding-right:var(--bar-in-r)}
 .fertig .bar:disabled{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 var(--stroke) var(--ink);cursor:default}
-@media (hover:hover){.fertig .ringb{transition:transform var(--hover-dur) var(--hover-ease)}.fertig .ringb:hover{transform:scale(var(--hover-scale))}}
-/* ---------- Schlüssel (V1) ---------- */
-/* Kopfzeile: Blütenrad-Knopf links; im Schlüssel-Modus steht die gesuchte Emotion groß in der Kopfzeile */
+@media (hover:hover){
+.fertig .ringb{transition:transform var(--hover-dur) var(--hover-ease)}
+.fertig .ringb:hover{transform:scale(var(--hover-scale))}
+}
 .ringb{flex:none;width:var(--tap);height:var(--tap);margin-left:calc(var(--s3) * -1);border:0;padding:0;background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .ringb svg{width:24px;height:24px}
-.ringb:focus-visible{outline:2px solid var(--ink);outline-offset:-4px;border-radius:var(--r-s)}.ringb:focus:not(:focus-visible){outline:none}
+.ringb:focus-visible{outline:2px solid var(--ink);outline-offset:-4px;border-radius:var(--r-s)}
+.ringb:focus:not(:focus-visible){outline:none}
 .nm.key{font-size:var(--fs-l);font-weight:var(--fw-display);letter-spacing:var(--tr-l);line-height:1;color:var(--ink)}
 .lbl{display:block;font-size:var(--fs-s);color:var(--ink-soft);margin-bottom:var(--s2);font-weight:var(--fw-ui)}
-.card h2.xl{font-size:var(--fs-xl);line-height:var(--lh-display);letter-spacing:var(--tr-display);margin-left:-.04em}
-/* V4: Blütenrad wie die Pillen – durchgehende Kontur in Strichstärke, Name im Blatt; gefüllt = geformter Schlüssel */
 @keyframes auf{from{opacity:0}}
-/* V17: Bewegung als stehende Welle – Linie in Strichstärke, unberührt gerade.
-   Nach oben ziehen = höher und dichter (bis Zickzack). Die Linie selbst bewegt sich nie von allein. */
 .wave{height:100%;touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none}
 .wave svg{display:block;width:100%;height:100%;overflow:visible}
 .wave .ln{fill:none;stroke:var(--ink);stroke-width:var(--stroke);stroke-linejoin:round;stroke-linecap:round}
@@ -302,97 +195,94 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .wave .km{fill:var(--knob-mark)}
 .wave .hd{font-family:var(--font);font-size:var(--fs-s);fill:var(--ink-soft);font-weight:var(--fw-ui)}
 .wave .off{display:none}
-.wave:focus-visible{outline:none}.wave:focus-visible .kn{stroke:var(--ink);stroke-width:6;stroke-opacity:.25}
-/* V18: Hinweis – nach 5 s ohne Berührung zeigt ein Fingerpunkt einmal kurz die Geste des unberührten Reglers */
+.wave:focus-visible{outline:none}
+.wave:focus-visible .kn{stroke:var(--ink);stroke-width:6;stroke-opacity:.25}
 .tp{overscroll-behavior:contain;position:relative}
 .hint{position:fixed;left:0;top:0;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--ink);opacity:0;pointer-events:none;z-index:5}
-/* V5: Schlüssel-Ansicht im selben Aufbau wie die Regler-Ansicht – Kopfzeile, Rad auf der Bühne (wo sonst die Emotion
-   steht), darunter Pillen-Zeile, Feld (hier: Text), Leiste unten. Gleiche Pille, gleiche Leiste, gleiche Maße. */
 .scr{position:fixed;inset:0;z-index:20;background:var(--bg)}
 .kst{display:grid;padding:var(--s2) var(--s2)}
-/* V13/V10: Rad passt sich immer ganz in den freien Raum ein (nie abgeschnitten, nie über dem Satz); Abstand zum Satz */
 .kst{margin-bottom:var(--s6)}
-@media(min-width:768px){.kst{margin-bottom:0;grid-row:1/-1;grid-column:1}.head{grid-row:1;position:relative;z-index:2;pointer-events:none}.panel{grid-row:2;grid-column:2}.head>*{pointer-events:auto}}/* V15/V12: Blüte nutzt auch die Höhe neben dem Kreuz */
+@media(min-width:768px){.kst{margin-bottom:0;grid-row:1/-1;grid-column:1}.head{grid-row:1;position:relative;z-index:2;pointer-events:none}.panel{grid-row:2;grid-column:2}.head>*{pointer-events:auto}}
 .kact{display:flex;gap:var(--s2);min-height:var(--pill)}
-.kact:not(:has(> :not([hidden]))){display:none}/* V16/V13: leere Knopfzeile nimmt keinen Platz weg */
+.kact:not(:has(> :not([hidden]))){display:none}
 .pl{height:var(--pill);padding:0 var(--s5);border:var(--stroke) solid var(--ink);border-radius:var(--r-pill);background:transparent;color:var(--ink);font-size:var(--fs-pill);font-weight:var(--fw-display);cursor:pointer}
 .pl:active{background:var(--ink);color:var(--bg)}
-.ktx{margin:0;min-height:var(--ktx-h,3.4em);/* V16/V13: so hoch wie der längste Satz bei dieser Breite – nicht pauschal 200 px */font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:1.12}
+.ktx{margin:0;min-height:var(--ktx-h,3.4em);font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:1.12}
 .bar{display:flex;align-items:center;width:100%;height:56px;border:0;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);padding:0 var(--s6);font-size:var(--fs-ui);font-weight:var(--fw-display);text-align:left;cursor:pointer}
 .bar::after{content:"→";margin-left:auto;font-size:var(--fs-m);font-weight:var(--fw-ui)}
 .bar.weg{visibility:hidden}
-/* V12: einheitliche Linien – alle Konturen und Striche = --stroke, auch in skalierten Zeichnungen (Rad, Regler, Icons) */
 .ringb svg path,.ic svg path,.dial .tk,.dial .nd{stroke-width:var(--stroke);vector-effect:non-scaling-stroke}
 .bar::after,.go::after,.slide::after{content:"";flex:none;width:28px;height:20px;background:currentColor;-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat;font-size:0}
-/* Hover (theme_V10): Bedienelemente treten leicht hervor – nur mit Maus/Trackpad, nicht auf dem Handy */
 @media (hover:hover){
- .tab,.pl,.pill,.ringb,.mode button,.ic,.big{transition:transform var(--hover-dur) var(--hover-ease),background .2s,color .2s,opacity .2s}
- .tab:hover,.pl:hover,.pill:hover,.ringb:hover,.mode button:hover,.ic:hover,.big:not(:disabled):hover{transform:scale(var(--hover-scale))}
- /* V11: große Felder (Farbfeld, Plus-Feld, Leisten) hovern nicht – nur ihr Griff: Schiebeknopf, Pfeil, Trenngriff */
- .bar::after,.go::after{display:inline-block;transition:transform var(--hover-dur) var(--hover-ease)}
- .bar:hover::after,.go:hover::after{transform:translateX(var(--hover-push))}
- .sk{transition:transform .35s cubic-bezier(.2,.8,.2,1),scale var(--hover-dur) var(--hover-ease)}
- .sk:not(:disabled):hover{scale:var(--hover-scale-handle)}
- .gr::before{transition:height var(--hover-dur) var(--hover-ease),width var(--hover-dur) var(--hover-ease)}
- .gr:hover::before{height:52%;width:4px}
- /* V12: Plus-Feld – die Kontur bleibt stehen, nur das Plus darin wächst */
- .add{transition:font-size var(--hover-dur) var(--hover-ease)}
- .add:hover{font-size:calc(28px * var(--hover-knob))}
- .band.none .add:hover{font-size:calc(var(--fs-xl) * var(--hover-knob))}
- .dial .kn,.dial .km,.wave .kn,.wave .km{transform-box:fill-box;transform-origin:center;transition:transform var(--hover-dur) var(--hover-ease)}
- .dial:hover .kn,.dial:hover .km,.wave:hover .kn,.wave:hover .km{transform:scale(var(--hover-knob))}
- .pad .pdk{transition:transform var(--hover-dur) var(--hover-ease)}
- .pad:hover .pdk{transform:scale(var(--hover-knob))}
+.tab,.pl,.pill,.ringb,.mode button,.ic{transition:transform var(--hover-dur) var(--hover-ease),background .2s,color .2s,opacity .2s}
+.tab:hover,.pl:hover,.pill:hover,.ringb:hover,.mode button:hover,.ic:hover{transform:scale(var(--hover-scale))}
+.bar::after,.go::after{display:inline-block;transition:transform var(--hover-dur) var(--hover-ease)}
+.bar:hover::after,.go:hover::after{transform:translateX(var(--hover-push))}
+.sk{transition:transform .35s cubic-bezier(.2,.8,.2,1),scale var(--hover-dur) var(--hover-ease)}
+.sk:not(:disabled):hover{scale:var(--hover-scale-handle)}
+.gr::before{transition:height var(--hover-dur) var(--hover-ease),width var(--hover-dur) var(--hover-ease)}
+.gr:hover::before{height:52%;width:4px}
+.add{transition:font-size var(--hover-dur) var(--hover-ease)}
+.add:hover{font-size:calc(28px * var(--hover-knob))}
+.band.none .add:hover{font-size:calc(var(--fs-xl) * var(--hover-knob))}
+.dial .kn,.dial .km,.wave .kn,.wave .km{transform-box:fill-box;transform-origin:center;transition:transform var(--hover-dur) var(--hover-ease)}
+.dial:hover .kn,.dial:hover .km,.wave:hover .kn,.wave:hover .km{transform:scale(var(--hover-knob))}
+.pad .pdk{transition:transform var(--hover-dur) var(--hover-ease)}
+.pad:hover .pdk{transform:scale(var(--hover-knob))}
 }
-/* V49: erst eine Farbe, dann der Rest */
 .tabs .tab:not([data-t=farbe]),.tabs::before,.slide{transition:opacity .45s ease,visibility .45s}
-.panel .tp,.panel .tabs{transition:opacity .45s ease}:is(.panel.waehlt,html.waehlt .panel) :is(.tp,.tabs,.slide){opacity:0!important;pointer-events:none}/* V79: Regler erst nach der Startfrage */
+.panel .tp,.panel .tabs{transition:opacity .45s ease}
+:is(.panel.waehlt,html.waehlt .panel) :is(.tp,.tabs,.slide){opacity:0!important;pointer-events:none}
 .panel.leer.nurfarbe .tabs .tab:not([data-t=farbe]),.panel.leer.nurfarbe .tabs::before,.panel.leer .slide{opacity:0;visibility:hidden;pointer-events:none}
-.slide::after{display:none!important}/* V49: kein Pfeil in der Wisch-Leiste */
-#pok{display:none}/* V49: Farbe wird beim Loslassen übernommen */
+.slide::after{display:none!important}
+#pok{display:none}
 .herz .hk.lockt{animation:locken 1.6s ease-in-out infinite}
-/* V80 */.herz .hk,.herz .welle{will-change:transform}.herz .welle{animation:none!important}.herz .hk.lockt{transition:none}
+.herz .hk,.herz .welle{will-change:transform}
+.herz .welle{animation:none!important}
+.herz .hk.lockt{transition:none}
 @keyframes locken{0%,100%{scale:1}8%{scale:1.05}16%{scale:1}24%{scale:1.035}32%{scale:1}}
-@media (prefers-reduced-motion:reduce){.herz .hk.lockt{animation:none}}
+@media (prefers-reduced-motion:reduce){
+.herz .hk.lockt{animation:none}
+}
 .wahl .eig{flex-basis:100%;margin-top:var(--s2);height:56px;border:0;border-bottom:var(--stroke) solid var(--ink);border-radius:0;background:transparent;color:var(--ink);font:inherit;font-size:var(--fs-l);padding:0}
-.wahl .eig::placeholder{color:var(--ink);opacity:1}.wahl .eig:focus-visible{outline:none;border-bottom-width:2px}.wahl .eig[hidden]{display:none}
-@media (hover:hover){.wahl .lk{transition:transform var(--hover-dur) var(--hover-ease);transform-origin:left center}.wahl .lk:hover{transform:scale(var(--hover-scale))}}
-/* V58: Benennen als ganze Seite */
+.wahl .eig::placeholder{color:var(--ink);opacity:1}
+.wahl .eig:focus-visible{outline:none;border-bottom-width:2px}
+.wahl .eig[hidden]{display:none}
+@media (hover:hover){
+.wahl .lk{transition:transform var(--hover-dur) var(--hover-ease);transform-origin:left center}
+.wahl .lk:hover{transform:scale(var(--hover-scale))}
+}
 #ovName{display:block;padding:0;background:var(--bg);z-index:30}
-#ovName .in{display:flex;flex-direction:column;gap:var(--s6);width:100%;height:100%;max-width:640px;margin:0 auto;padding:env(safe-area-inset-top) var(--margin) calc(var(--s8) + env(safe-area-inset-bottom));animation:dEin .5s cubic-bezier(.2,.7,.2,1) both}
-#ovName .head{margin-bottom:calc(var(--s6) * -1 + var(--s2))}
+#ovName .in{display:flex;flex-direction:column;width:100%;height:100%;max-width:640px;margin:0 auto;padding:env(safe-area-inset-top) var(--margin) calc(var(--s8) + env(safe-area-inset-bottom));animation:dEin .5s cubic-bezier(.2,.7,.2,1) both}
 #ovName h2{margin:0;font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l)}
-#ovName .bar{margin-top:auto;align-self:flex-end;flex:none;width:auto;gap:var(--s2);padding-left:var(--bar-in-l);padding-right:var(--bar-in-r)}
-#ovName .bar:disabled{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 var(--stroke) var(--ink);cursor:default}
-
+#ovName .bar{margin-top:auto;flex:none;width:auto;gap:var(--s2);padding-left:var(--bar-in-l);padding-right:var(--bar-in-r)}
+#ovName .bar:disabled{cursor:default}
 .herz .hfl:has(.hz:not(:empty)) .hk{background:var(--ink);box-shadow:none}
 .herz .hfl:has(.hz:not(:empty)) .hz{color:var(--bg)}
 @keyframes einbl{from{opacity:0}}
-.herz .hk{background:var(--ink);box-shadow:none}.herz .hz{color:var(--bg)}/* V67: immer gefüllt */
+.herz .hk{background:var(--ink);box-shadow:none}
+.herz .hz{color:var(--bg)}
 .scr:not([hidden]),.ov:not([hidden]){animation:einbl .4s ease both}
-@media (prefers-reduced-motion:reduce){.scr:not([hidden]),.ov:not([hidden]){animation:none}}
-/* V72: Herz-Zahl */
+@media (prefers-reduced-motion:reduce){
+.scr:not([hidden]),.ov:not([hidden]){animation:none}
+}
 .herz .hz{grid-area:1/1;font-size:var(--fs-l);line-height:var(--lh-l);font-variant-numeric:tabular-nums}
 .herz .hz small{max-width:6.5em;margin:var(--s1) auto 0;font-size:var(--fs-m);font-weight:var(--fw-ui);letter-spacing:var(--tr-text);line-height:var(--lh-text)}
-/* V72: alle Eingabefelder wie der Name der Emotion – Linie unten, Titelgröße */
 .fertig input.feld,input.feld{height:56px;padding:0;border-radius:0;box-shadow:none;border-bottom:var(--stroke) solid var(--ink);font:var(--fw-text) var(--fs-l) var(--font);letter-spacing:var(--tr-l)}
 .fertig input.feld:focus-visible,input.feld:focus-visible{box-shadow:none;border-bottom-width:2px}
 #dHin{margin-top:var(--s5);max-width:34em;text-wrap:pretty}
-/* V21: Pillen-Kette */
 .kette{position:relative;display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,3cqh,var(--s6));width:100%;max-width:520px;height:100%;container-type:size}
 .kst{place-items:stretch center}
-.glied{position:relative;z-index:1;align-self:flex-start;width:max-content;flex:none;height:min(56px,calc((100cqh - 60px) / 6));padding:0 var(--s6);border:var(--stroke) solid var(--ink);border-radius:var(--r-pill);background:var(--f,var(--bg));color:var(--t,var(--ink));
- font:inherit;font-size:clamp(20px,6.4vw,26px);font-weight:var(--fw-text);letter-spacing:var(--tr-l);cursor:pointer;white-space:nowrap;transition:transform var(--hover-dur) var(--hover-ease),opacity .25s ease}
-.glied.dim{opacity:.35}
-.glied.an{box-shadow:0 0 0 var(--stroke) var(--ink)}
+.glied{position:relative;z-index:1;align-self:flex-start;width:max-content;flex:none;padding:0 var(--s6);border:var(--stroke) solid var(--ink);border-radius:var(--r-pill);background:var(--f,var(--bg));color:var(--t,var(--ink));font:inherit;cursor:pointer;transition:transform var(--hover-dur) var(--hover-ease),opacity .25s ease}
 .glied:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .glied.neu{animation:einbl .6s ease both}
 @keyframes einbl{from{opacity:0}}
-@media (hover:hover){.glied:not([tabindex="-1"]):hover{transform:scale(var(--hover-scale-bar))}}
+@media (hover:hover){
+.glied:not([tabindex="-1"]):hover{transform:scale(var(--hover-scale-bar))}
+}
 .glied[tabindex="-1"]{cursor:default}
 .hals{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
 .hals path{fill:none;stroke:var(--ink);stroke-width:var(--stroke);stroke-linecap:round}
-/* V75: Profil-Anlage als Karte im Look der Anleitung (wie Nutzername im Netzwerk) */
 .fertig.kartig .karte{display:grid;gap:var(--s4);margin-top:var(--s2);padding:var(--s5);border-radius:var(--r-m,20px);background:var(--ink);color:var(--bg);animation:dEin .5s cubic-bezier(.2,.7,.2,1) .1s both}
 .fertig.kartig .karte .titel{margin:0;color:var(--bg);animation:none}
 .fertig.kartig .karte .txt{margin:0;color:var(--bg);animation:none}
@@ -407,75 +297,60 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .fertig.kartig .karte .lk{color:var(--bg)}
 .fertig.kartig .karte .lk:focus-visible{outline-color:var(--bg)}
 .fertig.kartig .karte .bar:focus-visible,.fertig.kartig .karte .pl:focus-visible{outline:2px solid var(--bg);outline-offset:3px}
-/* V78: schmale Bildschirme – Reiter passen (vorher ragte „Bewegung“ bei 300 px aus der Pille) */
-@media (max-width:339px){.panel .tabs{gap:var(--s1)}.panel .tabs .tab{padding:0 6px;font-size:15px;flex:1 1 auto;min-width:0}}
-.card h2.xl{font-weight:var(--fw-text)}/* V89: Titel im Grundschnitt */
-/* V90: Emotionskarte (wie im Kalender) – beim Benennen und danach. Gegenfarbe der Seite, Titel oben links, Datum · Uhrzeit, Emotion, zwei Zeilen Gedanken. */
-.ekarte{--auf:var(--bg);position:relative;flex:none;align-self:center;width:min(100%,calc((100svh - 56px - var(--pill) - var(--s8) - 3 * var(--s5) - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .75));aspect-ratio:3/4;display:flex;flex-direction:column;margin:var(--s2) 0 var(--s5);padding:calc(var(--s4) + 4px);border-radius:24px;background:var(--ink);color:var(--auf);animation:dEin .5s cubic-bezier(.2,.7,.2,1) both}
+@media (max-width:339px){
+.panel .tabs{gap:var(--s1)}
+.panel .tabs .tab{padding:0 6px;font-size:15px;flex:1 1 auto;min-width:0}
+}
+.ekarte{position:relative;flex:none;align-self:center;width:min(100%,calc((100svh - 56px - var(--pill) - var(--s8) - 3 * var(--s5) - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .75));aspect-ratio:3/4;flex-direction:column;margin:var(--s2) 0 var(--s5);color:var(--auf);animation:dEin .5s cubic-bezier(.2,.7,.2,1) both}
 .ekarte h2,.ekarte .kn{flex:none;margin:0!important;color:var(--auf);font:var(--fw-text) var(--fs-l)/var(--lh-l) var(--font);letter-spacing:var(--tr-l);overflow-wrap:anywhere}
-.ekarte h2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.ekarte textarea.kn,.ekarte textarea.kg{width:100%;min-height:0;max-height:none;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent;resize:none;outline:0;caret-color:var(--auf)}
+.ekarte textarea.kn{width:100%;min-height:0;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent;resize:none;outline:0;caret-color:var(--auf)}
 .ekarte textarea.kn{height:calc(1em * var(--lh-l));max-height:calc(2em * var(--lh-l));overflow:hidden}
 .ekarte textarea::placeholder{color:var(--auf);opacity:1}
 .ekarte textarea:focus-visible{box-shadow:none}
 .ekarte .zt,.ekarte .ged{color:var(--auf)}
-.ekarte .zt{flex:none;margin:var(--s1) 0 0;font-size:var(--fs-m);font-weight:var(--fw-ui);letter-spacing:var(--tr-text);line-height:var(--lh-text);font-variant-numeric:tabular-nums}
-.ekarte canvas{flex:1;min-height:0;width:calc(100% + 2 * (var(--s4) + 4px));margin:0 calc(-1 * (var(--s4) + 4px));display:block}
+.ekarte .zt{flex:none}
+.ekarte canvas{display:block}
 .ekarte canvas[hidden]{display:block;visibility:hidden}
-.ekarte textarea.kg{flex:none;height:calc(2em * var(--lh-text));color:var(--auf);font:var(--fw-ui) var(--fs-m)/var(--lh-text) var(--font);letter-spacing:var(--tr-text);overflow-y:auto;scrollbar-width:none}
-.ekarte textarea.kg:focus{height:calc(5em * var(--lh-text))}
-.ekarte .gw{flex:none;display:flex;align-items:flex-end;gap:var(--s3)}.ekarte .gw[hidden]{display:none}
 .ekarte .ged{flex:1;min-width:0;margin:0;max-height:calc(2em * var(--lh-text));overflow:hidden;font-size:var(--fs-m);font-weight:var(--fw-ui);letter-spacing:var(--tr-text);line-height:var(--lh-text);white-space:pre-wrap;overflow-wrap:anywhere}
-.ekarte .gw.lang .ged{max-height:calc(9em * var(--lh-text));overflow-y:auto;scrollbar-width:none}
 .ekarte .mehr{flex:none;height:32px;min-width:44px;padding:0 var(--s3);border:0;border-radius:var(--r-pill);background:transparent;box-shadow:inset 0 0 0 var(--stroke) var(--auf);color:var(--auf);font:var(--fw-ui) var(--fs-m)/1 var(--font);cursor:pointer}
-.ekarte .mehr[hidden]{display:none}.ekarte .gw.lang .mehr{background:var(--auf);color:var(--ink)}
-#ovName .in{gap:0}
-#ovName .head{margin-bottom:0}
+.ekarte .mehr[hidden]{display:none}
 #ovBild .in>.head{height:56px}
 .dank{flex:none;margin:0;font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l);text-wrap:balance;animation:dEin .5s cubic-bezier(.2,.7,.2,1) .15s both}
 .dank[hidden]{display:none}
 #ovBild:has(.dank:not([hidden])) .ekarte{width:min(100%,calc((100svh - 56px - var(--pill) - var(--s8) - 3 * var(--s5) - 2.3 * var(--fs-l) - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .75))}
-/* V92: Benennen wieder als eigene Seite – beide Felder gleich: große Schrift, eine Linie darunter */
-#ovName textarea.ug{width:100%;min-height:56px;height:auto;max-height:40vh;padding:var(--s3) 0 var(--s2);border:0;border-radius:0;box-shadow:none;border-bottom:var(--stroke) solid var(--ink);background:transparent;color:var(--ink);resize:none;outline:0;font:var(--fw-text) var(--fs-l)/var(--lh-l) var(--font);letter-spacing:var(--tr-l);overflow-y:auto;scrollbar-width:none}
+#ovName textarea.ug{width:100%;height:auto;max-height:40vh;border:0;border-radius:0;box-shadow:none;border-bottom:var(--stroke) solid var(--ink);background:transparent;color:var(--ink);resize:none;outline:0;overflow-y:auto;scrollbar-width:none}
 #ovName textarea.ug::placeholder{color:var(--ink);opacity:1}
 #ovName textarea.ug:focus-visible{box-shadow:none;border-bottom-width:2px}
-#ovName .in{gap:var(--s6)}#ovName .head{margin-bottom:calc(var(--s6) * -1 + var(--s2))}
-/* V92: Karte – vorne Titel, Datum · Uhrzeit, Emotion; hinten die Gedanken in Titelgröße */
-.ekarte .rueck{position:absolute;inset:0;padding:calc(var(--s4) + 4px);padding-top:calc(var(--s4) + 4px + 48px);overflow-y:auto;scrollbar-width:none;opacity:0;pointer-events:none}
+.ekarte .rueck{position:absolute;inset:0;padding:calc(var(--s4) + 4px);overflow-y:auto;scrollbar-width:none;opacity:0;pointer-events:none}
 .ekarte .rueck .ged{max-height:none;margin:0;font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l)}
 .ekarte.um>h2,.ekarte.um>.zt,.ekarte.um>canvas{opacity:0}
 .ekarte.um .rueck{opacity:1;pointer-events:auto}
 .ekarte.hatged{cursor:pointer}
-.ekarte .mk{position:absolute;z-index:2;right:10px;top:10px;width:48px;height:48px;display:grid;place-items:center;border:0;padding:0;background:transparent;color:var(--auf);cursor:pointer;border-radius:50%}
+.ekarte .mk{position:absolute;z-index:2;right:10px;width:48px;height:48px;display:grid;place-items:center;border:0;padding:0;background:transparent;color:var(--auf);cursor:pointer;border-radius:50%}
 .ekarte .mk[hidden]{display:none}
 .ekarte .mk svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:var(--stroke);stroke-linecap:round;stroke-linejoin:round}
-.ekarte.um .mk svg circle{fill:currentColor}.ekarte.um .mk svg path{stroke:var(--ink)}
+.ekarte.um .mk svg circle{fill:currentColor}
 .ekarte.hatged>h2{padding-right:44px}
-/* V93: Zahl liegt sicher ÜBER dem Quadrat – das Quadrat ist wegen will-change/Animation eine eigene Ebene und hat die Zahl verdeckt */
-.herz .hfl{isolation:isolate}.herz .hk,.herz .welle{position:relative;z-index:0}.herz .hz{position:relative;z-index:1}
-/* V94: Benennen wie „Wie heißt du?“ – alles in einer Karte in Gegenfarbe, oben bündig */
-#ovName .nkarte{display:grid;gap:var(--s4);margin-top:var(--s2);padding:var(--s5);border-radius:var(--r-m,20px);background:var(--ink);color:var(--bg);animation:dEin .5s cubic-bezier(.2,.7,.2,1) .1s both}
-#ovName .nkarte h2{margin:0;color:var(--bg)}
-#ovName .nkarte input[type=text],#ovName .nkarte textarea.ug{color:var(--bg);border-bottom-color:var(--bg);caret-color:var(--bg)}
-#ovName .nkarte textarea.ug::placeholder{color:var(--bg)}
+.herz .hfl{isolation:isolate}
+.herz .hk,.herz .welle{position:relative;z-index:0}
+.herz .hz{position:relative;z-index:1}
+#ovName .nkarte{display:grid;gap:var(--s4);margin-top:var(--s2);padding:var(--s5);border-radius:var(--r-m,20px);animation:dEin .5s cubic-bezier(.2,.7,.2,1) .1s both}
+#ovName .nkarte h2{margin:0}
 #ovName .nkarte .bar{margin:var(--s2) 0 0;justify-self:end;height:var(--pill);background:var(--bg);color:var(--ink);box-shadow:none}
 #ovName .nkarte .bar:disabled{background:transparent;color:var(--bg);box-shadow:inset 0 0 0 var(--stroke) var(--bg)}
 #ovName .nkarte .bar:focus-visible{outline:2px solid var(--bg);outline-offset:3px}
 #ovName .in{gap:0}
 #ovName .head{margin-bottom:0}
-/* V95: Benennen unter der Emotion; Gedanken in der Textschrift */
 #ovName.unten{background:transparent}
 #ovName.unten .in{position:relative;display:block;height:100%;padding:env(safe-area-inset-top) var(--margin) 0;animation:none}
-#ovName.unten .nkarte{position:absolute;left:var(--margin);right:var(--margin);top:var(--pt,50%);margin:0;max-height:calc(100% - var(--pt,50%) - var(--margin) - env(safe-area-inset-bottom));overflow-y:auto;scrollbar-width:none}
+#ovName.unten .nkarte{position:absolute;left:var(--margin);right:var(--margin);top:var(--pt,50%);margin:0;overflow-y:auto;scrollbar-width:none}
 body:has(#ovName.unten:not([hidden])) .app>.head,body:has(#ovName.unten:not([hidden])) #panel{visibility:hidden}
 #ovName textarea.ug{min-height:48px;padding:var(--s3) 0 var(--s2);font:var(--fw-ui) var(--fs-m)/var(--lh-text) var(--font);letter-spacing:var(--tr-text)}
-/* V96: Benennen-Feld wie die Felder beim Formen – nur Kontur, keine gefüllte Fläche */
 #ovName .nkarte{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 var(--stroke) var(--ink)}
 #ovName .nkarte h2{color:var(--ink)}
 #ovName .nkarte input[type=text],#ovName .nkarte textarea.ug{color:var(--ink);border-bottom-color:var(--ink);caret-color:var(--ink)}
 #ovName .nkarte textarea.ug::placeholder{color:var(--ink)}
 #ovName.unten .nkarte{max-height:calc(100% - var(--pt,50%) - var(--pill) - var(--s5) - var(--unten))}
-/* V96: Weiter/Speichern/Fertig überall an derselben Stelle unten rechts – auf Höhe von „Archivieren“ */
 :root{--unten:calc(var(--s5) + env(safe-area-inset-bottom))}
 .herz .hin,.fertig .in{padding-bottom:var(--unten)}
 #ovName .in{padding-bottom:var(--unten)}
@@ -483,25 +358,78 @@ body:has(#ovName.unten:not([hidden])) .app>.head,body:has(#ovName.unten:not([hid
 #ovName .bar:disabled{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 var(--stroke) var(--ink)}
 #ovName.unten .bar{position:absolute;right:var(--margin);bottom:var(--unten);margin:0}
 #ovName .bar:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-/* V96: Gedanken-Symbol statt „i“; Vorschaukarte hat die Ordnerform aus dem Kalender */
-.ekarte .mk svg .pk{fill:currentColor;stroke:none}.ekarte.um .mk svg path{fill:currentColor;stroke:currentColor}.ekarte.um .mk svg .pk{fill:var(--ink)}
-@supports (clip-path:shape(from 0 0, line to 1px 1px)){.ekarte{clip-path:shape(from 0 calc(100% - 22px), line to 0 10px, curve to 10px 0 with 0 0, line to calc(44% - 5px) 0, curve to calc(44% + 4px) 4px with 44% 0, line to calc(44% + 16px - 4px) calc(16px - 3px), curve to calc(44% + 16px + 5px) 16px with calc(44% + 16px) 16px, line to calc(100% - 22px) 16px, curve to 100% calc(16px + 22px) with 100% 16px, line to 100% calc(100% - 22px), curve to calc(100% - 22px) 100% with 100% 100%, line to 22px 100%, curve to 0 calc(100% - 22px) with 0 100%, close);border-radius:0;padding-top:calc(var(--s4) + 4px + 16px)}}
-@supports (clip-path:shape(from 0 0, line to 1px 1px)){.ekarte .mk{top:26px}}
-/* Datum und Uhrzeit groß, unten auf der Karte */
-.ekarte h2{order:0}.ekarte canvas{order:1}
-.ekarte .zt{order:2;margin:0!important;font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l)}
-/* V98: Seite nach dem Archivieren wie die anderen Seiten – Satz als Titel oben, darunter die Karte bündig links, Weiter unten rechts */
+.ekarte .mk svg .pk{fill:currentColor;stroke:none}
+.ekarte.um .mk svg path{fill:currentColor;stroke:currentColor}
+@supports (clip-path:shape(from 0 0, line to 1px 1px)){
+.ekarte{clip-path:shape(from 0 calc(100% - 22px), line to 0 10px, curve to 10px 0 with 0 0, line to calc(44% - 5px) 0, curve to calc(44% + 4px) 4px with 44% 0, line to calc(44% + 16px - 4px) calc(16px - 3px), curve to calc(44% + 16px + 5px) 16px with calc(44% + 16px) 16px, line to calc(100% - 22px) 16px, curve to 100% calc(16px + 22px) with 100% 16px, line to 100% calc(100% - 22px), curve to calc(100% - 22px) 100% with 100% 100%, line to 22px 100%, curve to 0 calc(100% - 22px) with 0 100%, close);border-radius:0;padding-top:calc(var(--s4) + 4px + 16px)}
+}
+@supports (clip-path:shape(from 0 0, line to 1px 1px)){
+.ekarte .mk{top:26px}
+}
 #ovBild .in>.head{order:0}
 #ovBild .dank{order:1;margin:var(--s2) 0 var(--s6);max-width:22ch}
-#ovBild .ekarte{order:2;align-self:center;margin:0}/* V99: Karte mittig */
+#ovBild .ekarte{order:2;align-self:center;margin:0}
 #ovBild .in>.bar{order:3}
+#ovBild .brow{order:3;margin-top:auto;display:flex;align-items:center;gap:var(--s3)}
+#ovBild .brow .bar{margin:0 0 0 auto}
+.zb{display:inline-flex;align-items:center;gap:var(--s2);height:56px;border:0;border-radius:var(--r-pill);background:transparent;color:var(--ink);box-shadow:inset 0 0 0 var(--stroke) var(--ink);font:inherit;font-size:var(--fs-ui);font-weight:var(--fw-display);cursor:pointer}
+.zb::before{content:"";flex:none;width:28px;height:20px;background:currentColor;-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat;transform:scaleX(-1)}
+.zb[hidden]{display:none}
+.zb:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (hover:hover){
+.zb{transition:transform var(--hover-dur) var(--hover-ease)}
+.zb:hover{transform:scale(var(--hover-scale-bar,1.02))}
+}
 #ovBild:not(:has(.dank:not([hidden]))) .ekarte{margin-top:var(--s2)}
-.ekarte .zt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#bOrt{display:none}/* V99: Ort nicht auf der Karte – die Zeile bleibt nur Datum und Uhrzeit (Ort wird weiter gespeichert) */
-/* V101: Schlüssel-Kette auf dem Handy – Text immer mittig in der Pille, 17 px, nie größer als die Pille; keine abgeschwächte (graue) Schrift mehr */
+.ekarte .zt{overflow:hidden;text-overflow:ellipsis}
+#bOrt{display:none}
 .glied{display:inline-flex;align-items:center;justify-content:center;height:clamp(36px,calc((100cqh - 60px) / 6),52px);font-size:var(--fs-ui);font-weight:var(--fw-ui);letter-spacing:var(--tr-text);line-height:1;white-space:nowrap}
 .glied.dim{opacity:1}
 .glied.an{border-width:var(--stroke);box-shadow:none;background:var(--ink);color:var(--bg)}
+.ekarte{isolation:isolate;background:transparent!important;border-radius:0!important;clip-path:none!important}
+.ekarte .mpk{position:absolute;z-index:-1;overflow:visible;pointer-events:none}
+.ekarte .mpk path{stroke-width:var(--stroke);stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.ekarte::after{content:none!important}
+.ekarte .mpk .kp{vector-effect:non-scaling-stroke}
+.ekarte.um .mpk .kp{opacity:1}
+.ekarte h2{order:0!important;color:var(--bg)!important}
+.ekarte .zt{order:1!important;color:var(--bg)!important}
+.ekarte canvas{order:2!important}
+.ekarte .mpk{inset:0!important;width:100%!important;height:100%!important}
+.ekarte .mk{top:26px!important}
+.ekarte .rueck{padding-top:calc(16px + var(--s4) + 48px)!important}
+.ekarte{--auf:var(--bg)}
+.ekarte .mpk path{fill:var(--ink)!important;stroke:var(--ink)!important}
+.ekarte h2,.ekarte .zt{color:var(--bg)!important}
+.ekarte .rueck .ged{color:var(--bg)!important}
+.ekarte.um .mk{color:var(--bg)!important}
+.ekarte.um .mk svg .pk{fill:var(--ink)!important}
+.ekarte{display:grid!important;column-gap:var(--s4);align-items:last baseline;padding-top:calc(16px + var(--s2))!important}
+.ekarte canvas{flex:none}
+.ekarte h2{margin:0!important;padding:0!important;line-height:var(--lh-l)!important;display:-webkit-box!important;-webkit-box-orient:vertical;overflow:hidden}
+.ekarte .zt{font-size:var(--fs-m)!important;font-weight:var(--fw-ui)!important;letter-spacing:var(--tr-text)!important;line-height:var(--lh-text)!important;font-variant-numeric:tabular-nums}
+.ekarte h2{-webkit-line-clamp:3!important}
+.ekarte{grid-template-columns:minmax(0,1fr)!important;padding-left:var(--s5)!important;padding-right:var(--s5)!important;padding-bottom:var(--s5)!important}
+.ekarte h2{grid-column:1!important}
+.ekarte .zt{grid-column:1!important;width:auto!important;text-align:left!important;margin-top:var(--s1)!important}
+.ekarte .mpk .kp{display:inline!important;fill:none!important;stroke:var(--bg)!important;stroke-width:var(--stroke)!important;stroke-linejoin:round}
+#ovBild:not(:has(.dank:not([hidden]))) .ekarte{aspect-ratio:2/3!important;margin:auto 0!important}
+#ovBild:not(:has(.dank:not([hidden]))) .brow{margin-top:0}
+#ovBild:not(:has(.dank:not([hidden]))) .ekarte{translate:0 -36px}
+.ekarte canvas{mask-composite:intersect;-webkit-mask-composite:source-in}
+.ekarte .zt{white-space:pre-line!important}
+.ekarte{grid-template-rows:auto minmax(0,1fr) auto!important;padding:28px 28px 28px!important}
+.ekarte .zt{grid-row:1!important;margin:0!important}
+.ekarte canvas{margin-top:var(--s3)!important;contain:size;min-height:0!important}
+.ekarte h2{grid-row:3!important;margin-top:var(--s3)!important}
+#ovBild .in{container-type:inline-size}
+#ovBild:not(:has(.dank:not([hidden]))) .ekarte{height:min(150cqw,calc(100svh - 56px - var(--pill) - 2 * var(--s6) - env(safe-area-inset-top) - env(safe-area-inset-bottom)))!important;width:min(100cqw,calc((100svh - 56px - var(--pill) - 2 * var(--s6) - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 2 / 3))!important}
+.ekarte canvas{grid-row:1 / -1!important;grid-column:1 / -1!important;margin:-4px -20px -20px!important;width:calc(100% + 40px)!important;height:calc(100% + 24px)!important;align-self:start!important;justify-self:start!important;z-index:0;-webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent)!important;mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent)!important}
+.ekarte .zt,.ekarte h2{position:relative;z-index:2}
+.ekarte::before{content:"";grid-row:3;grid-column:1 / -1;align-self:stretch;margin:-160px -20px -20px;z-index:1;background:linear-gradient(to top,color-mix(in srgb,var(--ink) 70%,transparent) 0,color-mix(in srgb,var(--ink) 62%,transparent) calc(100% - 160px),color-mix(in srgb,var(--ink) 30%,transparent) calc(100% - 80px),transparent 100%);pointer-events:none}
+.ekarte .rueck{padding-left:28px!important;padding-right:28px!important;padding-bottom:28px!important}
+.zb{justify-content:center;padding:0 calc(var(--bar-in-r) + 1px) 0 calc(var(--bar-in-r) - 1px)!important}
+.ekarte>.zt{margin-top:10px!important}
 </style>
 </head>
 <body>
@@ -513,7 +441,6 @@ body:has(#ovName.unten:not([hidden])) .app>.head,body:has(#ovName.unten:not([hid
   <canvas id="cv" aria-label="Live-Darstellung der Emotion"></canvas>
   <canvas id="lin" aria-hidden="true"></canvas>
  </div>
-
  <section class="panel" id="panel">
   <div class="nav">
    <nav class="tabs" role="tablist" id="tabs">
@@ -523,7 +450,6 @@ body:has(#ovName.unten:not([hidden])) .app>.head,body:has(#ovName.unten:not([hid
     <button class="tab" role="tab" data-t="bew" aria-selected="false">Bewegung</button>
    </nav>
   </div>
-
   <div class="tp" data-p="farbe" role="tabpanel">
    <div class="bandw" id="bandw">
     <div class="band" id="band"><div class="strip" id="strip"></div><button class="add" id="addl" aria-label="Farbe hinzufügen">+</button></div>
@@ -538,11 +464,9 @@ body:has(#ovName.unten:not([hidden])) .app>.head,body:has(#ovName.unten:not([hid
   <div class="tp" data-p="form" role="tabpanel" hidden></div>
   <div class="tp" data-p="kontur" role="tabpanel" hidden></div>
   <div class="tp" data-p="bew" role="tabpanel" hidden></div>
-
   <div class="slide"><span class="slbl">Archivieren</span><button class="sk" id="sv" aria-label="Emotion archivieren (Eingabetaste)" disabled></button></div>
  </section>
 </main>
-
 <div class="ov" id="ovName" hidden>
  <form class="card in" id="fName">
   <header class="head"><button type="button" class="ringb" id="nBack" aria-label="Zurück"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></header>
@@ -574,11 +498,10 @@ body:has(#ovName.unten:not([hidden])) .app>.head,body:has(#ovName.unten:not([hid
   </div>
  </div>
 </div>
-
 <div class="fertig" id="ovBild" hidden role="dialog" aria-modal="true" aria-labelledby="bName">
  <div class="in">
   <header class="head" aria-hidden="true"></header>
-  <div class="ekarte" id="bKarte">
+  <div class="ekarte" id="bKarte"><svg class="mpk" aria-hidden="true"><path/><path class="kp"/></svg>
    <h2 id="bName"></h2>
    <p class="zt" id="bZeit"></p>
    <canvas id="bCv" aria-hidden="true"></canvas>
@@ -586,7 +509,7 @@ body:has(#ovName.unten:not([hidden])) .app>.head,body:has(#ovName.unten:not([hid
    <button type="button" class="mk" id="bMk" aria-label="Gedanken zeigen" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 4h13A2.5 2.5 0 0 1 21 6.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 3.5V17h-1A2.5 2.5 0 0 1 3 14.5v-8A2.5 2.5 0 0 1 5.5 4z"/><circle class="pk" cx="8" cy="10.5" r="1.1"/><circle class="pk" cx="12" cy="10.5" r="1.1"/><circle class="pk" cx="16" cy="10.5" r="1.1"/></svg></button>
   </div>
   <p class="dank" id="bDank" hidden></p>
-  <button class="bar" id="bWeiter">Weiter</button>
+  <div class="brow"><button type="button" class="zb" id="bZur" hidden>Zurück</button><button class="bar" id="bWeiter">Weiter</button></div>
  </div>
 </div>
 <div class="scr herz" id="herz" hidden role="dialog" aria-modal="true" aria-labelledby="hT">
@@ -597,7 +520,6 @@ body:has(#ovName.unten:not([hidden])) .app>.head,body:has(#ovName.unten:not([hid
   <div class="hrow"><button class="bar" id="hOk">Weiter</button></div>
  </div>
 </div>
-
 <div class="scr herz" id="sperre" hidden role="dialog" aria-modal="true" aria-labelledby="spT">
  <div class="hin">
   <header class="head"><a class="ringb" href="../Start/start.html" aria-label="Zum Start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a></header>
@@ -605,8 +527,6 @@ body:has(#ovName.unten:not([hidden])) .app>.head,body:has(#ovName.unten:not([hid
   <p class="htx">Die nächste Emotion kannst du in <span id="spZ"></span> archivieren.</p>
  </div>
 </div>
-
-<!-- V5: Schlüssel-Ansicht (Angebot und nach dem Formen) im Aufbau der Regler-Ansicht -->
 <div class="scr" id="scr" hidden>
  <div class="app">
   <header class="head"><a class="ringb" id="scrX" href="../Start/start.html" aria-label="Zum Start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a></header>
@@ -618,12 +538,12 @@ body:has(#ovName.unten:not([hidden])) .app>.head,body:has(#ovName.unten:not([hid
   </section>
  </div>
 </div>
-
-<script>
+<script>function bildGross(K,cv){/* Emotion so groß, wie der freie Platz zwischen Datum und Titel erlaubt */const z=K.querySelector('.zt'),t=K.querySelector('h2'),c=cv.getBoundingClientRect();if(!z||!t||c.width<10)return 1;return Math.min(1.1,Math.max(.9,(t.getBoundingClientRect().top-z.getBoundingClientRect().bottom)*1.15/c.width))}
+function bildMitte(K,cv){/* senkrechte Mitte zwischen Datum oben und Titel unten, als Anteil der Bildhöhe */const z=K.querySelector('.zt'),t=K.querySelector('h2'),c=cv.getBoundingClientRect();if(!z||!t||c.height<10)return .46;return Math.max(.3,Math.min(.6,((z.getBoundingClientRect().bottom+t.getBoundingClientRect().top)/2-c.top)/c.height))}
 {
 /* V2: Regler haben nur eine Überschrift, starten alle in der Mitte. Licht ist fest (0,75). */
 const SL=[{k:'form',n:'Form'},{k:'kontur',n:'Kontur'},{k:'bew',n:'Bewegung'}];
-const START=.5,LICHT=.75,VERSION='schluessel_V88';
+const START=.5,LICHT=.75,VERSION='schluessel_V113';
 const S={};SL.forEach(s=>S[s.k]=START);S.bew=.2;/* V70: ruhigere Grundbewegung */S.ver=START;/* V7: Verästelung (senkrechte Achse im Formfeld) */
 let cols=[],wts=[],sel=-1;
 let seed=[Math.random(),Math.random(),Math.random(),Math.random()];
@@ -650,7 +570,6 @@ function planLog(typ,emotion,nach){const p=plan(),e={typ,emotion,zeit:new Date()
 const keys=()=>lj('schluessel',[]);
 function letzter(k){return keys().filter(r=>r.emotion===k).sort((a,b)=>a.gespeichert<b.gespeichert?1:-1)[0]}
 function faellig(){const n=Date.now();return plan().reihenfolge.find(k=>{const l=letzter(k);return !l||n-Date.parse(l.gespeichert)>=ZYKLUS_TAGE*864e5})||null}
-
 /* Leuchten: 'neu' = Fehler behoben (Standard), 'alt' = Aussehen wie V1–V3 (nur zum Vergleichen) */
 const LEUCHTEN=QS.get('leuchten')==='alt'?'alt':'neu';
 /* Feste Beispiele, nur für Vergleichsseiten (?demo=1|2|3) */
@@ -661,7 +580,6 @@ if(DEMO){cols=DEMO.f.slice();wts=DEMO.w.slice();Object.assign(S,DEMO.s);S.ver=0;
 /* V6: Blatt bearbeiten – im Profil angetippt und schon geformt → mit dem bisherigen Schlüssel beginnen (Farben, Anteile, Regler, Bild) */
 const VORHER=KEY&&ANLASS==='freiwillig'?letzter(KEY)||null:null;
 if(VORHER){const z=VORHER.endzustand;cols=z.farben.slice();wts=z.anteile.slice();S.form=z.regler.form;S.ver=z.regler.verzweigung;S.kontur=z.regler.kontur;S.bew=z.regler.bewegung;if(Array.isArray(VORHER.seed))seed=VORHER.seed.slice()}
-
 /* ---------- Mitschreiben (Entstehungsweg) ---------- */
 const VARIANTE=new URLSearchParams(location.search).get('variante')==='vorher'?'vorher':'nachher';
 const T0=performance.now(),BEGONNEN=new Date().toISOString(),LOG=[],lastLog={},pend={};
@@ -681,7 +599,6 @@ function zustand(){const w=weights(),OF=!cols.length;/* V79: graue Form ohne Far
  regler:{form:rnd(S.form),verzweigung:rnd(S.ver),kontur:rnd(S.kontur),bewegung:rnd(S.bew)},
  beruehrt:{form:BER.form,verzweigung:BER.ver,kontur:BER.kontur,bewegung:BER.bew},
  licht:LICHT,herzschlag:(typeof HERZ!=='undefined'&&HERZ)||{bpm,quelle:'platzhalter'}}}
-
 /* ---------- Drehregler (Halbkreis), ein großes Element pro Ansicht ---------- */
 /* V5: Regler starten unberührt (kein Zeiger, kein Startwert sichtbar). Der erste Tipp setzt den Wert direkt dort,
    wo man tippt – so gibt es keinen Ausgangswert, der die Person lenkt. */
@@ -761,7 +678,6 @@ function showTab(t){const was=TAB;TAB=t;setSec(t);tabs.forEach(b=>b.setAttribute
 tabs.forEach(b=>b.addEventListener('click',()=>{if(b.dataset.t!==TAB)showTab(b.dataset.t)}));
 tabs.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===START_ANSICHT)));
 document.querySelectorAll('.tp').forEach(p=>p.hidden=p.dataset.p!==START_ANSICHT);setSec(START_ANSICHT);
-
 const weights=()=>{const t=wts.reduce((a,b)=>a+b,0)||1;return wts.map(x=>x/t)};
 /* ---------- V7: Farbstreifen ----------
    Breite = Anteil, links = innen (Kern), rechts = außen – wie in der Darstellung.
@@ -814,7 +730,6 @@ strip.addEventListener('keydown',e=>{const h=e.target.closest('.gr'),s=e.target.
  if(e.key==='Enter'||e.key===' '){e.preventDefault();sel=i;openPk('edit')}
  else if((e.key==='ArrowLeft'&&i>0)||(e.key==='ArrowRight'&&i<cols.length-1)){e.preventDefault();const j=i+(e.key==='ArrowLeft'?-1:1);swapCols(i,j);drawCols();strip.querySelector(`.seg[data-s="${j}"]`).focus()}
  else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();removeCol(i,'taste');drawCols()}});
-
 /* Farbfeld: Farbton waagerecht, hell–dunkel senkrecht. Sättigung im ersten Schritt fest (100 %). */
 const pk=document.getElementById('pk'),fld=document.getElementById('fld'),fcv=document.getElementById('fcv'),knob=document.getElementById('knob'),pok=document.getElementById('pok'),prm=document.getElementById('prm');
 let pm=null,pi=-1,pold=null,ph=0,pl=.5;const SAT=1;
@@ -845,7 +760,6 @@ function hexHsl(hx){const [r,g,b]=[1,3,5].map(i=>parseInt(hx.substr(i,2),16)/255
  if(mx!==mn){const d=mx-mn;s2=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?((g-b)/d+(g<b?6:0)):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}return [h,s2,l]}
 function hsl(h,s,l){const f=n=>{const k=(n+h/30)%12,a=s*Math.min(l,1-l);return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,'0')};return '#'+f(0)+f(8)+f(4)}
 drawCols();
-
 /* ---------- WebGL ---------- */
 const cv=document.getElementById('cv');
 const gl=cv.getContext('webgl',{antialias:false});/* V14: Standard (vormultipliert) – wird von allen Browsern gleich auf die Seite gelegt */
@@ -989,7 +903,6 @@ void main(){
  /* Hintergrund mit leisem Schimmer */
  float dm=A*em*uOn;c*=uOn*em;
  vec3 bg=uBg+.03*(.5+.5*cos(6.2831*(p.y*.3+p.x*.18+uT*.012+vec3(0.,.33,.67))))*max(0.,1.-.7*length(p));
-
  float m=max(c.r,max(c.g,c.b));c/=max(1.,1.+(m-1.)*.85);c=clamp(c,0.,1.);
  gl_FragColor=vec4(c,dm);/* Deckkraft der Form – damit auch dunkle Farben auf hellem Grund sichtbar bleiben */
 }`;
@@ -1134,7 +1047,6 @@ function frame(){
  gl.useProgram(pr);requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-
 /* ---------- Name (Pflicht) und Speichern ---------- */
 const $=id=>document.getElementById(id);
 const ovN=$('ovName'),fN=$('fName'),nIn=$('nIn'),nOk=$('nOk'),nBack=$('nBack'),sv=$('sv'),nmShow=$('nmShow');
@@ -1144,7 +1056,7 @@ nIn.addEventListener('input',()=>{nOk.disabled=!nIn.value.trim()});
 nIn.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();if($('nGed').hidden){if(!nOk.disabled)fN.requestSubmit()}else $('nGed').focus()});
 let GEDANKEN=null;
 /* V90: Benennen direkt auf der Karte – Titel oben links, Datum · Uhrzeit, die Emotion, unten zwei Zeilen Gedanken */
-let NBILD=null;const zeitText=d=>d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'2-digit'})+'\u2002'+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});/* V99: ohne Trennpunkt – die Datumspunkte reichen */
+let NBILD=null;const zeitText=d=>d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'})+'\n'+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});/* V112: Datum, darunter Uhrzeit *//* V99: ohne Trennpunkt – die Datumspunkte reichen */
 /* V92: Gedankenfeld wächst mit */{const g=$('nGed');g.addEventListener('input',()=>{g.style.height='auto';g.style.height=g.scrollHeight+'px'})}
 /* V92: Gedanken stehen auf der Rückseite – Antippen der Karte (oder des Markers) dreht sie um */
 function karteGedanken(k,p,mk,t){k.classList.remove('um','dreht');p.textContent=t||'';mk.hidden=!t;k.classList.toggle('hatged',!!t);mk.setAttribute('aria-pressed','false');
@@ -1153,21 +1065,28 @@ function karteGedanken(k,p,mk,t){k.classList.remove('um','dreht');p.textContent=
   k.animate([{transform:'perspective(1200px) rotateY(0deg)'},{transform:'perspective(1200px) rotateY(90deg)'}],{duration:160,easing:'ease-in'}).onfinish=()=>{um();k.animate([{transform:'perspective(1200px) rotateY(-90deg)'},{transform:'perspective(1200px) rotateY(0deg)'}],{duration:240,easing:'cubic-bezier(.2,.9,.3,1)'})}};
  k.onclick=dreh;mk.onclick=e=>{e.stopPropagation();dreh()}}
 function nStop(){if(NBILD){NBILD.stop();NBILD=null}}
-function askName(){/* V95: Benennen unter der Emotion – sie bleibt oben sichtbar, die Karte liegt dort, wo vorher Farbe, Form … eingestellt wurden */ovN.classList.toggle('unten',VARIANTE!=='vorher');ovN.style.setProperty('--pt',Math.round($('panel').getBoundingClientRect().top)+'px');ovN.hidden=false;nIn.value='';$('nGed').value='';$('nGed').hidden=VARIANTE==='vorher';nOk.disabled=true;
-const g=$('nGed');g.style.height='';
- if(VARIANTE==='vorher'){$('nTitle').textContent='Wie heißt die Emotion, die du formen möchtest?';nBack.hidden=true;nOk.textContent='Los geht’s'}
- else{$('nTitle').textContent='Wie heißt diese Emotion?';nBack.hidden=false;nOk.textContent='Speichern'}
-
+function askName(behalten){/* V95: Benennen unter der Emotion – sie bleibt oben sichtbar, die Karte liegt dort, wo vorher Farbe, Form … eingestellt wurden */ovN.classList.toggle('unten',VARIANTE!=='vorher');ovN.style.setProperty('--pt',Math.round($('panel').getBoundingClientRect().top)+'px');ovN.hidden=false;if(!behalten){nIn.value='';$('nGed').value=''}$('nGed').hidden=VARIANTE==='vorher';nOk.disabled=!nIn.value.trim();
+const g=$('nGed');g.style.height='';if(behalten&&g.value)g.style.height=g.scrollHeight+'px';
+ if(VARIANTE==='vorher'){$('nTitle').textContent='Wie heißt die Emotion, die du formen möchtest?';nBack.hidden=false;nBack.setAttribute('aria-label','Zum Start');nBack.innerHTML=$('toOv').innerHTML;nOk.textContent='Los geht’s'}/* V120: auch hier ein Weg zurück zum Start */
+ else{$('nTitle').textContent='Wie heißt diese Emotion?';nBack.hidden=false;nOk.textContent='Weiter'}/* V103: gespeichert wird erst in der Vorschau */
  nIn.focus();setTimeout(()=>nIn.focus(),50)}/* V41: sofort – so öffnet auch das Handy die Tastatur */
-nBack.addEventListener('click',()=>{push('benennen_abgebrochen');ovN.hidden=true;nStop()});
+/* V103: jeder Schritt (Benennen, Vorschau) ist ein Eintrag im Verlauf – Zurück-Knopf und Zurück-Geste gehen nur einen Schritt zurück */
+let FEST=false;
+const schritt_=e=>{try{history.pushState({ebene:e},'')}catch(_){}};
+function ebene(e){if(FEST)return;
+ if(e!=='bild'&&!$('ovBild').hidden){if(BILD){BILD.stop();BILD=null}$('ovBild').hidden=true;push('vorschau_zurueck')}
+ if(e==='name'&&VARIANTE==='nachher'){if(ovN.hidden)askName(true)}
+ else if(!ovN.hidden){push('benennen_abgebrochen');ovN.hidden=true;nStop()}}
+addEventListener('popstate',ev=>ebene(ev.state&&ev.state.ebene));
+const zurueck=()=>{if(history.state&&history.state.ebene)history.back();else ebene(null)};
+nBack.addEventListener('click',()=>{if(VARIANTE==='vorher'){location.href=$('toOv').href;return}zurueck()});
 fN.addEventListener('submit',e=>{e.preventDefault();const v=nIn.value.trim();if(!v)return;
  NAME=v;GEDANKEN=($('nGed').value||'').trim()||null;push('name',{name:v,gedanken:!!GEDANKEN});ovN.hidden=true;nStop();nmShow.textContent=v;
  if(VARIANTE==='nachher')save()});
 sv.addEventListener('archivieren',()=>{if((!cols.length&&!window.NEUTRAL)||pm)return;push('speichern_gedrueckt');
  if(KEY){NAME=EN[KEY];saveKey();return}
- if(VARIANTE==='nachher')askName();else save()});
+ if(VARIANTE==='nachher'){schritt_('name');askName()}else save()});
 const _open=openPk;openPk=m=>{_open(m);sv.disabled=true;gate()};
-
 /* V84: Erstes Archivieren – in jeder Reihenfolge stimmig:
    · Nach der Startfrage bleibt die graue Form stehen, bis eine Farbe gewählt ist; alle Reiter und „Archivieren“ sind da (auch bei „Farbe“).
    · Die Plus-Erklärung kommt, sobald man das erste Mal bei „Farbe“ ist und noch keine Farbe hat – egal ob gleich oder später.
@@ -1202,28 +1121,36 @@ function uid(){try{return crypto.randomUUID()}catch(e){return Date.now().toStrin
 function laden(){try{return JSON.parse(localStorage.getItem('emotionen')||'[]')}catch(e){return[]}}
 let LAST=null;
 let ZULETZT_GESP=0;/* V102: Doppeltippen/zweimal Enter speichert nicht zweimal */
-function save(){if(performance.now()-ZULETZT_GESP<3000)return;ZULETZT_GESP=performance.now();
+function save(){if(!$('ovBild').hidden)return;/* V103: zeigt erst die Vorschau – gespeichert wird mit „Speichern“ */
  const now=performance.now();
  const rec={id:uid(),version:VERSION,teilnehmer:SP.teilnehmer(),kontext:SP.schnappschuss(),variante:{name_zeitpunkt:VARIANTE},name:NAME,
   begonnen:BEGONNEN,gespeichert:new Date().toISOString(),dauer_ms:Math.round(now-T0),
   seed,start_ansicht:window.START_GEWAEHLT||START_ANSICHT,start_angepasst:!!window.START_GEWAEHLT||START_ANGEPASST,darstellung:{leuchten:LEUCHTEN==='alt'?'alt':'nach_kontur',modus:MODUS,modus_quelle:MODUS_Q},startzustand:START_Z,endzustand:zustand(),verlauf:LOG.slice()};
- LAST=rec;let ok=true;if(GEDANKEN)rec.gedanken=GEDANKEN;/* V50: vor dem Speichern */
+ if(GEDANKEN)rec.gedanken=GEDANKEN;
+ schritt_('bild');zeigeBild(rec,true,null,true)}
+function festhalten(rec){if(performance.now()-ZULETZT_GESP<3000)return null;ZULETZT_GESP=performance.now();
+ rec.gespeichert=new Date().toISOString();rec.dauer_ms=Math.round(performance.now()-T0);rec.verlauf=LOG.slice();
+ LAST=rec;let ok=true;if(GEDANKEN)rec.gedanken=GEDANKEN;else delete rec.gedanken;/* V50: vor dem Speichern */
  try{const a=laden();a.push(rec);localStorage.setItem('emotionen',JSON.stringify(a))}catch(e){ok=false}
  if(GEDANKEN)rec.gedanken=GEDANKEN;
  {const {gedanken,...ohne}=rec;SP.senden('emotion',ohne)}/* V47: Gedanken bleiben auf dem Handy */
  SP.nachtragen('emotionen',rec.id);/* V17: an die Forschungsdatenbank; Ort/Wetter ggf. nachtragen */
  const E=laden().length>1?faellig():null;if(E)sj('schluessel_angebot',{emotion:E,nach:rec.id,zeit:new Date().toISOString()});/* V41: kommt ein paar Sekunden später auf dem Start */
- zeigeBild(rec,ok,profilDa()?null:()=>profilFragen(null))}
+ FEST=true;return ok}
 /* V40: die gerade archivierte Emotion groß und bewegt */
 let BILD=null;const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ortVon=o=>o&&o.status==='ok'&&o.name?' · '+o.name:'';
-function zeigeBild(rec,ok,weiter){const d=new Date(rec.gespeichert),V=$('ovBild');
+function zeigeBild(rec,ok,weiter,vorschau){const d=new Date(rec.gespeichert),V=$('ovBild');
  /* V90: dieselbe Karte wie beim Benennen und im Kalender */
  $('bName').textContent=rec.name;$('bZeit').innerHTML=esc(zeitText(d))+`<span id="bOrt">${esc(ortVon(rec.kontext&&rec.kontext.ort))}</span>${ok?'':'\u2002Nur in diesem Fenster gespeichert.'}`;
  karteGedanken($('bKarte'),$('bGed'),$('bMk'),rec.gedanken);
  if(!ortVon(rec.kontext&&rec.kontext.ort)&&SP.ortErlaubt())SP.kontext().then(k=>{const o=$('bOrt');if(o&&k)o.textContent=ortVon(k.ort)});
- $('bWeiter').onclick=()=>{if(BILD){BILD.stop();BILD=null}if(!weiter)return void(location.href=$('dZu').href);V.hidden=true;weiter()};
- V.hidden=false;V.classList.add('an');if(window.EmotionBild)BILD=EmotionBild($('bCv'),rec,{gegen:true});$('bWeiter').focus()}
+ const geh=w=>{if(BILD){BILD.stop();BILD=null}if(!w)return void(location.href=$('dZu').href);V.hidden=true;w()};
+ /* V103: Vorschau – Zurück unten links, Speichern unten rechts */
+ $('bZur').hidden=!vorschau;$('bZur').onclick=zurueck;$('bWeiter').textContent=vorschau?'Speichern':'Weiter';
+ $('bWeiter').onclick=vorschau?()=>{const ok=festhalten(rec);if(ok===null)return;const w=profilDa()?null:()=>profilFragen(null);
+   if(!ok){$('bZur').hidden=true;$('bZeit').append('\u2002Nur in diesem Fenster gespeichert.');$('bWeiter').textContent='Weiter';$('bWeiter').onclick=()=>geh(w);return}geh(w)}:()=>geh(weiter);
+ V.hidden=false;V.classList.add('an');if(window.EmotionBild)BILD=EmotionBild($('bCv'),rec,{gegen:true,gross:bildGross($('bKarte'),$('bCv')),mitte:bildMitte($('bKarte'),$('bCv'))});$('bWeiter').focus()}
 /* V22: Profil nach der ersten Emotion anlegen – Name nötig */
 const profilDa=()=>{const P=lj('profil',{})||{};return !!(P.angelegt||(P.name||'').trim())};/* V71: Name optional */
 let NACH_PROFIL=null;
@@ -1292,8 +1219,6 @@ function drawWheel(el,neu,tap,sel){
  haelse(el);
  if(!el._ro){el._ro=new ResizeObserver(()=>haelse(el));el._ro.observe(el);if(document.fonts)document.fonts.ready.then(()=>haelse(el))}
  if(tap)el.querySelectorAll('.bl').forEach(g=>g.addEventListener('click',ev=>{ev.stopPropagation();tap(g.dataset.k)}))}
-function ring(nach){const fw=ANLASS==='freiwillig';$('scrX').onclick=null;if(fw)$('scrX').href=PROFIL;
- zeige({neu:nach,go:fw?'Schlüsselbund':'Neue Emotion',onGo:()=>{location.href=fw?PROFIL:location.pathname}})}
 function saveKey(){if(performance.now()-ZULETZT_GESP<3000)return;ZULETZT_GESP=performance.now();const now=performance.now(),p=plan(),vs=p.verschoben[KEY]||null;
  const rec={id:uid(),typ:'schluessel',version:VERSION,teilnehmer:SP.teilnehmer(),kontext:SP.schnappschuss(),anlass:ANLASS,bearbeitet_von:VORHER?VORHER.id:null,emotion:KEY,emotion_name:EN[KEY],
   reihenfolge:p.reihenfolge.slice(),platz_in_reihenfolge:p.reihenfolge.indexOf(KEY)+1,
@@ -1307,15 +1232,13 @@ function saveKey(){if(performance.now()-ZULETZT_GESP<3000)return;ZULETZT_GESP=pe
 function zeigeKey(rec){const V=$('ovBild'),d=new Date(rec.gespeichert);
  $('bName').textContent=EN[KEY];$('bZeit').textContent=zeitText(d);/* V98: ohne „Schlüssel ·“ – passt groß in eine Zeile */karteGedanken($('bKarte'),$('bGed'),$('bMk'),null);
  const t=$('bDank');t.textContent='Danke. So fühlt sich '+EN[KEY]+' für dich an.';t.hidden=false;
- const b=$('bWeiter');b.textContent='Fertig';b.onclick=()=>{if(BILD){BILD.stop();BILD=null}location.href=ANLASS==='freiwillig'?PROFIL:$('dZu').href};
- V.hidden=false;V.classList.add('an');if(window.EmotionBild)BILD=EmotionBild($('bCv'),rec,{gegen:true});b.focus()}
+ $('bZur').hidden=true;const b=$('bWeiter');b.textContent='Fertig';b.onclick=()=>{if(BILD){BILD.stop();BILD=null}location.href=ANLASS==='freiwillig'?PROFIL:$('dZu').href};
+ V.hidden=false;V.classList.add('an');if(window.EmotionBild)BILD=EmotionBild($('bCv'),rec,{gegen:true,gross:bildGross($('bKarte'),$('bCv')),mitte:bildMitte($('bKarte'),$('bCv'))});b.focus()}
 if(KEY){nmShow.textContent=EN[KEY];nmShow.classList.add('key');document.title=EN[KEY];planLog(ANLASS==='freiwillig'?'freiwillig_begonnen':'begonnen',KEY,QS.get('nach'));
  if(ANLASS==='freiwillig'){$('toOv').href=PROFIL;$('toOv').setAttribute('aria-label','Zum Schlüsselbund')}
  /* V45: Zwischenschritt – welches Gefühl jetzt dran ist, dann erst formen */
  zeige({sel:KEY,text:satz(KEY),go:'Los',onGo:()=>{$('scr').hidden=true;planLog('zwischenschritt_los',KEY,QS.get('nach'))}});
  if(ANLASS==='freiwillig')$('scrX').href=PROFIL;setTimeout(satzPlatz,0)}
-
-
 /* ---------- Wischen zum Archivieren (verhindert versehentliches Speichern, macht Spaß) ---------- */
 (function(){const k=sv,tr=k.parentElement;let x0=0,dx=0,max=0,drag=false;
  const fire=()=>sv.dispatchEvent(new Event('archivieren'));
@@ -1403,5 +1326,8 @@ function warten(bis,dann){const S=document.getElementById('sperre'),z=document.g
  ok.addEventListener('click',()=>{if(!erg||erg.schlaege<2)return fertig({bpm:null,quelle:'nicht_getippt',taps_ms:T.map(x=>Math.round(x-(T[0]||0))),dauer_ms:Math.round(performance.now()-t0)});fertig({bpm:erg.bpm,quelle:'getippt',doppelt:erg.doppelt,schlaege:erg.schlaege,taps_ms:T.map(x=>Math.round(x-T[0])),dauer_ms:Math.round(performance.now()-t0)})});
 })();
 </script>
+<script>/* V76: Form und Kopf der großen Karte in Pixeln zeichnen */(function(){const SEL='.ekarte';function MP(w,h,o,T,R,tl,tw,rb){/* alte Form: abgerundete Ecke, geschwungener Reiter; um die halbe Strichstärke eingerückt */const x0=o,y0=o,x1=w-o,y1=h-o;return `M${x0} ${y1-rb}L${x0} ${y0+tl}Q${x0} ${y0} ${x0+tl} ${y0}L${tw-4} ${y0}Q${tw} ${y0} ${tw+4} ${y0+3}L${tw+T-3} ${T-3}Q${tw+T} ${T} ${tw+T+4} ${T}L${x1-R} ${T}Q${x1} ${T} ${x1} ${T+R}L${x1} ${y1-rb}Q${x1} ${y1} ${x1-rb} ${y1}L${x0+rb} ${y1}Q${x0} ${y1} ${x0} ${y1-rb}Z`}
+ const set=K=>{if(!K)return;const sv=K.querySelector('.mpk'),cv=K.querySelector('canvas');if(!sv||!cv)return;const w=K.offsetWidth,h=K.offsetHeight;if(!w||!h)return;const o=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--stroke'))||2)/2,tw=Math.round(.44*w);sv.setAttribute('viewBox',`0 0 ${w} ${h}`);sv.children[0].setAttribute('d',MP(w,h,o,16,22,10,tw,22));{const I=8,k=sv.children[1];k.setAttribute('d',MP(w-2*I,h-2*I,o,16,14,4,tw-1.41*I,14));k.setAttribute('transform',`translate(${I} ${I})`)}};/* Innenkontur */
+ const ro=new ResizeObserver(es=>es.forEach(e=>set(e.target.closest(SEL))));document.querySelectorAll(SEL).forEach(K=>{ro.observe(K);K.querySelectorAll('h2,.zt').forEach(x=>ro.observe(x));new MutationObserver(()=>set(K)).observe(K,{childList:true,subtree:true,characterData:true})})})();</script>
 </body>
 </html>

@@ -1,213 +1,46 @@
-/* Theme V42: Schrift Inter Tight aus dem eigenen Ordner „Schrift“ statt von Google Fonts. */
-/* THEME V41 – Nur noch zwei Schriften: Titel (--fs-l, Grundschnitt) und alles andere im Schnitt der Bedienelemente (--fw-ui 580, 17 px). --fs-s = 17 px (vorher 13). */
-/* THEME V40: Herzschlag – Hover nur über dem Quadrat selbst, nicht über der ganzen Tippfläche; kein Sprung nach jedem Schlag. */
-/* THEME V39: Seitenwechsel als weiche Blende (0,5 s, sanfte Kurve) – Seiten laufen ineinander statt zu springen. */
-/* THEME V38: Linie der unteren Leiste ohne Abdeckstreifen – Übergang zwischen den Menüseiten ruckelt nicht mehr. */
-/* THEME V37: Hover für ALLE Knöpfe zentral und gleich – gleiche Dauer und Kurve, eigene Ebene (kein Nachschärfen der Schrift), Übergang auch im deaktivierten Zustand (kein Springen, wenn ein Knopf beim Tippen aktiv/inaktiv wird). Pfeil rückt bei allen Pfeil-Knöpfen vor. */
-/* THEME V36: Hover der unteren Knöpfe ruhig – die Abdeckung links vom stehengebliebenen Knopf wächst beim Hover nicht mehr mit (sie war bildschirmbreit und zuckte); Knopf, der beim Seitenwechsel gehalten wird (.halt, Navigation V1), startet ohne Übergang vergrößert. */
-/* THEME V35: Seitenwechsel – jeder Menüknopf hat seinen eigenen Übergang: der bleibende Knopf steht still, die anderen blenden nur ein/aus (vorher wurde die ganze Leiste als Bild überblendet → Doppelbild/Ruckeln). */
-/* THEME V34: Hover weicher – länger (.34 s), sanfte Kurve, Knöpfe unten etwas weniger stark (1.08). */
-/* THEME V33: Knöpfe der unteren Reihe auf eigener Ebene (will-change) – Hover läuft ohne Ruckeln. */
-/* THEME V32: Hover auf allen Leisten (vorher nur innerhalb .app/.in – „Weiter“ unter dem Herz bewegte sich nicht). */
-/* THEME V31: Pillen gleiche Schriftgröße wie alle Bedienelemente (17 px); runde Menüknöpfe wachsen beim Hover deutlicher (wie Griffe, 1,1); Hover auch für Monatsnamen, Archivieren-Griff und Herzfläche. */
-/* ============================================================
-   THEME V30 – Kein Grau: alle abgeschwächten Töne (Text, Linien, Raster, Felder, leere Form) laufen auf Tinte bzw. Hintergrund. Kreise unten ab 430 px 56 px (so hoch wie die Leiste).
-   THEME V29 – Seitenwechsel fließend: Hintergrund sofort in Hell/Dunkel, sanftes Überblenden zwischen den Seiten; die untere Zeile bleibt dabei stehen.
-   THEME V28 – Archivieren-Leiste wird nie gestaucht (Wort und Pfeil haben immer Platz); bei sehr schmalen Bildschirmen werden die Kreise kleiner (bis 34 px).
-   THEME V27 – untere Zeile nutzt die Breite gleichmäßig: größere Kreise (52 px), Kreise und Archivieren-Leiste mit gleichen Abständen verteilt.
-   THEME V26 – Schriftgrößen bleiben bei jeder Breite gleich (der kleinere Titel unter 340 px aus V24 ist zurückgenommen).
-   THEME V25 – Untere Zeile: Die Archivieren-Leiste ist nur so breit wie Wort + Pfeil brauchen und steht rechts; der Raum
-   dazwischen gehört der Verbindungslinie. Icons ab 390 px wieder 8 px auseinander (darunter 4 px). Vorher füllte die
-   Leiste auf breiten Bildschirmen alles und die Icons standen gedrängt.
-   THEME V24 – Eine Textgröße: Text (--fs-m) 17 px wie die Bedienschrift (vorher 15) – Kalenderzahlen, Einträge, Nebenwege
-   und Leisten stehen damit in derselben Größe; Klein bleibt 13 px, Titel 30 px.
-   Hover auf allen Leisten gleich und sichtbar: die Leiste wächst leicht (1,04), der Pfeil rückt 4 px vor.
-   Unter 340 px: Seitenrand 16 px, Icons der unteren Zeile 40 px, damit Wort und Pfeil auch dort in die Leiste passen.
-   THEME V23 – Fehler behoben: Unter 370 px Breite (z. B. 360er-Android, schmales Fenster) fielen ALLE Leisten auf 12 px
-   Innenabstand zurück – Wort und Pfeil klebten am Rand, die Nebenwege standen auf anderen Kanten. Jetzt gelten 40/32 px
-   immer. Nur die kurze Archivieren-Leiste in der unteren Zeile wird unter 375 px etwas enger (28/24 px), unter 340 px
-   entfällt dort der Pfeil.
-   THEME V22 – Wort und Pfeil in den Leisten weiter nach innen: Wort 40 px vom linken Rand, Pfeilspitze 32 px vom rechten.
-   Damit „Archivieren“ in der kurzen Leiste Platz hat: Pfeil 20 px lang, Abstand der unteren Zeile 4 px.
-   THEME V21 – Leisten optisch ausgeglichen statt gleich: Wort 36 px vom linken Rand, Pfeilspitze 28 px vom rechten
-   (die Spitze ist leicht und wirkt weiter innen als sie ist). --bar-in-l / --bar-in-r sind auch die Kanten für Elemente darunter.
-   THEME V20 – Wort und Pfeil in den Leisten deutlich weiter nach innen: 32 px links und rechts (V16–19: 28 px = genau am
-   Rundungsmittelpunkt, wirkte zu weit außen). Variable --bar-in, damit Elemente darunter/daneben (z. B. „Mehr dazu“/„Ablehnen“)
-   auf dieselbe Kante gehen. Abstand in der unteren Zeile 6 px (statt 8), damit Wort + Pfeil in die kurze Leiste passen.
-   THEME V19 – Fehler aus V18 behoben: In der kurzen Leiste „Archivieren“ passten Wort + Abstand + Pfeil seit der kräftigeren
-   Schrift nicht mehr in den Innenraum (14 px zu viel) – der Pfeil wurde in den rechten Rand gedrückt (≈14 px statt 28 px vom Ende).
-   Jetzt: Icons der unteren Zeile 44 px (statt 48, weiterhin Mindest-Tippgröße), Pfeil 22 × 16 px → alles passt, der Pfeil endet
-   wie das Wort beginnt 28 px vom Rand; beim Hover rückt er nur 4 px vor.
-   THEME V18 – Schrift kräftiger (Vorbild: kompakte, fette Grotesk-Listen): hell 540/640, dunkel 480/580, auf gefüllten Flächen 580.
-   Schrift als variable Achse 400–700 geladen. Leisten: Pfeil hat rechts dieselbe Luft wie das Wort links (28 px),
-   beim Hover rückt er nur noch 6 px vor – er stößt nicht mehr an die Rundung.
-   THEME V17 – Namenspille aus V16 zurückgenommen (zwei gleich schwere schwarze Pillen nebeneinander – falsche Gewichtung).
-   Aktiver Bereich wieder als gefülltes Icon an seinem Platz. Leisten-Abstand aus V16 bleibt.
-   THEME V16 – (1) Wort in Leisten ausgewogen: Abstand links = halbe Leistenhöhe (28 px), das Wort beginnt dort, wo die Rundung endet.
-   (2) Orientierung: Der aktive Bereich steht unten als gefüllte Pille MIT Namen (Kalender, Netzwerk, Profil) an der Stelle der
-   ausgeblendeten Icons – man sieht immer, wo man ist; antippen schließt wie bisher.
-   THEME V15 – Leisten: Wort und Pfeil mit gleichem Abstand zum Rand (24 px, wie beim Archivieren), damit das Wort nicht in der Rundung klebt.
-   Helle Schrift auf gefüllter Fläche wirkt kräftiger (Überstrahlung) → dort 500 statt 570, auch im Hellmodus.
-   THEME V14 – nur noch VIER Schriftrollen in den App-Seiten (Start, Kalender, Profil, Netzwerk, Blätter):
-     Titel      --fs-l  · Grundschnitt  (je Bildschirm EIN Satz/Wort: Frage, Monat, Name, Hinweis)
-     Bedienung  --fs-ui · Auszeichnung  (Leisten, Pillen – nur was man tippt)
-     Text       --fs-m  · Grundschnitt
-     Klein      --fs-s  · Grundschnitt
-   Der kräftigere Schnitt (--fw-display) steht nur noch auf Bedienelementen. --lh-l für Titel.
-   THEME V13 – Schriftschnitt je Modus: Dunkle Schrift auf hellem Grund wirkt dünner als helle auf dunklem
-   (Überstrahlung) und war im Hellmodus zu fein neben den 2-px-Konturen. Hell daher 470/570, dunkel wie bisher 400/500.
-   Schrift als variable Achse 400–600 geladen.
-   THEME V9 – wie V8, Pillenschrift 16 px, damit vier Pillen in eine Reihe passen.
-   Vorher V8: Navigationswörter (34 px) und Linienmotiv der Felder (in V11 nicht mehr genutzt).
-   Vorher V7: wie V6, dazu Bedienschrift 17 px (iOS-Standard für Bedienelemente)
-   und große Pillen (48 px). Laufweite geöffnet (+10 bis +20/1000 em).
-   Schweizer Typografie: eine Schriftfamilie, wenige Größen
-   mit starkem Kontrast, linksbündig, festes Abstandsraster (4 px).
-   Keine Versalien-Auszeichnung, keine Mono-Schrift, kein Glas.
-   Hell- und Dunkelmodus. CI später: nur diese Datei anpassen.
-   ============================================================ */
-/* V42: Schrift liegt im Projekt (Ordner Schrift, SIL Open Font License) – nichts wird mehr von Google geladen (Datenschutz). */
 @font-face{font-family:'Inter Tight';font-style:normal;font-weight:400 700;font-display:swap;src:url("../Schrift/inter-tight-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Inter Tight';font-style:normal;font-weight:400 700;font-display:swap;src:url("../Schrift/inter-tight-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-
-:root{
-  --bar-in-l: calc(var(--s8) + var(--s2));  /* V22: Wort 40 px vom Rand (V21: 36) */
-  --bar-in-r: var(--s8);                    /* V22: Pfeilspitze 32 px vom Rand (V21: 28) */
-  color-scheme: light;
-
-  /* Oberfläche – HELL */
-  --bg: #e9e9e4;
-  --ink: #0b0b0c;
-  --ink-soft: rgba(11,11,12,.52);
-  --glass: #f3f3ef;
-  --line: rgba(11,11,12,.2);
-  --accent: #0b0b0c;
-  --accent-ink: #f3f3ef;
-  --overlay: rgba(233,233,228,.97);
-
-  /* Bedienelemente */
-  --track: rgba(11,11,12,.2);
-  --track-on: #0b0b0c;
-  --knob: #0b0b0c;
-  --knob-mark: #f3f3ef;
-  --dot: rgba(11,11,12,.22);           /* Punktraster im Formfeld */
-  --rule: rgba(11,11,12,.34);          /* Linienmotiv in Kontur- und Bewegungsfeld */
-
-  /* Darstellung der Emotion (Shader) */
-  --shader-bg: #e9e9e4;
-  --form-neutral: #8a8a85;
-
-  /* Schrift – eine Familie, zwei Schnitte */
-  --font: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --fw-text: 540;     /* V18: kräftiger (V13: 470) */
-  --fw-display: 640;
-  --fs-s: 13px;     /* Beschriftungen */
-  --fs-m: 17px;     /* Text – V24: gleich der Bedienschrift (V23: 15) */
-  --fs-pill: 16px;  /* Pillen: vier passen nebeneinander aufs Handy */
-  --fs-ui: 17px;    /* Bedienelemente: Pillen, Archivieren */
-  --fs-l: 30px;     /* Dialog-Überschriften */
-  --fs-nav: 34px;   /* Bereichswörter rund um die Emotion */
-  --nav-off: .26;   /* Deckkraft nicht gewählter Bereichswörter */
-  --fs-xl: 64px;    /* Abschnittstitel */
-  --lh-text: 1.4;
-  --lh-display: .9;
-  --lh-l: 1.12;       /* V14: Titel */
-  --tr-display: 0em;    /* V6: vorher −45, Buchstaben stießen fast aneinander */
-  --tr-l: .005em;
-  --tr-text: .012em;    /* ca. +10–20 */
-
-  /* Raster: alle Abstände aus 4 px */
-  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px;
-  --margin: 20px;   /* Seitenrand Handy */
-
-  /* Formen */
-  --r-s: 12px;
-  --r-m: 20px;
-  --r-pill: 999px;
-  --tap: 44px;      /* Mindestgröße Tippfläche (Apple HIG) */
-  --pill: 48px;     /* Höhe der Hauptpillen */
-  --stroke: 2px;    /* V12: EINE Strichstärke für alles – Konturen, Linien, Blätter, Icons, Pfeil */
-  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 20'%3E%3Cpath d='M1 10h25M18 2l8 8-8 8' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); /* V12: Pfeil als Zeichnung (Strich 2 = --stroke), statt Schriftzeichen */
-
-  /* V10/V11: Hover – nur was man anfasst, tritt hervor (Pillen, Knöpfe, Griffe). Große Felder und Leisten bleiben ruhig. */
-  --hover-scale-bar: 1.04;   /* V24: Leisten wachsen beim Hover */
-  --hover-scale: 1.06;       /* Pillen, Knöpfe, Kreuz, Blätter */
-  --hover-scale-handle: 1.08; /* V11: Schiebeknopf in der Archivieren-Leiste */
-  --hover-push: 4px;        /* V19: 4 px (V18: 6, V12: 10) – Pfeil bleibt beim Hover klar vor der Rundung */
-       /* V12: Pfeil in Leisten rückt beim Hover deutlich vor */
-  --hover-knob: 1.25;        /* Griff der Regler */
-  --hover-dur: .34s;
-  --hover-ease: cubic-bezier(.25,.8,.3,1);
-
-  /* Gemeinsame Emotionsfarben (übersetzte Sammlung) – Entwurf, CI hat das letzte Wort */
-  --emo-freude:       #f2c200;
-  --emo-wut:          #e3261b;
-  --emo-trauer:       #4f6e9e;
-  --emo-angst:        #3b2a5c;
-  --emo-ekel:         #7a8b2e;
-  --emo-ueberraschung:#13b3c4;  /* vorläufig */
-  --emo-unklar:       #9a9a96;
-}
-
+:root{--bar-in-l:calc(var(--s8) + var(--s2));--bar-in-r:var(--s8);color-scheme:light;--bg:#e9e9e4;--ink:#0b0b0c;--ink-soft:rgba(11,11,12,.52);--glass:#f3f3ef;--line:rgba(11,11,12,.2);--accent:#0b0b0c;--accent-ink:#f3f3ef;--overlay:rgba(233,233,228,.97);--track:rgba(11,11,12,.2);--track-on:#0b0b0c;--knob:#0b0b0c;--knob-mark:#f3f3ef;--dot:rgba(11,11,12,.22);--rule:rgba(11,11,12,.34);--shader-bg:#e9e9e4;--form-neutral:#8a8a85;--font:"Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;--fw-text:540;--fw-display:640;--fs-m:17px;--fs-pill:16px;--fs-ui:17px;--fs-l:30px;--fs-nav:34px;--nav-off:.26;--fs-xl:64px;--lh-text:1.4;--lh-display:.9;--lh-l:1.12;--tr-display:0em;--tr-l:.005em;--tr-text:.012em;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--margin:20px;--r-s:12px;--r-m:20px;--r-pill:999px;--tap:44px;--pill:48px;--stroke:2px;--arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 20'%3E%3Cpath d='M1 10h25M18 2l8 8-8 8' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");--hover-scale-bar:1.04;--hover-scale:1.06;--hover-scale-handle:1.08;--hover-push:4px;--hover-knob:1.25;--hover-dur:.34s;--hover-ease:cubic-bezier(.25,.8,.3,1);--emo-freude:#f2c200;--emo-wut:#e3261b;--emo-trauer:#4f6e9e;--emo-angst:#3b2a5c;--emo-ekel:#7a8b2e;--emo-ueberraschung:#13b3c4;--emo-unklar:#9a9a96}
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    color-scheme: dark;
-    --bg: #0b0b0c; --ink: #ecece6; --ink-soft: rgba(236,236,230,.52);
-    --glass: #161618; --line: rgba(236,236,230,.2);
-    --accent: #ecece6; --accent-ink: #0b0b0c; --overlay: rgba(11,11,12,.97);
-    --track: rgba(236,236,230,.2); --track-on: #ecece6; --knob: #ecece6; --knob-mark: #0b0b0c;
-    --dot: rgba(236,236,230,.22); --rule: rgba(236,236,230,.34);
-    --shader-bg: #0b0b0c; --form-neutral: #5c5c58;
-    --fw-text: 480; --fw-display: 580;
-  }
+:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b0b0c;--ink:#ecece6;--ink-soft:rgba(236,236,230,.52);--glass:#161618;--line:rgba(236,236,230,.2);--accent:#ecece6;--accent-ink:#0b0b0c;--overlay:rgba(11,11,12,.97);--track:rgba(236,236,230,.2);--track-on:#ecece6;--knob:#ecece6;--knob-mark:#0b0b0c;--dot:rgba(236,236,230,.22);--rule:rgba(236,236,230,.34);--shader-bg:#0b0b0c;--form-neutral:#5c5c58;--fw-text:480;--fw-display:580}
 }
-:root[data-theme="dark"]{
-  color-scheme: dark;
-  --bg: #0b0b0c; --ink: #ecece6; --ink-soft: rgba(236,236,230,.52);
-  --glass: #161618; --line: rgba(236,236,230,.2);
-  --accent: #ecece6; --accent-ink: #0b0b0c; --overlay: rgba(11,11,12,.97);
-  --track: rgba(236,236,230,.2); --track-on: #ecece6; --knob: #ecece6; --knob-mark: #0b0b0c;
-  --dot: rgba(236,236,230,.22); --rule: rgba(236,236,230,.34);
-  --shader-bg: #0b0b0c; --form-neutral: #5c5c58;
-  --fw-text: 480; --fw-display: 580;
-}
-
-/* V14: Schriftrollen als Klassen – gleiche Werte auf allen Seiten */
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b0b0c;--ink:#ecece6;--ink-soft:rgba(236,236,230,.52);--glass:#161618;--line:rgba(236,236,230,.2);--accent:#ecece6;--accent-ink:#0b0b0c;--overlay:rgba(11,11,12,.97);--track:rgba(236,236,230,.2);--track-on:#ecece6;--knob:#ecece6;--knob-mark:#0b0b0c;--dot:rgba(236,236,230,.22);--rule:rgba(236,236,230,.34);--shader-bg:#0b0b0c;--form-neutral:#5c5c58;--fw-text:480;--fw-display:580}
 .titel{margin:0;font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l)}
 .text{margin:0;font-size:var(--fs-m);font-weight:var(--fw-text)}
 .klein{margin:0;font-size:var(--fs-s);font-weight:var(--fw-text)}
-
-/* V15: Leisten einheitlich – gleicher Innenabstand links und rechts, gefüllte Flächen im Schnitt 500 */
-.app .bar,.in .bar{padding-left:var(--bar-in-l);padding-right:var(--bar-in-r)}/* V16: links = halbe Höhe */
-@media (max-width:374px){.app .reihe .bar{padding-left:calc(var(--s6) + var(--s1));padding-right:var(--s6)}}
-@media (max-width:339px){:root{--margin:16px}.app .reihe{--pill:42px}.app .reihe .bar{padding-left:var(--s5);padding-right:18px}}
-/* V24: Hover auf allen Leisten: Leiste wächst leicht, Pfeil rückt vor (Pfeil-Regel steht in den Seiten) */
-@media (hover:hover){.bar:not(:disabled){transition:transform var(--hover-dur) var(--hover-ease)}
- .bar:not(:disabled):hover{transform:scale(var(--hover-scale-bar))}/* V32: alle Leisten, auch in Fenstern (z. B. „Weiter“ unter dem Herz) */}
+.app .bar,.in .bar{padding-left:var(--bar-in-l);padding-right:var(--bar-in-r)}
+@media (max-width:374px){
+.app .reihe .bar{padding-left:calc(var(--s6) + var(--s1));padding-right:var(--s6)}
+}
+@media (max-width:339px){
+:root{--margin:16px}
+.app .reihe{--pill:42px}
+.app .reihe .bar{padding-left:var(--s5);padding-right:18px}
+}
+@media (hover:hover){
+.bar:not(:disabled){transition:transform var(--hover-dur) var(--hover-ease)}
+.bar:not(:disabled):hover{transform:scale(var(--hover-scale-bar))}
+}
 .bar:not(:disabled),.tab[aria-pressed=true],.rb[aria-current=page],.mode button[aria-pressed=true]{font-weight:580}
-
-
-/* V19: Platz in der Leiste – kleinere Icons in der Zeile, schlankerer Pfeil */
 .reihe{--pill:52px}
-@media (min-width:430px){.reihe{--pill:56px}}
-@media (max-width:389px){.reihe{--pill:46px}}
+@media (min-width:430px){
+.reihe{--pill:56px}
+}
+@media (max-width:389px){
+.reihe{--pill:46px}
+}
 .app .reihe{gap:var(--s1);justify-content:space-between}
 .app .reihe .bar{flex:none;width:auto;margin-left:0;white-space:nowrap}
 .app .reihe .rb{flex:0 1 var(--pill);width:auto;height:auto;aspect-ratio:1;min-width:34px}
 .app .bar::after,.in .bar::after{width:20px;height:16px}
-
-/* V27: Seiten mit stehengebliebenem Icon (Kalender, Netzwerk, Profil …) – Kreise sitzen wie auf dem Start verteilt;
-   die Linie beginnt am sichtbaren Icon: links davon wird sie mit der Hintergrundfarbe abgedeckt. */
-.app .reihe.zu::before{left:var(--s6)}
-/* V38: keine Abdeckung mehr – sie flog beim Seitenwechsel als breiter Streifen mit dem Knopf mit. Die Linie beginnt jetzt direkt am Knopf (Navigation V2 misst --zu-l). */
 .app .reihe.zu::before{left:var(--zu-l,var(--s6))}
-
-@media (hover:hover){.reihe .rb.halt{transform:scale(var(--hover-scale-handle));transition:none}.reihe .bar.halt{transform:scale(var(--hover-scale-bar));transition:none}}
-
-/* V29: Seitenwechsel ohne Aufblitzen – sanft überblenden (Browser mit View Transitions), untere Zeile bleibt stehen */
+@media (hover:hover){
+.reihe .rb.halt{transform:scale(var(--hover-scale-handle))}
+.reihe .bar.halt{transform:scale(var(--hover-scale-bar));transition:none}
+}
 html{background:var(--bg)}
 @view-transition{navigation:auto}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.5s;animation-timing-function:cubic-bezier(.4,0,.2,1)}/* V39: weiche Blende statt harter Schnitt */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.5s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
 main.app>.unten{view-transition-name:unten}
 ::view-transition-group(unten){animation-duration:.5s}
 .unten .rb[aria-label^="Kalender"]{view-transition-name:nav-kal}
@@ -215,44 +48,37 @@ main.app>.unten{view-transition-name:unten}
 .unten .rb[aria-label^="Profil"]{view-transition-name:nav-prof}
 .unten .reihe .bar{view-transition-name:nav-arch}
 ::view-transition-group(nav-kal),::view-transition-group(nav-netz),::view-transition-group(nav-prof),::view-transition-group(nav-arch){animation-duration:.5s;animation-timing-function:cubic-bezier(.25,.8,.3,1)}
-@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
-
-/* V30: kein Grau in der App – abgeschwächte Töne laufen auf Tinte (Linien, Text, Raster) bzw. Hintergrund (Felder).
-   Höhere Gewichtung als die Hell/Dunkel-Blöcke, damit es in beiden Modi gilt. */
-html:root:root{--ink-soft:var(--ink);--line:var(--ink);--track:var(--ink);--dot:var(--ink);--rule:var(--ink);--glass:var(--bg);--form-neutral:var(--ink)}
-
-/* V31: eine Bedienschrift */
-html:root:root{--fs-pill:var(--fs-ui)}
-/* V31: Hover sichtbarer bzw. vollständig */
-@media (hover:hover){
- .rb:not(.weg){transition:transform var(--hover-dur) var(--hover-ease),background .2s,color .2s;will-change:transform;backface-visibility:hidden}/* V33: eigene Ebene – kein Ruckeln/Nachschärfen beim Hover */
- .reihe .bar{will-change:transform;backface-visibility:hidden}
- .ringb,.mode button{transition:transform var(--hover-dur) var(--hover-ease),background .2s,color .2s}
- .ringb:hover,.mode button:hover{transform:scale(var(--hover-scale))}/* V33: zentral statt in jeder Seite */
- .rb:not(.weg):hover{transform:scale(var(--hover-scale-handle))}
- #mName{transition:transform var(--hover-dur) var(--hover-ease);transform-origin:left center}
- #mName:hover{transform:scale(var(--hover-scale))}
- .slide:hover .sk{scale:var(--hover-scale-handle)}/* scale statt transform: das Ziehen nutzt transform */
- .hfl .hk{transition:transform var(--hover-dur) var(--hover-ease),background .2s}
- .hfl .hk:hover{transform:scale(var(--hover-scale-bar))}/* V40: nur über dem Quadrat; transform statt scale – das Wabbeln (scale) springt danach nicht mehr auf die Hover-Größe */
+@media (prefers-reduced-motion:reduce){
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
 }
-/* V31: schmale Bildschirme – Reiter rücken enger, Schrift bleibt gleich groß */
-/* Reiter behalten Abstand und Innenraum (wie auf breiten Bildschirmen); nur die Schrift wird auf sehr schmalen etwas kleiner */
-@media (max-width:359px){html:root:root{--fs-pill:15px}}
-@media (max-width:339px){.tabs .tab{padding:0 10px}}
-
-/* V36: Schriftschnitte einheitlich – drei Stufen: Text 540 · Knöpfe/Pillen 580 · Betonung (Zahlen, Überschriften) 640.
-   Vorher hatten gleiche Knöpfe auf verschiedenen Seiten 580 oder 640 und Pillen 540 oder 640. */
+html:root:root{--ink-soft:var(--ink);--line:var(--ink);--track:var(--ink);--dot:var(--ink);--rule:var(--ink);--glass:var(--bg);--form-neutral:var(--ink)}
+html:root:root{--fs-pill:var(--fs-ui)}
+@media (hover:hover){
+.rb:not(.weg){transition:transform var(--hover-dur) var(--hover-ease),background .2s,color .2s;will-change:transform;backface-visibility:hidden}
+.reihe .bar{will-change:transform;backface-visibility:hidden}
+.ringb,.mode button{transition:transform var(--hover-dur) var(--hover-ease),background .2s,color .2s}
+.ringb:hover,.mode button:hover{transform:scale(var(--hover-scale))}
+.rb:not(.weg):hover{transform:scale(var(--hover-scale-handle))}
+#mName{transition:transform var(--hover-dur) var(--hover-ease);transform-origin:left center}
+#mName:hover{transform:scale(var(--hover-scale))}
+.slide:hover .sk{scale:var(--hover-scale-handle)}
+.hfl .hk{transition:transform var(--hover-dur) var(--hover-ease),background .2s}
+.hfl .hk:hover{transform:scale(var(--hover-scale-bar))}
+}
+@media (max-width:359px){
+html:root:root{--fs-pill:15px}
+}
+@media (max-width:339px){
+.tabs .tab{padding:0 10px}
+}
 .tour-ok,.kok,.aus,.pill,.pl,.lk,.tab,.bar,#nOk,#dFertig,#dGe,#dBildL,#kGo,#dOk,#hOk,#bWeiter,#aGo,#eJa{font-weight:580!important}
-
-/* V37: ein Hover für alle Knöpfe */
 :is(.rb:not(.weg),.bar,.ringb,.kok,.kweg,.aus,.pill,.pl,.lk,.ein,.tour-ok,.tour-weg,.tour-zu,.tour-wahl,.mode button,.stat button.k){transition:transform var(--hover-dur) var(--hover-ease),background-color .2s,color .2s,box-shadow .2s!important;backface-visibility:hidden}
 @media (hover:hover){
- :is(.rb:not(.weg),.bar,.ringb,.kok,.kweg,.aus,.pill,.pl,.lk,.tour-ok,.tour-weg,.tour-zu,.tour-wahl){will-change:transform}
- :is(.kok,.tour-ok,.bar)::after{transition:transform var(--hover-dur) var(--hover-ease)}
- :is(.kok,.tour-ok):not(:disabled):hover::after{transform:translateX(var(--hover-push))}
- .reihe .rb.halt{transition:none!important}
+:is(.rb:not(.weg),.bar,.ringb,.kok,.kweg,.aus,.pill,.pl,.lk,.tour-ok,.tour-weg,.tour-zu,.tour-wahl){will-change:transform}
+:is(.kok,.tour-ok,.bar)::after{transition:transform var(--hover-dur) var(--hover-ease)}
+:is(.kok,.tour-ok):not(:disabled):hover::after{transform:translateX(var(--hover-push))}
+.reihe .rb.halt{transition:none!important}
 }
-
 :root{--fw-ui:580;--fs-s:17px}
 .text,.klein{font-weight:var(--fw-ui)}
+html.laedt *,html.laedt *::before,html.laedt *::after{transition:none!important}

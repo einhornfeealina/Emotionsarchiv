@@ -1,3 +1,6 @@
+/* emotion_bild V9: Bewegung läuft nach einem Neustart nahtlos weiter (an der Uhr statt Zufallsstart).
+*/
+/* Emotion_Bild V8: Option {gross:z} – Emotion z-mal größer (Maß ist die schmalere Seite); Option {mitte:y} – senkrechte Mitte der Emotion als Anteil von oben (Standard .5), z. B. um sie zwischen Schrift zu setzen; das Raster rechnet bei gross so, dass die Vorab-Bilder genauso groß sind wie das laufende Bild. */
 /* Emotion_Bild V7: Raster zeichnet auf Wunsch nur sichtbare Flächen ({nurSichtbar:true}), pausiert im Hintergrund und kann die Auflösung begrenzen ({dpr}). */
 /* Emotion_Bild V6: auch das Raster (viele kleine Flächen) kann in der Gegenfarbe zeichnen ({gegen:true}) – für die Archivmappen im Profil. */
 /* Emotion_Bild V5: Option {gegen:true} – zeichnet für eine Karte in der Gegenfarbe der Seite (schwarz im Hellen, weiß im Dunkeln). */
@@ -12,7 +15,7 @@
 (function(){
 const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const FS=`precision highp float;
-uniform vec2 uR;uniform float uT,uF,uK,uB,uL;uniform vec4 uSd;uniform vec3 uAvg;uniform float uBr,uHb,uMode;uniform vec3 uC[6];uniform float uS[6];uniform int uN;
+uniform vec2 uR;uniform float uZ;uniform vec2 uM;uniform float uT,uF,uK,uB,uL;uniform vec4 uSd;uniform vec3 uAvg;uniform float uBr,uHb,uMode;uniform vec3 uC[6];uniform float uS[6];uniform int uN;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
 float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*ns(p);p=p*2.03+17.;a*=.5;}return s;}
@@ -73,7 +76,7 @@ vec3 pal(float x,float bw){vec3 c=uC[0];
  return c;
 }
 void main(){
- vec2 p=(gl_FragCoord.xy-.5*uR)/min(uR.x,uR.y)*1.8;
+ vec2 p=(gl_FragCoord.xy-uM*uR)/min(uR.x,uR.y)*1.8/uZ;
  /* V7: kein sichtbarer Rahmen – die Emotion blendet vor dem Bildrand weich aus */
  vec2 gc=gl_FragCoord.xy;float em=smoothstep(0.,.2,min(min(gc.x,uR.x-gc.x),min(gc.y,uR.y-gc.y))/min(uR.x,uR.y));
  float t=tm();
@@ -184,15 +187,16 @@ let TH=theme();addEventListener('modus',()=>{TH=theme()});
 function zustand(r){const z=(r&&r.endzustand)||{},rg=z.regler||{},cols=(z.farben||[]).slice(0,6),w0=(z.anteile||cols.map(()=>1)).slice(0,cols.length),ws=w0.reduce((a,b)=>a+b,0)||1;
  return {cols,w:w0.map(v=>v/ws),cur:{form:+rg.form||0,ver:+rg.verzweigung||0,kontur:rg.kontur==null?.5:+rg.kontur,bew:+rg.bewegung||0,licht:.75},
   sd:Array.isArray(r&&r.seed)&&r.seed.length>=4?r.seed:[.31,.62,.17,.83],alt:(r&&r.darstellung&&r.darstellung.leuchten)==='alt',
-  bpm:(z.herzschlag&&+z.herzschlag.bpm)||72,lastT:null,bph:0,brph:0,tph:Math.random()*20,spk:0,fls:1,jx:0,jy:0,stops:[0,.4,.7,.8,.9,.95],fc:0}}
+  bpm:(z.herzschlag&&+z.herzschlag.bpm)||72,lastT:null,bph:null,brph:0,tph:null,spk:0,fls:1,jx:0,jy:0,stops:[0,.4,.7,.8,.9,.95],fc:0}}
 /* Zeichner: ein WebGL-Kontext, zeichnet einen Zustand in seine Fläche */
 function Zeichner(cv){
- const gl=cv.getContext('webgl',{antialias:false,premultipliedAlpha:true,preserveDrawingBuffer:true});if(!gl)return null;
+ const gl=cv.getContext('webgl',{antialias:false,premultipliedAlpha:true,preserveDrawingBuffer:true});if(!gl||gl.isContextLost())return null;
+ /* V10: freigegebener Kontext darf wiederhergestellt werden – sonst bleibt eine wiederverwendete Fläche (Vorschau, große Karte) beim zweiten Öffnen weiß */if(!cv._lh){cv._lh=1;cv.addEventListener('webglcontextlost',e=>e.preventDefault())}
  function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o}
  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
  const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
  const al=gl.getAttribLocation(pr,'p');
- const U={};['uR','uT','uF','uK','uB','uL','uSd','uC','uS','uN','uBr','uHb','uMode','uTm','uFl','uJ','uOn','uBg','uLt','uV'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+ const U={};['uR','uT','uF','uK','uB','uL','uSd','uC','uS','uN','uBr','uHb','uMode','uTm','uFl','uJ','uOn','uBg','uLt','uV','uZ','uM'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));let ZZ=1,MX=.5,MY=.5;
  const bp=gl.createProgram();gl.attachShader(bp,sh(gl.VERTEX_SHADER,VS));gl.attachShader(bp,sh(gl.FRAGMENT_SHADER,BFS));gl.linkProgram(bp);
  const bal=gl.getAttribLocation(bp,'p');
  const BU={};['uTx','uDir','uRes','uG','uT','uBl','uBA','uCl','uBM','uLt','uBgC'].forEach(n=>BU[n]=gl.getUniformLocation(bp,n));
@@ -220,10 +224,11 @@ function Zeichner(cv){
   let cum=0,j=1;const ns=[0];for(let b=0;b<256&&j<w.length;b++){cum+=h[b]/tot;while(j<w.length&&cum>=tg[j]){ns.push((b+.5)/255);j++}}
   while(ns.length<w.length)ns.push(1);for(let i=0;i<w.length;i++)S.stops[i]=(S.fc<10?ns[i]:S.stops[i]+(ns[i]-S.stops[i])*.35)}
  const cc=new Float32Array(18),st=new Float32Array(6);
- function zeichne(S){const n=S.cols.length,cur=S.cur;gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+ function zeichne(S){const n=S.cols.length,cur=S.cur;gl.useProgram(pr);gl.uniform1f(U.uZ,ZZ);gl.uniform2f(U.uM,MX,MY);gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
   cc.fill(0);for(let i=0;i<n;i++)cc.set(rgb(S.cols[i])||TH.neutral,i*3);if(!n)cc.set(TH.neutral,0);
   gl.uniform3fv(U.uBg,TH.bg);gl.uniform1f(U.uLt,TH.lt);
   const nt=performance.now()/1000,dt=S.lastT==null?.016:Math.min(.1,nt-S.lastT);S.lastT=nt;
+  /* V9: Bewegung hängt an der Uhr statt an einem Zufallsstart – wird ein Bild neu gestartet (Scrollen, Ansicht wechseln), läuft es nahtlos weiter statt zu springen */if(S.tph==null){S.tph=S.sd[0]*20+nt*(.1+3.8*Math.pow(cur.bew,1.4));S.bph=(nt*S.bpm/60)%1;S.brph=(nt*S.bpm/60/4.5)%1}
   S.bph=(S.bph+dt*S.bpm/60)%1;S.brph=(S.brph+dt*S.bpm/60/4.5)%1;
   const hb=.7*(Math.exp(-Math.pow((S.bph-.08)/.11,2))+.5*Math.exp(-Math.pow((S.bph-.32)/.13,2)));
   gl.uniform1f(U.uHb,Math.min(1,hb));gl.uniform1f(U.uBr,Math.sin(S.brph*6.2832));
@@ -241,15 +246,21 @@ function Zeichner(cv){
   const R=Math.pow(1-cur.kontur,1.4)*.028*Math.min(GW,GH),sp=R/4.2,bs=.045*Math.min(GW,GH)/3;
   if(!S.alt){pass(RT[0],RT[1],bs,0,0,nt%1000);pass(RT[1],RT[2],0,bs,0,nt%1000)}
   if(sp>.3){pass(RT[0],RT[1],sp*1.3,0,0,nt%1000);pass(RT[1],null,0,sp*1.3,1,nt%1000)}else pass(RT[0],null,0,0,1,nt%1000)}
- return {gl,groesse,zeichne,weg(){const e=gl.getExtension('WEBGL_lose_context');if(e)e.loseContext()}}}
+ return {gl,groesse,zeichne,zoom(z){ZZ=z||1},mitte(x,y){MX=x;MY=y},weg(){const e=gl.getExtension('WEBGL_lose_context');if(e){cv._lc=e;e.loseContext()}}}}
 
 /* eine Emotion, eigene Fläche */
 /* V5: EmotionBild(cv, eintrag, {gegen:true}) – für Karten in der Gegenfarbe der Seite (hell: schwarze Karte, dunkel: weiße Karte). Grund = Schriftfarbe der Seite. */
 function gegenTheme(){const cs=getComputedStyle(document.documentElement),bg=rgb(cs.getPropertyValue('--ink').trim())||[.92,.92,.9],ne=rgb(cs.getPropertyValue('--form-neutral').trim())||[.35,.35,.376];
  return {bg,neutral:ne,lt:(.2126*bg[0]+.7152*bg[1]+.0722*bg[2])>.5?1:0}}
-window.EmotionBild=function(cv,r,o){o=o||{};const Z=Zeichner(cv);if(!Z)return {stop(){}};const S=zustand(r);let raf=0,aus=false,GT=o.gegen?gegenTheme():null;
+window.EmotionBild=function(cv,r,o){o=o||{};
+ /* V10: Fläche hatte schon ein Bild, dessen Kontext freigegeben wurde → erst wiederherstellen, dann starten */
+ const alt=cv._lh&&cv.getContext('webgl');if(alt&&alt.isContextLost()){let echt=null,ab=false;
+  cv.addEventListener('webglcontextrestored',()=>{if(ab){const e=alt.getExtension('WEBGL_lose_context');if(e){cv._lc=e;e.loseContext()}return}echt=EmotionBild(cv,r,o)},{once:true});
+  const e=cv._lc;cv._lc=null;if(e)try{e.restoreContext()}catch(_){}
+  return {stop(){ab=true;if(echt)echt.stop()}}}
+ const Z=Zeichner(cv);if(!Z)return {stop(){}};const S=zustand(r);if(o.gross)Z.zoom(o.gross);if(o.mitte!=null)Z.mitte(.5,1-o.mitte);let raf=0,aus=false,GT=o.gegen?gegenTheme():null;
  const neuT=()=>{if(o.gegen)GT=gegenTheme()};addEventListener('modus',neuT);
- const gr=()=>{const dpr=Math.min(devicePixelRatio||1,1.5),b=cv.getBoundingClientRect();Z.groesse(b.width*dpr,b.height*dpr)};gr();const ro=new ResizeObserver(gr);ro.observe(cv);
+ const gr=()=>{const dpr=Math.min(devicePixelRatio||1,1.5),r=cv.getBoundingClientRect(),b={width:cv.clientWidth||r.width,height:cv.clientHeight||r.height};Z.groesse(b.width*dpr,b.height*dpr)};/* V8: Layoutgröße ohne Skalierung messen – sonst wird ein verkleinert gestartetes Bild pixelig */gr();const ro=new ResizeObserver(gr);ro.observe(cv);
  (function frame(){if(aus)return;if(GT){const alt=TH;TH=GT;Z.zeichne(S);TH=alt}else Z.zeichne(S);if(!still())raf=requestAnimationFrame(frame)})();
  return {stop(){aus=true;cancelAnimationFrame(raf);ro.disconnect();removeEventListener('modus',neuT);Z.weg()}}};
 
@@ -257,7 +268,7 @@ window.EmotionBild=function(cv,r,o){o=o||{};const Z=Zeichner(cv);if(!Z)return {s
 window.EmotionBild.raster=function(liste,o){o=o||{};const AUS=o.ausschnitt||.62,PRO=o.proBild||3,WECHSEL=o.wechsel||6000;
  const cv=document.createElement('canvas'),Z=Zeichner(cv);if(!Z||!liste.length)return {stop(){}};
  let GT=o.gegen?gegenTheme():null;const neuT=()=>{if(o.gegen)GT=gegenTheme()};addEventListener('modus',neuT);/* V6: Raster auch in Gegenfarbe (Karten) */
- const F=liste.map(({ziel,eintraege})=>({ziel,ctx:ziel.getContext('2d'),S:eintraege.map(zustand),i:0,sicht:true,fertig:false}));let raf=0,aus=false,k=0,t0=performance.now();
+ const F=liste.map(({ziel,eintraege,mitte})=>({ziel,mitte,ctx:ziel.getContext('2d'),S:eintraege.map(zustand),i:0,sicht:true,fertig:false}));let raf=0,aus=false,k=0,t0=performance.now();
  /* V7: nur sichtbare Flächen zeichnen (alle anderen einmal, dann Pause) und Auflösung begrenzen – hält die Seite flüssig */
  let io=null;if(o.nurSichtbar&&'IntersectionObserver' in window){io=new IntersectionObserver(es=>es.forEach(e=>{const f=F.find(x=>x.ziel===e.target);if(f)f.sicht=e.isIntersecting}),{rootMargin:'40px'});F.forEach(f=>io.observe(f.ziel))}
  const DPR=o.dpr||1.5;
@@ -267,7 +278,7 @@ window.EmotionBild.raster=function(liste,o){o=o||{};const AUS=o.ausschnitt||.62,
   const n=Math.min(Q.length,PRO),ws=Math.floor((performance.now()-t0)/WECHSEL);
   for(let m=0;m<n;m++){const f=Q[k++%Q.length],b=f.ziel.getBoundingClientRect();f.fertig=true;if(b.width<2)continue;
    const w=Math.round(b.width*dpr),h=Math.round(b.height*dpr);if(f.ziel.width!==w||f.ziel.height!==h){f.ziel.width=w;f.ziel.height=h}
-   const G=Math.round(Math.max(w,h)/AUS);Z.groesse(G,G);f.i=ws%f.S.length;if(GT){const alt=TH;TH=GT;Z.zeichne(f.S[f.i]);TH=alt}else Z.zeichne(f.S[f.i]);
+   const G=Math.round(Math.max(w,h)/AUS);Z.groesse(G,G);if(o.gross)Z.zoom(o.gross*Math.min(w,h)/G);{const sh0=G*AUS*h/Math.max(w,h),m=f.mitte!=null?f.mitte:.5;Z.mitte(.5,1-((G-sh0)/2+m*sh0)/G)}/* V8: gleiche Mitte wie das laufende Bild */f.i=ws%f.S.length;if(GT){const alt=TH;TH=GT;Z.zeichne(f.S[f.i]);TH=alt}else Z.zeichne(f.S[f.i]);
    const sw=G*AUS*w/Math.max(w,h),sh=G*AUS*h/Math.max(w,h);f.ctx.clearRect(0,0,w,h);f.ctx.drawImage(cv,(G-sw)/2,(G-sh)/2,sw,sh,0,0,w,h)}
   if(!still()||F.some(f=>!f.fertig))raf=requestAnimationFrame(frame)}
  raf=requestAnimationFrame(frame);
