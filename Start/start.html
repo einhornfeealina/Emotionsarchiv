@@ -213,7 +213,7 @@ addEventListener('pagehide',()=>{try{sessionStorage.setItem('app_offen',String(D
  let zu=false;const weg=()=>{if(zu)return;zu=true;
   const rest=()=>{H.classList.add('introaus');H.classList.remove('intro','frageweg','phase-f');
    setTimeout(()=>{if(typeof zeig==='function')zeig(true)},500);/* Pfeil zeichnet sich, wenn die Seite steht */
-   setTimeout(()=>H.classList.remove('introaus'),900);if(H.classList.contains('erst'))setTimeout(()=>nameMarke(true),1600)};
+   setTimeout(()=>{H.classList.remove('introaus');/* V112: Farbflut ganz entfernen – Safari (iPhone) färbt sonst die Leisten oben und unten weiter in ihrer Farbe */const f=document.getElementById('flut');if(f)f.remove();requestAnimationFrame(()=>{document.documentElement.style.backgroundColor='var(--bg)';requestAnimationFrame(()=>document.documentElement.style.backgroundColor='')})},900);if(H.classList.contains('erst'))setTimeout(()=>nameMarke(true),1600)};
   if(H.classList.contains('erst'))return rest();
   if(!H.classList.contains('phase-f'))return rest();H.classList.add('frageweg');const fl=flutZieh();setTimeout(rest,fl?1100:700)};/* V87: erst Frage weg, dann Startseite */
  /* V95: Farbflut aus den eigenen Farben (die Bausteine der Form) */
