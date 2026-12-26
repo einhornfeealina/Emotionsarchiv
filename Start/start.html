@@ -373,7 +373,7 @@ frage();
 if(window.ANL<4)try{localStorage.setItem('anleitung_lief','1')}catch(_){}
 /* V53: Tour – kleine Fenster erklären, was man wo und warum macht */
 
-function startTour(){if(!window.Tour||startTour.lief||window.ANL>=4)return;const frei=()=>$('ovE').hidden&&(window.FREI_SEIT?Date.now()-FREI_SEIT>1800:true)&&!document.documentElement.classList.contains('intro');startTour.lief=true;const a=window.ANL;
+function startTour(){if(!window.Tour||startTour.lief||window.ANL>=4)return;/* V115: erst nach der Einwilligung und ganz nach dem Startbild – vorher schlüpfte die Tour in die Lücke zwischen Startbild und „Hallo“ (v. a. wenn der Tab im Hintergrund lag und die Animation stand) */const frei=()=>{const H=document.documentElement.classList;return !!(window.SP&&SP.einwilligung())&&$('ovE').hidden&&(window.FREI_SEIT?Date.now()-FREI_SEIT>1800:true)&&!H.contains('intro')&&!H.contains('introaus')&&document.visibilityState!=='hidden'};startTour.lief=true;const a=window.ANL;
  
  setTimeout(()=>{
   const WIEDER=localStorage.getItem('tour_wieder')==='1';

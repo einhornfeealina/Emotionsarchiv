@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<script>try{const m=localStorage.getItem('modus');if(m==='dark'||m==='light')document.documentElement.dataset.theme=m}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>archive of emotions – Look</title>
+<link rel="stylesheet" href="../Theme/theme.css">
+<!-- Look V1: Übersicht über den Look der App (Schrift, Größen, Farben, Abstände, Bedienelemente, Bewegung, Regeln).
+     Alle Werte werden live aus dem Theme gelesen – ändert sich das Theme, stimmt diese Seite automatisch. -->
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:var(--fs-ui);font-weight:var(--fw-ui);letter-spacing:var(--tr-text);line-height:var(--lh-text);font-variant-numeric:tabular-nums}
+.seite{max-width:1100px;margin:0 auto;padding:28px var(--margin) 120px}
+.kopf{display:flex;align-items:flex-start;gap:var(--s4);flex-wrap:wrap}
+.wm{margin:0;font-size:var(--fs-l);font-weight:var(--fw-display);line-height:var(--lh-display);letter-spacing:-.01em;color:inherit;text-decoration:none}
+.kopf .rechts{margin-left:auto;display:flex;gap:var(--s2);flex-wrap:wrap}
+.pl{height:44px;display:inline-flex;align-items:center;gap:var(--s2);padding:0 var(--s4);border:0;border-radius:var(--r-pill);box-shadow:inset 0 0 0 var(--stroke) var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:var(--fs-ui);font-weight:var(--fw-ui);cursor:pointer;text-decoration:none;white-space:nowrap}
+.pl.voll,.pl[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pl:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (hover:hover){.pl{transition:transform var(--hover-dur) var(--hover-ease)}.pl:hover{transform:scale(var(--hover-scale))}}
+nav.inh{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s6)}
+h1{margin:28px 0 var(--s4);font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l)}
+h2{margin:72px 0 var(--s5);font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l);scroll-margin-top:var(--s6)}
+h3{margin:0 0 var(--s2);font-size:var(--fs-ui);font-weight:var(--fw-display)}
+p{margin:0}
+.w{font-weight:var(--fw-display)}
+code{font:inherit;font-weight:var(--fw-display)}
+/* Schrift */
+.probe{font-size:var(--fs-xl);font-weight:var(--fw-text);line-height:var(--lh-display);letter-spacing:var(--tr-display);overflow-wrap:anywhere;margin:var(--s4) 0 var(--s6)}
+.zeichen{font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l);overflow-wrap:anywhere}
+.schnitte{display:grid;gap:var(--s5);margin-top:var(--s6)}
+.schnitt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s4);align-items:baseline;padding-bottom:var(--s4);border-bottom:var(--stroke) solid var(--ink)}
+.schnitt .bsp{font-size:var(--fs-l);line-height:var(--lh-l);letter-spacing:var(--tr-l)}
+/* Größen */
+.groessen{display:grid;gap:var(--s6)}
+.gz{display:grid;gap:var(--s2)}
+.gz .bsp{overflow-wrap:anywhere}
+/* Farben */
+.farben{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--s4)}
+.fb{display:grid;gap:var(--s2)}
+.fb i{display:block;aspect-ratio:1.4;border-radius:var(--r-m);box-shadow:inset 0 0 0 var(--stroke) var(--ink)}
+.modi{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--s4)}
+.modus{display:grid;gap:var(--s4);padding:var(--s5);border-radius:var(--r-m)}
+.modus .titel2{font-size:var(--fs-l);line-height:var(--lh-l);letter-spacing:var(--tr-l)}
+.modus .zeilen{display:grid;gap:var(--s1)}
+.modus .z{display:flex;justify-content:space-between;gap:var(--s3)}
+/* Abstände */
+.abst{display:grid;gap:var(--s3)}
+.ab{display:grid;grid-template-columns:110px 1fr;gap:var(--s3);align-items:center}
+.ab i{display:block;height:24px;background:var(--ink);border-radius:2px}
+.formen{display:flex;gap:var(--s5);flex-wrap:wrap;align-items:flex-end}
+.formen .fo{display:grid;gap:var(--s2);justify-items:start}
+.formen .fo i{display:block;width:96px;height:64px;box-shadow:inset 0 0 0 var(--stroke) var(--ink)}
+/* Bedienelemente */
+.teile{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--s6) var(--s5)}
+.teil{display:grid;gap:var(--s3);align-content:start}
+.teil .buehne{display:flex;gap:var(--s2);flex-wrap:wrap;align-items:center;min-height:64px}
+.bar{height:var(--pill);display:inline-flex;align-items:center;gap:var(--s4);padding:0 var(--s6) 0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);font:inherit;font-weight:580;cursor:pointer}
+.bar svg{width:24px;height:18px;fill:none;stroke:currentColor;stroke-width:var(--stroke);stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){.bar{transition:transform var(--hover-dur) var(--hover-ease)}.bar:hover{transform:scale(var(--hover-scale-bar))}}
+.ringb{width:var(--tap);height:var(--tap);display:inline-grid;place-items:center;border:0;background:transparent;color:var(--ink);cursor:pointer;padding:0}
+.ringb svg,.rb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:var(--stroke);stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){.ringb{transition:transform var(--hover-dur) var(--hover-ease)}.ringb:hover{transform:scale(var(--hover-scale-handle))}}
+.rb{width:var(--pill);height:var(--pill);display:inline-grid;place-items:center;border-radius:50%;box-shadow:inset 0 0 0 var(--stroke) var(--ink);color:var(--ink)}
+.rb.an{background:var(--ink);color:var(--bg)}
+.feld{width:100%;height:56px;border:0;border-bottom:var(--stroke) solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:var(--fs-l);font-weight:var(--fw-text);padding:0;border-radius:0;outline:0}
+.karte{width:100%;max-width:240px;aspect-ratio:3/4;border-radius:var(--r-m);background:var(--ink);color:var(--bg);padding:var(--s4);font-size:var(--fs-l);font-weight:var(--fw-text);line-height:var(--lh-l);letter-spacing:var(--tr-l)}
+.schieber{position:relative;width:100%;height:var(--stroke);background:var(--ink);margin:20px 0}
+.schieber::after{content:"";position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px;border-radius:50%;background:var(--ink)}
+/* Bewegung */
+.bew{display:flex;gap:var(--s6);flex-wrap:wrap;align-items:center;margin-top:var(--s4)}
+/* Regeln */
+.regeln{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--s6) var(--s5)}
+.regeln ul{margin:0;padding-left:1.1em;display:grid;gap:var(--s2)}
+.tab-w{overflow-x:auto;margin-top:var(--s4)}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{text-align:left;padding:var(--s2) var(--s3) var(--s2) 0;vertical-align:top}
+th{font-weight:var(--fw-display);border-bottom:var(--stroke) solid var(--ink)}
+.erkl{max-width:720px;margin-bottom:var(--s5)}
+</style>
+</head>
+<body>
+<div class="seite">
+ <header class="kopf">
+  <a class="wm" href="../index.html">archive of<br>emotions</a>
+  <div class="rechts" role="group" aria-label="Modus der Vorschau">
+   <button class="pl" type="button" data-m="light">Hell</button>
+   <button class="pl" type="button" data-m="dark">Dunkel</button>
+  </div>
+ </header>
+ <h1>Look</h1>
+ <p class="erkl">So sieht die App aus. Alle Werte kommen direkt aus dem Theme (<code id="thName">Theme</code>). Ändert sich dort etwas, stimmt auch diese Seite. „Hell“ und „Dunkel“ schalten nur diese Vorschau um.</p>
+ <nav class="inh" aria-label="Abschnitte">
+  <a class="pl" href="#schrift">Schrift</a><a class="pl" href="#groessen">Größen</a><a class="pl" href="#farben">Farben</a><a class="pl" href="#abstaende">Abstände und Formen</a><a class="pl" href="#teile">Bedienelemente</a><a class="pl" href="#bewegung">Bewegung</a><a class="pl" href="#regeln">Regeln</a>
+ </nav>
+
+ <h2 id="schrift">Schrift</h2>
+ <p class="erkl"><span class="w">Inter Tight</span>, eine einzige Schriftfamilie für alles. Liegt als eigene Datei im Ordner <code>Schrift</code> (kein Laden von Google), variabler Schnitt 400 bis 700. Lizenz: SIL Open Font License 1.1, frei nutzbar, auch in der App. Ersatz, falls sie nicht lädt: <span id="ersatz"></span>.</p>
+ <p class="probe">archive of emotions</p>
+ <p class="zeichen">ABCDEFGHIJKLMNOPQRSTUVWXYZ ÄÖÜ<br>abcdefghijklmnopqrstuvwxyz äöüß<br>0123456789 · – „“ ? ! % € →</p>
+ <div class="schnitte" id="schnitte"></div>
+
+ <h2 id="groessen">Größen</h2>
+ <p class="erkl">Nur zwei Schriften: groß für Titel (ein Satz pro Bildschirm) und 17 px für alles andere. Die Größen ändern sich nie mit der Bildschirmbreite; bei Platzmangel werden Abstände kleiner, nicht die Schrift.</p>
+ <div class="groessen" id="groessen_l"></div>
+ <div class="tab-w"><table id="typTab"><thead><tr><th>Rolle</th><th>Größe</th><th>Zeilenabstand</th><th>Laufweite</th><th>Schnitt</th></tr></thead><tbody></tbody></table></div>
+
+ <h2 id="farben">Farben</h2>
+ <p class="erkl">Zwei Farben tragen die ganze Oberfläche: Hintergrund und Tinte. Karten stehen immer in der Gegenfarbe (hell schwarz, dunkel weiß). Keine graue Schrift, keine grauen Flächen.</p>
+ <div class="modi" id="modi"></div>
+ <h3 style="margin-top:var(--s8)">Grundgefühle</h3>
+ <p class="erkl">Farben der sechs Grundgefühle, z. B. für Auswertungen. In der App bestimmen die Menschen ihre Farben selbst.</p>
+ <div class="farben" id="emo"></div>
+
+ <h2 id="abstaende">Abstände und Formen</h2>
+ <p class="erkl">Abstände im 4-px-Raster. Eine einzige Strichstärke für alle Konturen, Linien und Icons.</p>
+ <div class="abst" id="abst"></div>
+ <h3 style="margin-top:var(--s8)">Rundungen und Größen</h3>
+ <div class="formen" id="formen"></div>
+
+ <h2 id="teile">Bedienelemente</h2>
+ <div class="teile">
+  <div class="teil"><h3>Pillen</h3><div class="buehne"><button class="pl" type="button">Farbe</button><button class="pl voll" type="button">Form</button></div><p>Umriss = wählbar, gefüllt = gewählt. Inaktiv ist Umriss ohne Füllung, nie blass. Nur so breit wie ihr Wort.</p></div>
+  <div class="teil"><h3>Hauptknopf</h3><div class="buehne"><button class="bar" type="button">Archivieren<svg viewBox="0 0 28 20" aria-hidden="true"><path d="M1 10h25M18 2l8 8-8 8"/></svg></button></div><p>Gefüllte Leiste mit gezeichnetem Pfeil, unten rechts. Wort und Pfeil mit Abstand zum Rand.</p></div>
+  <div class="teil"><h3>Navigation unten</h3><div class="buehne"><span class="rb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5h13a2.5 2.5 0 0 1 2.5 2.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-11A2.5 2.5 0 0 1 5.5 5zM3 10h18M8 3v4M16 3v4"/></svg></span><span class="rb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11.5a3.3 3.3 0 1 0 0-6.6 3.3 3.3 0 0 0 0 6.6zM2.8 20c.5-3.3 3-5.4 6.2-5.4s5.7 2.1 6.2 5.4M15.6 4.9a3.3 3.3 0 0 1 0 6.6M17.4 14.8c2.1.6 3.5 2.5 3.8 5.2"/></svg></span><span class="rb an"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c.6-3.7 3.6-6 7.5-6s6.9 2.3 7.5 6"/></svg></span></div><p>Runde Icon-Knöpfe, die eigene Seite gefüllt. Auf jeder Seite pixelgleich am selben Platz.</p></div>
+  <div class="teil"><h3>Schließen und Zurück</h3><div class="buehne"><button class="ringb" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button><button class="ringb" type="button" aria-label="Zurück"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div><p>Immer oben links, frei stehend, nie im Kreis.</p></div>
+  <div class="teil"><h3>Eingabefeld</h3><div class="buehne"><input class="feld" aria-label="Beispiel Eingabe" value="Vorfreude"></div><p>Nur eine Linie unten, Titelgröße. Leer, wenn die Frage schon darüber steht.</p></div>
+  <div class="teil"><h3>Schieber</h3><div class="buehne"><div class="schieber" aria-hidden="true"></div></div><p>Linie mit rundem Knopf, startet in der Mitte, ohne beschriftete Enden.</p></div>
+  <div class="teil"><h3>Karte</h3><div class="buehne"><div class="karte">Vorfreude</div></div><p>In der Gegenfarbe der Seite. Fragen und Entscheidungen innerhalb einer Seite als dunkle Karte oder als Blatt von unten.</p></div>
+ </div>
+
+ <h2 id="bewegung">Bewegung</h2>
+ <p class="erkl">Nur was man anfasst, reagiert: Pillen, Knöpfe, Kreuz, Griffe. Große Flächen und Felder bewegen sich nicht. Hover gibt es nur mit Maus. Bedienelemente bewegen sich nie von selbst, nur die Emotion lebt.</p>
+ <div class="tab-w"><table id="bewTab"><thead><tr><th>Was</th><th>Wert</th></tr></thead><tbody></tbody></table></div>
+ <div class="bew"><button class="pl" type="button">Pille (Maus drüber)</button><button class="bar" type="button">Leiste<svg viewBox="0 0 28 20" aria-hidden="true"><path d="M1 10h25M18 2l8 8-8 8"/></svg></button><button class="ringb" type="button" aria-label="Griff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
+
+ <h2 id="regeln">Regeln</h2>
+ <div class="regeln">
+  <div><h3>Aufbau</h3><ul><li>Inhalt oben bündig, Titel immer an derselben Stelle.</li><li>Oben rechts Hell/Dunkel, unten eine Zeile: Kalender, Netzwerk, Profil und „Archivieren“.</li><li>Unten nur, was der Daumen braucht.</li><li>Abläufe in Schritte teilen, Inhalte weich nacheinander einblenden.</li></ul></div>
+  <div><h3>Typografie</h3><ul><li>Schweizer Typografie: eine Familie, wenige Größen, linksbündig, klares Raster.</li><li>Keine Großbuchstaben-Zeilen, keine Nummerierung von Schritten.</li><li>Namen nie umbrechen.</li><li>Keine kleinen Erklärsätze unter einer Frage, lieber ein großer Satz.</li></ul></div>
+  <div><h3>Farbe und Linie</h3><ul><li>Nur Hintergrund und Tinte, kein Grau.</li><li>Eine Strichstärke für alles.</li><li>Wenige Linien.</li><li>Farbflächen weich ineinanderlaufend wie die Farbform auf dem Start, keine harten Nähte.</li></ul></div>
+  <div><h3>Texte</h3><ul><li>Kurz und mit Nutzen für die Person formuliert.</li><li>Nicht lenken: keine Vorschläge zu Farbe, Form oder Gefühl.</li><li>Keine Floskeln, die Oberfläche ist die Rückmeldung.</li></ul></div>
+ </div>
+</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id),R=document.documentElement;
+const v=n=>getComputedStyle(R).getPropertyValue(n).trim();
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* Theme-Datei: Name anzeigen und Werte für Hell und Dunkel auslesen */
+const link=document.querySelector('link[rel=stylesheet]');$('thName').textContent=link.getAttribute('href').split('/').pop();
+let HELL={},DUNKEL={};
+const block=(css,sel)=>{const i=css.indexOf(sel);if(i<0)return{};const a=css.indexOf('{',i),b=css.indexOf('}',a),o={};css.slice(a+1,b).split(';').forEach(x=>{const k=x.indexOf(':');if(k>0&&x.trim().startsWith('--'))o[x.slice(0,k).trim()]=x.slice(k+1).trim()});return o};
+const modusWert=(n,m)=>m==='dark'?(DUNKEL[n]||HELL[n]):HELL[n];
+
+function schnitte(){const t=[['Titel','--fw-text','Grundschnitt für große Titel'],['Bedienung und Text','--fw-ui','alles in 17 px'],['Betonung','--fw-display','Hervorhebungen, Wortmarke']];
+ const m=R.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+ $('schnitte').innerHTML=t.map(([n,k,b])=>`<div class="schnitt"><p class="bsp" style="font-weight:var(${k})">${n}</p><p>${esc(v(k))}<br>${b}</p></div>`).join('')+
+  `<p>Im Dunkelmodus ist die Schrift etwas leichter (Titel ${esc(DUNKEL['--fw-text']||'–')}, Betonung ${esc(DUNKEL['--fw-display']||'–')}), weil helle Schrift auf dunklem Grund kräftiger wirkt. Gerade zu sehen: ${m==='dark'?'Dunkel':'Hell'}.</p>`;
+ $('ersatz').textContent=v('--font').split(',').slice(1).map(s=>s.replace(/"/g,'').trim()).join(', ')}
+
+function groessen(){const g=[['Titel','--fs-l','--lh-l','--tr-l','--fw-text','Wie heißt diese Emotion?'],['Text und Bedienung','--fs-m','--lh-text','--tr-text','--fw-ui','Deine Gedanken bleiben immer privat. Sie bleiben nur auf diesem Gerät.'],['Pille','--fs-pill','--lh-text','--tr-text','--fw-ui','Farbe · Form · Kontur · Bewegung'],['Groß (Start)','--fs-xl','--lh-display','--tr-display','--fw-text','archive of emotions']];
+ $('groessen_l').innerHTML=g.map(([n,fs,lh,tr,fw,t])=>`<div class="gz"><h3>${n} · ${esc(v(fs))}</h3><p class="bsp" style="font-size:var(${fs});line-height:var(${lh});letter-spacing:var(${tr});font-weight:var(${fw})">${esc(t)}</p></div>`).join('');
+ $('typTab').tBodies[0].innerHTML=g.map(([n,fs,lh,tr,fw])=>`<tr><td>${n}</td><td>${esc(v(fs))}</td><td>${esc(v(lh))}</td><td>${esc(v(tr))}</td><td>${esc(v(fw))}</td></tr>`).join('')}
+
+function farben(){const F=[['--bg','Hintergrund'],['--ink','Tinte (Schrift, Linien, gefüllte Knöpfe)'],['--glass','Fläche'],['--overlay','Abdeckung hinter Blättern'],['--form-neutral','Form ohne Farbe']];
+ $('modi').innerHTML=[['light','Hell'],['dark','Dunkel']].map(([m,n])=>{const bg=modusWert('--bg',m),ink=modusWert('--ink',m);
+  return`<div class="modus" style="background:${esc(bg)};color:${esc(ink)};box-shadow:inset 0 0 0 var(--stroke) ${esc(ink)}"><p class="titel2">${n}</p><div class="zeilen">${F.map(([k,b])=>`<p class="z"><span>${b}</span><span>${esc(modusWert(k,m)||'–')}</span></p>`).join('')}</div>
+   <div style="display:flex;gap:var(--s2);flex-wrap:wrap"><span class="pl" style="color:${esc(ink)};box-shadow:inset 0 0 0 var(--stroke) ${esc(ink)}">Pille</span><span class="pl" style="background:${esc(ink)};color:${esc(bg)};box-shadow:none">gewählt</span></div></div>`}).join('');
+ const E=[['freude','Freude'],['trauer','Trauer'],['wut','Wut'],['angst','Angst'],['ekel','Ekel'],['ueberraschung','Überraschung'],['unklar','unklar']];
+ $('emo').innerHTML=E.map(([k,n])=>`<div class="fb"><i style="background:var(--emo-${k});box-shadow:none"></i><p>${n}<br>${esc(v('--emo-'+k))}</p></div>`).join('')}
+
+function abstaende(){const S=['--s1','--s2','--s3','--s4','--s5','--s6','--s8','--margin'];
+ $('abst').innerHTML=S.map(k=>`<div class="ab"><p>${k==='--margin'?'Rand':k.replace('--s','Stufe ')} · ${esc(v(k))}</p><i style="width:var(${k})"></i></div>`).join('');
+ $('formen').innerHTML=[['--r-s','Rundung klein'],['--r-m','Rundung Karte']].map(([k,n])=>`<div class="fo"><i style="border-radius:var(${k})"></i><p>${n} · ${esc(v(k))}</p></div>`).join('')+
+  `<div class="fo"><i style="border-radius:var(--r-pill);height:var(--pill)"></i><p>Pille · Höhe ${esc(v('--pill'))}</p></div>`+
+  `<div class="fo"><i style="width:var(--tap);height:var(--tap);border-radius:50%"></i><p>Tippfläche · ${esc(v('--tap'))}</p></div>`+
+  `<div class="fo"><i style="width:96px;height:0;box-shadow:none;border-top:var(--stroke) solid var(--ink)"></i><p>Strichstärke · ${esc(v('--stroke'))}</p></div>`}
+
+function bewegung(){const B=[['Pille wächst beim Hover auf','--hover-scale'],['Leiste wächst auf','--hover-scale-bar'],['Griff / Kreuz wächst auf','--hover-scale-handle'],['Schiebeknopf wächst auf','--hover-knob'],['Pfeil rückt vor','--hover-push'],['Dauer','--hover-dur'],['Verlauf','--hover-ease']];
+ $('bewTab').tBodies[0].innerHTML=B.map(([n,k])=>`<tr><td>${n}</td><td>${esc(v(k))}</td></tr>`).join('')}
+
+function alles(){schnitte();groessen();farben();abstaende();bewegung();
+ const m=R.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+ document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===m)))}
+document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{R.dataset.theme=b.dataset.m;alles()}));/* nur Vorschau, wird nicht gespeichert */
+fetch(link.href).then(r=>r.text()).then(css=>{HELL=block(css,':root{');DUNKEL=block(css,':root[data-theme="dark"]')}).catch(()=>{}).finally(()=>{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(alles);else alles()});
+alles();
+})();
+</script>
+</body>
+</html>
