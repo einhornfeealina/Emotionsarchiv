@@ -1,3 +1,4 @@
+/* Statistik V28: alle gesperrten Mappen stehen da, jede mit eigenem Ladebalken; Antippen blendet kurz ein, wie viele Emotionen bis zu ihr fehlen. */
 /* Statistik V26: beim Freischalten blendete die Rückseite (Satz) kurz mit ein und lag über der Vorderseite – sie bleibt jetzt verborgen. */
 /* Statistik V25: Wochenrückblick mit Jahreszahl (16.12. – 23.12.2026). */
 /* Statistik V24: Mappen: Umdrehen-Pfeil statt Info-i oben rechts. */
@@ -177,7 +178,7 @@ if(!document.getElementById('statCss')){const st=$e('style');st.id='statCss';st.
 .stat .zu .mp{inset:calc(var(--stroke) / 2);width:calc(100% - var(--stroke));height:calc(100% - var(--stroke))}
 .stat .zu .mp .kp{stroke-linejoin:round}
 .stat .zu .bahn{height:10px;border-radius:var(--r-pill,999px);background:transparent;box-shadow:inset 0 0 0 var(--stroke) var(--ink)}
-.stat .zu .bahn i{border-radius:inherit}
+.stat .zu .bahn i{border-radius:inherit} .stat .zu .sl,.stat .zu .bahn{transition:opacity .3s ease} .stat .zu .hz{position:absolute;inset:14% 9% 6%;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:var(--fs-ui);font-weight:var(--fw-ui);line-height:1.2;letter-spacing:var(--tr-text);color:var(--ink);opacity:0;transition:opacity .3s ease;pointer-events:none} .stat .zu.sagt .hz{opacity:1} .stat .zu.sagt .sl,.stat .zu.sagt .bahn{opacity:0} .stat .zu:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .stat{grid-template-columns:repeat(2,minmax(0,1fr));max-width:330px;column-gap:var(--s4);row-gap:var(--s4)}
 @media (min-width:600px){.stat{grid-template-columns:repeat(3,minmax(0,1fr));max-width:500px}}
 .stat-gross{max-width:none}
@@ -289,12 +290,14 @@ window.Statistik=function(el){const E=lade(),N=E.length,F=felder(E);let gesehen=
  const esc_=e=>{if(e.key==='Escape')zu()};addEventListener('keydown',esc_);
  const naechste=F.find(f=>!f.frei&&f.braucht!==false)||F.find(f=>!f.frei);
  REIHE=0;let rg=0;/* V21: Reihenfolge von oben nach unten */F.forEach((f,i)=>{if(f.frei){frei++;const d=karte(f,i);d.dataset.t=f.t;if(NEU.has(f.t)&&!SPIEL.has(f.t))entsperren(d,rg++);else if(frei>gesehen)d.classList.add('neu');d.querySelector('.ka').addEventListener('click',()=>auf(f,i,d));el.append(d)}});
- if(naechste){const d=$e('div','k zu');d.style.setProperty('--n',frei);const fehlt=Math.max(0,naechste.ab-N);d.setAttribute('role','img');
-  d.setAttribute('aria-label',fehlt?`Nächste Karte – noch ${fehlt} ${fehlt===1?'Emotion':'Emotionen'}`:'Nächste Karte, noch gesperrt');
-  d.innerHTML=MAPPE(true)+SCHLOSS+`<span class="bahn" style="--p:${Math.max(0,Math.min(1,N/naechste.ab)).toFixed(3)}"><i></i></span>`;
-  /* V12: kein erklärender Satz – antippen lässt nur das Schloss kurz wackeln */
-  d.addEventListener('click',()=>{if(window.haptik)haptik(6);melde('karte_gesperrt_getippt',{fehlt});const l=d.querySelector('.sl');if(l&&l.animate)l.animate([{transform:'rotate(0)'},{transform:'rotate(-12deg)'},{transform:'rotate(10deg)'},{transform:'rotate(-6deg)'},{transform:'rotate(0)'}],{duration:420,easing:'ease-out'})});
-  el.append(d)}
+ /* V28: alle gesperrten Mappen mit eigenem Ladebalken – man sieht, wie viel noch kommt. Antippen blendet kurz ein, wie viele Emotionen bis zu dieser Mappe fehlen (neutral, nur Fortschritt). */
+ let zn=frei;F.forEach(f=>{if(f.frei)return;const d=$e('div','k zu');d.style.setProperty('--n',zn++);const fehlt=Math.max(0,f.ab-N);
+  const satz=fehlt?`Noch ${fehlt} ${fehlt===1?'Emotion':'Emotionen'} bis zu dieser Mappe.`:(f.ohne||'Diese Mappe öffnet sich, sobald es dazu etwas zu zeigen gibt.');
+  d.setAttribute('role','button');d.tabIndex=0;d.setAttribute('aria-label','Gesperrte Mappe. '+satz);
+  d.innerHTML=MAPPE(true)+SCHLOSS+`<span class="bahn" style="--p:${Math.max(0,Math.min(1,N/f.ab)).toFixed(3)}"><i></i></span><p class="hz" aria-hidden="true">${satz}</p>`;
+  let T=0;const sag=()=>{if(window.haptik)haptik(6);melde('karte_gesperrt_getippt',{fehlt,mappe:f.t});clearTimeout(T);d.classList.add('sagt');T=setTimeout(()=>d.classList.remove('sagt'),2800)};
+  d.addEventListener('click',sag);d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sag()}});
+  el.append(d)});
  /* V12: kein Info-Satz bei leerem Archiv */
  /* lange Werte passen sich der Karte an */
  function passen(r){(r||el).querySelectorAll('.kw').forEach(w=>{w.style.fontSize='';const k=w.parentElement,pw=k.clientWidth-parseFloat(getComputedStyle(k).paddingLeft)*2;if(w.scrollWidth>pw){const fs=parseFloat(getComputedStyle(w).fontSize);w.style.fontSize=Math.max(12,fs*pw/w.scrollWidth-.3).toFixed(1)+'px'}})}

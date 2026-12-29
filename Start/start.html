@@ -6,6 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Emotionen</title>
 <link rel="stylesheet" href="../Theme/theme.css">
+<script>/* V117: Link aus einer Bestätigungs- oder Passwort-Mail landet hier (z. B. weil die Mail auf die Startadresse zeigt) → mit der Anmeldung im Link weiter ins Netzwerk, nicht zu „Hallo“ */(function(){const h=location.hash||'';if(/(^#|&)(access_token|error_code|error)=/.test(h))location.replace('../Netzwerk/netzwerk.html'+h)})();</script>
 <script>try{const m=localStorage.getItem('modus');if(m==='dark'||m==='light')document.documentElement.dataset.theme=m}catch(e){}document.documentElement.classList.add('laedt');addEventListener('load',()=>requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove('laedt'))))</script>
 <script src="../Speicher/speicher.js"></script>
 <script src="../Konto/konto.js"></script>
@@ -187,7 +188,9 @@ html.intro.mitfrage #flut.an{transition:opacity 1.1s ease}
 <div class="kante o" aria-hidden="true"></div><div class="kante u" aria-hidden="true"></div>
 <script>/* V51: Anleitungsschritt früh setzen, damit nichts aufblitzt */
 (function(){try{const H=document.documentElement,n=(JSON.parse(localStorage.getItem('emotionen')||'[]')||[]).length;let a=localStorage.getItem('anleitung');
- if(a===null){a=n?4:0;localStorage.setItem('anleitung',a)}a=+a;if(a===0&&n){a=1;localStorage.setItem('anleitung',1);window.ANL_NEU=true}
+ if(a===null){a=n?4:0;localStorage.setItem('anleitung',a)}a=+a;
+ /* V116: mit dem X beendete Tour = Anleitung fertig (vorher blieb sie halb offen: kein Schlüssel, erste Emotion immer mit Farbe) */
+ try{const T=JSON.parse(localStorage.getItem('tour')||'{}');if(T&&T.aus&&a<4){a=4;localStorage.setItem('anleitung','4');localStorage.removeItem('tour_wieder')}}catch(_){}if(a===0&&n){a=1;localStorage.setItem('anleitung',1);window.ANL_NEU=true}
  if(a<4)H.dataset.anl=a;window.ANL=a}catch(e){window.ANL=4}})();
 </script>
 <script>document.documentElement.classList.add('schrift-wart');(function(){const f=()=>document.documentElement.classList.remove('schrift-wart');if(document.fonts&&document.fonts.ready){document.fonts.ready.then(f);setTimeout(f,1500)}else f()})();</script>
@@ -196,7 +199,7 @@ html.intro.mitfrage #flut.an{transition:opacity 1.1s ease}
 <p id="vorfrage" aria-hidden="true"></p>
 <script>/* V79: Wortmarke → eigener Name */
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(typeof zeig==='function')zeig()});/* V80: nach dem Laden der Schrift neu einpassen */
-window.nameMarke=function(anim){const n=(()=>{try{return (JSON.parse(localStorage.getItem('profil')||'{}').name||'').trim()}catch(_){return ''}})(),e=document.getElementById('wmN');
+window.nameMarke=function(anim){const n=(()=>{try{return (JSON.parse(localStorage.getItem('profil')||'{}').name||'').trim().toLocaleLowerCase('de-DE')}catch(_){return ''}})(),e=document.getElementById('wmN');/* V116: klein wie „archive of“ */
  if(!n||!e||e.textContent===n)return;const neu=()=>{e.textContent=n;if(typeof zeig==='function')zeig(anim)};
  if(!anim||matchMedia('(prefers-reduced-motion:reduce)').matches){neu();return}
  e.style.opacity='0';setTimeout(()=>{neu();e.style.opacity='1'},520)};
@@ -312,10 +315,11 @@ function frage(){const h=new Date().getHours(),n=(lj('profil',{}).name||'').trim
  const heute=[...lj('emotionen',[]),...lj('schluessel',[])].filter(r=>r&&r.gespeichert&&tagKey(r.gespeichert)===tk).map(r=>+new Date(r.gespeichert));
  const mitN=s=>n?s.replace(/\?$/,', '+n+'?'):s;let f;
   /* V42: mehrere Fragen je Tageszeit; welche, entscheidet der Tag (bleibt bis morgen gleich) */
- const Q=h>=5&&h<11?['Mit welchem Gefühl bist du aufgewacht?','Wie fühlt sich der Morgen an?','Wie fühlst du dich heute Morgen?','Wie startest du in den Tag?']
+ /* V117: jede Frage fragt nach dem Jetzt („gerade“) */
+ const Q=h>=5&&h<11?['Wie fühlst du dich gerade am Morgen?','Was fühlst du gerade?','Wie fühlst du dich gerade?','Wie geht es dir gerade?']
   :h>=11&&h<17?['Was ist gerade in dir los?','Was fühlst du gerade?','Wie fühlst du dich gerade?','Wie geht es dir gerade?']
-  :h>=17&&h<22?['Wie fühlst du dich heute Abend?','Wie geht es dir nach dem Tag?','Was fühlst du gerade?','Wie geht es dir am Abend?']
-  :['Was hält dich noch wach?','Wie fühlst du dich vor dem Schlafen?','Wie geht es dir so spät noch?'];/* V69: Auswahl Alina */
+  :h>=17&&h<22?['Wie fühlst du dich gerade am Abend?','Was fühlst du gerade?','Wie fühlst du dich gerade?','Was ist gerade in dir los?']
+  :['Wie fühlst du dich gerade in der Nacht?','Was fühlst du gerade?','Was ist gerade in dir los?'];/* V69: Auswahl Alina */
  let hq=0;for(const c of tk)hq=(hq*31+c.charCodeAt(0))>>>0;f=mitN(Q[hq%Q.length]);
  if(window.ANL===0)f=mitN('Wie fühlst du dich gerade?');/* V51: erste Frage der Anleitung */
  $('frage').textContent=f;const vf=$('vorfrage');if(vf)vf.textContent=f;zeig()}
@@ -378,7 +382,7 @@ function startTour(){if(!window.Tour||startTour.lief||window.ANL>=4)return;/* V1
  setTimeout(()=>{
   const WIEDER=localStorage.getItem('tour_wieder')==='1';
   if(a===0||(WIEDER&&!Tour.gesehen('archivieren'))){
-   Tour.station('archivieren',{ziel:'#arch',warte:frei,aktion:true,text:'Tippe auf „Archivieren“, um deine aktuelle Emotion festzuhalten. Jeder Eintrag landet in deinem Archiv.'})}
+   Tour.station('archivieren',{ziel:'#arch',warte:frei,aktion:true,text:'Tippe auf „Archivieren“, um festzuhalten, wie du dich gerade fühlst. Jeder Eintrag landet in deinem Archiv.'})}
   else{/* V68: alle Menüpunkte sind da – nacheinander erklären */
    Tour.station('profil',{ziel:'.reihe .rb[data-a="1"]',aktion:true,knopf:'Weiter',warte:frei,text:'Hier findest du dein Profil mit deinen Angaben.'});
    Tour.station('netzwerk',{ziel:'.reihe .rb[data-a="2"]',aktion:true,knopf:'Weiter',warte:frei,text:'Hier siehst du die Emotionen der Menschen, mit denen du verbunden bist.'});
@@ -387,11 +391,12 @@ function startTour(){if(!window.Tour||startTour.lief||window.ANL>=4)return;/* V1
  },document.getElementById('intro')?3100:900)}
 startTour();
 /* V42: Schlüssel – ein paar Sekunden nach dem Ankommen, wenn beim Archivieren einer dran war */
-(function(){const sj=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}},A=lj('schluessel_angebot',null);if(!A||!A.emotion||window.ANL<4)return;/* V51: erst nach der Anleitung */
+(function(){const sj=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}},A=lj('schluessel_angebot',null);if(!A||!A.emotion)return;/* V51: erst nach der Anleitung – V116: wartet darauf, statt aufzugeben */
+ const anlFertig=()=>{try{return window.ANL>=4||localStorage.getItem('anleitung')==='4'}catch(_){return window.ANL>=4}};
  const EN={freude:'Freude',trauer:'Trauer',wut:'Wut',angst:'Angst',ekel:'Ekel',ueberraschung:'Überraschung'},E=A.emotion,m=E==='ekel',n=EN[E]||E;
  const log=(typ)=>{const p=lj('schluessel_plan',null);if(!p)return p;p.ereignisse=p.ereignisse||[];p.ereignisse.push({typ,emotion:E,zeit:new Date().toISOString(),nach:A.nach||null});sj('schluessel_plan',p);return p};
  const weg=()=>{try{localStorage.removeItem('schluessel_angebot')}catch(_){}$('ang').hidden=true},erst=!lj('schluessel_einfuehrung',null);
- const zeigen=()=>{if((window.Tour&&Tour.aktiv())||document.querySelector('.angebot.fq')){setTimeout(zeigen,1500);return}/* V114: nicht gleichzeitig mit einer Frage */if(!$('ovE').hidden||!(lj('profil',{}).angelegt||(lj('profil',{}).name||'').trim()))return;log('angeboten');
+ const zeigen=()=>{if(!anlFertig()||(window.Tour&&Tour.aktiv())||document.querySelector('.angebot.fq')||!$('ovE').hidden||document.documentElement.classList.contains('intro')||document.documentElement.classList.contains('introaus')){setTimeout(zeigen,1500);return}/* V114: nicht gleichzeitig mit einer Frage – V116: auch nicht während Datenschutz, Startbild oder Anleitung, danach zuverlässig */if(!(lj('profil',{}).angelegt||(lj('profil',{}).name||'').trim()))return;if(!lj('schluessel_angebot',null))return;log('angeboten');
   $('aTx').textContent=(erst?'Jeder Mensch gibt Gefühlen eigene Farben und Formen. Forme nach und nach die sechs Grundgefühle so, wie du sie kennst – das ist dein Schlüssel. Mit ihm können andere im Netzwerk deine Emotionen lesen, und du erkennst auch später noch, was deine Farben bedeuten. ':'')
    +`Als Nächstes: ${n}.`;
   const u=$('arch').getAttribute('href');$('aGo').href=u+(u.includes('?')?'&':'?')+'schluessel='+E+'&nach='+encodeURIComponent(A.nach||'');

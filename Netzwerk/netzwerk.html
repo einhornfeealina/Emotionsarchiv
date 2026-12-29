@@ -326,7 +326,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
     <p>Dafür legst du ein Konto mit E-Mail an. Nutzername und Profilbild sehen alle im Netzwerk. Deine Emotionen ab jetzt sehen nur Menschen, die du bestätigst – ohne Ort, Wetter, Herzschlag und Gedanken. Deine E-Mail bleibt privat.</p>
     <div class="kr"><button class="kweg" id="vNein">Nein</button><button class="kok" id="vJa">Ja</button></div>
     <button type="button" class="ka" id="vKonto">Ich habe schon ein Konto</button></div>
-   <form class="kschritt" id="k2" hidden><p class="kt">Wie sollen dich andere finden?</p><label class="vh" for="vNick">Nutzername</label><input class="knick" id="vNick" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" enterkeyhint="done">
+   <form class="kschritt" id="k2" hidden><p class="kt">Wähle deinen Nutzernamen.</p><p>Unter diesem Namen finden dich andere im Netzwerk.</p><label class="vh" for="vNick">Nutzername</label><input class="knick" id="vNick" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" enterkeyhint="done">
     <p id="vNickH" aria-live="polite">Nur Kleinbuchstaben, Zahlen, Punkt oder Unterstrich. Großbuchstaben werden automatisch klein.</p>
     <div class="kr"><button type="button" class="kweg" id="vZur">Zurück</button><button class="kok" id="vOk" disabled>Weiter</button></div></form>
    <form class="kschritt" id="k3" hidden><p class="kt">Mit deinem Konto anmelden</p>
@@ -356,7 +356,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
   <p id="nTx" hidden></p>
   <button class="aus" id="vDoch" style="margin-top:auto" hidden>Doch vernetzen</button>
   <div id="netz" class="teil" hidden>
-   <div class="leiste"><div class="ansicht" role="tablist" aria-label="Netzwerk"><button type="button" role="tab" id="tE" aria-selected="true" aria-controls="pE">Emotionen</button><button type="button" role="tab" id="tM" aria-selected="false" aria-controls="pM">Menschen<span class="zahl" id="tMz" hidden></span></button></div><button type="button" class="ib" id="einl" aria-label="Leute einladen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 11.5a3.3 3.3 0 1 0 0-6.6 3.3 3.3 0 0 0 0 6.6zM3.8 20c.5-3.3 3-5.4 6.2-5.4s5.7 2.1 6.2 5.4M19 8v6M16 11h6"/></svg></button></div>
+   <div class="leiste"><div class="ansicht" role="tablist" aria-label="Netzwerk"><button type="button" role="tab" id="tE" aria-selected="true" aria-controls="pE">Emotionen</button><button type="button" role="tab" id="tM" aria-selected="false" aria-controls="pM">Menschen<span class="zahl" id="tMz" hidden></span></button></div><button type="button" class="ib" id="einl" aria-label="Leute einladen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V3.5M8 7.5l4-4 4 4M8.5 10H6.5v10.5h11V10h-2"/></svg></button></div>
    <p class="hinweis" id="nStatus" aria-live="polite" hidden></p>
    <div id="pE" class="teil" role="tabpanel" aria-labelledby="tE"></div>
    <div id="pM" class="teil" role="tabpanel" aria-labelledby="tM" hidden>
@@ -398,7 +398,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
   if(schritt===4){fehler('rH',hinweis);rpr();setTimeout(()=>$('rMail').focus(),80)}
   if(schritt===5){const w=NETZ?Netz.kontoInfo():{};$('wTx').textContent='Wir haben dir einen Link an '+(w.email||'deine E-Mail')+' geschickt. Tippe darauf und dann hier auf „Bestätigt“.';fehler('wH',hinweis)}}
  function zu(){const K=$('vK');K.classList.add('weg');setTimeout(()=>{K.hidden=true;inhalt(true)},300)}
- function setze(v,quelle){const P=lade();P.sichtbarkeit=v;if(v==='vernetzt'&&!P.vernetzt_seit)P.vernetzt_seit=new Date().toISOString();merke(P);if(window.SP&&SP.senden)SP.senden('sichtbarkeit',{wert:v,quelle,zeit:new Date().toISOString()});if(window.haptik)haptik(8)}
+ function setze(v,quelle){const P=lade();const war=P.sichtbarkeit==='vernetzt';P.sichtbarkeit=v;/* V75: neu vernetzt → ab jetzt; nicht mehr vernetzt → vergessen */if(v==='vernetzt'&&(!war||!P.vernetzt_seit))P.vernetzt_seit=(window.Netz&&Netz.beginn)?Netz.beginn():new Date().toISOString();/* V76: Emotionen kurz vor dem Vernetzen bleiben dabei */if(v!=='vernetzt')delete P.vernetzt_seit;merke(P);if(window.SP&&SP.senden)SP.senden('sichtbarkeit',{wert:v,quelle,zeit:new Date().toISOString()});if(window.haptik)haptik(8)}
  /* woher kommt das Vernetzen (für die Forschung) – gemerkt, bis das Konto bestätigt ist */
  let QUELLE='netzwerk_frage';
  function fertig(){setze('vernetzt',QUELLE);PW='';$('rPw').value='';$('rPw2').value='';$('lPw').value='';zu()}
@@ -455,7 +455,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
  /* V70: im fremden Browser (z. B. dem der Mail-App) nicht in die leere Einrichtung springen, sondern sagen, was passiert ist.
     Wer nur hier im Browser weitermachen will, tippt „Hier weitermachen“ (angemeldet ist man hier schon). */
  function fremd(t,tx){$('fT').textContent=t;$('fTx').textContent=tx;karte(6)}
- $('fHier').addEventListener('click',()=>location.replace(STARTSEITE));
+ $('fHier').addEventListener('click',()=>{/* V76: in einem neuen Browser keine Anleitung von vorn – das Konto gibt es schon */try{localStorage.setItem('tour',JSON.stringify({gesehen:{},aus:true}));localStorage.setItem('anleitung','4');localStorage.removeItem('tour_wieder')}catch(_){}location.replace(STARTSEITE)});
  const npr=()=>{$('nOk').disabled=!gleich('nPw','nPw2','nH')};['nPw','nPw2'].forEach(i=>$(i).addEventListener('input',npr));
  $('nZur').addEventListener('click',()=>{if(NEUSEITE){location.replace(STARTSEITE);return}const v=lade().sichtbarkeit;if(v)inhalt(false);else karte(3)});
  $('k7').addEventListener('submit',async e=>{e.preventDefault();if($('nOk').disabled)return;$('nOk').disabled=true;fehler('nH','');$('nH').textContent='Einen Moment …';
@@ -479,9 +479,12 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
  const kurz=s=>new Date(s).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'});
  const uhr=s=>new Date(s).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
  
+ /* V75: von anderen nur Emotionen, die nach dem Bestätigen der Verbindung archiviert wurden (nicht rückwirkend); die eigenen wie geteilt */
+ function sichtbar(e){if(!D)return false;if(e.user_id===D.ich)return true;/* eigene: in der Datenbank liegt ohnehin nur, was ab dem Vernetzen geteilt wurde */
+  const v=D.verbindungen.find(x=>x.person===e.user_id&&x.status==='bestaetigt');if(!v)return false;const ab=Date.parse(v.bestaetigt||v.erstellt||0)||0;return Date.parse(e.gespeichert)>=ab}
  function emotionen(){const P=$('pE');const vb=D?D.verbindungen.filter(v=>v.status==='bestaetigt'):[];
   if(!D){P.innerHTML='';return}
-  const em=D.emotionen.filter(e=>D.profile.has(e.user_id)),grenze=ZUL?Date.parse(ZUL):0;
+  const em=D.emotionen.filter(e=>D.profile.has(e.user_id)&&sichtbar(e)),grenze=ZUL?Date.parse(ZUL):0;
   if(!vb.length&&!em.length){stopFeed();FK=null;P.innerHTML=`<p class="hinweis">Hier erscheinen die Emotionen der Menschen, mit denen du verbunden bist.</p>`;feedKlasse();return}
   if(!em.length){stopFeed();FK=null;P.innerHTML=`<p class="hinweis">Noch keine Emotionen.</p>`;feedKlasse();return}
   /* V45: Archivkasten – eine Mappe offen, die anderen klein darunter */
@@ -556,7 +559,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
   const a=await Netz.abgleich();
   if(!a.ok&&a.grund==='vergeben'){karte(2,'Dieser Nutzername ist schon vergeben. Wähle einen anderen.');return}
   if(!a.ok&&a.grund==='nutzername'){karte(2);return}
-  if(!a.ok&&a.grund==='konto'){const P=lade();P.sichtbarkeit='';merke(P);karte(Netz.kontoInfo().wartet?5:1);return}
+  if(!a.ok&&a.grund==='konto'){const P=lade();P.sichtbarkeit='';delete P.vernetzt_seit;merke(P);karte(Netz.kontoInfo().wartet?5:1);return}
   const d=a.ok?await Netz.lesen():null;
   if(!d){status(D?'':'Gerade keine Verbindung zum Netzwerk. Versuch es später noch einmal.');if(!D){$('pE').innerHTML=''}return}
   status('');D=d;emotionen();menschen();
@@ -605,7 +608,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
  function person(id){const p=D&&D.profile.get(id);if(!p)return;PERS=id;const v=D.verbindungen.find(x=>x.person===id);
   const a=$('pAv');a.style.backgroundImage=p.bild?`url('${p.bild}')`:'';a.textContent=p.bild?'':(p.nutzername||'?')[0];$('pNick').textContent=nick(p);
   /* V71: nur Profilbild und Name – die Emotionen stehen im Feed */
-  const em=D.emotionen.filter(e=>e.user_id===id),vb=v&&v.status==='bestaetigt';
+  const em=D.emotionen.filter(e=>e.user_id===id&&sichtbar(e)),vb=v&&v.status==='bestaetigt';
   $('pLos').hidden=!v;$('pLos').textContent=vb?'Verbindung lösen':v&&v.ichFrage?'Anfrage zurückziehen':'Ablehnen';$('pLos').dataset.sicher='';
   stopRas();stopFeed();oeffne('ePers');melde('netz_profil_angesehen',{verbunden:!!vb,emotionen:em.length})}
  $('pLos').addEventListener('click',async()=>{const b=$('pLos');if(!b.dataset.sicher){b.dataset.sicher='1';b.textContent='Wirklich lösen?';return}

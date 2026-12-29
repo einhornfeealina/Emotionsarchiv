@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- forschung V14: dritte Ansicht „Übersetzung“ (Emotionen im Vergleich mit den Schlüsseln derselben Person); Fragen-Formular in nummerierten Schritten mit Vorschau und Zusammenfassung daneben -->
 <html lang="de">
 <head>
 <script>try{const m=localStorage.getItem('modus');if(m==='dark'||m==='light')document.documentElement.dataset.theme=m}catch(e){}document.documentElement.classList.add('laedt');addEventListener('load',()=>requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove('laedt'))))</script>
@@ -168,13 +169,32 @@ input.such{width:100%}
 #q_detIn h2{margin:var(--s6) 0 0}
 #q_detIn .galerie{margin-top:var(--s3)}
 #fragen .unten{display:flex;gap:var(--s2);flex-wrap:wrap;justify-content:flex-end;margin-top:var(--s3)}
+
+/* V14: Übersetzung */
+.ueb{display:flex;width:180px;height:22px;border-radius:6px;overflow:hidden;box-shadow:inset 0 0 0 var(--stroke) var(--ink)}
+.ueb i{display:block;min-width:2px}
+/* V14: Fragen-Formular – nummerierte Schritte links, Vorschau und Zusammenfassung rechts */
+#fragen:has(#q_form:not([hidden])){max-width:1120px}
+#fragen .q_spalten{display:grid;gap:var(--s6);align-items:start}
+@media (min-width:900px){#fragen .q_spalten{grid-template-columns:minmax(0,1fr) 340px}#fragen .q_seite{position:sticky;top:var(--s5)}}
+#fragen .q_schritte{display:grid;gap:var(--s4)}
+#fragen .q_schritt{display:grid;gap:var(--s3);padding:var(--s5);border-radius:var(--r-m,20px);box-shadow:inset 0 0 0 var(--stroke) var(--ink)}
+#fragen .q_schritt h3{display:flex;align-items:center;gap:var(--s3);margin:0}
+#fragen .q_nr{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;flex:none;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:var(--fw-display)}
+#fragen .q_satz{font-weight:var(--fw-display)}
+#fragen .q_satz:empty{display:none}
+#fragen .q_seite{display:grid;gap:var(--s3)}
+#fragen .q_seite h3{margin:var(--s3) 0 0}
+#fragen .q_sum{display:grid;gap:var(--s2);margin:0}
+#fragen .q_sum dt{font-weight:var(--fw-display)}
+#fragen .q_sum dd{margin:0;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
 <main class="seite">
  <header class="kopf">
   <p class="wm">archive of<br>emotions</p>
-  <nav class="um" id="um" hidden aria-label="Bereich"><button class="pl" data-s="auswertung" aria-pressed="true">Forschung</button><button class="pl" data-s="fragen" aria-pressed="false">Fragen</button></nav>
+  <nav class="um" id="um" hidden aria-label="Bereich"><button class="pl" data-s="auswertung" aria-pressed="true">Forschung</button><button class="pl" data-s="uebersetzung" aria-pressed="false">Übersetzung</button><button class="pl" data-s="fragen" aria-pressed="false">Fragen</button></nav>
   <div class="rechts" id="werk" hidden><button class="pl" id="aus">Abmelden</button></div>
  </header>
  <form class="login" id="login">
@@ -251,8 +271,11 @@ input.such{width:100%}
 
  <form class="form" id="q_form" hidden novalidate>
   <h1 id="q_fTit" style="margin-bottom:0">Neue Frage</h1>
-  <section>
-   <h3 id="q_artL">1 · Was soll erscheinen?</h3>
+  <p>Schritt für Schritt von oben nach unten. Rechts siehst du laufend, wie es in der App aussieht, und eine Zusammenfassung.</p>
+  <div class="q_spalten">
+  <div class="q_schritte">
+  <section class="q_schritt" id="q_s1">
+   <h3 id="q_artL"><span class="q_nr">1</span>Was soll erscheinen?</h3>
    <div class="reihe" role="radiogroup" aria-labelledby="q_artL" id="q_art">
     <button type="button" class="pl" data-v="erinnerung" aria-pressed="false">Erinnerung</button>
     <button type="button" class="pl" data-v="frage" aria-pressed="false">Frage</button>
@@ -260,13 +283,14 @@ input.such{width:100%}
    <dl class="wahlerkl"><div><dt>Erinnerung</dt><dd>Ein Satz wie „Wie fühlst du dich gerade?“. Antippen öffnet das Archivieren, die Emotion landet ganz normal im Kalender.</dd></div><div><dt>Frage</dt><dd>Wird direkt beantwortet. Die Antworten kommen nur hier an, nicht in den Kalender der Person.</dd></div></dl>
    <p id="q_artH" hidden></p>
   </section>
-  <section>
-   <h3>2 · Text</h3>
+  <section class="q_schritt" id="q_sTx" hidden>
+   <h3 id="q_txL"><span class="q_nr">2</span><span id="q_txT">Text</span></h3>
+   <p id="q_txH"></p>
    <label class="vh" for="q_tx">Text</label>
    <textarea class="feld" id="q_tx" rows="2" maxlength="300" placeholder="Text"></textarea>
   </section>
-  <section id="q_sAntw" hidden>
-   <h3 id="q_antL">3 · Wie wird geantwortet?</h3><p>Eine oder mehrere, sie stehen dann untereinander auf der Karte.</p>
+  <section class="q_schritt" id="q_sAntw" hidden>
+   <h3 id="q_antL"><span class="q_nr">3</span>Wie wird geantwortet?</h3><p>Eine oder mehrere Arten. Sie stehen dann untereinander auf der Karte.</p>
    <div class="reihe" role="group" aria-labelledby="q_antL" id="q_antw">
     <button type="button" class="pl" data-v="text" aria-pressed="false">Freier Text</button>
     <button type="button" class="pl" data-v="skala" aria-pressed="false">Skala</button>
@@ -286,8 +310,8 @@ input.such{width:100%}
     <p>Die Person formt eine Emotion mit diesem Namen und kann Gedanken dazu schreiben. Emotion und Gedanken kommen als Antwort hier an.</p>
    </div>
   </section>
-  <section>
-   <h3 id="q_zpL"><span id="q_zpN">4</span> · Wann?</h3>
+  <section class="q_schritt" id="q_sZp" hidden>
+   <h3 id="q_zpL"><span class="q_nr" id="q_zpN">4</span>Wann erscheint sie?</h3>
    <div class="reihe" role="radiogroup" aria-labelledby="q_zpL" id="q_zp">
     <button type="button" class="pl" data-v="einmal" aria-pressed="false">Einmal</button>
     <button type="button" class="pl" data-v="taeglich" aria-pressed="false">Täglich</button>
@@ -304,15 +328,22 @@ input.such{width:100%}
     <label for="q_bis">Bis einschließlich (frei lassen = ohne Ende)</label>
     <input class="feld" type="date" id="q_bis">
    </div>
+   <p class="q_satz" id="q_zpS"></p>
   </section>
-  <section>
+  <section class="q_schritt" id="q_sSt" hidden>
+   <h3 id="q_stL"><span class="q_nr" id="q_stN">5</span>Status</h3>
+   <p>Aktiv: erscheint wie geplant. Pausiert: erscheint vorerst nicht, bisherige Antworten bleiben erhalten.</p>
    <div class="reihe"><button type="button" class="pl" id="q_aktiv" aria-pressed="true">Aktiv</button></div>
   </section>
-  <section>
+  </div>
+  <aside class="q_seite">
    <h3>So sieht es in der App aus</h3>
    <div class="vorschau" aria-hidden="true"><div class="vk" id="q_vk"></div></div>
    <p id="q_vH"></p>
-  </section>
+   <h3>Zusammenfassung</h3>
+   <dl class="q_sum" id="q_sum"></dl>
+  </aside>
+  </div>
   <p class="meld" id="q_fMeld" role="status"></p>
   <div class="unten"><button type="button" class="pl" id="q_abbr">Abbrechen</button><button class="pl voll" id="q_speich">Speichern</button></div>
  </form>
@@ -327,7 +358,7 @@ input.such{width:100%}
    Nur Project URL und öffentlicher anon-Schlüssel. NIE den service_role-Schlüssel.
    ============================================================ */
 const DB={url:'https://azvdnnfaxyvilvdylsmu.supabase.co',key:'sb_publishable_B7yfMt2VggPcVRtKMBFXeg_gIobvJLp',tabelle:'eintraege'};
-const VERSION='forschung_V8';
+const VERSION='forschung_V14';
 const $=id=>document.getElementById(id);
 const EN={freude:'Freude',trauer:'Trauer',wut:'Wut',angst:'Angst',ekel:'Ekel',ueberraschung:'Überraschung'};
 const TZ=[['Nachts',0,5],['Morgens',5,11],['Mittags',11,14],['Nachmittags',14,18],['Abends',18,24]];
@@ -434,7 +465,7 @@ function zeige(roh,art){ROH=(roh||[]).filter(e=>e&&typeof e==='object');QUELLE=a
  male()}
 function male(){if(!D)return;const F=filtern(D.E),n=D.E.length;$('treffer').textContent=F.length===n?`Gezeigt: alle ${n} Emotionen`:`Gezeigt: ${F.length} von ${n} Emotionen`;
  if(RASTER){RASTER.stop();RASTER=null}
- const B=$('bereich');B.innerHTML=({ueberblick,emotionen,schluessel,teilnehmende,netz,fragen,herunterladen})[BEREICH](F);
+ const B=$('bereich');B.innerHTML=({ueberblick,emotionen,schluessel,teilnehmende,netz,fragen,herunterladen,uebersetzung})[BEREICH](F);if(BEREICH==='uebersetzung'&&$('dlU'))$('dlU').onclick=()=>exportU(F);
  if(BEREICH==='fragen'&&$('dlF'))$('dlF').onclick=exportF;
   if(BEREICH==='herunterladen'){$('dlE').onclick=exportE;$('dlV').onclick=exportV;$('dlJ').onclick=exportJ;const lw=$('lWeg');if(lw)lw.onclick=loeschDialog}
  if(BEREICH==='teilnehmende'){B.querySelectorAll('tr[data-p]').forEach(tr=>{tr.tabIndex=0;const go=()=>personDialog(tr.dataset.p);tr.addEventListener('click',go);tr.addEventListener('keydown',e=>{if(e.key==='Enter')go()})});
@@ -518,6 +549,56 @@ function schluessel(F){const S=F.filter(e=>e.art==='schluessel');
   const fw={};L.forEach(e=>{for(const f in e.fams)fw[f]=(fw[f]||0)+e.fams[f]});const top=Object.entries(fw).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]).join(', ');
   return`<div><h3>${EN[k]} · ${L.length} Personen</h3>${L.map(s=>`<div class="fl" title="${kurz(s.t)}" style="background:${verlauf(s.farben,s.anteile)}"></div>`).join('')}<p>${top?'meist '+esc(top):'–'}</p><p>Form Ø ${f2(mittel(L.map(e=>e.form).filter(x=>x!=null)))} · Bewegung Ø ${f2(mittel(L.map(e=>e.bewegung).filter(x=>x!=null)))}</p></div>`}).join('');
  return`<h2>Schlüssel</h2><p class="erkl">Die sechs Grundgefühle, wie jede Person sie gestaltet hat (jeweils der neueste Stand). Insgesamt ${S.length} Schlüssel, ${S.filter(e=>e.bearbeitet).length} davon später überarbeitet.</p><div class="schl">${karten}</div>`}
+
+/* ---------- V14: Übersetzung – jede archivierte Emotion im Vergleich mit den Schlüsseln derselben Person ---------- */
+let VOR_UE='ueberblick';
+window.zurUebersetzung=function(an){const nav=document.querySelector('.reiter');
+ if(an){if(BEREICH!=='uebersetzung')VOR_UE=BEREICH;BEREICH='uebersetzung';nav.style.display='none'}
+ else{if(BEREICH==='uebersetzung')BEREICH=VOR_UE;nav.style.display=''}
+ if(D)male()};
+function lab(hex){const n=parseInt(String(hex).slice(1),16),[r,g,b]=[n>>16&255,n>>8&255,n&255].map(v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)});
+ const x=(r*.4124+g*.3576+b*.1805)/.95047,y=r*.2126+g*.7152+b*.0722,z=(r*.0193+g*.1192+b*.9505)/1.08883,f=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;
+ return [116*f(y)-16,500*(f(x)-f(y)),200*(f(y)-f(z))]}
+const UE_REG=['form','verzweigung','kontur','bewegung'],UE_TAU=.08,UE_FARBE=.6;
+const istHex=c=>/^#[0-9a-f]{6}$/i.test(c||'');
+function farbTeile(e){if(e.ohne_farbe)return [];const fa=e.farben||[],ok=e.anteile&&e.anteile.length===fa.length;const t=fa.map((c,i)=>[c,ok?(+e.anteile[i]||0):1]).filter(([c])=>istHex(c));const s=t.reduce((a,[,w])=>a+w,0)||1;return t.map(([c,w])=>[lab(c),w/s])}
+/* mittlerer kleinster Farbabstand (ΔE76), in beide Richtungen, nach Anteilen gewichtet – 0 = gleich, 1 = ΔE 100 und mehr */
+function farbAbstand(a,b){const A=farbTeile(a),B=farbTeile(b);if(!A.length||!B.length)return null;
+ const dE=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]),ein=(X,Y)=>X.reduce((s,[p,w])=>s+w*Math.min(...Y.map(([q])=>dE(p,q))),0);
+ return Math.min(1,(ein(A,B)+ein(B,A))/2/100)}
+function reglerAbstand(a,b){const d=UE_REG.filter(k=>a[k]!=null&&b[k]!=null).map(k=>Math.abs(a[k]-b[k]));return d.length?d.reduce((x,y)=>x+y,0)/d.length:null}
+function abstand(e,k){const f=farbAbstand(e,k),r=reglerAbstand(e,k);if(f==null&&r==null)return null;return {d:f==null?r:r==null?f:UE_FARBE*f+(1-UE_FARBE)*r,f,r}}
+function uebersetze(e,K){const L=Object.keys(EN).map(g=>{const k=K[g];if(!k)return null;const a=abstand(e,k);return a?Object.assign({g,k},a):null}).filter(Boolean);if(!L.length)return null;
+ const w=L.map(x=>Math.exp(-x.d/UE_TAU)),S=w.reduce((x,y)=>x+y,0)||1;L.forEach((x,i)=>x.p=w[i]/S);return L.sort((x,y)=>x.d-y.d)}
+/* Schlüssel je Person: der Stand zum Zeitpunkt der Emotion (gab es ihn da noch nicht, der erste spätere) */
+function schluesselStand(){const P={};D.E.filter(e=>e.art==='schluessel'&&EN[e.gg]).sort((a,b)=>a.zeit<b.zeit?-1:1).forEach(k=>{((P[k.t]=P[k.t]||{})[k.gg]=P[k.t][k.gg]||[]).push(k)});
+ return e=>{const X=P[e.t];if(!X)return null;const o={};for(const g in X){let w=null;for(const k of X[g]){if(k.zeit<=e.zeit)w=k;else break}o[g]=w||X[g][0]}return o}}
+function uebersetzeAlle(F){const st=schluesselStand();return F.filter(e=>e.art==='eigen').map(e=>{const K=st(e);return {e,L:K?uebersetze(e,K):null}})}
+const ORD=Object.keys(EN);
+function anteilStreifen(L){return`<span class="ueb" role="img" aria-label="${esc(L.slice().sort((a,b)=>b.p-a.p).map(l=>EN[l.g]+' '+Math.round(l.p*100)+' %').join(', '))}">${L.slice().sort((a,b)=>ORD.indexOf(a.g)-ORD.indexOf(b.g)).map(l=>`<i title="${EN[l.g]} ${Math.round(l.p*100)} %" style="flex:${l.p.toFixed(4)} 1 0;background:${verlauf(l.k.farben,l.k.anteile)}"></i>`).join('')}</span>`}
+const drei=L=>L.slice().sort((a,b)=>b.p-a.p).slice(0,3).map(l=>`${EN[l.g]} ${Math.round(l.p*100)} %`).join(' · ');
+function uebersetzung(F){const R=uebersetzeAlle(F),ok=R.filter(x=>x.L),ohne=R.length-ok.length;
+ const erkl=`<p class="erkl">Jede archivierte Emotion wird mit den sechs Schlüsseln <b>derselben Person</b> verglichen – so werden Emotionen verschiedener Menschen vergleichbar, weil jede in der „Sprache“ ihres eigenen Schlüssels gelesen wird. Verglichen wird mit dem Stand der Schlüssel zum Zeitpunkt der Emotion.</p>
+ <p class="erkl">Rechnung: Farben ${Math.round(UE_FARBE*100)} % (Abstand im Lab-Farbraum, nach Anteilen gewichtet), Regler ${Math.round((1-UE_FARBE)*100)} % (Form, Ebenen, Kontur, Bewegung; nur bewegte Regler zählen). „Nächster Schlüssel“ ist der ähnlichste, „Nähe“ zeigt, wie nah (100 % = gleich). Die Anteile verteilen die Emotion auf alle Schlüssel – je ähnlicher, desto größer. Ein Vorschlag zum Vergleichen, keine Deutung.</p>`;
+ if(!R.length)return`<h2>Übersetzung</h2>${erkl}<p>Keine archivierten Emotionen in dieser Auswahl.</p>`;
+ const nae={};ORD.forEach(g=>nae[EN[g]]=0);ok.forEach(x=>nae[EN[x.L[0].g]]++);
+ const mitt={};ORD.forEach(g=>mitt[g]=0);ok.forEach(x=>x.L.forEach(l=>mitt[l.g]+=l.p/ok.length));
+ const nm={};ok.forEach(x=>{const n=(x.e.name||'').trim();if(!n)return;const k=n.toLocaleLowerCase('de-DE');const o=nm[k]=nm[k]||{n,c:0,p:{},menschen:new Set()};o.c++;o.menschen.add(x.e.t);x.L.forEach(l=>o.p[l.g]=(o.p[l.g]||0)+l.p)});
+ const namen=Object.values(nm).filter(o=>o.c>=2).sort((a,b)=>b.c-a.c).slice(0,40);
+ const ps={};ok.forEach(x=>{const o=ps[x.e.t]=ps[x.e.t]||{n:0,g:{}};o.n++;o.g[x.L[0].g]=(o.g[x.L[0].g]||0)+1});
+ const zeilen=ok.slice().sort((a,b)=>a.e.zeit<b.e.zeit?1:-1).slice(0,MEHR).map(({e,L})=>`<tr><td><span class="fl" style="background:${verlauf(e.farben,e.anteile)}"></span></td><td class="n">${esc(e.name)||'–'}</td><td>${kurz(e.t)}</td><td class="num">${dz(e.zeit)}</td><td><b>${EN[L[0].g]}</b></td><td class="num">${Math.round((1-L[0].d)*100)} %</td><td>${anteilStreifen(L)}</td><td>${drei(L)}</td></tr>`).join('');
+ const mehr=ok.length>MEHR?`<div class="reihe"><button type="button" class="pl" id="mehr">Weitere ${Math.min(200,ok.length-MEHR)} zeigen</button></div>`:'';
+ return`<h2>Übersetzung</h2>${erkl}
+ <div class="zahlen"><div class="zahl"><b>${ok.length}</b>übersetzt</div><div class="zahl"><b>${ohne}</b>ohne Schlüssel der Person</div><div class="zahl"><b>${new Set(ok.map(x=>x.e.t)).size}</b>Personen</div></div>
+ ${ok.length?`<div class="raster" style="margin-top:var(--s6)"><div><h3>Nächster Schlüssel</h3>${balken(Object.entries(nae),ok.length)}</div><div><h3>Durchschnittliche Anteile</h3>${balken(ORD.map(g=>[EN[g],Math.round(mitt[g]*1000)/10]),0)}<p class="erkl">in Prozent</p></div></div>
+ ${namen.length?`<h3 style="margin-top:var(--s7,28px)">Namen und ihre Übersetzung</h3><p class="erkl">Namen, die mindestens zweimal vergeben wurden (Groß-/Kleinschreibung egal), mit den durchschnittlichen Anteilen.</p><div class="tab-w"><table><thead><tr><th scope="col">Name</th><th scope="col" class="num">Anzahl</th><th scope="col" class="num">Personen</th><th scope="col">Anteile</th></tr></thead><tbody>${namen.map(o=>`<tr><td class="n">${esc(o.n)}</td><td class="num">${o.c}</td><td class="num">${o.menschen.size}</td><td>${ORD.filter(g=>o.p[g]).map(g=>[g,o.p[g]/o.c]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([g,v])=>EN[g]+' '+Math.round(v*100)+' %').join(' · ')}</td></tr>`).join('')}</tbody></table></div>`:''}
+ <h3 style="margin-top:var(--s7,28px)">Je Person</h3><div class="tab-w"><table><thead><tr><th scope="col">Person</th><th scope="col" class="num">Emotionen</th><th scope="col">Am häufigsten am nächsten</th></tr></thead><tbody>${Object.entries(ps).sort((a,b)=>b[1].n-a[1].n).map(([t,o])=>`<tr><td>${kurz(t)}</td><td class="num">${o.n}</td><td>${Object.entries(o.g).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([g,c])=>EN[g]+' '+pz(c,o.n)).join(' · ')}</td></tr>`).join('')}</tbody></table></div>
+ <h3 style="margin-top:var(--s7,28px)">Alle übersetzten Emotionen</h3><div class="reihe"><button type="button" class="pl" id="dlU">Als CSV herunterladen</button></div>
+ <div class="tab-w"><table><thead><tr><th scope="col"><span class="vh">Farben</span></th><th scope="col">Name</th><th scope="col">Person</th><th scope="col">Zeit</th><th scope="col">Nächster Schlüssel</th><th scope="col" class="num">Nähe</th><th scope="col">Anteile</th><th scope="col">Größte Anteile</th></tr></thead><tbody>${zeilen}</tbody></table></div>${mehr}`:''}`}
+function exportU(F){const R=uebersetzeAlle(F).filter(x=>x.L),q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+ const kopf=['id','person','zeit','name','naechster_schluessel','naehe','abstand_farbe','abstand_regler',...ORD.map(g=>'anteil_'+g)];
+ const z=R.map(({e,L})=>{const p={};L.forEach(l=>p[l.g]=l.p);const n=L[0];return [e.id,e.t,e.zeit,e.name,n.g,(1-n.d).toFixed(3),n.f==null?'':n.f.toFixed(3),n.r==null?'':n.r.toFixed(3),...ORD.map(g=>p[g]==null?'':p[g].toFixed(3))].map(q).join(';')});
+ const b=new Blob(['﻿'+kopf.join(';')+'\n'+z.join('\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='uebersetzung_'+tagK(new Date())+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 function teilnehmende(F){const ts=[...new Set(F.map(e=>e.t))];
  const z=ts.map(t=>{const xs=F.filter(e=>e.t===t),p=D.profil[t]||{},ew=D.einw[t]||{},tage=new Set(xs.map(e=>e.tag)),an=xs.map(e=>e.zeit).sort();
   let serie=0,s=0,prev=null;[...tage].sort().forEach(k=>{const d=new Date(k+'T12:00');s=prev&&Math.round((d-prev)/864e5)===1?s+1:1;serie=Math.max(serie,s);prev=d});
@@ -772,7 +853,24 @@ function sichtbar(){const art=gewaehlt('art'),zp=gewaehlt('zp');
  $('q_skH').hidden=!a('skala');$('q_sAusw').hidden=!a('auswahl');$('q_sEmo').hidden=!a('emotion');
  if(a('auswahl')&&!$('q_opts').children.length){optZeile('');optZeile('')}
  $('q_zpN').textContent=art==='frage'?'4':'3';vorschau();
- $('q_zEin').hidden=zp!=='einmal';$('q_zTage').hidden=zp!=='tage';$('q_zUhr').hidden=!(zp==='taeglich'||zp==='tage');$('q_am').hidden=!an('amB')}
+ $('q_zEin').hidden=zp!=='einmal';$('q_zTage').hidden=zp!=='tage';$('q_zUhr').hidden=!(zp==='taeglich'||zp==='tage');$('q_am').hidden=!an('amB');qExtra()}
+/* V14: Schritte erst nach der Wahl der Art, Überschriften je Art, Satz zum Zeitpunkt, Zusammenfassung */
+function qWann(){const zp=gewaehlt('zp'),uhr=$('q_uhr').value||'09:00',bis=$('q_bis').value,dd=v=>{const [y,m,d]=v.split('-');return d+'.'+m+'.'+y};
+ let t=zp==='einmal'?(an('amB')&&$('q_am').value?'Einmal, ab '+new Date($('q_am').value).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})+' Uhr':'Einmal, ab sofort beim nächsten Öffnen der App')
+  :zp==='taeglich'?'Jeden Tag ab '+uhr+' Uhr'
+  :zp==='tage'?(()=>{const d=[...$('q_zTage').querySelectorAll('[aria-pressed=true]')].map(b=>b.textContent);return d.length?d.join(', ')+' ab '+uhr+' Uhr':'Wähle mindestens einen Wochentag.'})():'';
+ if(t&&zp)t+=bis?', bis einschließlich '+dd(bis)+'.':', ohne Enddatum.';return t}
+function qExtra(){const art=gewaehlt('art'),fr=art==='frage';
+ ['q_sTx','q_sZp','q_sSt'].forEach(id=>$(id).hidden=!art);
+ $('q_txT').textContent=fr?'Wie lautet die Frage?':'Wie lautet die Erinnerung?';
+ $('q_txH').textContent=fr?'Steht groß auf der Karte, darunter die Antwortmöglichkeiten.':'Steht groß auf der Karte und beim Archivieren oben, z. B. „Wie fühlst du dich gerade?“.';
+ $('q_tx').placeholder=fr?'Frage':'Erinnerung';
+ $('q_stN').textContent=fr?'5':'4';
+ $('q_zpS').textContent=qWann();
+ const aw=[...$('q_antw').querySelectorAll('[aria-pressed=true]')].map(b=>b.textContent),tx=$('q_tx').value.trim();
+ const zeilen=!art?[['','Wähle zuerst, was erscheinen soll.']]:[['Art',fr?'Frage – Antworten kommen nur hier an':'Erinnerung – die Emotion landet im Kalender der Person'],['Text',tx||'noch leer'],...(fr?[['Antwort',aw.length?aw.join(', '):'noch keine gewählt']]:[]),['Wann',qWann()||'noch nicht gewählt'],['Status',an('aktiv')?'Aktiv':'Pausiert']];
+ $('q_sum').innerHTML=zeilen.map(([k,v])=>k?`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`:`<div><dd>${esc(v)}</dd></div>`).join('')}
+['click','input','change'].forEach(t=>$('q_form').addEventListener(t,()=>setTimeout(qExtra,0)));
 function vorschau(){const art=gewaehlt('art'),a=v=>$('q_antw').querySelector(`[data-v=${v}]`).getAttribute('aria-pressed')==='true',fr=art==='frage';
  const op=[...$('q_opts').querySelectorAll('input')].map(i=>i.value.trim()).filter(Boolean);
  $('q_vk').innerHTML=`<div class="vx"></div><div class="vt">${esc($('q_tx').value.trim()||'Text')}</div>`+(fr&&a('text')?'<div class="vl"></div>':'')+(fr&&a('skala')?'<div class="vs"></div>':'')
@@ -828,7 +926,7 @@ $('q_form').addEventListener('submit',async e=>{e.preventDefault();$('q_fMeld').
 let GELADEN=false;
 function bereich(b){$('um').querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.s===b)));
  const bsp=typeof QUELLE!=='undefined'&&QUELLE==='bsp';
- $('inhalt').hidden=b!=='auswertung';$('fragen').hidden=b!=='fragen';
+ $('inhalt').hidden=b!=='auswertung'&&b!=='uebersetzung';$('fragen').hidden=b!=='fragen';if(window.zurUebersetzung)zurUebersetzung(b==='uebersetzung');
  $('q_bsp').hidden=!(b==='fragen'&&bsp);$('q_liste_w').hidden=b!=='fragen'||bsp;if(b!=='fragen'){$('q_form').hidden=true;$('q_det').hidden=true;bilderStopp()}
  if(b==='fragen'&&!bsp&&!GELADEN){GELADEN=true;laden()}scrollTo(0,0)}
 $('um').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)bereich(b.dataset.s)});

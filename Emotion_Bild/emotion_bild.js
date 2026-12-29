@@ -1,3 +1,4 @@
+/* emotion_bild V11: der helle Saum am Rand nimmt die Farbe der Emotion an (vorher immer rot-gelb – sah aus, als wären frühere Farben noch beigemischt). */
 /* emotion_bild V9: Bewegung läuft nach einem Neustart nahtlos weiter (an der Uhr statt Zufallsstart).
 */
 /* Emotion_Bild V8: Option {gross:z} – Emotion z-mal größer (Maß ist die schmalere Seite); Option {mitte:y} – senkrechte Mitte der Emotion als Anteil von oben (Standard .5), z. B. um sie zwischen Schrift zu setzen; das Raster rechnet bei gross so, dass die Vorab-Bilder genauso groß sind wie das laufende Bild. */
@@ -141,7 +142,7 @@ void main(){
  float dr=smoothstep(-.03,.02,field((q-off)*(1.-k1))+ev);
  float dy=smoothstep(-.03,.02,field((q-off)*(1.-k1*.5))+ev);
  float d0=smoothstep(-.03,.02,fdS+ev);
- c+=vec3(max(dr-dy,0.),max(dy-d0,0.)*.9,max(dy-d0,0.)*.25)*cov*.9*uL;
+ c+=mix(gcol,vec3(1.),.3)*(max(dr-dy,0.)+max(dy-d0,0.)*.8)*cov*.9*uL;/* V128/V11: Saum in der eigenen Farbe – vorher fest rot-gelb, das wirkte wie eine alte, noch beigemischte Farbe */
  /* V4: Ebenen um den Kern */
  float A=d;float lv=clamp(uV,0.,1.);
  for(int i=1;i<=3;i++){float fi=float(i);

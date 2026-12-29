@@ -348,7 +348,7 @@ const lj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?
 const P=lj('profil',{});
 function profilZeigen(){const fb=lj('form_bild',null),pb=$('pbild');pb.style.backgroundImage=P.bild?`url("${P.bild}")`:fb?`url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(fb)}")`:'';pb.classList.toggle('leer',!P.bild&&!fb);
  $('eBildX').hidden=!P.bild;$('eBildL').textContent=P.bild?'Anderes Bild':'Profilbild wählen';
- {const n=$('name');n.textContent='';n.append('archive of',document.createElement('br'));const sp=document.createElement('span');sp.textContent=(P.name||'').trim()||'emotions';n.append(sp);n.setAttribute('aria-label','Archiv von '+((P.name||'').trim()||'dir'))}/* V67: Wortmarke wie auf dem Start */$('nick').textContent=P.nutzername?'@'+P.nutzername:'';$('nick').hidden=!P.nutzername;$('ueber').textContent=P.ueber||'';$('ueber').hidden=!P.ueber}
+ {const n=$('name');n.textContent='';n.append('archive of',document.createElement('br'));const sp=document.createElement('span');sp.textContent=(P.name||'').trim().toLocaleLowerCase('de-DE')||'emotions';/* V102: klein wie „archive of“ */n.append(sp);n.setAttribute('aria-label','Archiv von '+((P.name||'').trim()||'dir'))}/* V67: Wortmarke wie auf dem Start */$('nick').textContent=P.nutzername?'@'+P.nutzername:'';$('nick').hidden=!P.nutzername;$('ueber').textContent=P.ueber||'';$('ueber').hidden=!P.ueber}
 profilZeigen();
 /* V80: Kennung anzeigen und kopieren */
 {const k=(window.SP&&SP.teilnehmer?SP.teilnehmer():'').slice(0,8);$('kenn').textContent=k||'–';

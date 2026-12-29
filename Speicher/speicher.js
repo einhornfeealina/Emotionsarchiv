@@ -1,3 +1,4 @@
+/* SPEICHER V9: Ortsname direkt über api-bdc.io (die alte Adresse api.bigdatacloud.net leitet seit Dezember 2026 nur noch dorthin weiter). */
 /* Speicher V6: Datenbank eingetragen (Supabase, West EU/Irland, öffentlicher publishable-Schlüssel – darf nur einfügen). Senden ohne „Doppelte ignorieren“ (das bräuchte ein Leserecht für die App) – kommt ein Eintrag doppelt, meldet die Datenbank 409 und er gilt als erledigt. Studienstart vorerst 2026-12-23T20:15:00+01:00 zum Testen; danach Testdaten löschen und echten Start eintragen. */
 /* Speicher V5: Einladungen messbar – jedes Gerät hat einen zufälligen Einladecode (nicht das Pseudonym); ein Einladungslink trägt ihn als ?von=…; wer darüber kommt, merkt sich, von wem. Einmal nach der Einwilligung geht „herkunft“ an die Datenbank (eigener Code, eingeladen von). SP.melde(aktion, daten) für Ereignisse der App (z. B. Wochenrückblick). */
 /* Speicher V4: Studienstart – Einträge von vor dem Start (Testdaten) werden nie gesendet, sondern aus der Warteschlange genommen. Ohne eingetragenen Start wird gar nichts gesendet. */
@@ -99,7 +100,7 @@ function merken(){try{sessionStorage.setItem('kontext',JSON.stringify(K))}catch(
 function ort(){return new Promise(res=>{if(!navigator.geolocation)return res({status:'nicht_verfuegbar'});
  navigator.geolocation.getCurrentPosition(p=>res({status:'ok',lat:Math.round(p.coords.latitude*RUNDEN)/RUNDEN,lon:Math.round(p.coords.longitude*RUNDEN)/RUNDEN,gerundet_km:1}),
   e=>res({status:e.code===1?'abgelehnt':'fehler'}),{enableHighAccuracy:false,maximumAge:KONTEXT_MAX_MS,timeout:15000})})}
-async function ortsname(o){try{const r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${o.lat}&longitude=${o.lon}&localityLanguage=de`);
+async function ortsname(o){try{const r=await fetch(`https://api-bdc.io/data/reverse-geocode-client?latitude=${o.lat}&longitude=${o.lon}&localityLanguage=de`);
  const j=await r.json();return{name:j.city||j.locality||null,region:j.principalSubdivision||null,land:j.countryName||null}}catch(e){return{name:null}}}
 async function wetter(o){try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${o.lat}&longitude=${o.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,cloud_cover,wind_speed_10m,weather_code,is_day&timezone=auto`);
  const c=(await r.json()).current;if(!c)throw 0;
@@ -119,7 +120,7 @@ function nachtragen(speicherKey,id){if(!ortErlaubt()||(K&&K.ort.status!=='laeuft
   r.kontext.ort=k.ort;r.kontext.wetter=k.wetter;sj(speicherKey,a);senden('nachtrag_kontext',{id,ort:k.ort,wetter:k.wetter},id)})}
 function aktuell(){return K}
 
-window.SP={einwilligung,einwilligen,ortErlaubt,teilnehmer,einladecode,melde,senden,nachschicken,offen,kontext,schnappschuss,nachtragen,aktuell,WMO,platz,FEHLER,DB:{url:DB.url,key:DB.key}/* V7: für den Baustein Fragen (öffentliche Adresse und öffentlicher Schlüssel) */,VERSION:'speicher_V8'};
+window.SP={einwilligung,einwilligen,ortErlaubt,teilnehmer,einladecode,melde,senden,nachschicken,offen,kontext,schnappschuss,nachtragen,aktuell,WMO,platz,FEHLER,DB:{url:DB.url,key:DB.key}/* V7: für den Baustein Fragen (öffentliche Adresse und öffentlicher Schlüssel) */,VERSION:'speicher_V9'};
 if(einwilligung())herkunft();
 if(einwilligung()&&ortErlaubt())kontext();
 /* V2: Wurde eine Seite verlassen, bevor Ort und Wetter da waren, blieb der Eintrag ohne Ort. Jetzt wird beim nächsten Öffnen

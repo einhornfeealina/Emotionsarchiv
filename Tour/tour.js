@@ -1,3 +1,4 @@
+/* TOUR V21: „Beenden“ (X) schließt die ganze Anleitung ab – setzt den Anleitungsschritt auf fertig, löscht „Anleitung wiederholen“ und meldet das Ereignis „tour-aus“, damit die Seite sofort normal weiterläuft. */
 /* TOUR V20: Option anBoden – liegt das Fenster unter dem Ziel, rutscht es ganz nach unten und deckt eine Leiste dort vollständig ab. */
 /* TOUR V19: Fenster ohne X (zu:false) behalten die Kopfzeile unsichtbar – alle Fenster gleich hoch, der Text steht an derselben Stelle. */
 /* TOUR V18: Schrift: keine dünne/kleine Textschrift mehr – alle Texte unter Titelgröße im Schnitt der Bedienelemente (580), 13 px → 17 px (Theme V41). */
@@ -125,6 +126,8 @@ function zeige(id,o){return new Promise(fertig=>{const T=lade();if((T.aus&&!o.im
   KARTE.tabIndex=-1;setTimeout(()=>{try{KARTE.focus({preventScroll:true})}catch(e){}},60);
   const t0=Date.now();
   const schluss=(aus)=>{const T2=lade();T2.gesehen[id]=new Date().toISOString();if(aus)T2.aus=true;merke(T2);
+   /* V21: „Beenden“ heißt: die Anleitung ist vorbei – wie nach dem letzten Fenster (sonst blieb die erste Emotion für immer im Farbe-zuerst-Modus und der Schlüssel kam nie) */
+   if(aus){try{localStorage.setItem('anleitung','4');localStorage.removeItem('tour_wieder')}catch(_){}try{dispatchEvent(new Event('tour-aus'))}catch(_){}}
    if(window.SP)SP.senden('tour',{station:id,aktion:aus?'uebersprungen':'verstanden',dauer_ms:Date.now()-t0,zeit:new Date().toISOString()});
    if(window.haptik)haptik(8);
    KARTE.classList.add('rein');

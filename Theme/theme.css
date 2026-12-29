@@ -39,6 +39,8 @@
 .reihe .bar.halt{transform:scale(var(--hover-scale-bar));transition:none}
 }
 html{background:var(--bg)}
+/* V44: kein Nachziehen über den Rand – in Safari lud ein Wisch nach unten (z. B. auf der Form oder dem Herz) sonst die ganze Seite neu */
+html,body{overscroll-behavior:none}
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.5s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
 main.app>.unten{view-transition-name:unten}

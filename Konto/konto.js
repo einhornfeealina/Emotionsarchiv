@@ -1,3 +1,5 @@
+/* KONTO V8: „vernetzt seit“ schließt Emotionen ein, die bis zu 60 Minuten vor dem Vernetzen archiviert wurden (archivieren → anmelden → die Emotion ist da). */
+/* KONTO V7: Nach dem Anmelden gilt „vernetzt seit“ ab jetzt, wenn man vorher nicht vernetzt war – ältere Emotionen werden nicht nachträglich geteilt. */
 /* Konto V5 – ohne eigenes Foto wird das Formbild (wie im Profil) als Profilbild geteilt.
    Konto V4 – eigene Emotionen im Feed, stilles Zeichen „bei dir“.
    · lesen() liefert jetzt auch die eigenen geteilten Emotionen und das eigene Profil (im Feed als „du“).
@@ -46,6 +48,11 @@ function klein(url){return new Promise(res=>{if(!url||!/^data:image\//.test(url)
 
 /* ---------- Was geteilt wird: nur das Bild der Emotion (ohne Herzschlag, Ort, Wetter, Gedanken) ---------- */
 function bildVon(r){const z=r.endzustand||{};return {endzustand:{farben:z.farben||[],anteile:z.anteile||null,ohne_farbe:!!z.ohne_farbe,regler:z.regler||{},beruehrt:z.beruehrt||{},licht:z.licht},seed:r.seed||null,darstellung:{leuchten:(r.darstellung&&r.darstellung.leuchten)||null}}}
+/* V8: Wer kurz vor dem Vernetzen archiviert hat (bis 60 Minuten vorher), behält diese Emotionen im Netzwerk – „vernetzt seit“ beginnt dann mit der ersten davon. Andere sehen sie trotzdem nicht: sie sehen nur, was nach dem Bestätigen der Verbindung archiviert wurde. */
+const VORLAUF_MS=60*60*1000;
+function beginn(){const jetzt=Date.now();let ab=jetzt;
+ ['emotionen','schluessel'].forEach(k=>{(lj(k,[])||[]).forEach(r=>{const t=Date.parse(r&&r.gespeichert);if(t&&t<ab&&jetzt-t<=VORLAUF_MS)ab=t})});
+ return new Date(ab).toISOString()}
 function eigene(seit){const t=Date.parse(seit||0)||0,a=[];
  (lj('emotionen',[])||[]).forEach(r=>{if(r&&r.id&&r.name&&r.endzustand&&Date.parse(r.gespeichert)>=t)a.push({id:r.id,art:'emotion',name:String(r.name).slice(0,80),gespeichert:r.gespeichert,bild:bildVon(r)})});
  (lj('schluessel',[])||[]).forEach(r=>{if(r&&r.id&&r.endzustand&&Date.parse(r.gespeichert)>=t)a.push({id:r.id,art:'schluessel',name:String(r.emotion_name||r.emotion||'Schlüssel').slice(0,80),gespeichert:r.gespeichert,bild:bildVon(r)})});
@@ -62,7 +69,7 @@ function abgleich(){if(!an())return Promise.resolve({ok:false});if(AB)return AB;
    const r=await api('netz_profil?on_conflict=user_id',{method:'POST',prefer:'resolution=merge-duplicates,return=minimal',body:{user_id:k.uid,nutzername:P.nutzername,bild,aktualisiert:new Date().toISOString()}});
    if(r.status===409)return {ok:false,grund:'vergeben'};if(!r.ok)return {ok:false,grund:'netz'};
    st.profil=true;st.sig=sig;sj('netz_stand',st)}
-  if(!P.vernetzt_seit){P.vernetzt_seit=new Date().toISOString();sj('profil',P)}
+  if(!P.vernetzt_seit){P.vernetzt_seit=beginn();sj('profil',P)}
   const schon=new Set(lj('netz_geteilt',[])||[]),neu=eigene(P.vernetzt_seit).filter(e=>!schon.has(e.id));
   for(let i=0;i<neu.length;i+=50){const teil=neu.slice(i,i+50),r=await api('netz_emotion',{method:'POST',prefer:'return=minimal',body:teil});
    if(r.ok||r.status===409){teil.forEach(e=>schon.add(e.id));sj('netz_geteilt',[...schon])}
@@ -154,7 +161,8 @@ async function nachAnmeldung(){const k=lj('netz_konto',{})||{};sj('netz_stand',{
  if(d){P.nutzername=d.nutzername;if(d.bild&&!P.bild&&!lj('form_bild',null))P.bild=d.bild;/* V5: ein geteiltes Formbild nicht als festes Foto übernehmen */
   /* was schon in der Datenbank liegt, nicht noch einmal schicken */const e=await api('netz_emotion?select=id&user_id=eq.'+k.uid);if(e.ok)sj('netz_geteilt',(e.d||[]).map(x=>x.id))}
  else if(!P.nutzername&&k.nutzername)P.nutzername=k.nutzername;/* beim Anlegen gewählt */
- P.sichtbarkeit='vernetzt';P.vernetzt_seit=P.vernetzt_seit||new Date().toISOString();sj('profil',P);
+ /* V7: „vernetzt seit“ nur weiterführen, wenn man gerade vernetzt war – sonst gilt ab jetzt (vorher konnten nach erneutem Vernetzen ältere Emotionen mitwandern) */
+ P.vernetzt_seit=(P.sichtbarkeit==='vernetzt'&&P.vernetzt_seit)||beginn();P.sichtbarkeit='vernetzt';sj('profil',P);
  return {ok:true,profil:!!d}}
 /* Nicht mehr vernetzen: Konto samt E-Mail, Profil, Verbindungen und geteilten Emotionen löschen */
 async function verlassen(){const k=await sitzung();
@@ -162,5 +170,5 @@ async function verlassen(){const k=await sitzung();
  abmelden();return {ok:true}}
 function abmelden(){['netz_konto','netz_stand','netz_geteilt','netz_wartet','netz_zuletzt'].forEach(k=>{try{localStorage.removeItem(k)}catch(_){}})}
 
-window.Netz={an,sitzung,api,abgleich,lesen,zeichen,suchen,anfragen,bestaetigen,loesen,kontoInfo,nutzernameFrei,registrieren,nochmalSenden,ausLink,anmelden,vergessen,neuesPasswort,verlassen,abmelden,bildVon,VERSION:'konto_V6'};
+window.Netz={an,sitzung,api,abgleich,lesen,zeichen,suchen,anfragen,bestaetigen,loesen,kontoInfo,nutzernameFrei,registrieren,nochmalSenden,ausLink,anmelden,vergessen,neuesPasswort,verlassen,abmelden,bildVon,VERSION:'konto_V8',beginn};
 })();

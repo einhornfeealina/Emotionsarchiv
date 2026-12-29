@@ -68,7 +68,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .bar::after{display:inline-block;transition:transform var(--hover-dur) var(--hover-ease)}
 .bar:hover::after{transform:translateX(var(--hover-push))}
 }
-.kette{position:relative;display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,3cqh,var(--s6));width:100%;max-width:520px;height:100%;container-type:size}
+.kette{position:relative;display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,3cqh,var(--s6));width:100%;max-width:520px;height:100%;container-type:size}
 .kst{place-items:stretch center}
 .glied{position:relative;z-index:1;align-self:flex-start;width:max-content;flex:none;height:min(56px,calc((100cqh - 60px) / 6));padding:0 var(--s6);border:var(--stroke) solid var(--ink);border-radius:var(--r-pill);background:var(--f,var(--bg));color:var(--t,var(--ink));font:inherit;font-size:clamp(20px,6.4vw,26px);font-weight:var(--fw-text);letter-spacing:var(--tr-l);cursor:pointer;white-space:nowrap;transition:transform var(--hover-dur) var(--hover-ease),opacity .25s ease}
 .glied.an{background:var(--f,var(--ink));color:var(--t,var(--bg))}/* V32: keine abgeblassten Gefühle mehr – das gewählte ist gefüllt */
@@ -82,6 +82,12 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .glied[tabindex="-1"]{cursor:default}
 .hals{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
 .hals path{fill:none;stroke:var(--ink);stroke-width:var(--stroke);stroke-linecap:round}
+/* V36: Pillen wie beim Formen der Schlüssel – gleiche Größe und Schrift auf beiden Seiten (nichts springt beim Wechsel); nie flacher als 36 px, die Schrift passt immer hinein */
+.glied{display:inline-flex;align-items:center;justify-content:center;height:clamp(36px,calc((100cqh - 60px) / 6),52px);font-size:var(--fs-ui);font-weight:var(--fw-ui);letter-spacing:var(--tr-text);line-height:1;white-space:nowrap}
+/* V36: erst zeigen, wenn Schrift und Lage stehen */
+.kette{transition:opacity .25s ease}html.laedt .kette{opacity:0}
+/* V36/V127: niedrige Bildschirme (Safari mit Leisten, kleine iPhones) – Satz etwas kleiner, damit die Kette ganz Platz hat */
+@media (max-height:760px) and (max-width:767px){.ktx{font-size:clamp(var(--fs-ui),3.6svh,var(--fs-l));line-height:1.18}}
 </style>
 </head>
 <body>

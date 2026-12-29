@@ -11,7 +11,7 @@
 <script src="../Haptik/haptik.js"></script>
 <script src="../Tour/tour.js"></script>
 <script>/* V66: nur beim ersten Mal erst Farbe */document.addEventListener('DOMContentLoaded',()=>{const p=document.getElementById('panel');if(p&&window.ERSTE&&typeof gate==='function'&&!gate.ok)p.classList.add('leer','nurfarbe','waehlt')});</script>
-<script>/* V50: erste Emotion = Anleitung */window.ERSTE=(function(){try{if(localStorage.getItem('tour_wieder')==='1'&&!new URLSearchParams(location.search).get('schluessel'))return true;return localStorage.getItem('anleitung')==='0'&&!JSON.parse(localStorage.getItem('emotionen')||'[]').length&&!new URLSearchParams(location.search).get('schluessel')&&!new URLSearchParams(location.search).has('anmelden')}catch(e){return false}})();if(window.ERSTE)document.documentElement.classList.add('waehlt')/* V79: keine Regler vor Herz und Startfrage */</script>
+<script>/* V50: erste Emotion = Anleitung */window.ERSTE=(function(){try{/* V127: mit dem X beendete Anleitung → normales Archivieren (eigener Einstieg, Archivieren ohne Farbe) */if((JSON.parse(localStorage.getItem('tour')||'{}')||{}).aus)return false;if(localStorage.getItem('tour_wieder')==='1'&&!new URLSearchParams(location.search).get('schluessel'))return true;return localStorage.getItem('anleitung')==='0'&&!JSON.parse(localStorage.getItem('emotionen')||'[]').length&&!new URLSearchParams(location.search).get('schluessel')&&!new URLSearchParams(location.search).has('anmelden')}catch(e){return false}})();if(window.ERSTE)document.documentElement.classList.add('waehlt')/* V79: keine Regler vor Herz und Startfrage */</script>
 <script>/* V17: ohne Einwilligung nichts archivieren → erst zum Startscreen (dort die Einwilligung), danach direkt zurück */
 if(!SP.einwilligung())location.replace('../Start/start.html?weiter=archivieren')</script>
 <style>
@@ -277,7 +277,9 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .fertig input.feld,input.feld{height:56px;padding:0;border-radius:0;box-shadow:none;border-bottom:var(--stroke) solid var(--ink);font:var(--fw-text) var(--fs-l) var(--font);letter-spacing:var(--tr-l)}
 .fertig input.feld:focus-visible,input.feld:focus-visible{box-shadow:none;border-bottom-width:2px}
 #dHin{margin-top:var(--s5);max-width:34em;text-wrap:pretty}
-.kette{position:relative;display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,3cqh,var(--s6));width:100%;max-width:520px;height:100%;container-type:size}
+.kette{position:relative;display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,3cqh,var(--s6));width:100%;max-width:520px;height:100%;container-type:size}
+/* V36/V127: niedrige Bildschirme (Safari mit Leisten, kleine iPhones) – Satz etwas kleiner, damit die Kette ganz Platz hat */
+@media (max-height:760px) and (max-width:767px){.ktx{font-size:clamp(var(--fs-ui),3.6svh,var(--fs-l));line-height:1.18}}
 .kst{place-items:stretch center}
 .glied{position:relative;z-index:1;align-self:flex-start;width:max-content;flex:none;padding:0 var(--s6);border:var(--stroke) solid var(--ink);border-radius:var(--r-pill);background:var(--f,var(--bg));color:var(--t,var(--ink));font:inherit;cursor:pointer;transition:transform var(--hover-dur) var(--hover-ease),opacity .25s ease}
 .glied:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
@@ -447,6 +449,15 @@ body:has(#ovName.unten:not([hidden])) .app>.head,body:has(#ovName.unten:not([hid
 .ekarte .rueck{padding-left:28px!important;padding-right:28px!important;padding-bottom:28px!important}
 .zb{justify-content:center;padding:0 calc(var(--bar-in-r) + 1px) 0 calc(var(--bar-in-r) - 1px)!important}
 .ekarte>.zt{margin-top:10px!important}
+
+/* V128: Gedanken-Feld zeigt eine blinkende Schreibmarke, solange es leer ist und nichts anderes gerade bearbeitet wird – so ist klar, dass man hier schreiben kann */
+#ovName .gedw{position:relative}
+#ovName .gedw:has(textarea[hidden]){display:none}
+#ovName .gedw::before{content:'';position:absolute;left:0;top:calc(var(--s3) + .2em);width:2px;height:1.15em;background:currentColor;opacity:0;pointer-events:none}
+#ovName .nkarte:not(:has(:focus)) .gedw:has(textarea:placeholder-shown)::before{animation:ged-blink 1.1s steps(1,end) infinite}
+#ovName .nkarte:not(:has(:focus)) .gedw textarea.ug:placeholder-shown{text-indent:10px}
+@keyframes ged-blink{0%{opacity:1}50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#ovName .nkarte:not(:has(:focus)) .gedw:has(textarea:placeholder-shown)::before{animation:none!important;opacity:1}}
 </style>
 </head>
 <body>
@@ -491,7 +502,7 @@ body:has(#ovName.unten:not([hidden])) .app>.head,body:has(#ovName.unten:not([hid
   <div class="nkarte">
    <h2 id="nTitle">Wie heißt diese Emotion?</h2>
    <input type="text" id="nIn" enterkeyhint="next" maxlength="80" autocomplete="off" aria-label="Name der Emotion">
-   <textarea id="nGed" class="ug" rows="1" maxlength="2000" placeholder="Deine Gedanken" aria-label="Deine Gedanken (freiwillig)" aria-describedby="nPriv"></textarea>
+   <div class="gedw"><textarea id="nGed" class="ug" rows="1" maxlength="2000" placeholder="Deine Gedanken" aria-label="Deine Gedanken (freiwillig)" aria-describedby="nPriv"></textarea></div>
    <p class="priv" id="nPriv">Deine Gedanken bleiben immer privat. Sie bleiben nur auf diesem Gerät.</p>
   </div>
   <button class="bar" id="nOk" disabled>Weiter</button>
@@ -601,6 +612,11 @@ if(DEMO){cols=DEMO.f.slice();wts=DEMO.w.slice();Object.assign(S,DEMO.s);S.ver=0;
 /* V6: Blatt bearbeiten – im Profil angetippt und schon geformt → mit dem bisherigen Schlüssel beginnen (Farben, Anteile, Regler, Bild) */
 const VORHER=KEY&&ANLASS==='freiwillig'?letzter(KEY)||null:null;
 if(VORHER){const z=VORHER.endzustand;cols=z.farben.slice();wts=z.anteile.slice();S.form=z.regler.form;S.ver=z.regler.verzweigung;S.kontur=z.regler.kontur;S.bew=z.regler.bewegung;if(Array.isArray(VORHER.seed))seed=VORHER.seed.slice()}
+/* V127: Entwurf – lädt Safari die Seite neu (Speicher knapp, Tab im Hintergrund), geht die halb geformte Emotion nicht verloren. Nur in diesem Tab (sessionStorage), höchstens eine Stunde alt. */
+const ENTWURF=(()=>{if(VORHER||DEMO||window.ERSTE||QS.has('frage'))return null;try{const nv=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};if(nv.type==='navigate'){sessionStorage.removeItem('entwurf');return null}/* nur nach Neuladen/Zurück, nicht beim neuen Archivieren */const e=JSON.parse(sessionStorage.getItem('entwurf')||'null');
+ if(!e||e.key!==(KEY||'')||Date.now()-e.zeit>36e5||!Array.isArray(e.cols))return null;return e}catch(_){return null}})();
+if(ENTWURF){cols=ENTWURF.cols.slice(0,6);wts=Array.isArray(ENTWURF.wts)&&ENTWURF.wts.length===cols.length?ENTWURF.wts.slice():cols.map(()=>100/(cols.length||1));
+ ['form','ver','kontur','bew'].forEach(k=>{if(typeof (ENTWURF.s||{})[k]==='number')S[k]=ENTWURF.s[k]});if(Array.isArray(ENTWURF.seed))seed=ENTWURF.seed.slice()}
 /* ---------- Mitschreiben (Entstehungsweg) ---------- */
 /* V125: Frage oder Erinnerung aus dem Baustein Fragen (vom Start mitgegeben) */
 const FRAGE=(()=>{if(!new URLSearchParams(location.search).has('frage'))return null;try{return JSON.parse(sessionStorage.getItem('frage_offen')||'null')}catch(_){return null}})();
@@ -625,7 +641,7 @@ function zustand(){const w=weights(),OF=!cols.length;/* V79: graue Form ohne Far
 /* ---------- Drehregler (Halbkreis), ein großes Element pro Ansicht ---------- */
 /* V5: Regler starten unberührt (kein Zeiger, kein Startwert sichtbar). Der erste Tipp setzt den Wert direkt dort,
    wo man tippt – so gibt es keinen Ausgangswert, der die Person lenkt. */
-const _vb=VORHER&&VORHER.endzustand.beruehrt||{};
+const _vb=(VORHER&&VORHER.endzustand.beruehrt)||(ENTWURF&&ENTWURF.ber)||{};
 const BER={form:!!(DEMO||_vb.form),ver:!!(DEMO||_vb.verzweigung),kontur:!!(DEMO||_vb.kontur),bew:!!(DEMO||_vb.bewegung)};
 function makeDial(s){
  const host=document.querySelector(`.tp[data-p="${s.k}"]`),N=41,cx=150,cy=150,R=128;
@@ -911,7 +927,7 @@ void main(){
  float dr=smoothstep(-.03,.02,field((q-off)*(1.-k1))+ev);
  float dy=smoothstep(-.03,.02,field((q-off)*(1.-k1*.5))+ev);
  float d0=smoothstep(-.03,.02,fdS+ev);
- c+=vec3(max(dr-dy,0.),max(dy-d0,0.)*.9,max(dy-d0,0.)*.25)*cov*.9*uL;
+ c+=mix(gcol,vec3(1.),.3)*(max(dr-dy,0.)+max(dy-d0,0.)*.8)*cov*.9*uL;/* V128/V11: Saum in der eigenen Farbe – vorher fest rot-gelb, das wirkte wie eine alte, noch beigemischte Farbe */
  /* V68: Ebenen – nach oben im Formfeld legen sich bis zu drei größere, weichere Schichten um den Kern */
  float A=d;float lv=clamp(uV,0.,1.);
  for(int i=1;i<=3;i++){float fi=float(i);
@@ -1083,7 +1099,7 @@ function karteGedanken(k,p,mk,t){k.classList.remove('um','dreht');p.textContent=
 function nStop(){if(NBILD){NBILD.stop();NBILD=null}}
 function askName(behalten){/* V95: Benennen unter der Emotion – sie bleibt oben sichtbar, die Karte liegt dort, wo vorher Farbe, Form … eingestellt wurden */ovN.classList.toggle('unten',VARIANTE!=='vorher');ovN.style.setProperty('--pt',Math.round($('panel').getBoundingClientRect().top)+'px');ovN.hidden=false;if(!behalten){nIn.value='';$('nGed').value=''}$('nGed').hidden=$('nPriv').hidden=VARIANTE==='vorher';nOk.disabled=!nIn.value.trim();
 const g=$('nGed');g.style.height='';if(behalten&&g.value)g.style.height=g.scrollHeight+'px';
- if(VARIANTE==='vorher'){$('nTitle').textContent='Wie heißt die Emotion, die du formen möchtest?';nBack.hidden=false;nBack.setAttribute('aria-label','Zum Start');nBack.innerHTML=$('toOv').innerHTML;nOk.textContent='Los geht’s'}/* V120: auch hier ein Weg zurück zum Start */
+ if(VARIANTE==='vorher'){$('nTitle').textContent='Wie heißt die Emotion, die du gerade fühlst?';nBack.hidden=false;nBack.setAttribute('aria-label','Zum Start');nBack.innerHTML=$('toOv').innerHTML;nOk.textContent='Los geht’s'}/* V120: auch hier ein Weg zurück zum Start */
  else{$('nTitle').textContent='Wie heißt diese Emotion?';nBack.hidden=false;nOk.textContent='Weiter'}/* V103: gespeichert wird erst in der Vorschau */
  /* V125: Name vorgegeben (Frage) – nur das Gedanken-Feld */nIn.hidden=false;$('nPriv').textContent=FRAGE&&FRAGE.name?'Deine Gedanken gehen als Teil deiner Antwort an die Forschung.':'Deine Gedanken bleiben immer privat. Sie bleiben nur auf diesem Gerät.';if(FRAGE&&FRAGE.name){$('nTitle').textContent=FRAGE.name;nIn.value=FRAGE.name;nIn.hidden=true;nOk.disabled=false;$('nGed').focus();setTimeout(()=>$('nGed').focus(),50);return}
  nIn.focus();setTimeout(()=>nIn.focus(),50)}/* V41: sofort – so öffnet auch das Handy die Tastatur */
@@ -1112,8 +1128,8 @@ const _open=openPk;openPk=m=>{_open(m);sv.disabled=true;gate()};
 const NAMEN={farbe:'Farbe',form:'Form',kontur:'Kontur',bew:'Bewegung'};
 const ERST={wahl:null,farbe:false,reiter:false};
 function farbHinweis(){if(!window.ERSTE||!window.Tour||ERST.farbe||!ERST.wahl||TAB!=='farbe'||cols.length)return;ERST.farbe=true;
- Tour.station('farbe',{ziel:'#bandw',aktion:true,text:'Wähle die Farbe deiner Emotion: Tippe auf +, fahr übers Farbfeld und lass los. Für mehrere Farben erneut +.'})}
-function beginnFrage(){window.NEUTRAL=true;/* V81: graue Form steht schon da */Tour.station('beginn',{ziel:UNTER_FORM,zu:false,text:'Stell dir eine Emotion vor. Was siehst du zuerst?',wahl:[{t:'Farbe',v:'farbe'},{t:'Form',v:'form'},{t:'Kontur',v:'kontur'},{t:'Bewegung',v:'bew'}],
+ Tour.station('farbe',{ziel:'#bandw',aktion:true,text:'Wähle die Farbe für das, was du gerade fühlst: Tippe auf +, fahr übers Farbfeld und lass los. Für mehrere Farben erneut +.'})}
+function beginnFrage(){window.NEUTRAL=true;/* V81: graue Form steht schon da */Tour.station('beginn',{ziel:UNTER_FORM,zu:false,text:'Wie fühlst du dich gerade? Was siehst du dabei zuerst?',wahl:[{t:'Farbe',v:'farbe'},{t:'Form',v:'form'},{t:'Kontur',v:'kontur'},{t:'Bewegung',v:'bew'}],
  bei:v=>{try{localStorage.setItem('start_ansicht',JSON.stringify(v))}catch(_){}if(window.SP)SP.senden('start_ansicht',{wert:v,quelle:'anleitung',zeit:new Date().toISOString()});
   window.NEUTRAL=true;window.START_GEWAEHLT=v;ERST.wahl=v;
   const p=document.getElementById('panel');if(p)p.classList.remove('nurfarbe');if(v!==TAB)showTab(v);drawCols();
@@ -1128,6 +1144,8 @@ function gate(){if(!cols.length&&!window.NEUTRAL)gate.ok=false;else if(!pm)gate.
  if(window.ERSTE&&window.Tour&&ERST.wahl&&!ERST.reiter&&cols.length&&!pm){ERST.reiter=true;setTimeout(()=>{Tour.station('gestalt',{ziel:'#tabs',aktion:true,text:'Über diese Reiter stellst du Form, Kontur und Bewegung deiner Emotion ein.'});Tour.station('fertig',{ziel:'.slide',aktion:true,knopf:'Verstanden',text:'Wische nach rechts, wenn du fertig bist.'})},700)}
  const p=document.getElementById('panel');if(p)p.classList.toggle('leer',!!window.ERSTE&&!gate.ok)}
 {const _dc=drawCols;drawCols=function(){_dc.apply(this,arguments);gate()}}
+/* V127: Anleitung mit dem X beendet → Reiter, Archivieren und graue Form gleich freigeben */
+addEventListener('tour-aus',()=>{if(!window.ERSTE)return;window.ERSTE=false;window.NEUTRAL=true;document.documentElement.classList.remove('waehlt');const p=document.getElementById('panel');if(p)p.classList.remove('waehlt','nurfarbe','leer');try{drawCols()}catch(_){}});
 $('dGt').addEventListener('input',()=>pruefe());
 $('dGt').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(!$('dFertig').disabled)$('dFertig').click()}});
 /* V49: Farbe beim Loslassen übernehmen */
@@ -1152,7 +1170,7 @@ function festhalten(rec){if(performance.now()-ZULETZT_GESP<3000)return null;ZULE
   try{const a=JSON.parse(localStorage.getItem('frage_antworten')||'[]')||[];const e=a.slice().reverse().find(x=>x.frage_id===FRAGE.id&&x.termin===FRAGE.termin&&!x.emotion);
    if(e)e.emotion=rec;else a.push({id:uid(),frage_id:FRAGE.id,termin:FRAGE.termin,frage_text:FRAGE.text,beantwortet:rec.gespeichert,emotion:rec});localStorage.setItem('frage_antworten',JSON.stringify(a))}catch(_){ok=false}
   SP.senden('frage_antwort',{frage_id:FRAGE.id,termin:FRAGE.termin,frage_text:FRAGE.text,emotion_name:FRAGE.name,emotion:rec,gedanken:GEDANKEN||null});
-  try{sessionStorage.removeItem('frage_offen')}catch(_){}FEST=true;return ok}
+  try{sessionStorage.removeItem('frage_offen')}catch(_){}FEST=true;entwurfWeg();return ok}
  rec.gespeichert=new Date().toISOString();rec.dauer_ms=Math.round(performance.now()-T0);rec.verlauf=LOG.slice();
  LAST=rec;let ok=true;if(GEDANKEN)rec.gedanken=GEDANKEN;else delete rec.gedanken;/* V50: vor dem Speichern */
  try{const a=laden();a.push(rec);localStorage.setItem('emotionen',JSON.stringify(a))}catch(e){ok=false}
@@ -1160,7 +1178,7 @@ function festhalten(rec){if(performance.now()-ZULETZT_GESP<3000)return null;ZULE
  {const {gedanken,...ohne}=rec;SP.senden('emotion',ohne)}/* V47: Gedanken bleiben auf dem Handy */
  SP.nachtragen('emotionen',rec.id);if(FRAGE){try{sessionStorage.removeItem('frage_offen')}catch(_){}}/* V125/V126: Erinnerung – normale Emotion mit Bezug zur Frage *//* V17: an die Forschungsdatenbank; Ort/Wetter ggf. nachtragen */
  const E=laden().length>1?faellig():null;if(E)sj('schluessel_angebot',{emotion:E,nach:rec.id,zeit:new Date().toISOString()});/* V41: kommt ein paar Sekunden später auf dem Start */
- FEST=true;return ok}
+ FEST=true;entwurfWeg();return ok}
 /* V40: die gerade archivierte Emotion groß und bewegt */
 let BILD=null;const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ortVon=o=>o&&o.status==='ok'&&o.name?' · '+o.name:'';
@@ -1182,9 +1200,14 @@ function zeigeBild(rec,ok,weiter,vorschau){const d=new Date(rec.gespeichert),V=$
  /* V103: Vorschau – Zurück unten links, Speichern unten rechts */
  $('bZur').hidden=!vorschau;$('bZur').onclick=zurueck;$('bWeiter').textContent=vorschau?'Speichern':'Weiter';
  $('bWeiter').onclick=vorschau?()=>{const ok=festhalten(rec);if(ok===null)return;
-    if(FRAGE&&FRAGE.name){const t=$('bDank');t.textContent='Danke für deine Antwort.';t.hidden=false;$('bZur').hidden=true;$('bWeiter').textContent='Fertig';$('bWeiter').onclick=()=>{if(BILD){BILD.stop();BILD=null}location.href=$('dZu').href};return}/* V126: wie beim Schlüssel */const w=profilDa()?null:()=>profilFragen(()=>{location.href=$('bKal').href});/* V124: nach den Profilfragen in den Kalender */
+    if(FRAGE&&FRAGE.name){const t=$('bDank');t.textContent='Danke für deine Antwort.';t.hidden=false;$('bZur').hidden=true;$('bWeiter').textContent='Fertig';$('bWeiter').onclick=()=>{if(BILD){BILD.stop();BILD=null}location.href=$('dZu').href};return}/* V126: wie beim Schlüssel */const zumStart=()=>{location.href=$('dZu').href},w=profilDa()?(window.ERSTE?zumStart:null):()=>profilFragen(zumStart);/* V127: in der Anleitung nach Ablegen und Namen direkt zum Start (ohne Kalender); sonst wie gehabt in den Kalender */
    if(!ok){$('bZur').hidden=true;$('bZeit').append('\u2002Nur in diesem Fenster gespeichert.');$('bWeiter').textContent='Weiter';$('bWeiter').onclick=()=>geh(w);return}ablegen(w)}:()=>geh(weiter);
  V.hidden=false;V.classList.add('an');if(window.EmotionBild)BILD=EmotionBild($('bCv'),rec,{gegen:true,gross:bildGross($('bKarte'),$('bCv')),mitte:bildMitte($('bKarte'),$('bCv'))});$('bWeiter').focus()}
+/* V127: Entwurf laufend merken; nach dem Speichern oder bewusstem Verlassen löschen */
+const entwurfWeg=()=>{try{sessionStorage.removeItem('entwurf')}catch(_){}};
+if(!VORHER&&!DEMO&&!QS.has('frage')){setInterval(()=>{if(!ANY||FEST||!$('ovBild').hidden)return;try{sessionStorage.setItem('entwurf',JSON.stringify({key:KEY||'',zeit:Date.now(),cols,wts,s:{form:S.form,ver:S.ver,kontur:S.kontur,bew:S.bew},seed,ber:{form:BER.form,verzweigung:BER.ver,kontur:BER.kontur,bewegung:BER.bew}}))}catch(_){}},1200);
+ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('a[href]'))entwurfWeg()},true)}
+if(ENTWURF)setTimeout(()=>{try{push('entwurf_wiederhergestellt',{alter_s:Math.round((Date.now()-ENTWURF.zeit)/1000)})}catch(_){}},0);
 /* V22: Profil nach der ersten Emotion anlegen – Name nötig */
 const profilDa=()=>{const P=lj('profil',{})||{};return !!(P.angelegt||(P.name||'').trim())};/* V71: Name optional */
 let NACH_PROFIL=null;
@@ -1251,7 +1274,7 @@ function drawWheel(el,neu,tap,sel){
  haelse(el);
  if(!el._ro){el._ro=new ResizeObserver(()=>haelse(el));el._ro.observe(el);if(document.fonts)document.fonts.ready.then(()=>haelse(el))}
  if(tap)el.querySelectorAll('.bl').forEach(g=>g.addEventListener('click',ev=>{ev.stopPropagation();tap(g.dataset.k)}))}
-function saveKey(){if(performance.now()-ZULETZT_GESP<3000)return;ZULETZT_GESP=performance.now();const now=performance.now(),p=plan(),vs=p.verschoben[KEY]||null;
+function saveKey(){if(performance.now()-ZULETZT_GESP<3000)return;ZULETZT_GESP=performance.now();entwurfWeg();const now=performance.now(),p=plan(),vs=p.verschoben[KEY]||null;
  const rec={id:uid(),typ:'schluessel',version:VERSION,teilnehmer:SP.teilnehmer(),kontext:SP.schnappschuss(),anlass:ANLASS,bearbeitet_von:VORHER?VORHER.id:null,emotion:KEY,emotion_name:EN[KEY],
   reihenfolge:p.reihenfolge.slice(),platz_in_reihenfolge:p.reihenfolge.indexOf(KEY)+1,
   verschoben:vs?{einmal:true,am:vs}:{einmal:false},ausgeloest_nach:QS.get('nach')||null,
