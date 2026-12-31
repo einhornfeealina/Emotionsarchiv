@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Netzwerk</title>
+<link rel="stylesheet" href="../Theme/theme.css">
+<script>try{const m=localStorage.getItem('modus');if(m==='dark'||m==='light')document.documentElement.dataset.theme=m}catch(e){}document.documentElement.classList.add('laedt');addEventListener('load',()=>requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove('laedt'))))</script>
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fw-ui) var(--fs-m)/var(--lh-text) var(--font);letter-spacing:var(--tr-text);overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;letter-spacing:inherit}
+.app{display:flex;flex-direction:column;height:100vh;height:100svh;max-width:640px;margin:0 auto;padding:env(safe-area-inset-top) var(--margin) 0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.inhalt{flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:var(--s6);padding:var(--s2) 0 var(--s8)}
+.inhalt p{margin:0;font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l)}
+.inhalt small{font-size:var(--fs-m);font-weight:var(--fw-ui)}
+.head{flex:none;display:flex;align-items:center;gap:var(--s3);height:56px}
+.ringb{flex:none;width:var(--tap);height:var(--tap);margin-left:calc(var(--s3) * -1);border:0;padding:0;background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;border-radius:50%;text-decoration:none}
+.ringb svg{width:24px;height:24px}
+.ringb svg path{fill:none;stroke:currentColor;stroke-width:var(--stroke);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.ringb:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+.mode{margin-left:auto;display:flex;padding:3px;border:var(--stroke) solid var(--ink);border-radius:var(--r-pill)}
+.mode button{width:36px;height:28px;padding:0;border:0;border-radius:var(--r-pill);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
+.mode button svg{width:16px;height:16px}
+.mode button svg path{fill:none;stroke:currentColor;stroke-width:var(--stroke);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.mode button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.unten{flex:none;padding:var(--s4) 0 calc(var(--s5) + env(safe-area-inset-bottom));background:var(--bg)}
+.reihe{position:relative;display:flex;align-items:center;gap:var(--s2)}
+.reihe::before{content:"";position:absolute;left:var(--s6);right:var(--s6);top:50%;height:var(--stroke);margin-top:calc(var(--stroke) / -2);background:var(--ink)}
+.reihe.zu::before{left:calc(var(--s6) + var(--i,0) * (var(--pill) + var(--s2)))}
+.rb{position:relative;flex:none;width:var(--pill);height:var(--pill);border-radius:50%;border:var(--stroke) solid var(--ink);background:var(--bg);color:var(--ink);display:grid;place-items:center;text-decoration:none}
+.rb.weg{visibility:hidden}
+.rb svg{width:22px;height:22px}
+.rb svg path{fill:none;stroke:currentColor;stroke-width:var(--stroke);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.rb[aria-current=page]{background:var(--ink);color:var(--bg)}
+.rb:active{background:var(--ink);color:var(--bg)}
+.rb:focus-visible,.bar:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.bar{position:relative;flex:1;display:flex;align-items:center;gap:var(--s2);height:56px;border:0;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);padding:0 var(--s4) 0 var(--s5);font:inherit;font-size:var(--fs-ui);font-weight:var(--fw-display);text-align:left;text-decoration:none;white-space:nowrap;cursor:pointer}
+.bar::after{content:"";flex:none;width:28px;height:20px;margin-left:auto;background:currentColor;-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat;font-size:0}
+.bar:disabled{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 var(--stroke) var(--ink);cursor:default}
+@media (hover:hover){
+.bar::after{display:inline-block;transition:transform var(--hover-dur) var(--hover-ease)}
+.bar:not(:disabled):hover::after{transform:translateX(var(--hover-push))}
+}
+.aus{display:flex;align-items:center;width:100%;height:56px;border:0;border-radius:var(--r-pill);background:transparent;color:var(--ink);box-shadow:inset 0 0 0 var(--stroke) var(--ink);padding:0 var(--s6);font-size:var(--fs-ui);font-weight:var(--fw-display);text-align:left;cursor:default}
+@media (hover:hover){
+.aus{transition:transform var(--hover-dur) var(--hover-ease)}
+.aus:hover{transform:scale(var(--hover-scale-bar))}
+}
+.karte{display:grid;gap:var(--s4);padding:var(--s5);border-radius:var(--r-m,20px);background:var(--ink);color:var(--bg);transition:opacity .3s ease}
+.karte.weg{opacity:0}
+.karte p{margin:0;font-size:var(--fs-m);font-weight:var(--fw-ui);letter-spacing:var(--tr-text);line-height:var(--lh-text);color:var(--bg)}
+.karte .kt{font-size:var(--fs-l);letter-spacing:var(--tr-l);line-height:var(--lh-l)}
+.kr{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);margin-top:var(--s2)}
+.kok{display:inline-flex;align-items:center;gap:var(--s2);height:var(--pill,52px);margin-left:auto;padding:0 var(--s5) 0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--bg);color:var(--ink);font:inherit;font-size:var(--fs-pill);font-weight:var(--fw-display);cursor:pointer}
+.kok::after{content:"";width:24px;height:18px;background:currentColor;-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat}
+.kok:disabled{background:transparent;color:var(--bg);box-shadow:inset 0 0 0 var(--stroke) var(--bg);cursor:default}
+.kweg{padding:var(--s2) 0;border:0;background:transparent;color:var(--bg);font:inherit;font-size:var(--fs-ui);letter-spacing:var(--tr-text);cursor:pointer;transform-origin:left center}
+.knick{width:100%;height:56px;padding:0;border:0;border-bottom:var(--stroke) solid var(--bg);border-radius:0;background:transparent;color:var(--bg);outline:0;font:var(--fw-text) var(--fs-l) var(--font);letter-spacing:var(--tr-l)}
+.kschritt{display:grid;gap:var(--s4)}
+.kschritt[hidden]{display:none}
+.kschritt.blende{animation:einbl .4s ease both}
+.kok:focus-visible,.kweg:focus-visible{outline:2px solid var(--bg);outline-offset:3px}
+@media (hover:hover){
+.kok:not(:disabled),.kweg{transition:transform var(--hover-dur) var(--hover-ease)}
+.kok:not(:disabled):hover{transform:scale(var(--hover-scale))}
+.kweg:hover{transform:scale(var(--hover-scale))}
+}
+.ein{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s4);width:100%;min-height:56px;padding:var(--s2) 0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l);text-align:left;cursor:pointer;transform-origin:left center}
+.ein span{font-size:var(--fs-m);letter-spacing:var(--tr-text);font-weight:var(--fw-ui)}
+.ein:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (hover:hover){
+.ein{transition:transform var(--hover-dur) var(--hover-ease)}
+.ein:hover{transform:scale(var(--hover-scale))}
+}
+.inhalt>[hidden]{display:none!important}
+.blende{animation:einbl .5s ease both}
+@keyframes einbl{from{opacity:0}}
+.kweg{font-weight:var(--fw-ui)}
+.kt{font-weight:var(--fw-text)}
+.inhalt{overflow-y:auto;overscroll-behavior:contain;margin:0 calc(var(--margin) * -1);padding-left:var(--margin);padding-right:var(--margin)}
+.ansicht{display:inline-flex;width:max-content;flex:none;padding:3px;border:var(--stroke) solid var(--ink);border-radius:var(--r-pill)}
+.ansicht button{position:relative;height:40px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:transparent;color:var(--ink);font:inherit;font-size:var(--fs-ui);font-weight:var(--fw-ui);cursor:pointer;transition:background .2s,color .2s}
+.ansicht button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.ansicht button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ansicht .zahl{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-left:var(--s2);padding:0 6px;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);font-size:var(--fs-s,14px)}
+.ansicht button[aria-selected=true] .zahl{background:var(--bg);color:var(--ink)}
+.ansicht .zahl[hidden]{display:none}
+.teil[hidden]{display:none!important}
+.teil{display:flex;flex-direction:column;gap:var(--s6)}
+.gruppe{display:grid;gap:var(--s3)}
+.gruppe[hidden]{display:none}
+.gruppe>h2{margin:0;font-size:var(--fs-m);font-weight:var(--fw-display);letter-spacing:var(--tr-text);line-height:var(--lh-text)}
+.wer{display:flex;align-items:center;gap:var(--s3);width:max-content;max-width:100%;padding:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:var(--fs-ui);font-weight:var(--fw-display);cursor:pointer;text-align:left}
+.av{flex:none;width:36px;height:36px;border-radius:50%;background:var(--ink) center/cover no-repeat;color:var(--bg);display:grid;place-items:center;font-size:var(--fs-m);font-weight:var(--fw-display);text-transform:lowercase}
+.av.gross{width:96px;height:96px;font-size:var(--fs-l)}
+.suche{width:100%;height:56px;padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:transparent;box-shadow:inset 0 0 0 var(--stroke) var(--ink);color:var(--ink);outline:0;font:inherit;font-size:var(--fs-ui);letter-spacing:var(--tr-text)}
+.suche::placeholder{color:var(--ink);opacity:1}
+.leute{list-style:none;margin:0;padding:0;display:grid;gap:var(--s3)}
+.mensch{display:flex;align-items:center;gap:var(--s3);min-height:56px}
+.mensch .wer{flex:1;min-width:0;width:auto}
+.mensch .wer span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pk{flex:none;height:40px;padding:0 var(--s4);border:0;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);font:inherit;font-size:var(--fs-ui);font-weight:var(--fw-ui);cursor:pointer}
+.pk.k{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 var(--stroke) var(--ink)}
+.pk:disabled{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 var(--stroke) var(--ink);cursor:default}
+.pk:focus-visible,.wer:focus-visible,.zeile:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.zeile{display:flex;align-items:center;width:100%;min-height:56px;padding:0;border:0;border-top:var(--stroke) solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:var(--fs-ui);font-weight:var(--fw-display);text-align:left;cursor:pointer}
+.zeile:last-child{border-bottom:var(--stroke) solid var(--ink)}
+.zeile::after{content:"";flex:none;width:24px;height:18px;margin-left:auto;background:currentColor;-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat}
+.hinweis{margin:0;font-size:var(--fs-m)!important;font-weight:var(--fw-ui)!important;letter-spacing:var(--tr-text)!important;line-height:var(--lh-text)!important}
+@media (hover:hover){
+.pk:not(:disabled),.wer{transition:transform var(--hover-dur) var(--hover-ease)}
+.pk:not(:disabled):hover,.wer:hover{transform:scale(var(--hover-scale))}
+.ansicht button:hover{transform:scale(var(--hover-scale))}
+}
+.ebene{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);overflow-y:auto;padding:env(safe-area-inset-top) var(--margin) calc(var(--s5) + env(safe-area-inset-bottom));animation:einbl .25s ease both}
+.ebene[hidden]{display:none}
+.ebene .in{display:flex;flex-direction:column;gap:var(--s6);width:100%;max-width:640px;min-height:100%;margin:0 auto}
+.ebene h2{margin:0;font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l)}
+.ebene p{margin:0;font-size:var(--fs-m);font-weight:var(--fw-ui);line-height:var(--lh-text)}
+.ebene form{display:grid;gap:var(--s4)}
+.ebene .unten2{margin-top:auto;display:flex;align-items:center;gap:var(--s3)}
+.ebene .unten2 .bar{flex:none;margin-left:auto}
+.wer.gross{flex-direction:column;align-items:flex-start;gap:var(--s3);font-size:var(--fs-l);font-weight:var(--fw-text);cursor:default}
+/* V71: Bild und Name in der Personenansicht und unter der großen Karte sind nicht antippbar – kein Hover */
+.wer.gross,.wer.gross:hover,.fvoll .unter .wer,.fvoll .unter .wer:hover{transform:none!important;cursor:default}
+.karte .ka{justify-self:start;padding:var(--s2) 0;border:0;background:transparent;color:var(--bg);font:inherit;font-size:var(--fs-ui);font-weight:var(--fw-ui);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.karte .fehler,.ebene .fehler{font-weight:var(--fw-display)}
+.knick::placeholder{color:var(--bg);opacity:1;font-size:var(--fs-m);letter-spacing:var(--tr-text)}
+#rH:empty,#lH:empty,#wH:empty,#nH:empty{display:none}
+.suchf{display:flex;align-items:center;gap:var(--s3);height:56px;border-bottom:var(--stroke) solid var(--ink);cursor:text}
+.suchf svg{flex:none;width:22px;height:22px}
+.suchf svg path{fill:none;stroke:currentColor;stroke-width:var(--stroke);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.suchf .suche{flex:1;height:100%;padding:0;box-shadow:none;border-radius:0;-webkit-appearance:none;appearance:none}
+.suche::-webkit-search-cancel-button{display:none}
+.rk2{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.rk2 svg{width:22px;height:22px}
+.rk2 svg path{fill:none;stroke:currentColor;stroke-width:var(--stroke);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.rk2.voll{background:var(--ink);color:var(--bg)}
+.rk2:disabled{opacity:.5;cursor:default}
+.rk2:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.mensch .st{flex:none;font-size:var(--fs-m);font-weight:var(--fw-ui)}
+.gruppe>h2{margin-top:var(--s2)}
+@media (hover:hover){
+.rk2:not(:disabled){transition:transform var(--hover-dur) var(--hover-ease)}
+.rk2:not(:disabled):hover{transform:scale(var(--hover-scale))}
+}
+.inhalt.feed{overflow:hidden;padding-bottom:var(--s2)}
+.inhalt.feed .leiste{position:relative;z-index:3;background:var(--bg)}
+.inhalt.feed #pE{margin-top:calc(-50px - var(--s6))}
+.inhalt.feed #nStatus:not([hidden])+#pE{margin-top:0}
+.inhalt.feed #netz{flex:1;min-height:0}
+.inhalt.feed #pE{flex:1;min-height:0;display:block;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;scroll-snap-type:y mandatory}
+#pE::-webkit-scrollbar{display:none}
+#pE .buehne{position:sticky;top:0;z-index:1;overflow:hidden}
+#pE .kst{scroll-snap-align:start;scroll-snap-stop:always;pointer-events:none}
+.fl{list-style:none;margin:0;padding:0;position:relative}
+.fl>li{position:absolute;left:0;right:0;top:0;will-change:transform}
+.fk{position:relative;isolation:isolate;display:flex;flex-direction:column;cursor:pointer}
+.fk.offen{cursor:default}
+.fk .mp{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;pointer-events:none}
+.fk .mp path{stroke-linejoin:round}
+.fk .nu{border:0;background:transparent;color:var(--bg);font:inherit;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fk .nu:focus-visible{outline:2px solid var(--bg);outline-offset:2px}
+@media (hover:hover){
+.fk .nu{transition:transform var(--hover-dur) var(--hover-ease);transform-origin:left center}
+.fk .nu:hover{transform:scale(var(--hover-scale))}
+}
+.fk h3{flex:1;min-width:0;margin:0;font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fk .zt{margin:0;font-size:var(--fs-m);font-weight:var(--fw-ui);letter-spacing:var(--tr-text);font-variant-numeric:tabular-nums}
+.fk .blatt{position:relative;height:0}
+.fk .blatt canvas{position:absolute;left:50%;top:0;width:var(--sz,240px);height:var(--sz,240px);transform-origin:50% 0;transform:translateX(-50%) scale(0)}
+@media (hover:hover){
+}
+.fk{color:var(--ink)}
+.fk .nu{color:var(--ink)}
+.fk .zt,.fk .nu{font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l)}
+.fk .nu{min-width:0}
+.fk .zt{flex:none}
+.fk .mp .kp{fill:var(--ink);stroke:var(--ink)}
+.fk .mp .tk{fill:none;stroke:var(--bg);stroke-width:var(--stroke);stroke-linejoin:round}
+.fk .mp path{fill:var(--ink);stroke:var(--bg);stroke-width:calc(var(--stroke) * 2)}
+.fk .mp .kp,.fk .mp .tk{display:none}
+.fk,.fk .nu{color:var(--bg)}
+.fk .nu:focus-visible{outline-color:var(--bg)}
+.fk{padding:14px 0 0}
+.fk .nu{display:flex;align-items:center;gap:var(--s2);align-self:stretch;max-width:none;margin:0;font-size:var(--fs-m);font-weight:var(--fw-ui);letter-spacing:var(--tr-text);line-height:var(--lh-text);text-align:left}
+.fk .nu span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fk .nu .av{width:28px;height:28px;background-color:var(--bg);color:var(--ink);font-size:var(--fs-s,14px)}
+.fk .fuss{align-items:last baseline;justify-content:space-between;gap:var(--s4)}
+.fk .fuss h3{flex:1;min-width:0;margin:0;font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l);white-space:normal;overflow:hidden;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.fk .fuss .zt{flex:none;margin:0;font-size:var(--fs-m);font-weight:var(--fw-ui);letter-spacing:var(--tr-text);line-height:var(--lh-text);font-variant-numeric:tabular-nums}
+.fk .fuss h3{-webkit-line-clamp:3}
+.fk{padding-top:0}
+.fk .fuss{display:block}
+.fk .fuss h3{display:-webkit-box;width:100%}
+.fk .fuss .zt{margin-top:var(--s1)}
+.fk .mp path.kp{display:inline;fill:none;stroke:var(--bg);stroke-width:var(--stroke);stroke-linejoin:round}
+@media (hover:hover){
+.fk:not(.offen) .fuss{transition:transform var(--hover-dur) var(--hover-ease)}
+.fk:not(.offen):hover .fuss{transform:translateX(4px)}
+}
+.leiste{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);flex:none}
+.ib{flex:none;width:50px;height:50px;padding:0;border:var(--stroke) solid var(--ink);border-radius:50%;background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.ib svg{width:24px;height:24px}
+.ib svg path{fill:none;stroke:currentColor;stroke-width:var(--stroke);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.ib:active{background:var(--ink);color:var(--bg)}
+.ib:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (hover:hover){
+.ib{transition:transform var(--hover-dur) var(--hover-ease)}
+.ib:hover{transform:scale(var(--hover-scale))}
+}
+.fk .blatt canvas{mask-composite:intersect;-webkit-mask-composite:source-in}
+.fk .nu{padding:28px 28px 0!important}
+.fk .fuss{padding:var(--s3) 28px calc(28px + 16px)!important}
+/* V67: stilles Zeichen – Pille unten rechts; bei der eigenen Karte stehen dort die Bilder der Menschen, die bei dir waren */
+/* V71: Zeichen als rundes Symbol (zwei Kreise), 52 px; gesetzt: Kreise rücken zusammen und füllen sich, dazu eine Welle */
+.bd{position:relative;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--bg);display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fk .bd{position:absolute;z-index:3;right:16px;bottom:20px}
+.bd svg{width:40px;height:40px;overflow:visible;fill:transparent;stroke:currentColor;stroke-width:var(--stroke);vector-effect:non-scaling-stroke}
+.bd circle{transition:transform .45s cubic-bezier(.3,1.6,.5,1),fill .25s ease;transform-box:fill-box;transform-origin:center}
+.bd[aria-pressed=true] circle{fill:currentColor}
+.bd[aria-pressed=true] .c1{transform:translateX(3px)}
+.bd[aria-pressed=true] .c2{transform:translateX(-3px)}
+.bd::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 var(--stroke) currentColor;opacity:0;pointer-events:none}
+.bd.welle::after{animation:welle .7s ease-out}
+.bd.welle svg{animation:drueck .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes welle{0%{opacity:.9;transform:scale(.7)}100%{opacity:0;transform:scale(1.8)}}
+@keyframes drueck{0%{transform:scale(1)}35%{transform:scale(.82)}100%{transform:scale(1)}}
+.bd:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media (hover:hover){.bd svg{transition:transform var(--hover-dur) var(--hover-ease)}.bd:hover svg{transform:scale(var(--hover-scale))}}
+.fk .bdl{position:absolute;z-index:3;right:20px;bottom:28px;height:36px;margin:0;display:flex;align-items:center;gap:var(--s2);color:var(--bg)}
+.fk .bdl svg{width:28px;height:28px;fill:currentColor;stroke:currentColor;stroke-width:var(--stroke)}
+.fk .bdl .avs{display:flex}
+.fk .bdl .av{width:24px;height:24px;margin-left:-6px;background-color:var(--bg);color:var(--ink);font-size:12px;box-shadow:0 0 0 2px var(--ink)}
+.fk .bdl .av:first-child{margin-left:0}
+.fk .fuss .zt{padding-right:7.5rem}
+.fk .blatt{overflow:visible!important;z-index:1}
+.fk .nu,.fk .fuss{position:relative;z-index:2}
+.fk .fuss::before{content:"";position:absolute;left:12px;right:12px;bottom:12px;z-index:-1;background:linear-gradient(to top,color-mix(in srgb,var(--ink) 70%,transparent) 0,color-mix(in srgb,var(--ink) 62%,transparent) calc(100% - 160px),color-mix(in srgb,var(--ink) 30%,transparent) calc(100% - 80px),transparent 100%);pointer-events:none}
+.fk .fuss::before{opacity:1!important;transition:none!important;top:var(--st,-160px)!important}
+.fk .blatt canvas{-webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent)!important;mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent)!important}
+/* weiche Kante unten: die Liste läuft über 32 px aus, statt hart abgeschnitten zu werden (gleich in Kalender, Feed und Profil) */
+.inhalt:not(.feed),.inhalt.feed #pE{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 32px),transparent)}
+/* V71: große Ansicht im Feed – dieselbe Karte wie im Kalender, ohne Gedanken */
+.fvoll{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;padding:env(safe-area-inset-top) var(--margin) env(safe-area-inset-bottom);max-width:640px;margin:0 auto}
+.fvoll h2{margin-top:var(--s5)!important;flex:none;margin:0;font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l);overflow-wrap:anywhere}
+.fvoll canvas{flex:1;min-height:0;width:100%;display:block;touch-action:pan-y}
+.fvoll:focus{outline:none}
+.fvoll .karte{--auf:var(--bg);position:relative;flex:none;align-self:center;width:min(100%,calc((100svh - 56px - 3 * var(--s5) - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .75));aspect-ratio:3/4;min-height:0;display:flex;flex-direction:column;margin:var(--s2) 0 var(--s5);padding:calc(var(--s4) + 4px);border-radius:24px;background:var(--ink);color:var(--auf)}
+.fvoll .karte::after{content:"";position:absolute;inset:8px;border-radius:17px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--auf) 34%,transparent);pointer-events:none}
+.fvoll .karte canvas{flex:1;min-height:0;width:calc(100% + 2 * (var(--s4) + 4px));margin:0 calc(-1 * (var(--s4) + 4px))}
+.fvoll .karte h2{margin:0!important;color:var(--auf)}
+.fvoll.an{animation:aufz .28s ease-out}
+.fvoll.geht{animation:abz .26s ease forwards;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.fvoll.geht{animation:none}}
+.fvoll .karte::after{content:none}
+.fvoll .karte h2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fvoll .karte .zt{flex:none;font-variant-numeric:tabular-nums}
+.fvoll .karte.um>h2,.fvoll .karte.um>.zt,.fvoll .karte.um>canvas{opacity:0}
+@supports (clip-path:shape(from 0 0, line to 1px 1px)){.fvoll .karte{clip-path:shape(from 0 calc(100% - 22px), line to 0 10px, curve to 10px 0 with 0 0, line to calc(44% - 5px) 0, curve to calc(44% + 4px) 4px with 44% 0, line to calc(44% + 16px - 4px) calc(16px - 3px), curve to calc(44% + 16px + 5px) 16px with calc(44% + 16px) 16px, line to calc(100% - 22px) 16px, curve to 100% calc(16px + 22px) with 100% 16px, line to 100% calc(100% - 22px), curve to calc(100% - 22px) 100% with 100% 100%, line to 22px 100%, curve to 0 calc(100% - 22px) with 0 100%, close);border-radius:0;padding-top:calc(var(--s4) + 4px + 16px)}}
+.fvoll .karte h2{order:0}
+.fvoll .karte canvas{order:1}
+.fvoll .karte .zt{order:2;margin:0!important;font-size:var(--fs-l);font-weight:var(--fw-text);letter-spacing:var(--tr-l);line-height:var(--lh-l)}
+.fvoll .karte canvas{mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect;-webkit-mask-composite:source-in}
+.fvoll .karte{isolation:isolate;background:transparent!important;border-radius:0!important;clip-path:none!important}
+.fvoll .karte .mpk{position:absolute;z-index:-1;overflow:visible;pointer-events:none}
+.fvoll .karte .mpk path{stroke-width:var(--stroke);stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.fvoll .karte::after{content:none!important}
+.fvoll .karte .mpk .kp{vector-effect:non-scaling-stroke}
+.fvoll .karte.um .mpk .kp{opacity:1}
+.fvoll .karte h2{order:0!important;color:var(--bg)!important}
+.fvoll .karte .zt{order:1!important;color:var(--bg)!important}
+.fvoll .karte canvas{order:2!important}
+.fvoll .karte .mpk{inset:0!important;width:100%!important;height:100%!important}
+.fvoll .karte{--auf:var(--bg)}
+.fvoll .karte .mpk path{fill:var(--ink)!important;stroke:var(--ink)!important}
+.fvoll .karte h2,.fvoll .karte .zt{color:var(--bg)!important}
+.fvoll .karte{display:grid!important;column-gap:var(--s4);align-items:last baseline;padding-top:calc(16px + var(--s2))!important}
+.fvoll .karte canvas{flex:none}
+.fvoll .karte h2{margin:0!important;padding:0!important;line-height:var(--lh-l)!important;display:-webkit-box!important;-webkit-box-orient:vertical;overflow:hidden}
+.fvoll .karte .zt{font-size:var(--fs-m)!important;font-weight:var(--fw-ui)!important;letter-spacing:var(--tr-text)!important;line-height:var(--lh-text)!important;font-variant-numeric:tabular-nums}
+.fvoll .karte h2{-webkit-line-clamp:3!important}
+.fvoll .karte{grid-template-columns:minmax(0,1fr)!important;padding-left:var(--s5)!important;padding-right:var(--s5)!important;padding-bottom:var(--s5)!important}
+.fvoll .karte h2{grid-column:1!important}
+.fvoll .karte .zt{grid-column:1!important;width:auto!important;text-align:left!important;white-space:nowrap!important;margin-top:var(--s1)!important}
+.fvoll .karte .mpk .kp{display:inline!important;fill:none!important;stroke:var(--bg)!important;stroke-width:var(--stroke)!important;stroke-linejoin:round}
+.fvoll .karte{aspect-ratio:2/3!important;margin:auto 0!important}
+.fvoll .karte::after{display:none}
+.fvoll .karte .zt{white-space:pre-line!important}
+.fvoll .karte{grid-template-rows:auto minmax(0,1fr) auto!important;padding:28px 28px 28px!important}
+.fvoll .karte .zt{grid-row:1!important;margin:0!important}
+.fvoll .karte canvas{margin-top:var(--s3)!important;contain:size;min-height:0!important}
+.fvoll .karte h2{grid-row:3!important;margin-top:var(--s3)!important}
+.fvoll{container-type:inline-size}
+.fvoll .karte{height:min(150cqw,calc(100svh - 56px - 2 * var(--s6) - env(safe-area-inset-top) - env(safe-area-inset-bottom)))!important;width:min(100cqw,calc((100svh - 56px - 2 * var(--s6) - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 2 / 3))!important}
+.fvoll .karte canvas{grid-row:1 / -1!important;grid-column:1 / -1!important;margin:-4px -20px -20px!important;width:calc(100% + 40px)!important;height:calc(100% + 24px)!important;align-self:start!important;justify-self:start!important;z-index:0;-webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent)!important;mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent)!important}
+.fvoll .karte .zt,.fvoll .karte h2{position:relative;z-index:2}
+.fvoll .karte::before{content:"";grid-row:3;grid-column:1 / -1;align-self:stretch;margin:-160px -20px -20px;z-index:1;background:linear-gradient(to top,color-mix(in srgb,var(--ink) 70%,transparent) 0,color-mix(in srgb,var(--ink) 62%,transparent) calc(100% - 160px),color-mix(in srgb,var(--ink) 30%,transparent) calc(100% - 80px),transparent 100%);pointer-events:none}
+.fvoll .karte>.zt{margin-top:10px!important}
+.fvoll[hidden]{display:none!important}
+@keyframes aufz{from{opacity:0;transform:translateY(10px)}}
+@keyframes abz{to{opacity:0}}
+.fvoll .unter{flex:none;display:flex;align-items:center;justify-content:space-between;gap:var(--s4);min-height:52px;margin:var(--s4) 0 calc(var(--s5) + env(safe-area-inset-bottom))}
+.fvoll .unter .wer{display:flex;align-items:center;gap:var(--s3);font-size:var(--fs-ui);font-weight:var(--fw-display)}
+.fvoll .unter .bd{color:var(--ink)}
+.fvoll .unter .bdl{display:flex;align-items:center;gap:var(--s2)}
+.fvoll .unter .bdl svg{width:28px;height:28px;fill:var(--ink);stroke:var(--ink)}
+.fvoll .unter .bdl .avs{display:flex}.fvoll .unter .bdl .av{width:28px;height:28px;margin-left:-6px;box-shadow:0 0 0 2px var(--bg)}.fvoll .unter .bdl .av:first-child{margin-left:0}
+.fvoll .karte{margin:auto 0 0!important}
+</style>
+<script src="../Speicher/speicher.js"></script>
+<script src="../Emotion_Bild/emotion_bild.js"></script>
+<script src="../Konto/konto.js"></script>
+<script src="../Navigation/navigation.js"></script>
+</head>
+<body>
+<main class="app">
+ <header class="head"><div class="mode" role="group" aria-label="Darstellung"><button data-m="light" aria-pressed="true" aria-label="Hell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg></button><button data-m="dark" aria-pressed="false" aria-label="Dunkel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"/></svg></button></div></header>
+ <h1 class="vh">Netzwerk</h1>
+ <section class="inhalt">
+  <div class="karte" id="vK" hidden role="dialog" aria-labelledby="vT">
+   <div class="kschritt" id="k1"><p class="kt" id="vT">Möchtest du dich vernetzen?</p><p>Dann siehst du, wie es Menschen geht, die dir nah sind – und sie sehen, wie es dir geht.</p>
+    <p>Dafür legst du ein Konto mit E-Mail an. Nutzername und Profilbild sehen alle im Netzwerk. Deine Emotionen ab jetzt sehen nur Menschen, die du bestätigst – ohne Ort, Wetter, Herzschlag und Gedanken. Deine E-Mail bleibt privat.</p>
+    <div class="kr"><button class="kweg" id="vNein">Nein</button><button class="kok" id="vJa">Ja</button></div>
+    <button type="button" class="ka" id="vKonto">Ich habe schon ein Konto</button></div>
+   <form class="kschritt" id="k2" hidden><p class="kt">Wähle deinen Nutzernamen.</p><p>Unter diesem Namen finden dich andere im Netzwerk.</p><label class="vh" for="vNick">Nutzername</label><input class="knick" id="vNick" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" enterkeyhint="done">
+    <p id="vNickH" aria-live="polite">Nur Kleinbuchstaben, Zahlen, Punkt oder Unterstrich. Großbuchstaben werden automatisch klein.</p>
+    <div class="kr"><button type="button" class="kweg" id="vZur">Zurück</button><button class="kok" id="vOk" disabled>Weiter</button></div></form>
+   <form class="kschritt" id="k3" hidden><p class="kt">Mit deinem Konto anmelden</p>
+    <label class="vh" for="lMail">E-Mail</label><input class="knick" id="lMail" type="email" autocomplete="username" placeholder="E-Mail" autocapitalize="none" spellcheck="false">
+    <label class="vh" for="lPw">Passwort</label><input class="knick" id="lPw" type="password" autocomplete="current-password" placeholder="Passwort">
+    <p id="lH" aria-live="polite"></p>
+    <div class="kr"><button type="button" class="kweg" id="lZur">Zurück</button><button class="kok" id="lOk" disabled>Anmelden</button></div>
+    <button type="button" class="ka" id="lVerg">Passwort vergessen?</button></form>
+   <form class="kschritt" id="k4" hidden><p class="kt">Um dich von überall aus anmelden zu können: Erstell dein Konto.</p>
+    <label class="vh" for="rMail">E-Mail</label><input class="knick" id="rMail" type="email" autocomplete="email" placeholder="E-Mail (bleibt privat)" autocapitalize="none" spellcheck="false">
+    <label class="vh" for="rPw">Passwort</label><input class="knick" id="rPw" type="password" autocomplete="new-password" placeholder="Passwort (mind. 8 Zeichen)" minlength="8">
+    <label class="vh" for="rPw2">Passwort wiederholen</label><input class="knick" id="rPw2" type="password" autocomplete="new-password" placeholder="Passwort wiederholen" minlength="8">
+    <p id="rH" aria-live="polite"></p>
+    <div class="kr"><button type="button" class="kweg" id="rZur">Zurück</button><button class="kok" id="rOk" disabled>Weiter</button></div></form>
+   <div class="kschritt" id="k5" hidden><p class="kt">Schau in dein Postfach</p><p id="wTx"></p>
+    <p id="wH" aria-live="polite"></p>
+    <div class="kr"><button type="button" class="kweg" id="wNochmal">Nochmal senden</button><button class="kok" id="wOk">Bestätigt</button></div>
+    <button type="button" class="ka" id="wAnders">Andere E-Mail</button></div>
+   <div class="kschritt" id="k6" hidden><p class="kt" id="fT"></p><p id="fTx"></p>
+    <div class="kr"><span></span><button type="button" class="kok" id="fHier">Hier weitermachen</button></div></div>
+   <form class="kschritt" id="k7" hidden><p class="kt">Neues Passwort</p>
+    <label class="vh" for="nPw">Neues Passwort</label><input class="knick" id="nPw" type="password" autocomplete="new-password" placeholder="Neues Passwort (mind. 8 Zeichen)" minlength="8">
+    <label class="vh" for="nPw2">Neues Passwort wiederholen</label><input class="knick" id="nPw2" type="password" autocomplete="new-password" placeholder="Neues Passwort wiederholen" minlength="8">
+    <p id="nH" aria-live="polite"></p>
+    <div class="kr"><button type="button" class="kweg" id="nZur">Abbrechen</button><button class="kok" id="nOk" disabled>Speichern</button></div></form>
+  </div>
+  <p id="nTx" hidden></p>
+  <button class="aus" id="vDoch" style="margin-top:auto" hidden>Doch vernetzen</button>
+  <div id="netz" class="teil" hidden>
+   <div class="leiste"><div class="ansicht" role="tablist" aria-label="Netzwerk"><button type="button" role="tab" id="tE" aria-selected="true" aria-controls="pE">Emotionen</button><button type="button" role="tab" id="tM" aria-selected="false" aria-controls="pM">Menschen<span class="zahl" id="tMz" hidden></span></button></div><button type="button" class="ib" id="einl" aria-label="Leute einladen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V3.5M8 7.5l4-4 4 4M8.5 10H6.5v10.5h11V10h-2"/></svg></button></div>
+   <p class="hinweis" id="nStatus" aria-live="polite" hidden></p>
+   <div id="pE" class="teil" role="tabpanel" aria-labelledby="tE"></div>
+   <div id="pM" class="teil" role="tabpanel" aria-labelledby="tM" hidden>
+    <div class="gruppe"><label class="suchf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.3 15.3L20 20"/></svg><span class="vh">Nutzername suchen</span><input class="suche" id="sIn" type="search" placeholder="Nutzername suchen" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"></label><ul class="leute" id="sErg"></ul></div>
+    <div class="gruppe" id="gAn" hidden><h2>Anfragen an dich</h2><ul class="leute" id="lAn"></ul></div>
+    <div class="gruppe" id="gVb" hidden><h2>Verbunden</h2><ul class="leute" id="lVb"></ul></div>
+    <div class="gruppe" id="gAu" hidden><h2>Angefragt</h2><ul class="leute" id="lAu"></ul></div>
+   </div>
+  </div>
+ </section>
+ <div class="unten"><nav class="reihe zu" aria-label="Bereiche" style="--i:1"><span class="rb weg" aria-hidden="true"></span><a class="rb" href="../Start/start.html" aria-current="page" data-name="Netzwerk" aria-label="Netzwerk – antippen schließt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11.5a3.3 3.3 0 1 0 0-6.6 3.3 3.3 0 0 0 0 6.6zM2.8 20c.5-3.3 3-5.4 6.2-5.4s5.7 2.1 6.2 5.4M15.6 4.9a3.3 3.3 0 0 1 0 6.6M17.4 14.8c2.1.6 3.5 2.5 3.8 5.2"/></svg></a><span class="rb weg" aria-hidden="true"></span><a class="bar" id="arch" href="../Schluessel/schluessel.html">Archivieren</a></nav></div>
+</main>
+<div class="fvoll" id="fVoll" role="dialog" aria-modal="true" aria-labelledby="fvName" hidden><header class="head"><button class="ringb" id="fvZu" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></header><div class="karte" id="fvKarte"><svg class="mpk" aria-hidden="true"><path/><path class="kp"/></svg><h2 id="fvName"></h2><p class="zt" id="fvZeit"></p><canvas id="fvCv" aria-label="Emotion"></canvas></div><div class="unter" id="fvUnter"></div></div>
+<div class="ebene" id="ePers" hidden role="dialog" aria-modal="true" aria-labelledby="pNick"><div class="in">
+ <header class="head"><button class="ringb" data-zu aria-label="Zurück"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></header>
+ <div class="wer gross"><span class="av gross" id="pAv"></span><span id="pNick"></span></div>
+ <div class="unten2"><button class="pk k" id="pLos">Verbindung lösen</button></div>
+</div></div>
+<script>/* V41: Netzwerk – vernetzen (mit Hinweis, was geteilt wird), Liste der Emotionen, Menschen suchen, Anfragen, Profile */(function(){const $=i=>document.getElementById(i);
+ const lade=()=>{try{return JSON.parse(localStorage.getItem('profil')||'{}')}catch(_){return {}}},merke=P=>{try{localStorage.setItem('profil',JSON.stringify(P))}catch(_){}};
+ const melde=(a,d)=>{if(window.SP&&SP.melde)SP.melde(a,d)};
+ const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const blende=e=>{e.classList.remove('blende');void e.offsetWidth;e.classList.add('blende')};
+ const NETZ=!!(window.Netz&&Netz.an());
+ const IC={'x': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>', 'ok': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', 'plus': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'};
+ /* ---------- Vernetzen: Ja → Nutzername → E-Mail + Passwort → Link bestätigen (V42) ---------- */
+ let PW='';/* Passwort nur im Arbeitsspeicher, bis die E-Mail bestätigt ist – nie gespeichert */
+ const fehler=(id,t)=>{$(id).textContent=t||'';$(id).classList.toggle('fehler',!!t)};
+ function inhalt(anim){const v=lade().sichtbarkeit;$('vK').hidden=true;
+  $('nTx').hidden=v!=='privat';$('vDoch').hidden=v!=='privat';$('netz').hidden=v!=='vernetzt';
+  if(v==='privat')$('nTx').textContent='Du behältst deine Emotionen für dich.';
+  if(anim)[$('nTx'),$('vDoch'),$('netz')].filter(e=>!e.hidden).forEach(blende);
+  feedKlasse();if(v==='vernetzt')start()}
+ function karte(schritt,hinweis){$('nTx').hidden=$('vDoch').hidden=$('netz').hidden=true;const K=$('vK');K.hidden=false;K.classList.remove('weg');
+  ['k1','k2','k3','k4','k5','k6','k7'].forEach((k,i)=>{if(k)$(k).hidden=schritt!==i+1});blende($('k'+schritt));
+  if(schritt===2){$('vNick').value=lade().nutzername||'';if(hinweis)fehler('vNickH',hinweis);else{fehler('vNickH','');$('vNickH').textContent='Nur Kleinbuchstaben, Zahlen, Punkt oder Unterstrich. Großbuchstaben werden automatisch klein.'}pruefe();setTimeout(()=>$('vNick').focus(),80)}
+  if(schritt===3){const w=NETZ?Netz.kontoInfo():{};if(w.email&&!$('lMail').value)$('lMail').value=w.email;fehler('lH',hinweis);lpr();setTimeout(()=>($('lMail').value?$('lPw'):$('lMail')).focus(),80)}
+  if(schritt===7){$('nPw').value='';$('nPw2').value='';fehler('nH',hinweis);npr();setTimeout(()=>$('nPw').focus(),80)}
+  if(schritt===4){fehler('rH',hinweis);rpr();setTimeout(()=>$('rMail').focus(),80)}
+  if(schritt===5){const w=NETZ?Netz.kontoInfo():{};$('wTx').textContent='Wir haben dir einen Link an '+(w.email||'deine E-Mail')+' geschickt. Tippe darauf und dann hier auf „Bestätigt“.';fehler('wH',hinweis)}}
+ function zu(){const K=$('vK');K.classList.add('weg');setTimeout(()=>{K.hidden=true;inhalt(true)},300)}
+ function setze(v,quelle){const P=lade();const war=P.sichtbarkeit==='vernetzt';P.sichtbarkeit=v;/* V75: neu vernetzt → ab jetzt; nicht mehr vernetzt → vergessen */if(v==='vernetzt'&&(!war||!P.vernetzt_seit))P.vernetzt_seit=(window.Netz&&Netz.beginn)?Netz.beginn():new Date().toISOString();/* V76: Emotionen kurz vor dem Vernetzen bleiben dabei */if(v!=='vernetzt')delete P.vernetzt_seit;merke(P);if(window.SP&&SP.senden)SP.senden('sichtbarkeit',{wert:v,quelle,zeit:new Date().toISOString()});if(window.haptik)haptik(8)}
+ /* woher kommt das Vernetzen (für die Forschung) – gemerkt, bis das Konto bestätigt ist */
+ let QUELLE='netzwerk_frage';
+ function fertig(){setze('vernetzt',QUELLE);PW='';$('rPw').value='';$('rPw2').value='';$('lPw').value='';zu()}
+ const ok=v=>/^[a-z0-9._]{3,20}$/.test(v),pruefe=()=>{$('vOk').disabled=!ok($('vNick').value)};
+ $('vNick').addEventListener('input',()=>{$('vNick').value=$('vNick').value.toLowerCase().replace(/[^a-z0-9._]/g,'');pruefe()});
+ $('vJa').addEventListener('click',()=>{QUELLE=lade().sichtbarkeit?'netzwerk_doch':'netzwerk_frage';
+  if(NETZ&&Netz.kontoInfo().da){setze('vernetzt',QUELLE);zu();return}karte(2)});
+ $('vNein').addEventListener('click',()=>{setze('privat','netzwerk_frage');zu()});
+ $('vZur').addEventListener('click',()=>{if(lade().sichtbarkeit==='vernetzt')zu();else karte(1)});
+ $('k2').addEventListener('submit',async e=>{e.preventDefault();const n=$('vNick').value;if(!ok(n))return;$('vOk').disabled=true;
+  const frei=NETZ?await Netz.nutzernameFrei(n):true;pruefe();
+  if(frei===false&&n!==lade().nutzername){fehler('vNickH','Dieser Nutzername ist schon vergeben. Wähle einen anderen.');return}
+  const P=lade();P.nutzername=n;merke(P);
+  if(lade().sichtbarkeit==='vernetzt'){try{const st=JSON.parse(localStorage.getItem('netz_stand')||'{}');st.sig='';localStorage.setItem('netz_stand',JSON.stringify(st))}catch(_){}zu();return}
+  if(NETZ&&Netz.kontoInfo().da){fertig();return}karte(4)});
+ $('vDoch').addEventListener('click',()=>karte(1));
+ /* Konto anlegen */
+ /* V70: Passwort zweimal – Hinweis erst, wenn die Wiederholung so lang ist wie das Passwort */
+ const gleich=(a,b,h)=>{const x=$(a).value,y=$(b).value,falsch=y.length>=x.length&&y.length>0&&x!==y;
+  if(falsch)fehler(h,'Die beiden Passwörter sind nicht gleich.');else if($(h).textContent==='Die beiden Passwörter sind nicht gleich.')fehler(h,'');return x.length>=8&&x===y};
+ const rpr=()=>{const g=gleich('rPw','rPw2','rH');$('rOk').disabled=!(/.+@.+\..+/.test($('rMail').value.trim())&&g)};['rMail','rPw','rPw2'].forEach(i=>$(i).addEventListener('input',rpr));
+ $('rZur').addEventListener('click',()=>karte(2));
+ $('k4').addEventListener('submit',async e=>{e.preventDefault();if($('rOk').disabled)return;$('rOk').disabled=true;fehler('rH','');$('rH').textContent='Einen Moment …';
+  const mail=$('rMail').value.trim(),pw=$('rPw').value;if(pw!==$('rPw2').value){rpr();return}$('rH').classList.remove('fehler');
+  const r=NETZ?await Netz.registrieren(mail,pw,lade().nutzername):{ok:false,fehler:'Das Netzwerk ist noch nicht eingerichtet.'};
+  if(!r.ok){if(r.schonDa){$('lMail').value=mail;karte(3,r.fehler);return}fehler('rH',r.fehler);rpr();return}
+  melde('netz_konto_angelegt',{bestaetigen:!!r.bestaetigen});PW=pw;
+  if(r.angemeldet){fertig();return}karte(5)});
+ /* auf die Bestätigung warten */
+ $('wOk').addEventListener('click',async()=>{const w=Netz.kontoInfo();if(w.da){fertig();return}
+  if(!PW){karte(3);return}
+  $('wOk').disabled=true;$('wH').textContent='Einen Moment …';const r=await Netz.anmelden(w.email,PW);$('wOk').disabled=false;
+  if(!r.ok){fehler('wH',r.unbestaetigt?'Noch nicht bestätigt. Tippe zuerst auf den Link in der E-Mail.':r.fehler);return}
+  melde('netz_bestaetigt_email',{});if(!lade().nutzername){karte(2);return}fertig()});
+ $('wNochmal').addEventListener('click',async()=>{$('wNochmal').disabled=true;const r=await Netz.nochmalSenden();$('wNochmal').disabled=false;
+  fehler('wH',r.ok?'':r.status===429?'Gerade zu viele Versuche. Warte kurz.':'Das hat nicht geklappt.');if(r.ok)$('wH').textContent='Neu geschickt.'});
+ $('wAnders').addEventListener('click',()=>{try{localStorage.removeItem('netz_wartet')}catch(_){}PW='';$('rPw').value=$('rPw2').value='';karte(4)});
+ /* Anmelden mit einem bestehenden Konto (anderes Gerät) */
+ $('vKonto').addEventListener('click',()=>{QUELLE='konto_angemeldet';karte(3)});$('lZur').addEventListener('click',()=>karte(NETZ&&Netz.kontoInfo().wartet?5:1));
+ const lpr=()=>{$('lOk').disabled=!(/.+@.+\..+/.test($('lMail').value.trim())&&$('lPw').value.length>=6)};$('lMail').addEventListener('input',lpr);$('lPw').addEventListener('input',lpr);
+ $('k3').addEventListener('submit',async e=>{e.preventDefault();if($('lOk').disabled)return;$('lOk').disabled=true;fehler('lH','');$('lH').textContent='Einen Moment …';
+  const r=NETZ?await Netz.anmelden($('lMail').value.trim(),$('lPw').value):{ok:false,fehler:'Das Netzwerk ist noch nicht eingerichtet.'};
+  if(!r.ok){fehler('lH',r.fehler);lpr();return}melde('netz_angemeldet',{});$('lPw').value='';
+  if(!lade().nutzername){karte(2);return}fertig()});
+ /* V64: Passwort vergessen → Link per E-Mail → neues Passwort setzen */
+ $('lVerg').addEventListener('click',async()=>{const m=$('lMail').value.trim();
+  if(!/.+@.+\..+/.test(m)){fehler('lH','Gib oben deine E-Mail ein.');$('lMail').focus();return}
+  const b=$('lVerg');b.disabled=true;fehler('lH','');$('lH').textContent='Einen Moment …';
+  const r=NETZ?await Netz.vergessen(m):{ok:false,fehler:'Das Netzwerk ist noch nicht eingerichtet.'};b.disabled=false;
+  if(!r.ok){fehler('lH',r.fehler);return}melde('netz_passwort_vergessen',{});
+  $('lH').textContent='Falls es zu '+m+' ein Konto gibt, kommt gleich eine E-Mail mit einem Link. Tippe darauf, um ein neues Passwort festzulegen.'});
+ const STARTSEITE='../Start/start.html';
+ let NEUSEITE=false;/* Link in einem anderen Browser als die App geöffnet */
+ /* V70: im fremden Browser (z. B. dem der Mail-App) nicht in die leere Einrichtung springen, sondern sagen, was passiert ist.
+    Wer nur hier im Browser weitermachen will, tippt „Hier weitermachen“ (angemeldet ist man hier schon). */
+ function fremd(t,tx){$('fT').textContent=t;$('fTx').textContent=tx;karte(6)}
+ $('fHier').addEventListener('click',()=>{/* V76: in einem neuen Browser keine Anleitung von vorn – das Konto gibt es schon */try{localStorage.setItem('tour',JSON.stringify({gesehen:{},aus:true}));localStorage.setItem('anleitung','4');localStorage.removeItem('tour_wieder')}catch(_){}location.replace(STARTSEITE)});
+ const npr=()=>{$('nOk').disabled=!gleich('nPw','nPw2','nH')};['nPw','nPw2'].forEach(i=>$(i).addEventListener('input',npr));
+ $('nZur').addEventListener('click',()=>{if(NEUSEITE){location.replace(STARTSEITE);return}const v=lade().sichtbarkeit;if(v)inhalt(false);else karte(3)});
+ $('k7').addEventListener('submit',async e=>{e.preventDefault();if($('nOk').disabled)return;$('nOk').disabled=true;fehler('nH','');$('nH').textContent='Einen Moment …';
+  if($('nPw').value!==$('nPw2').value){npr();return}const r=await Netz.neuesPasswort($('nPw').value);
+  if(!r.ok){if(r.abgelaufen){karte(3,r.fehler);return}fehler('nH',r.fehler);npr();return}
+  $('nPw').value=$('nPw2').value='';melde('netz_passwort_neu',{});
+  if(NEUSEITE){fremd('Dein Passwort ist geändert.','Du kannst dieses Fenster schließen und dort weitermachen, wo du warst.');return}
+  QUELLE='konto_angemeldet';if(!lade().nutzername){karte(2);return}fertig()});
+ /* ---------- Vernetzt: Liste und Menschen ---------- */
+ let D=null,ZUL=null,RAS=null,GEST=false;
+ try{ZUL=localStorage.getItem('netz_zuletzt')}catch(_){}
+ 
+ const av=p=>`<span class="av"${p&&p.bild?` style="background-image:url('${esc(p.bild)}')"`:''} aria-hidden="true">${p&&p.bild?'':esc((p&&p.nutzername||'?')[0])}</span>`;
+ const nick=p=>'@'+(p&&p.nutzername||'unbekannt');
+ function status(t){const s=$('nStatus');s.hidden=!t;s.textContent=t||''}
+ function stopRas(){if(RAS){RAS.stop();RAS=null}}
+ 
+ const eintrag=e=>Object.assign({gespeichert:e.gespeichert,name:e.name},e.bild||{});
+ /* V43: Emotion als Archivmappe – Lasche mit Person (im Feed) oder Datum (im Profil), Name groß unten links */
+ 
+ const kurz=s=>new Date(s).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'});
+ const uhr=s=>new Date(s).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+ 
+ /* V75: von anderen nur Emotionen, die nach dem Bestätigen der Verbindung archiviert wurden (nicht rückwirkend); die eigenen wie geteilt */
+ function sichtbar(e){if(!D)return false;if(e.user_id===D.ich)return true;/* eigene: in der Datenbank liegt ohnehin nur, was ab dem Vernetzen geteilt wurde */
+  const v=D.verbindungen.find(x=>x.person===e.user_id&&x.status==='bestaetigt');if(!v)return false;const ab=Date.parse(v.bestaetigt||v.erstellt||0)||0;return Date.parse(e.gespeichert)>=ab}
+ function emotionen(){const P=$('pE');const vb=D?D.verbindungen.filter(v=>v.status==='bestaetigt'):[];
+  if(!D){P.innerHTML='';return}
+  const em=D.emotionen.filter(e=>D.profile.has(e.user_id)&&sichtbar(e)),grenze=ZUL?Date.parse(ZUL):0;
+  if(!vb.length&&!em.length){stopFeed();FK=null;P.innerHTML=`<p class="hinweis">Hier erscheinen die Emotionen der Menschen, mit denen du verbunden bist.</p>`;feedKlasse();return}
+  if(!em.length){stopFeed();FK=null;P.innerHTML=`<p class="hinweis">Noch keine Emotionen.</p>`;feedKlasse();return}
+  /* V45: Archivkasten – eine Mappe offen, die anderen klein darunter */
+  const alt=P.scrollTop;stopFeed();
+  P.innerHTML=`<div class="buehne"><ol class="fl">${em.map((e,i)=>{const p=D.profile.get(e.user_id),ich=e.user_id===D.ich;/* V67: die eigene Emotion als „du“, bei den anderen das stille Zeichen */
+   return `<li><div class="fk${ich?' du':''}" data-i="${i}"><svg class="mp" aria-hidden="true"><path/><path class="kp"/><path class="tk"/></svg>${ich?`<span class="nu">${av(p)}<span>du</span></span>`:`<button type="button" class="nu" data-p="${esc(e.user_id)}">${av(p)}<span>${esc(nick(p))}</span></button>`}<div class="blatt"><canvas aria-hidden="true"></canvas></div><div class="fuss"><h3>${esc(e.name)}</h3><p class="zt">${esc(kurz(e.gespeichert))}&nbsp;&nbsp;${esc(uhr(e.gespeichert))}</p></div>${zeichenHtml(e,ich)}</div></li>`}).join('')}</ol></div>`;
+  [...P.querySelectorAll('.fk')].forEach((c,i)=>{c._e=eintrag(em[i]);c._r=em[i]});feedKlasse();feedMass(alt)}
+ /* ---------- V67: stilles Zeichen „bei dir“ – keine Zahl, kein Ranking; nur die Person selbst sieht, wer bei ihr war ---------- */
+ function zeichenHtml(e,ich){if(!D.reaktionAn)return '';const R=D.reaktionen.filter(r=>r.emotion_id===e.id);
+  if(ich){const W=R.map(r=>D.profile.get(r.von)).filter(Boolean);if(!W.length)return '';
+   return `<p class="bdl" aria-label="bei dir: ${esc(W.map(nick).join(', '))}"><span class="avs" aria-hidden="true">${W.slice(0,3).map(av).join('')}</span><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12.5" cy="16" r="9"/><circle cx="19.5" cy="16" r="9"/></svg></p>`}
+  const an=R.some(r=>r.von===D.ich);return zeichenKnopf(e.id,an)}
+ /* V71: zwei Kreise, die zusammenrücken – größer als die Pille, mit kleiner Welle beim Setzen */
+ const zeichenKnopf=(id,an)=>`<button type="button" class="bd" data-z="${esc(id)}" aria-pressed="${an}" aria-label="bei dir"><svg viewBox="0 0 32 32" aria-hidden="true"><circle class="c1" cx="11" cy="16" r="9"/><circle class="c2" cx="21" cy="16" r="9"/></svg></button>`;
+ document.addEventListener('click',async ev=>{const b=ev.target.closest('.bd');if(!b||!D)return;ev.stopPropagation();
+  const id=b.dataset.z,an=b.getAttribute('aria-pressed')!=='true',alle=[...document.querySelectorAll(`.bd[data-z="${CSS.escape(id)}"]`)];
+  const setz=v=>alle.forEach(x=>x.setAttribute('aria-pressed',String(v)));setz(an);if(window.haptik)haptik(an?[10,40,16]:6);
+  if(an&&!matchMedia('(prefers-reduced-motion: reduce)').matches)alle.forEach(x=>{x.classList.remove('welle');void x.offsetWidth;x.classList.add('welle')});
+  D.reaktionen=D.reaktionen.filter(r=>!(r.emotion_id===id&&r.von===D.ich));if(an)D.reaktionen.push({emotion_id:id,von:D.ich});
+  const r=await Netz.zeichen(id,an);if(!r.ok){setz(!an);D.reaktionen=D.reaktionen.filter(x=>!(x.emotion_id===id&&x.von===D.ich));if(!an)D.reaktionen.push({emotion_id:id,von:D.ich})}
+  else melde('netz_zeichen',{an})});
+ /* ---------- V45: Archivkasten im Feed (wie die Kalenderliste) ---------- */
+ let FK=null;const T_=14;
+ function feedKlasse(){document.querySelector('.inhalt').classList.toggle('feed',!$('netz').hidden&&!$('pE').hidden&&!!$('pE').querySelector('.fk'))}
+ function stopFeed(){if(FK)FK.A.forEach(c=>{if(c._b){c._b.stop();c._b=null}c._an=false});}
+ function MP(w,h,o,T,R,tl,tw,rb){/* alte Form: abgerundete Ecke, geschwungener Reiter; um die halbe Strichstärke eingerückt */const x0=o,y0=o,x1=w-o,y1=h-o;return `M${x0} ${y1-rb}L${x0} ${y0+tl}Q${x0} ${y0} ${x0+tl} ${y0}L${tw-4} ${y0}Q${tw} ${y0} ${tw+4} ${y0+3}L${tw+T-3} ${T-3}Q${tw+T} ${T} ${tw+T+4} ${T}L${x1-R} ${T}Q${x1} ${T} ${x1} ${T+R}L${x1} ${y1-rb}Q${x1} ${y1} ${x1-rb} ${y1}L${x0+rb} ${y1}Q${x0} ${y1} ${x0} ${y1-rb}Z`}
+ function KA(w,o,T,R,tl,tw){/* nur die obere Kante (trennt gestapelte Mappen), ohne die Seiten */const x0=o,y0=o,x1=w-o;return `M${x0} ${y0+tl}Q${x0} ${y0} ${x0+tl} ${y0}L${tw-4} ${y0}Q${tw} ${y0} ${tw+4} ${y0+3}L${tw+T-3} ${T-3}Q${tw+T} ${T} ${tw+T+4} ${T}L${x1-R} ${T}Q${x1} ${T} ${x1} ${T+R}`}
+ function pfad(w,h,tw,o,rb){return MP(w,h,o||0,T_,12,8,tw,rb==null?12:rb)}
+ /* V48: Archivkarton – oben liegen die schon angeschauten Mappen eng gestapelt, unten die nächsten; dazwischen eine offen.
+    Beim Scrollen kommt die nächste mit dem Finger aus dem unteren Stapel nach vorn, die offene rutscht in den oberen Stapel. */
+ const KS=14,KM=4;/* sichtbare Kante je gestapelter Mappe, höchstens so viele Mappen je Stapel sichtbar */
+ function feedMass(alt,pos){const P=$('pE'),A=[...P.querySelectorAll('.fk')];if(!A.length){FK=null;return}
+  const sh=P.clientHeight;if(!sh){FK=null;return}const bu=P.querySelector('.buehne');bu.style.height=sh+'px';bu.style.marginBottom=(-sh)+'px';
+  A.forEach(c=>{c.querySelector('.blatt').style.height='0px';c._h=-1});
+  const lei=document.querySelector('.leiste'),gap=parseFloat(getComputedStyle($('netz')).rowGap)||0,L0=Math.round(lei.offsetHeight+gap);
+  const hh=Math.max(...A.map(c=>(c._hh=c.offsetHeight))),w=A[0].offsetWidth,/* V55: jede Mappe mit eigener Höhe (Titel kann umbrechen) */nU=Math.min(KM,A.length-1),yU=sh-nU*KS-(nU?6:0)-40;/* V71: offene Mappe endet über der weichen Kante – man sieht sie ganz *//* oberste Mappe des unteren Stapels */
+  const maxH=Math.max(140,yU+T_+2-KM*KS-hh),sz=Math.round(Math.min(w-8,maxH)),D_=Math.round(Math.max(220,maxH*.9));
+  P.style.setProperty('--sz',sz+'px');A.forEach(c=>{c._tk=0;c._tw=Math.round(w*.44);c._w=w;c._kt=c.querySelector('.blatt').offsetTop;/* V57: Bildfläche = ganze offene Mappe innerhalb der Kontur */c._OFm=Math.max(60,yU+T_+2-KM*KS-c._hh);c._W0=w-20;{const OFx=Math.max(c._OFm,yU+T_+2-KS-c._hh);c._H0=Math.round(c._hh+OFx-T_-20)}/* V59: feste Karte – Bild reicht bis zur größten Öffnung */c._mi=(c._kt+c._OFm/2-T_-10)/c._H0;/* Mitte der freien Fläche zwischen Profil und Titel */const cv=c.querySelector('.blatt canvas');if(cv){cv.style.width=c._W0+'px';cv.style.height=c._H0+'px'}});
+  P.querySelectorAll('.kst').forEach(x=>x.remove());const fr=document.createDocumentFragment();A.forEach((_,i)=>{const d=document.createElement('div');d.className='kst';d.style.height=(i<A.length-1?D_:sh)+'px';fr.append(d)});P.append(fr);
+  FK={A,hh,D:D_,n:A.length,sh,sz,L0,lei,yU,o:(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--stroke'))||2)/2};if(pos!=null)P.scrollTop=pos*D_;else if(alt)P.scrollTop=alt;feedMal()}
+ function feedMal(){const P=$('pE');if(!FK||P.hidden)return;const {A,D:D_,n,sh,hh,sz,L0,lei,yU}=FK;
+  const p=Math.max(0,Math.min(n-1,P.scrollTop/D_));
+  const top0=L0*Math.max(0,1-p);lei.style.opacity=String(Math.max(0,1-p*2.5).toFixed(3));lei.style.pointerEvents=p>.2?'none':'';
+  const yO=top0+KS*Math.min(KM,p),OF=c=>Math.max(60,yU+T_+2-yO-c._hh);/* Platz der offenen Mappe */
+  for(let i=0;i<n;i++){const c=A[i],li=c.parentElement,d=i-p;let y,h=0,sicht=true;
+   if(d<=0){y=Math.max(top0,yO+d*KS);if(d>-1)h=OF(c)*(1+d);sicht=d>-KM-1.5}
+   else if(d<1){y=yO+d*(yU-yO);h=OF(c)*(1-d)}
+   else{y=yU+Math.min(d-1,KM-1)*KS;sicht=d<KM+1}
+   y=Math.round(y);h=Math.round(h);
+   if(li._y!==y){li.style.transform=`translate3d(0,${y}px,0)`;li._y=y}
+   if(li._v!==sicht){li.style.visibility=sicht?'':'hidden';li._v=sicht}
+   if(c._h!==h){c.querySelector('.blatt').style.height=h+'px';c._h=h;
+    const of=OF(c),f0=Math.max(0,Math.min(1,h/of)),cv=c.querySelector('.blatt canvas');if(cv){/* V59: Bild steht fest in der Karte, nur der sichtbare Teil ändert sich */cv.style.transform=`translate(-50%,${-(c._kt-T_-10)}px)`;cv.style.clipPath=`inset(0 0 ${Math.max(0,c._H0-(c._hh+h-T_-20))}px 0)`}{const fu=c.querySelector('.fuss');if(fu)c.style.setProperty('--st',-Math.max(0,Math.min(160,fu.offsetTop-T_-14))+'px')}/* V61: Verlauf nie über die Kartenoberkante *//* V58: Verlauf nur bei (fast) offener Mappe *//* V57: Bild von oberer bis unterer Kontur */
+    const sv=c.querySelector('.mp'),H2=c._hh+h;sv.setAttribute('viewBox',`0 0 ${c._w} ${H2}`);const o=FK.o,kt=c._kt,f=Math.max(0,1-h/30),kH=kt+(H2-kt)*f;sv.firstChild.setAttribute('d',pfad(c._w,H2,c._tw,o));{const I=8,k=sv.children[1];k.setAttribute('d',MP(c._w-2*I,H2-2*I+(c.parentElement.nextElementSibling?40:0),o,T_,4,3,c._tw-1.41*I,4))/* liegt eine Mappe darunter, läuft die Kontur unter ihr weiter */;k.setAttribute('transform',`translate(${I} ${I})`);k.style.opacity=Math.min(1,h/40).toFixed(2)}/* V55: Innenkontur – im Stapel (V57) ausgeblendet, nur die Kanten */if(!c._tk){sv.children[2].setAttribute('d',KA(c._w,o,T_,12,8,c._tw));c._tk=1}}
+   const an=Math.abs(d)<1.6;if(an!==!!c._an){c._an=an;
+    if(an&&window.EmotionBild&&!c._b){const alt=c.querySelector('.blatt canvas'),cv=alt.cloneNode(false);cv.style.transform='translateX(-50%)';alt.replaceWith(cv);c._b=EmotionBild(cv,c._e,{gegen:true,gross:Math.min(1.1,Math.max(.9,c._OFm*1.15/c._W0))*Math.min(c._W0,c._hh+c._OFm-T_-20)/Math.min(c._W0,c._H0),mitte:c._mi});cv.style.transform=alt.style.transform;cv.style.clipPath=alt.style.clipPath}
+    if(!an&&c._b){c._b.stop();c._b=null}}
+   c.classList.toggle('offen',Math.abs(d)<.5)}}
+ {let raf=0;$('pE').addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;feedMal()})},{passive:true});
+  let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(FK)feedMass($('pE').scrollTop)},150)});
+  $('pE').addEventListener('click',e=>{if(e.target.closest('button'))return;const c=e.target.closest('.fk');if(!c||!FK)return;if(c.classList.contains('offen')){gross(c);return}$('pE').scrollTo({top:(+c.dataset.i)*FK.D,behavior:'smooth'});if(window.haptik)haptik(6)})}
+ function zeile(p,knoepfe){return `<li class="mensch"><button type="button" class="wer" data-p="${esc(p.user_id)}">${av(p)}<span>${esc(nick(p))}</span></button>${knoepfe}</li>`}
+ function menschen(){const V=D?D.verbindungen:[];
+  const an=V.filter(v=>v.status==='offen'&&!v.ichFrage&&v.profil),vb=V.filter(v=>v.status==='bestaetigt'&&v.profil),au=V.filter(v=>v.status==='offen'&&v.ichFrage&&v.profil);
+  $('gAn').hidden=!an.length;$('lAn').innerHTML=an.map(v=>zeile(v.profil,`<button class="rk2" data-ab="${esc(v.person)}" aria-label="Ablehnen">${IC.x}</button><button class="rk2 voll" data-ja="${esc(v.person)}" aria-label="Bestätigen">${IC.ok}</button>`)).join('');
+  $('gVb').hidden=!vb.length;$('lVb').innerHTML=vb.map(v=>zeile(v.profil,'')).join('');
+  $('gAu').hidden=!au.length;$('lAu').innerHTML=au.map(v=>zeile(v.profil,`<span class="st">Angefragt</span><button class="rk2" data-ab="${esc(v.person)}" aria-label="Anfrage zurückziehen">${IC.x}</button>`)).join('');
+  $('tMz').hidden=!an.length;$('tMz').textContent=an.length||'';
+}
+ async function laden(still){if(!NETZ){status('Das Netzwerk ist noch nicht eingerichtet.');return}
+  if(!still)status(D?'':'Einen Moment …');
+  const a=await Netz.abgleich();
+  if(!a.ok&&a.grund==='vergeben'){karte(2,'Dieser Nutzername ist schon vergeben. Wähle einen anderen.');return}
+  if(!a.ok&&a.grund==='nutzername'){karte(2);return}
+  if(!a.ok&&a.grund==='konto'){const P=lade();P.sichtbarkeit='';delete P.vernetzt_seit;merke(P);karte(Netz.kontoInfo().wartet?5:1);return}
+  const d=a.ok?await Netz.lesen():null;
+  if(!d){status(D?'':'Gerade keine Verbindung zum Netzwerk. Versuch es später noch einmal.');if(!D){$('pE').innerHTML=''}return}
+  status('');D=d;emotionen();menschen();
+  if(!GEST){GEST=true;const vb=d.verbindungen.filter(v=>v.status==='bestaetigt').length,an=d.verbindungen.filter(v=>v.status==='offen'&&!v.ichFrage).length;
+   melde('netz_geoeffnet',{verbindungen:vb,anfragen_an_mich:an,emotionen_sichtbar:d.emotionen.length,neue:ZUL?d.emotionen.filter(e=>Date.parse(e.erstellt||e.gespeichert)>Date.parse(ZUL)).length:null});
+   try{localStorage.setItem('netz_zuletzt',new Date().toISOString())}catch(_){}}}
+ let GESTARTET=false;function start(){if(GESTARTET){laden(true);return}GESTARTET=true;laden(false)}
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&lade().sichtbarkeit==='vernetzt'&&D)laden(true)});
+ /* Reiter */
+ function reiter(m){if(m){const l=document.querySelector('.leiste');l.style.opacity='';l.style.pointerEvents=''}$('tE').setAttribute('aria-selected',String(!m));$('tM').setAttribute('aria-selected',String(m));$('pE').hidden=m;$('pM').hidden=!m;if(m){stopRas();stopFeed();feedKlasse()}else emotionen();if(window.haptik)haptik(6)}
+ $('tE').addEventListener('click',()=>reiter(false));$('tM').addEventListener('click',()=>{reiter(true);melde('netz_menschen',{})});
+ /* Suche */
+ let ST=0,SQ='';$('sIn').addEventListener('input',()=>{clearTimeout(ST);const q=$('sIn').value.trim().toLowerCase();ST=setTimeout(async()=>{SQ=q;if(q.length<2){$('sErg').innerHTML='';return}
+  const r=await Netz.suchen(q);if(SQ!==q)return;melde('netz_gesucht',{treffer:r.length});
+  const st=new Map((D?D.verbindungen:[]).map(v=>[v.person,v]));
+  $('sErg').innerHTML=r.length?r.map(p=>{const v=st.get(p.user_id);const b=!v?`<button class="rk2 voll" data-an="${esc(p.user_id)}" aria-label="Anfragen">${IC.plus}</button>`:v.status==='bestaetigt'?`<span class="st">Verbunden</span>`:v.ichFrage?`<span class="st">Angefragt</span>`:`<button class="rk2 voll" data-ja="${esc(p.user_id)}" aria-label="Bestätigen">${IC.ok}</button>`;return zeile(p,b)}).join(''):`<li class="hinweis">Niemand gefunden.</li>`},300)});
+ /* Knöpfe in den Listen */
+ $('netz').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.an){b.disabled=true;const r=await Netz.anfragen(b.dataset.an);melde('netz_angefragt',{});if(r.ok)b.outerHTML='<span class="st">Angefragt</span>';else b.disabled=false;await laden(true);return}
+  if(b.dataset.ja){b.disabled=true;const r=await Netz.bestaetigen(b.dataset.ja);if(r.ok)melde('netz_bestaetigt',{});await laden(true);if(window.haptik)haptik(10);return}
+  if(b.dataset.ab){b.disabled=true;const v=D&&D.verbindungen.find(x=>x.person===b.dataset.ab);const r=await Netz.loesen(b.dataset.ab);if(r.ok)melde(v&&v.ichFrage?'netz_zurueckgezogen':'netz_abgelehnt',{});await laden(true);return}
+  if(b.dataset.p){person(b.dataset.p);return}});
+ /* ---------- Ebenen ---------- */
+ let OFFEN=null;
+ function oeffne(id){OFFEN=$(id);OFFEN.hidden=false;try{history.pushState({ebene:id},'')}catch(_){}const f=OFFEN.querySelector('[data-zu]');if(f)f.focus()}
+ function schliesse(){if(!OFFEN)return;if(OFFEN.id==='ePers'){stopRas();if(!$('pE').hidden)feedMal()}
+  if(OFFEN.id==='fVoll'){const V=OFFEN;OFFEN=null;V.classList.add('geht');setTimeout(()=>{V.classList.remove('geht');V.hidden=true;if(GROSS){GROSS.stop();GROSS=null}if(FK){FK.A.forEach(c=>c._an=false);feedMal()}},260);return}
+  OFFEN.hidden=true;OFFEN=null}
+ /* V71: Mappe antippen → groß wie im Kalender (Name, Datum, Uhrzeit, bewegte Emotion), darunter Person und Zeichen. Keine Gedanken – die bleiben auf dem Handy. */
+ let GROSS=null;
+ function gross(c){const e=c._r;if(!e||!D)return;const ich=e.user_id===D.ich,p=D.profile.get(e.user_id),dd=new Date(e.gespeichert);
+  $('fvName').textContent=e.name||'';$('fvZeit').textContent=dd.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'})+'\n'+dd.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+  $('fvKarte').setAttribute('aria-label',(e.name||'')+', '+dd.toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'}));
+  $('fvUnter').innerHTML=`<span class="wer">${av(p)}<span>${ich?'du':esc(nick(p))}</span></span>${zeichenHtml(e,ich)}`;
+  stopFeed();const V=$('fVoll');V.classList.remove('an');oeffne('fVoll');void V.offsetWidth;V.classList.add('an');if(window.haptik)haptik(6);
+  requestAnimationFrame(()=>{if(GROSS)GROSS.stop();const alt=$('fvCv'),cv=alt.cloneNode(false);alt.replaceWith(cv);
+   if(window.EmotionBild)GROSS=EmotionBild(cv,c._e,{gegen:true,gross:bildGross($('fvKarte'),cv),mitte:bildMitte($('fvKarte'),cv)})});
+  melde('netz_gross',{eigen:ich})}
+ function bildGross(K,cv){const z=K.querySelector('.zt'),t=K.querySelector('h2'),c=cv.getBoundingClientRect();if(!z||!t||c.width<10)return 1;return Math.min(1.1,Math.max(.9,(t.getBoundingClientRect().top-z.getBoundingClientRect().bottom)*1.15/c.width))}
+ function bildMitte(K,cv){const z=K.querySelector('.zt'),t=K.querySelector('h2'),c=cv.getBoundingClientRect();if(!z||!t||c.height<10)return .46;return Math.max(.3,Math.min(.6,((z.getBoundingClientRect().bottom+t.getBoundingClientRect().top)/2-c.top)/c.height))}
+ $('fvZu').addEventListener('click',()=>{if(history.state&&history.state.ebene)history.back();else schliesse()});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&OFFEN&&OFFEN.id==='fVoll')$('fvZu').click()});
+ addEventListener('popstate',()=>schliesse());
+ document.querySelectorAll('[data-zu]').forEach(b=>b.addEventListener('click',()=>{if(history.state&&history.state.ebene)history.back();else schliesse()}));
+ let PERS=null;
+ function person(id){const p=D&&D.profile.get(id);if(!p)return;PERS=id;const v=D.verbindungen.find(x=>x.person===id);
+  const a=$('pAv');a.style.backgroundImage=p.bild?`url('${p.bild}')`:'';a.textContent=p.bild?'':(p.nutzername||'?')[0];$('pNick').textContent=nick(p);
+  /* V71: nur Profilbild und Name – die Emotionen stehen im Feed */
+  const em=D.emotionen.filter(e=>e.user_id===id&&sichtbar(e)),vb=v&&v.status==='bestaetigt';
+  $('pLos').hidden=!v;$('pLos').textContent=vb?'Verbindung lösen':v&&v.ichFrage?'Anfrage zurückziehen':'Ablehnen';$('pLos').dataset.sicher='';
+  stopRas();stopFeed();oeffne('ePers');melde('netz_profil_angesehen',{verbunden:!!vb,emotionen:em.length})}
+ $('pLos').addEventListener('click',async()=>{const b=$('pLos');if(!b.dataset.sicher){b.dataset.sicher='1';b.textContent='Wirklich lösen?';return}
+  b.disabled=true;const r=await Netz.loesen(PERS);b.disabled=false;if(r.ok)melde('netz_geloest',{});history.back();await laden(true)});
+ /* Start: Rückkehr über den Link aus der E-Mail? sonst wie gehabt */
+ (async()=>{const l=NETZ?await Netz.ausLink():null;
+  if(l&&l.ok&&l.neuesPasswort){try{NEUSEITE=!localStorage.getItem('einwilligung')}catch(_){}karte(7);return}
+  if(l&&l.ok){melde('netz_bestaetigt_email',{link:true});let neu=true;try{neu=!localStorage.getItem('einwilligung')}catch(_){}
+   if(neu){fremd('Deine E-Mail ist bestätigt.','Du kannst dieses Fenster schließen und dort weitermachen, wo du warst. Tippe dort auf „Bestätigt“.');return}
+   if(!lade().nutzername){karte(2);return}fertig();return}
+  if(l&&!l.ok){karte(3,l.fehler);return}
+  const v=lade().sichtbarkeit;
+  if(v!=='vernetzt'&&NETZ&&Netz.kontoInfo().wartet){karte(5);return}
+  if(v)inhalt(false);else karte(1)})()})();</script>
+<script>/* V71: Form und Kopf der großen Karte zeichnen (wie im Kalender) */(function(){const SEL='.fvoll .karte';function MP(w,h,o,T,R,tl,tw,rb){const x0=o,y0=o,x1=w-o,y1=h-o;return `M${x0} ${y1-rb}L${x0} ${y0+tl}Q${x0} ${y0} ${x0+tl} ${y0}L${tw-4} ${y0}Q${tw} ${y0} ${tw+4} ${y0+3}L${tw+T-3} ${T-3}Q${tw+T} ${T} ${tw+T+4} ${T}L${x1-R} ${T}Q${x1} ${T} ${x1} ${T+R}L${x1} ${y1-rb}Q${x1} ${y1} ${x1-rb} ${y1}L${x0+rb} ${y1}Q${x0} ${y1} ${x0} ${y1-rb}Z`}
+ const set=K=>{if(!K)return;const sv=K.querySelector('.mpk');if(!sv)return;const w=K.offsetWidth,h=K.offsetHeight;if(!w||!h)return;const o=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--stroke'))||2)/2,tw=Math.round(.44*w);sv.setAttribute('viewBox',`0 0 ${w} ${h}`);sv.children[0].setAttribute('d',MP(w,h,o,16,22,10,tw,22));{const I=8,k=sv.children[1];k.setAttribute('d',MP(w-2*I,h-2*I,o,16,14,4,tw-1.41*I,14));k.setAttribute('transform',`translate(${I} ${I})`)}};
+ const ro=new ResizeObserver(es=>es.forEach(e=>set(e.target.closest(SEL))));document.querySelectorAll(SEL).forEach(K=>{ro.observe(K);K.querySelectorAll('h2,.zt').forEach(x=>ro.observe(x));new MutationObserver(()=>set(K)).observe(K,{childList:true,subtree:true,characterData:true})})})();</script>
+<script>/* V25: Einladen über das Teilen-Menü des Handys */
+(function(){const b=document.getElementById('einl'),url=(()=>{const u=new URL('../index.html',location.href);u.searchParams.set('zu','start');if(window.SP&&SP.einladecode)u.searchParams.set('von',SP.einladecode());return u.href})(),/* V40: Adresse über URL-Objekt – bleibt online gültig */
+ d={title:'archive of emotions',text:'Ich halte meine Gefühle als Farben und Formen fest. Magst du mitmachen?',url};
+ b.addEventListener('click',async()=>{try{if(navigator.share){await navigator.share(d);if(window.SP)SP.senden('einladung',{weg:'teilen',zeit:new Date().toISOString()});return}
+  await navigator.clipboard.writeText(url);const s=document.getElementById('nStatus');s.hidden=false;s.textContent='Link zur App kopiert.';if(window.SP)SP.senden('einladung',{weg:'kopiert',zeit:new Date().toISOString()});setTimeout(()=>{if(s.textContent==='Link zur App kopiert.'){s.hidden=true;s.textContent=''}},2400)}catch(e){}})})();
+</script>
+<script>
+/* Hell/Dunkel – gleiche Regel wie beim Archivieren: folgt dem Handy; eigene Wahl wird gemerkt; Wahl = Handy → wieder automatisch */
+(function(){const R=document.documentElement,sys=()=>{try{return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){return 'light'}};
+ const jetzt=()=>getComputedStyle(R).colorScheme.includes('dark')?'dark':'light';
+ const mark=()=>{const m=jetzt();document.querySelectorAll('.mode button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===m)))};
+ document.querySelectorAll('.mode button').forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.m;
+  try{if(m===sys()){localStorage.removeItem('modus');delete R.dataset.theme}else{localStorage.setItem('modus',m);R.dataset.theme=m}}catch(e){}mark();dispatchEvent(new Event('modus'))}));
+ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{try{localStorage.removeItem('modus')}catch(e){}delete R.dataset.theme;mark();dispatchEvent(new Event('modus'))})}catch(e){}
+ mark()})();
+</script>
+</body>
+</html>
